@@ -270,6 +270,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p2-ksef">KSeF – factures de coûts</a>
 <a href="#p2-pbx">Téléphonie et analyseur d’appels</a>
 <a href="#p2-sendgrid">Campagnes e-mail : compte SendGrid</a>
+<a href="#p2-google-ads">Leads des formulaires Google Ads</a>
 <a href="#p2-import">Import et export CSV</a>
 <a href="#p2-data">Gestion des données</a>
 <a href="#p2-logs">Journaux d’audit</a>
@@ -2030,6 +2031,26 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <li>Copiez l’<b>« Adresse du webhook »</b>, ajoutez-la dans SendGrid → Settings → Mail Settings → Event Webhook, cochez les événements et activez Signed Event Webhook. Collez la <b>« Clé publique du webhook »</b>.</li>
 <li>Cliquez sur <b>« Enregistrer »</b>, puis sur <b>« Vérifier la connexion »</b> : vous voyez le nombre de modèles dans SendGrid.</li>
 </ol>
+</section>
+
+<section class="ch" id="p2-google-ads">
+<h3>Leads des formulaires Google Ads</h3>
+<p>Chaque envoi d’un formulaire de prospects dans une annonce Google Ads (élément formulaire) peut créer immédiatement un lead dans le CRM. CRMtree active le module pour votre entreprise et un administrateur le configure : <b>« Paramètres »</b> → <b>« Google Ads »</b>.</p>
+<ol class="steps">
+<li>Choisissez <b>« Responsable des nouveaux leads »</b> : cette personne reçoit chaque nouveau lead. Réglez au besoin <b>« Source du lead »</b>, <b>« Étape de départ »</b> et <b>« Premier contact sous (heures) »</b>.</li>
+<li>Si le formulaire demande le consentement marketing, saisissez la question et choisissez le type de consentement dans <b>« Consentement marketing »</b>. Les réponses aux questions personnalisées peuvent être enregistrées dans les champs supplémentaires du lead dans <b>« Questions personnalisées → champs supplémentaires »</b>.</li>
+<li>Cochez <b>« Accepter les leads de Google Ads »</b> et cliquez sur <b>« Enregistrer »</b>.</li>
+<li>Dans <b>« Connexion avec Google Ads »</b>, copiez l’<b>« URL du webhook »</b> et la <b>« Clé »</b> (bouton <b>« Afficher »</b>) et collez-les dans Google Ads : formulaire de prospects → options de livraison → webhook.</li>
+<li>Dans Google Ads, cliquez sur « Envoyer des données de test ». Le tableau <b>« Envois reçus »</b> affiche un envoi avec le résultat « Test », sans créer de lead.</li>
+</ol>
+<div class="tbl"><table>
+<tr><th>Envoi</th><th>Ce que fait CRMtree</th></tr>
+<tr><td>Une nouvelle personne</td><td>Crée un lead (résultat « Nouveau lead ») avec l’étiquette <code>google-ads</code> pour le responsable choisi et lui ajoute une tâche urgente avec rappel. Le responsable reçoit une notification push et un e-mail.</td></tr>
+<tr><td>Même e-mail ou téléphone qu’un lead existant</td><td>Pas de doublon : le responsable de ce lead reçoit la tâche « Nouvel envoi Google Ads » (résultat « Ajouté à un lead »).</td></tr>
+<tr><td>Nom de l’entreprise</td><td>Tiré de la question sur l’entreprise ; sinon le domaine de l’e-mail professionnel (ex. jean@societe.fr → « societe.fr ») ; pour les boîtes comme gmail.com, le nom de la personne.</td></tr>
+<tr><td>Consentement marketing</td><td>La réponse « Oui » à la question choisie enregistre le consentement pour l’adresse e-mail (source : formulaire Google Ads).</td></tr>
+</table></div>
+<div class="callout warn"><b>Nouvelle URL ou clé</b>Le bouton « Générer un nouveau » annule immédiatement l’ancienne URL ou clé. Les envois sont refusés jusqu’à ce que vous colliez la nouvelle valeur dans Google Ads.</div>
 </section>
 
 <section class="ch" id="p2-import">

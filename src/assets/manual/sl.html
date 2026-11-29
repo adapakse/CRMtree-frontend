@@ -270,6 +270,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p2-ksef">KSeF – stroškovni računi</a>
 <a href="#p2-pbx">Telefonija in analizator klicev</a>
 <a href="#p2-sendgrid">E-poštne kampanje: račun SendGrid</a>
+<a href="#p2-google-ads">Leadi iz obrazcev Google Ads</a>
 <a href="#p2-import">Uvoz in izvoz CSV</a>
 <a href="#p2-data">Upravljanje podatkov</a>
 <a href="#p2-logs">Revizijski dnevniki</a>
@@ -2030,6 +2031,26 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <li>Kopirajte <b>»Naslov webhooka«</b>, ga dodajte v SendGrid → Settings → Mail Settings → Event Webhook, označite dogodke in vklopite Signed Event Webhook. Prilepite <b>»Javni ključ webhooka«</b>.</li>
 <li>Kliknite <b>»Shrani«</b>, nato <b>»Preveri povezavo«</b> — videli boste število predlog v SendGrid.</li>
 </ol>
+</section>
+
+<section class="ch" id="p2-google-ads">
+<h3>Leadi iz obrazcev Google Ads</h3>
+<p>Vsaka oddaja obrazca za potencialne stranke v oglasu Google Ads (sredstvo obrazca) lahko takoj ustvari lead v CRM. CRMtree vklopi modul za vaše podjetje, skrbnik pa ga nastavi: <b>»Nastavitve«</b> → <b>»Google Ads«</b>.</p>
+<ol class="steps">
+<li>Izberite <b>»Skrbnik novih leadov«</b> — ta oseba dobi vsak nov lead. Po želji nastavite <b>»Vir leada«</b>, <b>»Začetna faza«</b> in <b>»Prvi stik v (urah)«</b>.</li>
+<li>Če obrazec sprašuje po trženjskem soglasju, v razdelku <b>»Trženjsko soglasje«</b> vpišite vprašanje in izberite vrsto soglasja. Odgovore na lastna vprašanja lahko shranite v dodatna polja leada v razdelku <b>»Lastna vprašanja → dodatna polja«</b>.</li>
+<li>Označite <b>»Sprejemaj leade iz Google Ads«</b> in kliknite <b>»Shrani«</b>.</li>
+<li>V razdelku <b>»Povezava z Google Ads«</b> kopirajte <b>»URL spletnega kavlja«</b> in <b>»Ključ«</b> (gumb <b>»Prikaži«</b>) ter ju prilepite v Google Ads: obrazec za potencialne stranke → možnosti dostave → spletni kavelj.</li>
+<li>V Google Ads kliknite »Pošlji testne podatke«. Tabela <b>»Prejete oddaje«</b> prikaže oddajo z rezultatom »Test« — lead ni ustvarjen.</li>
+</ol>
+<div class="tbl"><table>
+<tr><th>Oddaja</th><th>Kaj naredi CRMtree</th></tr>
+<tr><td>Nova oseba</td><td>Ustvari lead (rezultat »Nov lead«) z oznako <code>google-ads</code> pri izbranem skrbniku in mu doda nujno opravilo z opomnikom. Skrbnik dobi potisno obvestilo in e-pošto.</td></tr>
+<tr><td>Isti e-naslov ali telefon kot obstoječi lead</td><td>Brez dvojnika: skrbnik tega leada dobi opravilo »Nova oddaja iz Google Ads« (rezultat »Dodano k leadu«).</td></tr>
+<tr><td>Ime podjetja</td><td>Iz vprašanja o podjetju v obrazcu; brez njega domena poslovnega e-naslova (npr. janez@podjetje.si → »podjetje.si«); za predale, kot je gmail.com, ime osebe.</td></tr>
+<tr><td>Trženjsko soglasje</td><td>Odgovor »Da« na izbrano vprašanje shrani soglasje za e-naslov (vir: obrazec Google Ads).</td></tr>
+</table></div>
+<div class="callout warn"><b>Nov URL ali ključ</b>Gumb »Ustvari novega« takoj razveljavi stari URL ali ključ. Oddaje so zavrnjene, dokler nove vrednosti ne prilepite v Google Ads.</div>
 </section>
 
 <section class="ch" id="p2-import">

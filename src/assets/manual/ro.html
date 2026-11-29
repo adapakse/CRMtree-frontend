@@ -270,6 +270,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p2-ksef">KSeF – facturi de costuri</a>
 <a href="#p2-pbx">Telefonie și analizorul de apeluri</a>
 <a href="#p2-sendgrid">Campanii e-mail: contul SendGrid</a>
+<a href="#p2-google-ads">Lead-uri din formularele Google Ads</a>
 <a href="#p2-import">Import și export CSV</a>
 <a href="#p2-data">Gestionarea datelor</a>
 <a href="#p2-logs">Jurnale de audit</a>
@@ -2030,6 +2031,26 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <li>Copiați <b>„Adresa webhookului”</b>, adăugați-o în SendGrid → Settings → Mail Settings → Event Webhook, bifați evenimentele și activați Signed Event Webhook. Lipiți <b>„Cheia publică a webhookului”</b>.</li>
 <li>Dați clic pe <b>„Salvare”</b>, apoi pe <b>„Verificare conexiune”</b> — vedeți numărul de șabloane din SendGrid.</li>
 </ol>
+</section>
+
+<section class="ch" id="p2-google-ads">
+<h3>Lead-uri din formularele Google Ads</h3>
+<p>Fiecare trimitere a unui formular de clienți potențiali dintr-un anunț Google Ads (element formular) poate crea imediat un lead în CRM. CRMtree activează modulul pentru compania ta, iar un administrator îl configurează: <b>„Setări”</b> → <b>„Google Ads”</b>.</p>
+<ol class="steps">
+<li>Alege <b>„Responsabilul lead-urilor noi”</b> — această persoană primește fiecare lead nou. Opțional setează <b>„Sursa lead-ului”</b>, <b>„Etapa de pornire”</b> și <b>„Primul contact în (ore)”</b>.</li>
+<li>Dacă formularul cere consimțământul de marketing, în <b>„Consimțământ de marketing”</b> introdu întrebarea și alege tipul consimțământului. Răspunsurile la întrebările proprii pot fi salvate în câmpuri suplimentare ale lead-ului în <b>„Întrebări proprii → câmpuri suplimentare”</b>.</li>
+<li>Bifează <b>„Acceptă lead-uri din Google Ads”</b> și apasă <b>„Salvează”</b>.</li>
+<li>În <b>„Conexiunea cu Google Ads”</b> copiază <b>„Adresa URL a webhook-ului”</b> și <b>„Cheie”</b> (butonul <b>„Arată”</b>) și lipește-le în Google Ads: formular pentru clienți potențiali → opțiuni de livrare → webhook.</li>
+<li>În Google Ads apasă „Trimite date de test”. Tabelul <b>„Trimiteri primite”</b> arată o trimitere cu rezultatul „Test”, fără a crea un lead.</li>
+</ol>
+<div class="tbl"><table>
+<tr><th>Trimitere</th><th>Ce face CRMtree</th></tr>
+<tr><td>O persoană nouă</td><td>Creează un lead (rezultat „Lead nou”) cu eticheta <code>google-ads</code> pentru responsabilul ales și îi adaugă o sarcină urgentă cu memento. Responsabilul primește o notificare push și un e-mail.</td></tr>
+<tr><td>Același e-mail sau telefon ca un lead existent</td><td>Fără duplicat: responsabilul acelui lead primește sarcina „Trimitere nouă din Google Ads” (rezultat „Adăugat la un lead”).</td></tr>
+<tr><td>Numele companiei</td><td>Din întrebarea despre companie; fără ea, domeniul e-mailului de firmă (de ex. ion@firma.ro → „firma.ro”); pentru căsuțe precum gmail.com, numele persoanei.</td></tr>
+<tr><td>Consimțământ de marketing</td><td>Răspunsul „Da” la întrebarea aleasă salvează consimțământul pentru adresa de e-mail (sursa: formular Google Ads).</td></tr>
+</table></div>
+<div class="callout warn"><b>Adresă sau cheie nouă</b>Butonul „Generează altul” anulează imediat vechea adresă sau cheie. Trimiterile sunt respinse până când lipești noua valoare în Google Ads.</div>
 </section>
 
 <section class="ch" id="p2-import">
