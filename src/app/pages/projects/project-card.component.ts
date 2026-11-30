@@ -15,6 +15,7 @@ import { ProjectDelayBadgeComponent } from '../../shared/components/project-dead
 import { ProjectCrmLinkComponent } from './project-crm-link.component';
 import { PROJECTS_SHARED_STYLES } from './projects-shared.styles';
 import { localizedApiErrorMessage } from '../../core/services/api-error.util';
+import { PhonePipe } from '../../shared/utils/phone-format.util';
 
 // PM always has full access and the controller is always read-only, so the
 // access level is a choice only for the two participant roles.
@@ -23,7 +24,7 @@ const ROLES_WITH_FIXED_ACCESS: ProjectRole[] = ['pm', 'controller'];
 @Component({
   selector: 'wt-project-card',
   standalone: true,
-  imports: [FormsModule, ProjectCrmLinkComponent, ProjectDelayBadgeComponent, TypeaheadComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
+  imports: [PhonePipe, FormsModule, ProjectCrmLinkComponent, ProjectDelayBadgeComponent, TypeaheadComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
   providers: [provideTranslocoScope('projects')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -103,7 +104,7 @@ const ROLES_WITH_FIXED_ACCESS: ProjectRole[] = ['pm', 'controller'];
                 </td>
                 <td><a [href]="'mailto:' + member.email">{{ member.email }}</a></td>
                 <td>
-                  @if (member.phone) { <a [href]="'tel:' + member.phone">{{ member.phone }}</a> } @else { <span class="muted">—</span> }
+                  @if (member.phone) { <a [href]="'tel:' + member.phone">{{ member.phone | phone }}</a> } @else { <span class="muted">—</span> }
                 </td>
                 <td>{{ member.company || '—' }}</td>
                 <td>

@@ -10,6 +10,7 @@ import { environment } from '../../../../environments/environment';
 import { ToastService } from '../../../core/services/toast.service';
 import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
 import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summary.component';
+import { PhonePipe, formatPhoneDisplay } from '../../../shared/utils/phone-format.util';
 
 const API = `${environment.apiUrl}/admin/pbx`;
 
@@ -27,7 +28,7 @@ interface PbxUserRow {
 @Component({
   selector: 'wt-admin-pbx',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslocoDirective, FormErrorSummaryComponent],
+  imports: [PhonePipe, CommonModule, FormsModule, TranslocoDirective, FormErrorSummaryComponent],
   providers: [provideTranslocoScope('admin')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -78,7 +79,7 @@ interface PbxUserRow {
                 </td>
                 <td>
                   @if (u.direct_phone) {
-                    <span class="ap-phone">{{ u.direct_phone }}</span>
+                    <span class="ap-phone">{{ u.direct_phone | phone }}</span>
                   } @else {
                     <span class="ap-none">{{ u.has_pat ? t('pbx.noPhoneInPbx') : '—' }}</span>
                   }
@@ -330,7 +331,7 @@ export class AdminPbxComponent implements OnInit {
         this.isSaving.set(false);
         this.closeEdit();
         this.toast.success(res.direct_phone
-          ? this.transloco.translate('admin.pbx.toast.savedWithPhone', { phone: res.direct_phone })
+          ? this.transloco.translate('admin.pbx.toast.savedWithPhone', { phone: formatPhoneDisplay(res.direct_phone) })
           : this.transloco.translate('admin.pbx.toast.saved'));
         this.load(true);
       },

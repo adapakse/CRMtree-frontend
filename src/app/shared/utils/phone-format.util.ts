@@ -1,3 +1,5 @@
+import { Pipe, PipeTransform } from '@angular/core';
+
 // Formats a raw phone number for display only (e.g. WhatsApp tab "Do" field)
 // — never used to validate or normalize what's actually sent to the backend,
 // which does its own digit-only normalization server-side (see
@@ -22,6 +24,9 @@ export function formatPhoneDisplay(raw: string | null | undefined): string {
   if (!raw) return '';
   const trimmed = raw.trim();
   if (!trimmed) return '';
+
+  // Not a plain phone number (a name, a label with digits) — show as is.
+  if (!/^\+?[\d\s().-]+$/.test(trimmed)) return trimmed;
 
   const hasPlus = trimmed.startsWith('+');
   const digits  = trimmed.replace(/\D/g, '');
@@ -55,4 +60,12 @@ export function formatPhoneDisplay(raw: string | null | undefined): string {
 export function requiresCountryCode(raw: string | null | undefined): boolean {
   const trimmed = (raw || '').trim();
   return trimmed.length > 0 && !trimmed.startsWith('+');
+}
+
+/** `{{ lead.phone | phone }}` — see formatPhoneDisplay. */
+@Pipe({ name: 'phone', standalone: true })
+export class PhonePipe implements PipeTransform {
+  transform(value: string | null | undefined): string {
+    return formatPhoneDisplay(value);
+  }
 }

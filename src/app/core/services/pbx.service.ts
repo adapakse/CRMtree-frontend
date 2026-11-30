@@ -7,6 +7,7 @@ import {
 import { Web } from 'sip.js';
 import { TranslocoService } from '@jsverse/transloco';
 import { CrmApiService } from './crm-api.service';
+import { formatPhoneDisplay } from '../../shared/utils/phone-format.util';
 
 // Sent to the API as the caller's number (call log, phone lookup) when the SIP
 // identity carries no user part. Existing call-log rows hold this exact value,
@@ -418,7 +419,7 @@ export class PbxService {
     if (!('Notification' in window) || Notification.permission !== 'granted') return;
     this.incomingNotif?.close();
 
-    const body = `${displayName}${displayName !== number ? ' (' + number + ')' : ''}`;
+    const body = `${displayName}${displayName !== number ? ' (' + formatPhoneDisplay(number) + ')' : ''}`;
     const title = '📲 ' + this.transloco.translate('crm.softphone.incoming.title');
 
     // Chrome bez Service Workera nie pokazuje popup'u systemowego przez new Notification().

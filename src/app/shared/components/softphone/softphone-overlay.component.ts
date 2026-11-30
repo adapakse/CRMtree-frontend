@@ -11,6 +11,7 @@ import { PbxService, ActiveCall } from '../../../core/services/pbx.service';
 import { CrmApiService } from '../../../core/services/crm-api.service';
 import { AuthService } from '../../../core/auth/auth.service';
 import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
+import { PhonePipe } from '../../utils/phone-format.util';
 
 function fmtDuration(sec: number): string {
   const m = Math.floor(sec / 60).toString().padStart(2, '0');
@@ -21,7 +22,7 @@ function fmtDuration(sec: number): string {
 @Component({
   selector: 'app-softphone-overlay',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslocoDirective, TranslocoPipe],
+  imports: [PhonePipe, CommonModule, FormsModule, TranslocoDirective, TranslocoPipe],
   providers: [provideTranslocoScope('crm')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -58,7 +59,7 @@ function fmtDuration(sec: number): string {
   <!-- Połączenie przychodzące -->
   <ng-container *ngIf="call.phase === 'incoming'">
     <div class="sp-phase-label sp-label-incoming"><i class="ei ei-smartphone"></i> {{ t('softphone.incoming.title') }}</div>
-    <div class="sp-caller">{{ call.displayName }}</div>
+    <div class="sp-caller">{{ call.displayName | phone }}</div>
 
     <!-- Spinner lookup -->
     <div *ngIf="call.contextLoading"
@@ -95,14 +96,14 @@ function fmtDuration(sec: number): string {
     <div class="sp-phase-label">
       @if (call.phase === 'ringing' && call.direction === 'inbound') { <i class="ei ei-dot" style="color:#16A34A"></i> {{ t('softphone.incoming.answering') }} } @else { @if (call.phase === 'ringing') { <i class="ei ei-bell"></i> {{ t('softphone.phases.ringing') }} } @else { <i class="ei ei-signal"></i> {{ t('softphone.phases.dialing') }} } }
     </div>
-    <div class="sp-caller">{{ call.displayName }}</div>
+    <div class="sp-caller">{{ call.displayName | phone }}</div>
     <button class="sp-btn sp-btn-hangup" style="margin-top:8px" (click)="hangup()">{{ t('softphone.hangUp') }}</button>
   </ng-container>
 
   <!-- Aktywna rozmowa -->
   <ng-container *ngIf="call.phase === 'active'">
     <div class="sp-phase-label sp-label-active"><i class="ei ei-dot" style="color:#16A34A"></i> {{ t('softphone.phases.active') }}</div>
-    <div class="sp-caller">{{ call.displayName }}</div>
+    <div class="sp-caller">{{ call.displayName | phone }}</div>
 
     <div *ngIf="call.contextLoading"
          style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--gray-400);margin-top:4px">
@@ -139,7 +140,7 @@ function fmtDuration(sec: number): string {
   <ng-container *ngIf="call.phase === 'post-call'">
     <div class="sp-phase-label"><i class="ei ei-phone"></i> {{ t('softphone.postCall.title') }}</div>
     <div class="sp-caller" style="font-size:14px">
-      {{ call.displayName }}
+      {{ call.displayName | phone }}
       <span *ngIf="call.durationSec > 0" style="color:var(--gray-400);font-weight:400"> · {{ fmtDuration(call.durationSec) }}</span>
     </div>
     <div *ngIf="call.context.entityType" style="font-size:12px;color:var(--gray-500);margin-top:2px">

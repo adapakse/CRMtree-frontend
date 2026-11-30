@@ -123,10 +123,11 @@ const BILLING_CYCLE_LABELS: Record<BillingCycle, string> = { monthly: 'Miesięcz
 const PLAN_DISPLAY_ORDER: Record<string, number> = { lite: 0, standard: 1, professional: 2 };
 
 import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summary.component';
+import { PhonePipe } from '../../../shared/utils/phone-format.util';
 @Component({
   selector: 'app-tenants',
   standalone: true,
-  imports: [CommonModule, FormsModule, OnboardingSurveyAnswersComponent, FormErrorSummaryComponent],
+  imports: [PhonePipe, CommonModule, FormsModule, OnboardingSurveyAnswersComponent, FormErrorSummaryComponent],
   template: `
     <div class="page">
 
@@ -745,7 +746,7 @@ import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summ
                                 </div>
                                 @if (whatsappConfig()?.configured) {
                                   <div class="provider-meta">
-                                    Numer: <strong>{{ whatsappConfig()!.display_phone_number }}</strong>
+                                    Numer: <strong>{{ whatsappConfig()!.display_phone_number | phone }}</strong>
                                     @if (whatsappConfig()!.verified_name) { · {{ whatsappConfig()!.verified_name }} }
                                     @if (whatsappConfig()!.code_verification_status === 'VERIFIED') {
                                       <span class="badge badge-on">ZWERYFIKOWANY</span>

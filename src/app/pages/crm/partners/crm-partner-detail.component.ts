@@ -23,7 +23,7 @@ import { CustomFieldsComponent } from '../../../shared/components/custom-fields/
 import { CalendarEntry, activityCalendarEntry } from '../../../shared/utils/calendar-export.util';
 import { formatAddressDisplay, formatAddressListDisplay, countExtraAddresses, isSameMailboxAddress, decodeAddressEntities } from '../../../shared/utils/email-address.util';
 import { trimEdgeEmptyHtml } from '../../../shared/utils/email-body.util';
-import { formatPhoneDisplay, requiresCountryCode, normalizePhoneDigits } from '../../../shared/utils/phone-format.util';
+import { formatPhoneDisplay, requiresCountryCode, normalizePhoneDigits, PhonePipe } from '../../../shared/utils/phone-format.util';
 import { isWhatsappWindowOpen } from '../../../shared/utils/whatsapp-window.util';
 import { WhatsappTemplatePickerComponent } from '../../../shared/components/whatsapp-template-picker/whatsapp-template-picker.component';
 import { EMAIL_PROVIDERS, EmailProviderKey } from '../../../core/config/email-providers.config';
@@ -70,7 +70,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
 @Component({
   selector: 'wt-crm-partner-detail',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, PhoneInputComponent, ActivityCountBadgeComponent, QuillModule,
+  imports: [PhonePipe, CommonModule, RouterModule, FormsModule, PhoneInputComponent, ActivityCountBadgeComponent, QuillModule,
             AddToCalendarComponent, LinkedProjectTasksComponent, EntityAttachmentsComponent, PendingAttachmentsComponent, CustomFieldsComponent, WhatsappTemplatePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent, PersonConsentsComponent, TenantDefaultLabelPipe],
   providers: [EmailOauthListenerService, provideTranslocoScope('crm')],
   template: `
@@ -302,7 +302,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
           <span class="lbl">{{ t('partnerDetail.fields.fullName') }}</span><span>{{partner.contact_name || '—'}}</span>
           <span class="lbl">{{ t('partnerDetail.fields.contactTitle') }}</span><span>{{partner.contact_title || '—'}}</span>
           <span class="lbl">{{ t('partnerDetail.fields.email') }}</span><span>{{partner.email || '—'}}</span>
-          <span class="lbl">{{ t('partnerDetail.fields.phone') }}</span><span>{{partner.phone || '—'}}</span>
+          <span class="lbl">{{ t('partnerDetail.fields.phone') }}</span><span>{{(partner.phone | phone) || '—'}}</span>
         </div>
       </div>
 
@@ -313,7 +313,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
             {{ec.contact_name || '—'}}<span style="color:var(--gray-400);font-weight:400" *ngIf="ec.contact_title"> · {{ec.contact_title}}</span>
           </div>
           <div *ngIf="ec.email" style="font-size:12px;color:var(--gray-500);margin-top:2px"><a class="link" href="mailto:{{ec.email}}">{{ec.email}}</a></div>
-          <div *ngIf="ec.phone" style="font-size:12px;color:var(--gray-500);margin-top:1px"><a class="link" href="tel:{{ec.phone}}">{{ec.phone}}</a></div>
+          <div *ngIf="ec.phone" style="font-size:12px;color:var(--gray-500);margin-top:1px"><a class="link" href="tel:{{ec.phone}}">{{ec.phone | phone}}</a></div>
         </div>
       </div>
 
@@ -344,7 +344,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
           <span class="lbl">{{ t('partnerDetail.fields.fullName') }}</span><span>{{partner.billing_contact_name || '—'}}</span>
           <span class="lbl">{{ t('partnerDetail.fields.contactTitle') }}</span><span>{{partner.billing_contact_title || '—'}}</span>
           <span class="lbl">{{ t('partnerDetail.fields.email') }}</span><span>{{partner.billing_email || '—'}}</span>
-          <span class="lbl">{{ t('partnerDetail.fields.phone') }}</span><span>{{partner.billing_phone || '—'}}</span>
+          <span class="lbl">{{ t('partnerDetail.fields.phone') }}</span><span>{{(partner.billing_phone | phone) || '—'}}</span>
         </div>
       </div>
 
@@ -424,7 +424,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
         <div class="info-grid kv-list">
           <span class="lbl">{{ t('partnerDetail.fields.fullName') }}</span><span>{{partner.agent_name || '—'}}</span>
           <span class="lbl">{{ t('partnerDetail.fields.email') }}</span><span>{{partner.agent_email || '—'}}</span>
-          <span class="lbl">{{ t('partnerDetail.fields.phone') }}</span><span>{{partner.agent_phone || '—'}}</span>
+          <span class="lbl">{{ t('partnerDetail.fields.phone') }}</span><span>{{(partner.agent_phone | phone) || '—'}}</span>
         </div>
       </div>
 
@@ -3357,9 +3357,9 @@ export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
   makePartnerCall(): void {
     if (!this.partner) return;
     const phones: { label: string; number: string }[] = [];
-    if (this.partner.phone)         phones.push({ label: this.transloco.translate('crm.partnerDetail.calls.contactNumber', { phone: this.partner.phone }), number: this.partner.phone });
-    if (this.partner.billing_phone) phones.push({ label: this.transloco.translate('crm.partnerDetail.calls.billingNumber', { phone: this.partner.billing_phone }), number: this.partner.billing_phone });
-    if (this.partner.agent_phone)   phones.push({ label: this.transloco.translate('crm.partnerDetail.calls.agentNumber', { phone: this.partner.agent_phone }), number: this.partner.agent_phone });
+    if (this.partner.phone)         phones.push({ label: this.transloco.translate('crm.partnerDetail.calls.contactNumber', { phone: formatPhoneDisplay(this.partner.phone) }), number: this.partner.phone });
+    if (this.partner.billing_phone) phones.push({ label: this.transloco.translate('crm.partnerDetail.calls.billingNumber', { phone: formatPhoneDisplay(this.partner.billing_phone) }), number: this.partner.billing_phone });
+    if (this.partner.agent_phone)   phones.push({ label: this.transloco.translate('crm.partnerDetail.calls.agentNumber', { phone: formatPhoneDisplay(this.partner.agent_phone) }), number: this.partner.agent_phone });
     if (!phones.length) return;
     this.pbx.initiate(phones[0].number, {
       entityType:  'partner',

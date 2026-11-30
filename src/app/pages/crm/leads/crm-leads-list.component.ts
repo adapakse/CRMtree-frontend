@@ -20,6 +20,7 @@ import { PhoneInputComponent } from '../../../shared/components/phone-input/phon
 import { describeHttpError } from '../../../core/services/http-error-message';
 import { amountError, scrollToFirstFieldError } from '../../../shared/utils/field-error.util';
 import { TenantDefaultLabelPipe } from '../../../core/i18n/tenant-default-label.pipe';
+import { PhonePipe } from '../../../shared/utils/phone-format.util';
 
 const ACTIVITY_TYPES_WITH_LABEL = ['task', 'call', 'email', 'meeting', 'note', 'training', 'qbr', 'doc_sent', 'opportunity'];
 const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketing' };
@@ -28,7 +29,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
   selector: 'wt-crm-leads-list',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, RouterModule, FormsModule, ActTypeIconComponent, PhoneInputComponent, TranslocoDirective, TranslocoPipe, TenantDefaultLabelPipe],
+  imports: [PhonePipe, CommonModule, RouterModule, FormsModule, ActTypeIconComponent, PhoneInputComponent, TranslocoDirective, TranslocoPipe, TenantDefaultLabelPipe],
   providers: [provideTranslocoScope('crm')],
   template: `
 <ng-container *transloco="let t; prefix: 'crm'">
@@ -277,7 +278,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
             <a class="info-val link" href="mailto:{{ selected.email }}">{{ selected.email }}</a>
           </div>
           <div class="info-row" *ngIf="selected.phone">
-            <span class="info-label">{{ t('leadsList.fields.phone') }}</span><span class="info-val">{{ selected.phone }}</span>
+            <span class="info-label">{{ t('leadsList.fields.phone') }}</span><span class="info-val">{{ selected.phone | phone }}</span>
           </div>
           <div class="info-row" *ngIf="selected.source">
             <span class="info-label">{{ t('leadsList.fields.source') }}</span><span class="info-val">{{ srcLabel(selected.source) }}</span>

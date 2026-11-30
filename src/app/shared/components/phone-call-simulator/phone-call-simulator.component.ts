@@ -3,13 +3,14 @@ import { Component, Input, Output, EventEmitter, OnDestroy, ChangeDetectionStrat
 import { CommonModule } from '@angular/common';
 import { CrmApiService } from '../../../core/services/crm-api.service';
 import { TranslocoDirective, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
+import { PhonePipe } from '../../utils/phone-format.util';
 
 type CallState = 'dialing' | 'connected' | 'ended';
 
 @Component({
   selector: 'wt-phone-call-simulator',
   standalone: true,
-  imports: [CommonModule, TranslocoDirective],
+  imports: [PhonePipe, CommonModule, TranslocoDirective],
   providers: [provideTranslocoScope('crm')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -20,7 +21,7 @@ type CallState = 'dialing' | 'connected' | 'ended';
     <ng-container *ngIf="state === 'dialing'">
       <div class="call-icon"><i class="ei ei-phone"></i></div>
       <div class="call-label">{{ t('callSimulator.connecting') }}</div>
-      <div class="call-number">{{phoneNumber}}</div>
+      <div class="call-number">{{phoneNumber | phone}}</div>
       <div class="call-dots"><span></span><span></span><span></span></div>
       <button class="call-btn call-btn-end" (click)="hangUp()">{{ t('callSimulator.hangUp') }}</button>
     </ng-container>
@@ -29,7 +30,7 @@ type CallState = 'dialing' | 'connected' | 'ended';
     <ng-container *ngIf="state === 'connected'">
       <div class="call-icon call-icon-active"><i class="ei ei-phone"></i></div>
       <div class="call-label call-connected">{{ t('callSimulator.connected') }}</div>
-      <div class="call-number">{{phoneNumber}}</div>
+      <div class="call-number">{{phoneNumber | phone}}</div>
       <div class="call-timer">{{timerLabel}}</div>
       <button class="call-btn call-btn-end" (click)="hangUp()">{{ t('callSimulator.endCall') }}</button>
     </ng-container>
@@ -38,7 +39,7 @@ type CallState = 'dialing' | 'connected' | 'ended';
     <ng-container *ngIf="state === 'ended'">
       <div class="call-icon"><i class="ei ei-phone"></i></div>
       <div class="call-label">{{ t('callSimulator.ended') }}</div>
-      <div class="call-number">{{phoneNumber}}</div>
+      <div class="call-number">{{phoneNumber | phone}}</div>
       <div class="call-timer">{{ t('callSimulator.duration', { time: timerLabel }) }}</div>
       <div *ngIf="saving" class="call-saving">{{ t('callSimulator.savingNote') }}</div>
       <div *ngIf="saved" class="call-saved"><i class="ei ei-check-circle"></i> {{ t('callSimulator.noteSaved') }}</div>
