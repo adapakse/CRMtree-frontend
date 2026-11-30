@@ -1760,7 +1760,9 @@ interface WhatsappConvUiState {
     .tabs > .tab-btn { flex:0 0 auto; padding:10px 12px; white-space:nowrap; display:inline-flex; align-items:center; gap:4px; }
     /* Kolory etapu idą inline z LeadStagesService — etapy są konfigurowalne,
        więc etap dodany przez tenanta nie miałby tu swojej klasy. */
-    .stage-badge { padding:2px 8px; border-radius:10px; font-size:12px; font-weight:700; }
+    /* inline-block: w wąskiej kolumnie dwuwyrazowa nazwa etapu zawija się wewnątrz jednej pastylki,
+       a nie rozpada na dwie osobne ramki. */
+    .stage-badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; font-weight:700; }
     .stage-btn { display:flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid var(--gray-200); border-radius:10px; background:var(--surface); font-size:12px; cursor:pointer; transition:all .15s; text-align:left; width:100%; }
     .stage-btn:hover:not(:disabled) { background:var(--orange-pale); border-color:var(--orange); }
     .stage-btn.active { background:var(--orange-pale); border-color:var(--orange); color:var(--orange-dark); font-weight:600; }
@@ -1775,7 +1777,8 @@ interface WhatsappConvUiState {
     .act-item.act-closed { opacity:.6; }
     .act-item.act-overdue { border-left:3px solid #ef4444; padding-left:8px; }
     .act-item.act-today { border-left:3px solid #3BAA5D; padding-left:8px; }
-    .act-card { background:var(--surface); border:none; border-radius:14px; box-shadow:var(--shadow-sm); padding:12px 16px; margin-bottom:12px; position:relative; transition:box-shadow .15s; flex-shrink:0; }
+    /* Cienka obwódka: biały kafelek na białym panelu odcinał się samym cieniem i ginął w tle. */
+    .act-card { background:var(--surface); border:1px solid var(--gray-200); border-radius:14px; box-shadow:var(--shadow-sm); padding:12px 16px; margin-bottom:12px; position:relative; transition:box-shadow .15s; flex-shrink:0; }
     .act-card:hover { box-shadow:0 7px 18px rgba(0,0,0,0.099); }
     .act-card.act-card-editable { cursor:pointer; }
     .act-card.act-card-closed { opacity:.65; }
