@@ -58,7 +58,13 @@ export interface AiConfigResponse {
   purposes: AiPurpose[];
 }
 
-const BASE = `${environment.apiUrl}/admin/settings/ai`;
+/**
+ * A tenant admin configures their own tenant (taken from the session). A super
+ * admin passes `tenantId` to configure another tenant through the same routes.
+ */
+const baseUrl = (tenantId: string | null) => tenantId
+  ? `${environment.apiUrl}/admin/tenants/${tenantId}/ai`
+  : `${environment.apiUrl}/admin/settings/ai`;
 
 /**
  * Per-function AI configuration: every feature has its own provider, key and
@@ -69,8 +75,8 @@ const BASE = `${environment.apiUrl}/admin/settings/ai`;
 export class AiConfigService {
   private http = inject(HttpClient);
 
-  get() {
-    return this.http.get<AiConfigResponse>(BASE);
+  get(tenantId: string | null = null) {
+    return this.http.get<AiConfigResponse>(baseUrl(tenantId));
   }
 
   /**
@@ -83,8 +89,8 @@ export class AiConfigService {
     api_key?: string | null;
     model?: string | null;
     base_url?: string | null;
-  }) {
-    return this.http.put<{ config: AiConfig }>(`${BASE}/${purpose}`, payload);
+  }, tenantId: string | null = null) {
+    return this.http.put<{ config: AiConfig }>(`${baseUrl(tenantId)}/${purpose}`, payload);
   }
 
   /**
@@ -94,8 +100,11 @@ export class AiConfigService {
    * POST, not GET: the body may carry a freshly pasted key that must not end up
    * in a URL, access log or browser history.
    */
-  models(payload: { provider?: string | null; api_key?: string | null; base_url?: string | null }) {
-    return this.http.post<{ provider: string; models: AiModelOption[] }>(`${BASE}/models`, payload);
+  models(
+    payload: { provider?: string | null; api_key?: string | null; base_url?: string | null },
+    tenantId: string | null = null,
+  ) {
+    return this.http.post<{ provider: string; models: AiModelOption[] }>(`${baseUrl(tenantId)}/models`, payload);
   }
 
   /**
@@ -105,14 +114,14 @@ export class AiConfigService {
    * outside CRMtree (an empty provider account, a rate limit, a network blip)
    * and would otherwise stay on screen long after it was fixed.
    */
-  recheck(purpose: string) {
+  recheck(purpose: string, tenantId: string | null = null) {
     return this.http.post<{ purpose: string; status: AiConfig['status']; last_error: string | null }>(
-      `${BASE}/${purpose}/recheck`, {},
+      `${baseUrl(tenantId)}/${purpose}/recheck`, {},
     );
   }
 
   /** Turns one function off; the others keep working. */
-  remove(purpose: string) {
-    return this.http.delete<{ deleted: boolean; purpose: string }>(`${BASE}/${purpose}`);
+  remove(purpose: string, tenantId: string | null = null) {
+    return this.http.delete<{ deleted: boolean; purpose: string }>(`${baseUrl(tenantId)}/${purpose}`);
   }
 }

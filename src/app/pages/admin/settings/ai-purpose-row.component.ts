@@ -269,6 +269,8 @@ export class AiPurposeRowComponent {
   readonly config = input.required<AiConfig | null>();
   /** Providers already configured on another feature — their key is stored. */
   readonly savedProviders = input<SavedProvider[]>([]);
+  /** Set only when a super admin configures another tenant; null = own tenant. */
+  readonly tenantId = input<string | null>(null);
   readonly changed = output<void>();
 
   busy = signal(false);
@@ -413,7 +415,7 @@ export class AiPurposeRowComponent {
     this.detecting.set(true);
     // Bez `provider` backend rozpoznaje go z klucza i od razu oddaje modele —
     // jedno żądanie zamiast dwóch.
-    this.api.models({ api_key: key, base_url: this.apiAddress() }).subscribe({
+    this.api.models({ api_key: key, base_url: this.apiAddress() }, this.tenantId()).subscribe({
       next: res => {
         this.detecting.set(false);
         this.detectedProvider.set(res.provider);
@@ -447,7 +449,7 @@ export class AiPurposeRowComponent {
     this.modelsLoading.set(true);
     this.api.models({
       provider, api_key: this.draftKey.trim() || null, base_url: this.apiAddress(),
-    }).subscribe({
+    }, this.tenantId()).subscribe({
       next: res => {
         this.models.set(res.models);
         this.modelsLoading.set(false);
@@ -495,7 +497,7 @@ export class AiPurposeRowComponent {
       model: this.draftModel.trim() || null,
       // Always sent: the backend overwrites the stored address with this value.
       base_url: this.apiAddress(),
-    }).subscribe({
+    }, this.tenantId()).subscribe({
       next: () => {
         this.busy.set(false);
         this.saveError.set(null);
@@ -516,7 +518,7 @@ export class AiPurposeRowComponent {
   remove(): void {
     if (!confirm(this.t('settings.ai.confirmRemove'))) return;
     this.busy.set(true);
-    this.api.remove(this.purpose().key).subscribe({
+    this.api.remove(this.purpose().key, this.tenantId()).subscribe({
       next: () => {
         this.busy.set(false);
         this.initialisedFor = null;
