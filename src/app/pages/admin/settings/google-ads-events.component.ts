@@ -48,7 +48,7 @@ const RESULTS: GoogleAdsEventResult[] = ['created', 'merged', 'test'];
                 <td><span [class]="'gade-chip gade-' + event.result">{{ t('results.' + event.result) }}</span></td>
                 <td>{{ personOf(event) }}</td>
                 <td>
-                  @if (event.lead_id) { <a [routerLink]="['/crm/leads', event.lead_id]">{{ event.lead_company || ('#' + event.lead_id) }}</a> }
+                  @if (event.lead_id) { <a class="gade-link" [routerLink]="['/crm/leads', event.lead_id]">{{ event.lead_company || ('#' + event.lead_id) }}</a> }
                   @else { — }
                 </td>
                 <td>{{ event.campaign_id || '—' }}</td>
@@ -69,7 +69,11 @@ const RESULTS: GoogleAdsEventResult[] = ['created', 'merged', 'test'];
     .gade-empty { margin: 0; color: var(--gray-500); font-size: 14px; }
     .gade-scroll { overflow-x: auto; }
     .gade-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    .gade-table th, .gade-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--gray-200); white-space: nowrap; }
+    .gade-table th, .gade-table td { padding: 8px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--gray-200); }
+    .gade-table td:first-child, .gade-table td:nth-child(2) { white-space: nowrap; }
+    .gade-table td { overflow-wrap: anywhere; }
+    .gade-link { color: var(--orange-text); text-decoration: none; font-weight: 600; }
+    .gade-link:hover { text-decoration: underline; }
     .gade-chip { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; background: var(--chip-bg); color: var(--chip-text); }
     .gade-created { background: var(--count-badge-bg); color: var(--count-badge-text); }
   `],
