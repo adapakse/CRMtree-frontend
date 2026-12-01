@@ -270,6 +270,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p2-ksef">KSeF – faktury kosztowe</a>
 <a href="#p2-pbx">Telefonia i analizator rozmów</a>
 <a href="#p2-sendgrid">Kampanie e-mail: konto SendGrid</a>
+<a href="#p2-google-ads">Leady z formularzy Google Ads</a>
 <a href="#p2-import">Import i eksport CSV</a>
 <a href="#p2-data">Zarządzanie danymi</a>
 <a href="#p2-logs">Logi audytowe</a>
@@ -2031,6 +2032,26 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <li>Skopiuj <b>„Adres webhooka”</b>, dodaj go w SendGrid → Settings → Mail Settings → Event Webhook, zaznacz zdarzenia i włącz Signed Event Webhook. Wklej <b>„Klucz publiczny webhooka”</b>.</li>
 <li>Kliknij <b>„Zapisz”</b>, a potem <b>„Sprawdź połączenie”</b> — zobaczysz liczbę szablonów w SendGrid.</li>
 </ol>
+</section>
+
+<section class="ch" id="p2-google-ads">
+<h3>Leady z formularzy Google Ads</h3>
+<p>Każde zgłoszenie z formularza w reklamie Google Ads (komponent z formularzem kontaktowym) może od razu założyć leada w CRM. Moduł włącza CRMtree dla Twojej firmy, a konfiguruje go administrator: <b>„Ustawienia”</b> → <b>„Google Ads”</b>.</p>
+<ol class="steps">
+<li>Wybierz <b>„Opiekun nowych leadów”</b> — ta osoba dostaje każdego nowego leada. Opcjonalnie ustaw <b>„Źródło leada”</b>, <b>„Etap startowy”</b> i <b>„Termin pierwszego kontaktu (godziny)”</b>.</li>
+<li>Jeśli formularz pyta o zgodę marketingową, w sekcji <b>„Zgoda marketingowa”</b> wpisz pytanie i wybierz rodzaj zgody. Odpowiedzi na pytania własne możesz zapisać w polach dodatkowych leada w sekcji <b>„Pytania własne → pola dodatkowe”</b>.</li>
+<li>Zaznacz <b>„Przyjmuj leady z Google Ads”</b> i kliknij <b>„Zapisz”</b>.</li>
+<li>W sekcji <b>„Połączenie z Google Ads”</b> skopiuj <b>„Adres URL webhooka”</b> oraz <b>„Klucz”</b> (przycisk <b>„Pokaż”</b>) i wklej je w Google Ads: formularz kontaktowy → opcje dostarczania leadów → webhook.</li>
+<li>W Google Ads kliknij „Wyślij dane testowe”. W tabeli <b>„Odebrane zgłoszenia”</b> pojawi się zgłoszenie z wynikiem „Test” — bez zakładania leada.</li>
+</ol>
+<div class="tbl"><table>
+<tr><th>Zgłoszenie</th><th>Co robi CRMtree</th></tr>
+<tr><td>Nowa osoba</td><td>Zakłada leada (wynik „Nowy lead”) z tagiem <code>google-ads</code> u wybranego opiekuna i dodaje mu pilne zadanie z przypomnieniem. Opiekun dostaje powiadomienie push i e-mail.</td></tr>
+<tr><td>Ten sam e-mail lub telefon co istniejący lead</td><td>Nie tworzy duplikatu: opiekun tego leada dostaje zadanie „Nowe zgłoszenie z Google Ads” (wynik „Dopisano do leada”).</td></tr>
+<tr><td>Nazwa firmy</td><td>Z pytania o firmę w formularzu; gdy go nie ma — domena firmowego e-maila (np. jan@firma.pl → „firma.pl”); dla skrzynek typu gmail.com czy wp.pl — imię i nazwisko.</td></tr>
+<tr><td>Zgoda marketingowa</td><td>Odpowiedź „Tak” na wskazane pytanie zapisuje zgodę dla adresu e-mail (źródło: formularz Google Ads).</td></tr>
+</table></div>
+<div class="callout warn"><b>Nowy adres lub klucz</b>Przycisk „Wygeneruj nowy” od razu unieważnia stary adres lub klucz. Zgłoszenia będą odrzucane, dopóki nie wkleisz nowej wartości w Google Ads.</div>
 </section>
 
 <section class="ch" id="p2-import">

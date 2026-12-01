@@ -270,6 +270,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p2-ksef">KSeF – cost invoices</a>
 <a href="#p2-pbx">Telephony and call analyser</a>
 <a href="#p2-sendgrid">Email campaigns: SendGrid account</a>
+<a href="#p2-google-ads">Leads from Google Ads lead forms</a>
 <a href="#p2-import">CSV import and export</a>
 <a href="#p2-data">Data management</a>
 <a href="#p2-logs">Audit logs</a>
@@ -2030,6 +2031,26 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <li>Copy the <b>“Webhook address”</b>, add it in SendGrid → Settings → Mail Settings → Event Webhook, tick the events and turn on Signed Event Webhook. Paste the <b>“Webhook public key”</b>.</li>
 <li>Click <b>“Save”</b>, then <b>“Check connection”</b> — you see the number of templates in SendGrid.</li>
 </ol>
+</section>
+
+<section class="ch" id="p2-google-ads">
+<h3>Leads from Google Ads lead forms</h3>
+<p>Every submission of a lead form in a Google Ads ad (lead form asset) can create a lead in the CRM at once. CRMtree switches the module on for your company and an administrator sets it up: <b>“Settings”</b> → <b>“Google Ads”</b>.</p>
+<ol class="steps">
+<li>Choose <b>“Owner of new leads”</b> — this person gets every new lead. Optionally set <b>“Lead source”</b>, <b>“Starting stage”</b> and <b>“First contact due in (hours)”</b>.</li>
+<li>If the form asks for marketing consent, enter the question and pick the consent type in <b>“Marketing consent”</b>. Answers to custom questions can be saved in lead custom fields in <b>“Custom questions → custom fields”</b>.</li>
+<li>Tick <b>“Accept leads from Google Ads”</b> and click <b>“Save”</b>.</li>
+<li>In <b>“Connection with Google Ads”</b>, copy the <b>“Webhook URL”</b> and the <b>“Key”</b> (<b>“Show”</b> button) and paste them into Google Ads: lead form → lead delivery options → webhook.</li>
+<li>In Google Ads, click “Send test data”. The <b>“Received submissions”</b> table shows a submission with the result “Test” — no lead is created.</li>
+</ol>
+<div class="tbl"><table>
+<tr><th>Submission</th><th>What CRMtree does</th></tr>
+<tr><td>A new person</td><td>Creates a lead (result “New lead”) tagged <code>google-ads</code> for the chosen owner and adds an urgent task with a reminder. The owner gets a push notification and an e-mail.</td></tr>
+<tr><td>Same e-mail or phone as an existing lead</td><td>No duplicate: that lead’s owner gets a “New Google Ads submission” task (result “Added to a lead”).</td></tr>
+<tr><td>Company name</td><td>From the form’s company question; without it, the domain of a business e-mail (e.g. john@company.com → “company.com”); for mailboxes such as gmail.com — the person’s name.</td></tr>
+<tr><td>Marketing consent</td><td>A “Yes” answer to the chosen question saves the consent for the e-mail address (source: Google Ads form).</td></tr>
+</table></div>
+<div class="callout warn"><b>New URL or key</b>The “Generate new” button invalidates the old URL or key at once. Submissions are rejected until you paste the new value into Google Ads.</div>
 </section>
 
 <section class="ch" id="p2-import">

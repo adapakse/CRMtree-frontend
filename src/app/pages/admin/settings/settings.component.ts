@@ -12,6 +12,7 @@ import { ToastService } from '../../../core/services/toast.service';
 import { AiConfigService, AiConfig, AiProviderOption, AiPurpose } from '../../../core/services/ai-config.service';
 import { AuthService } from '../../../core/auth/auth.service';
 import { ProjectSettingsComponent } from '../project-settings/project-settings.component';
+import { GoogleAdsSettingsComponent } from './google-ads-settings.component';
 import { TenantFieldsEditorComponent } from './tenant-fields-editor.component';
 import { AiPurposeRowComponent, SavedProvider } from './ai-purpose-row.component';
 import {
@@ -38,7 +39,7 @@ interface SettingField {
 }
 
 // Zakładki
-type Tab = 'global' | 'crm' | 'documents' | 'users' | 'onboarding' | 'tooltips' | 'icp' | 'projects';
+type Tab = 'global' | 'crm' | 'documents' | 'users' | 'onboarding' | 'tooltips' | 'icp' | 'projects' | 'googleAds';
 
 // Klucz, pod którym etapy leada były słownikiem w app_settings. Został tu już
 // tylko po to, żeby karta etapów stała w zakładce CRM w tej samej kolejności co
@@ -247,7 +248,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
 @Component({
   selector: 'wt-settings',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, ProjectSettingsComponent, TenantFieldsEditorComponent, AiPurposeRowComponent, LanguagePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
+  imports: [CommonModule, FormsModule, RouterLink, ProjectSettingsComponent, GoogleAdsSettingsComponent, TenantFieldsEditorComponent, AiPurposeRowComponent, LanguagePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
   // Zakres `crm` obok `admin`: zakładka „Etapy leada" pokazuje wbudowane nazwy
   // etapów (crm.labels.stages.*) jako podpowiedź w polu nazwy — bez tego
   // placeholder pokazywałby surowy kod etapu.
@@ -321,10 +322,18 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
               📋 {{ t('settings.tabs.projects') }}
             </button>
           }
+          @if (auth.hasFeature('google_ads_leads') && auth.isAdmin()) {
+            <button class="tab-btn" [class.active]="activeTab() === 'googleAds'" (click)="activeTab.set('googleAds')">
+              📣 {{ t('settings.tabs.googleAds') }}
+            </button>
+          }
         </div>
 
         @if (activeTab() === 'projects') {
           <wt-project-settings />
+        }
+        @if (activeTab() === 'googleAds') {
+          <wt-google-ads-settings />
         }
 
         <!-- TAB: Parametry globalne -->

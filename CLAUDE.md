@@ -179,6 +179,20 @@ zamiast porównywać stringi bezpośrednio.**
 
 ---
 
+## Leady z formularzy Google Ads (2026-11-29)
+
+Reguły (opiekun, duplikaty, nazwa firmy, zgody) są w `CRMtree-backend/CLAUDE.md` → „Leady z
+formularzy Google Ads” — to decyzje Adama.
+
+- **Gdzie w UI:** Ustawienia → zakładka „Google Ads” (tylko admin firmy, za flagą
+  `google_ads_leads`) — `pages/admin/settings/google-ads-settings.component.ts` (ustawienia,
+  adres webhooka i klucz do wklejenia w Google Ads) i `google-ads-events.component.ts` (log
+  odebranych zgłoszeń: strony, filtr wyniku i osoby). API: `core/services/google-ads-leads.service.ts`.
+- Flagę włącza superadmin w Tenants → Moduły (`tenants.component.ts`).
+- Instrukcja: rozdział `#p2-google-ads` w części Administrator (10 plików).
+
+---
+
 ## Moduł Projekty
 
 Projekty z zespołem, zadaniami, osią czasu i czatem. Osobny moduł poza CRM, za flagą
