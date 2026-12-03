@@ -1195,6 +1195,10 @@
         "description": "Nombre de points à soustraire de l'icp_score lorsqu'une entreprise correspond aux mots-clés de la blacklist ICP. Le résultat ne descend pas en dessous de 0.",
         "label": "Prospects — pénalité de points pour la blacklist ICP"
       },
+      "prospect_icp_client_profile": {
+        "description": "Qui vous recherchez et ce que vous vendez. L’IA évalue les entreprises selon cette description. Un champ vide correspond au profil par défaut.",
+        "label": "Prospects — description du client idéal"
+      },
       "prospect_lead_min_score": {
         "description": "Le bouton « → Lead » dans la liste des prospects ne s'active que lorsque le Travel Potential Score de l'entreprise est supérieur ou égal à cette valeur (échelle 0–100).",
         "label": "Prospects — score minimum pour la conversion en Lead"

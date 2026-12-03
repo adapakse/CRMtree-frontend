@@ -1195,6 +1195,10 @@
         "description": "Koliko točk se odšteje od icp_score, ko podjetje ustreza ključnim besedam črnega seznama ICP. Rezultat ne pade pod 0.",
         "label": "Prospekti — kazenske točke za črni seznam ICP"
       },
+      "prospect_icp_client_profile": {
+        "description": "Koga iščete in kaj prodajate. UI ocenjuje podjetja glede na ta opis. Prazno polje pomeni privzeti profil.",
+        "label": "Prospekti — opis idealne stranke"
+      },
       "prospect_lead_min_score": {
         "description": "Gumb »→ Lead« na seznamu prospektov se aktivira samo, ko je Travel Potential Score podjetja večji ali enak tej vrednosti (lestvica 0–100).",
         "label": "Prospekti — najnižji score za pretvorbo v Lead"

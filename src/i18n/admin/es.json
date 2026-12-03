@@ -1195,6 +1195,10 @@
         "description": "Cuántos puntos se restan del icp_score cuando una empresa coincide con las palabras clave de la blacklist ICP. El resultado no baja de 0.",
         "label": "Prospectos — penalización de puntos por la blacklist ICP"
       },
+      "prospect_icp_client_profile": {
+        "description": "A quién buscas y qué vendes. La IA evalúa las empresas según esta descripción. Un campo vacío significa el perfil predeterminado.",
+        "label": "Prospectos — descripción del cliente ideal"
+      },
       "prospect_lead_min_score": {
         "description": "El botón \"→ Lead\" de la lista de prospectos se activa solo cuando el Travel Potential Score de la empresa es mayor o igual que este valor (escala 0–100).",
         "label": "Prospectos — puntuación mínima para convertir en Lead"

@@ -522,6 +522,10 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                          (ngModelChange)="onFieldChange(field)"
                          [class.fi-err]="!!field.error">
                   @if (field.error) { <div class="field-err" style="margin-top:4px">{{ field.error }}</div> }
+                } @else if (field.key === 'prospect.icp_client_profile') {
+                  <textarea class="fi" rows="8" style="width:100%;box-sizing:border-box;resize:vertical"
+                            [(ngModel)]="field.draft"
+                            (ngModelChange)="onFieldChange(field)"></textarea>
                 } @else {
                   <input class="fi" type="text" style="width:100%;box-sizing:border-box"
                          [(ngModel)]="field.draft"
