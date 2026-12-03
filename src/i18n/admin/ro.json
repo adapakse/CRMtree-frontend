@@ -1507,7 +1507,6 @@
       "retry": "Reîncercare",
       "signalAdded": "Semnal adăugat",
       "signalDeleted": "Semnal șters",
-      "signalDisabled": "Semnal dezactivat (avea istoric — păstrat pentru explicarea rezultatelor vechi)",
       "signalUpdated": "Semnal actualizat",
       "systemUpdate": "actualizare de sistem (semnalele implicite încorporate CRM Tree)",
       "tenantConfig": "Configurația organizației"

@@ -2657,12 +2657,12 @@ export class SettingsComponent implements OnInit {
     if (!tenantId || !confirm(this.transloco.translate('admin.settings.icp.deleteConfirm', { name: row.signal.label }))) return;
     const cfg = this.icpConfig();
     this.icpSaving.set(true);
-    this.http.delete<{ soft_deleted: boolean }>(this.icpSignalsUrl(row.signal.id), {
+    this.http.delete(this.icpSignalsUrl(row.signal.id), {
       body: { expected_revision: cfg?.config_revision },
     }).subscribe({
-      next: res => {
+      next: () => {
         this.icpSaving.set(false);
-        this.toast.success(this.transloco.translate(res.soft_deleted ? 'admin.settings.icp.signalDisabled' : 'admin.settings.icp.signalDeleted'));
+        this.toast.success(this.transloco.translate('admin.settings.icp.signalDeleted'));
         this.loadIcpConfig();
       },
       error: err => this.handleIcpError(err),

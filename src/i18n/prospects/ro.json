@@ -169,7 +169,7 @@
       "signalsSum": "Total semnale ({trueCount}/{total} true)",
       "subpagesChecked": "subpagini verificate: {count}",
       "tabAnalysis": "Analiză",
-      "tabPrompt": "Prompt Claude",
+      "tabPrompt": "Prompt AI",
       "tabScoring": "Reguli de punctare"
     },
     "leadButton": {
