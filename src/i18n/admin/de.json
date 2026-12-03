@@ -1195,6 +1195,10 @@
         "description": "Wie viele Punkte vom icp_score abgezogen werden, wenn ein Unternehmen den Schlüsselwörtern der ICP-Blacklist entspricht. Das Ergebnis fällt nicht unter 0.",
         "label": "Prospekte — Punktabzug für die ICP-Blacklist"
       },
+      "prospect_icp_client_profile": {
+        "description": "Wen Sie suchen und was Sie verkaufen. Die KI bewertet Firmen anhand dieser Beschreibung. Ein leeres Feld bedeutet das Standardprofil.",
+        "label": "Prospekte — Beschreibung des idealen Kunden"
+      },
       "prospect_lead_min_score": {
         "description": "Die Schaltfläche \"→ Lead\" in der Prospekt-Liste wird nur aktiv, wenn der Travel Potential Score des Unternehmens größer oder gleich diesem Wert ist (Skala 0–100).",
         "label": "Prospekte — Mindestscore für die Umwandlung in einen Lead"

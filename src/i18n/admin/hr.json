@@ -1195,6 +1195,10 @@
         "description": "Koliko se bodova odbija od icp_score kada firma odgovara ključnim riječima ICP crne liste. Rezultat ne pada ispod 0.",
         "label": "Prospekti — kazneni bodovi za ICP crnu listu"
       },
+      "prospect_icp_client_profile": {
+        "description": "Koga tražite i što prodajete. AI ocjenjuje tvrtke prema ovom opisu. Prazno polje znači zadani profil.",
+        "label": "Prospekti — opis idealnog klijenta"
+      },
       "prospect_lead_min_score": {
         "description": "Gumb „→ Lead” na popisu prospekata aktivira se samo kada je Travel Potential Score firme veći ili jednak ovoj vrijednosti (skala 0–100).",
         "label": "Prospekti — minimalni score za pretvorbu u Lead"

@@ -1195,6 +1195,10 @@
         "description": "Câte puncte se scad din icp_score atunci când o companie corespunde cuvintelor cheie ale blacklistei ICP. Rezultatul nu scade sub 0.",
         "label": "Prospecți — penalizare de puncte pentru blacklista ICP"
       },
+      "prospect_icp_client_profile": {
+        "description": "Pe cine cauți și ce vinzi. AI evaluează firmele în raport cu această descriere. Un câmp gol înseamnă profilul implicit.",
+        "label": "Prospecți — descrierea clientului ideal"
+      },
       "prospect_lead_min_score": {
         "description": "Butonul „→ Lead” din lista de prospecți se activează doar atunci când Travel Potential Score al companiei este mai mare sau egal cu această valoare (scala 0–100).",
         "label": "Prospecți — scor minim pentru conversia în Lead"

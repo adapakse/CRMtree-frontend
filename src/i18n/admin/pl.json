@@ -1195,6 +1195,10 @@
         "description": "Ile punktów odjąć od icp_score, gdy firma pasuje do słów kluczowych blacklisty ICP. Wynik nie spada poniżej 0.",
         "label": "Prospekty — kara punktowa za blacklistę ICP"
       },
+      "prospect_icp_client_profile": {
+        "description": "Kogo szukasz i co sprzedajesz. AI ocenia firmy względem tego opisu. Puste pole oznacza domyślny profil.",
+        "label": "Prospekty — opis idealnego klienta"
+      },
       "prospect_lead_min_score": {
         "description": "Przycisk \"→ Lead\" na liście prospektów aktywuje się tylko gdy Travel Potential Score firmy jest większy lub równy tej wartości (skala 0–100).",
         "label": "Prospekty — minimalny score do konwersji na Lead"
