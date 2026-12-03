@@ -1507,7 +1507,6 @@
       "retry": "Poskusi znova",
       "signalAdded": "Signal dodan",
       "signalDeleted": "Signal izbrisan",
-      "signalDisabled": "Signal izklopljen (imel je zgodovino — ohranjen za pojasnitev starih rezultatov)",
       "signalUpdated": "Signal posodobljen",
       "systemUpdate": "sistemska posodobitev (vgrajeni privzeti signali CRM Tree)",
       "tenantConfig": "Konfiguracija organizacije"

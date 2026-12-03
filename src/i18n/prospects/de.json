@@ -169,7 +169,7 @@
       "signalsSum": "Signalsumme ({trueCount}/{total} true)",
       "subpagesChecked": "geprüfte Unterseiten: {count}",
       "tabAnalysis": "Analyse",
-      "tabPrompt": "Claude-Prompt",
+      "tabPrompt": "KI-Prompt",
       "tabScoring": "Scoring-Regeln"
     },
     "leadButton": {

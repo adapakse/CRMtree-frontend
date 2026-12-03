@@ -1507,7 +1507,6 @@
       "retry": "Try again",
       "signalAdded": "Signal added",
       "signalDeleted": "Signal deleted",
-      "signalDisabled": "Signal disabled (it had history — kept to explain old results)",
       "signalUpdated": "Signal updated",
       "systemUpdate": "system update (built-in default CRM Tree signals)",
       "tenantConfig": "Organization configuration"
