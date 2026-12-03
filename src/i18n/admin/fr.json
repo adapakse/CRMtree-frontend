@@ -1507,7 +1507,6 @@
       "retry": "Réessayer",
       "signalAdded": "Signal ajouté",
       "signalDeleted": "Signal supprimé",
-      "signalDisabled": "Signal désactivé (il avait un historique — conservé pour expliquer les anciens résultats)",
       "signalUpdated": "Signal mis à jour",
       "systemUpdate": "mise à jour système (signaux par défaut intégrés de CRM Tree)",
       "tenantConfig": "Configuration de l’organisation"
