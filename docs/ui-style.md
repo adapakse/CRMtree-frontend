@@ -15,6 +15,9 @@ Obie aplikacje mają ten sam kod stylów; różnią się kolorem marki i tłumac
 
 - **Tylko tokeny z `src/styles/global.scss`**, nigdy kolory wpisane na sztywno w komponencie.
   Zmienne marki nazywają się historycznie `--orange*` także w CRMtree (tam są zielone).
+- **Także przy „odśwież” i „ładniej”** kolory, cienie, odstępy i fonty bierz z tokenów. Brakuje
+  tokenu — dodaj go w `global.scss` (z wersją dla ciemnego motywu). Animacje i efekty, o które
+  nikt nie prosił, najpierw zaproponuj.
 - **Kolor marki wszędzie jednakowy**: przyciski primary, linki, ikony, zaznaczona pozycja
   menu — `--orange` = `--orange-text` = `--orange-strong`. To świadoma decyzja (13.11.2026):
   mały tekst w kolorze marki ma ok. 3:1 kontrastu, poniżej WCAG AA — nie przyciemniaj go
@@ -50,6 +53,23 @@ Obie aplikacje mają ten sam kod stylów; różnią się kolorem marki i tłumac
 - **Karty z cieniem w przewijanym kontenerze** (`overflow: auto/hidden`) dostają klasę
   `.shadow-room` — inaczej przeglądarka ucina cień z boków.
 
+- **Progi szerokości** z `global.scss`, nie nowe: do 767px telefon (także `pointer: coarse`), do
+  1279px tablet i mały laptop, powyżej pełny układ.
+- **Telefon**: przyciski jeden pod drugim na pełną szerokość, nie małe obok siebie.
+- Sprawdzaj najdłuższe realne treści: długa nazwa firmy, dwuwyrazowy etap, w CRMtree także
+  niemiecki i węgierski.
+- **Bliźniacze ekrany**: zmieniasz widok leada — sprawdź partnera, i odwrotnie.
+
+## Kafelki, nagłówki, pastylki
+
+- **Kafelek odcina się od tła, ale spokojnie**: cienka obwódka (`1px solid var(--gray-200)`) i
+  miękki cień albo lekko szare tło pod spodem. Cień tylko na głównych kafelkach, nie na
+  elementach w środku. Nie zdejmuj istniejących cieni bez prośby.
+- **Nagłówek nie krzyczy**: tytuł ekranu to tekst, nie ciężkie białe pole z cieniem; ramka pola
+  pojawia się przy najechaniu i edycji. Waga fontu średnia.
+- **Pastylki, znaczniki i liczniki** mają cienką obwódkę w odcieniu własnego tekstu
+  (`--pill-border`). Dłuższy tekst zawija się w jednej ramce (`display: inline-block`).
+
 ## Ikony
 
 - Każda ikona musi coś znaczyć; bez ozdobników „od siebie” — dodatki najpierw zaproponuj.
@@ -78,6 +98,20 @@ Obie aplikacje mają ten sam kod stylów; różnią się kolorem marki i tłumac
     `buttonLabel`.
   - CRMtree: natywne `<select>` (styl `appearance: base-select`) z `<optgroup>`.
 - CRMtree: listy z filtrami i stronicowaniem z `shared/list/` (zob. `CLAUDE.md`).
+
+## Formularze
+
+- **Przycisk wysyłania zostaje aktywny, gdy brakuje danych** — po kliknięciu pokaż, co poprawić:
+  opis pod każdym polem, czerwona ramka, czerwona gwiazdka przy polach obowiązkowych.
+- CRMtree ma do tego gotowe elementy: `.fi-err` (ramka), `.field-err` (opis pod polem), `.req`
+  (gwiazdka), `wt-form-error-summary` i `scrollToFirstError` z `src/app/shared/forms/`.
+
+## Teksty i numery
+
+- Teksty krótkie. Nie mieszaj słów: prospekt, lead i partner to różne rzeczy.
+- **Numery telefonów zawsze ze spacjami** (`+48 787 738 244`) wszędzie, gdzie są wyświetlane. W
+  CRMtree: `formatPhoneDisplay` z `src/app/shared/utils/phone-format.util.ts`. Pól edycji, linków
+  `tel:` i danych wysyłanych do API nie formatuj.
 
 ## Instrukcja użytkownika (CRMtree)
 

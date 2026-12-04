@@ -983,7 +983,7 @@
     "importCsv": "Uvoz CSV",
     "kanban": {
       "closed": "Zaprti",
-      "closedCount": "{won}D / {lost}I",
+      "closedCount": "{won} dobljenih · {lost} izgubljenih",
       "closedEmpty": "Ni",
       "empty": "Ni leadov",
       "holdBadge": "Zadržano",

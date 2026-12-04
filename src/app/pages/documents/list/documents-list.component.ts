@@ -37,7 +37,7 @@ const BACKEND_SORT_COLS = new Set(['doc_number','name','status','expiration_date
 type SortDir = 'asc' | 'desc';
 
 // Grid: checkbox | name (number below it) | type | group | gdpr | status | active-tasks | expiry | owner
-const GRID = '36px 1fr 120px 110px 95px 105px 200px 82px 50px';
+const GRID = '36px 1fr 148px 110px 95px 105px 150px 96px 50px';
 
 @Component({
   selector: 'wt-documents-list',
@@ -121,10 +121,12 @@ const GRID = '36px 1fr 120px 110px 95px 105px 200px 82px 50px';
             <div class="td"><input type="checkbox" class="chk" (click)="$event.stopPropagation()"></div>
             <div class="td td-n-wrap">
               <span class="td-n" [title]="doc.name">{{ doc.name }}</span>
-              <span class="td-sub">{{ doc.doc_number }}</span>
-              @if (doc.doc_type === 'partner_agreement' && !doc.has_partner) {
-                <span class="no-partner-tri" [title]="t('list.noPartnerWarning')"><i class="ei ei-warn"></i></span>
-              }
+              <div class="td-sub-row">
+                <span class="td-sub">{{ doc.doc_number }}</span>
+                @if (doc.doc_type === 'partner_agreement' && !doc.has_partner) {
+                  <span class="no-partner-tri" [title]="t('list.noPartnerWarning')"><i class="ei ei-warn"></i></span>
+                }
+              </div>
             </div>
             <div class="td td-muted"><wt-type-badge [type]="doc.doc_type" /></div>
             <div class="td"><wt-group-pill [name]="doc.group_display ?? doc.group_name ?? ''" [isNeutral]="true" /></div>
@@ -226,7 +228,8 @@ const GRID = '36px 1fr 120px 110px 95px 105px 200px 82px 50px';
     .td { padding: 10px 8px; font-size: 14px; color: var(--gray-700); overflow: hidden; }
     .td-n-wrap { display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
     .td-n { font-weight: 600; color: var(--gray-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .no-partner-tri { font-size: 14px; color: oklch(from #f97316 max(l, var(--text-min-l)) c h); cursor: default; line-height: 1; width: fit-content; }
+    .td-sub-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .no-partner-tri { flex-shrink: 0; font-size: 14px; color: oklch(from #f97316 max(l, var(--text-min-l)) c h); cursor: default; line-height: 1; width: fit-content; }
     .td-sub { font-size: 12px; color: var(--gray-400); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .td-muted { color: var(--gray-500); font-size: 13px; }
     .td-status { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }

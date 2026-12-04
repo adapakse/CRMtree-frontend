@@ -983,7 +983,7 @@
     "importCsv": "Импорт CSV",
     "kanban": {
       "closed": "Закрытые",
-      "closedCount": "{won}В / {lost}П",
+      "closedCount": "{won} выигр. · {lost} проигр.",
       "closedEmpty": "Нет",
       "empty": "Нет лидов",
       "holdBadge": "На паузе",

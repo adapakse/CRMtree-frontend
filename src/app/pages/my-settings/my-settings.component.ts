@@ -33,7 +33,8 @@ const BASE = environment.apiUrl;
   <span class="page-title">{{ t('mySettings.title') }}</span>
 </div>
 
-<div id="content" style="padding:24px;max-width:860px;display:flex;flex-direction:column;gap:24px">
+<div id="content">
+<div class="content-col" style="padding:24px;max-width:860px;display:flex;flex-direction:column;gap:24px">
 
   <div class="card settings-head">
     <wt-language-picker mode="user" />
@@ -335,6 +336,7 @@ const BASE = environment.apiUrl;
     <wt-crm-substitutions></wt-crm-substitutions>
   </div>
 
+</div>
 </div>
 </ng-container>
   `,
