@@ -196,7 +196,7 @@ formularzy Google Ads” — to decyzje Adama.
 ## Asystenci AI — konektor MCP (decyzje Kacpra, 2026-12-02)
 
 Claude i ChatGPT korzystają z CRM przez `POST /api/mcp` backendu. Reguły i OAuth:
-`CRMtree-backend/CLAUDE.md`, sekcja „MCP”. Po stronie frontendu:
+`CRMtree-backend/.claude/rules/mcp.md`. Po stronie frontendu:
 
 - **Ekran zgody** `/oauth/consent` (`pages/oauth/oauth-consent.component.ts`, poza shellem,
   za `authGuard` — po zalogowaniu wraca tu przez `rememberReturnUrl`). Teksty w zakresie
