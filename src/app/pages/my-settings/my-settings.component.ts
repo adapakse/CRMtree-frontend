@@ -13,6 +13,7 @@ import { AuthService } from '../../core/auth/auth.service';
 import { CrmSubstitutionsComponent } from '../crm/substitutions/crm-substitutions.component';
 import { MyProjectNotificationsComponent } from './my-project-notifications.component';
 import { MyDevicesComponent } from './my-devices.component';
+import { MyAiConnectionsComponent } from './my-ai-connections.component';
 import { ThemePickerComponent } from '../../shared/components/theme-picker/theme-picker.component';
 import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { FormErrorSummaryComponent } from '../../shared/forms/form-error-summary.component';
@@ -24,7 +25,7 @@ const BASE = environment.apiUrl;
 @Component({
   selector: 'wt-my-settings',
   standalone: true,
-  imports: [CommonModule, FormsModule, QuillModule, CrmSubstitutionsComponent, MyDevicesComponent, MyProjectNotificationsComponent, LanguagePickerComponent, ThemePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
+  imports: [CommonModule, FormsModule, QuillModule, CrmSubstitutionsComponent, MyDevicesComponent, MyAiConnectionsComponent, MyProjectNotificationsComponent, LanguagePickerComponent, ThemePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
   providers: [provideTranslocoScope('account')],
   template: `
 <ng-container *transloco="let t; prefix: 'account'">
@@ -214,6 +215,8 @@ const BASE = environment.apiUrl;
   </div>
 
   <wt-my-devices />
+
+  @if (auth.hasFeature('mcp') && auth.isCrmUser()) { <wt-my-ai-connections /> }
 
   <!-- ── Softphone PBX ──────────────────────────────────────────────────── -->
   <div class="card" style="padding:24px" *ngIf="auth.hasFeature('pbx')">

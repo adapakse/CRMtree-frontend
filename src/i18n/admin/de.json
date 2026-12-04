@@ -132,6 +132,9 @@
       "group_updated": "Berechtigungsgruppe geändert",
       "invoice_generated": "Rechnung ausgestellt",
       "invoice_voided": "Rechnung storniert",
+      "mcp_connection_created": "KI-Assistent verbunden",
+      "mcp_connection_revoked": "KI-Assistent getrennt",
+      "mcp_tool_called": "KI-Assistent hat CRM-Daten verwendet",
       "metadata_updated": "Dokumentdaten geändert",
       "project_closed": "Projekt abgeschlossen",
       "project_config_updated": "Projekteinstellungen geändert",
@@ -889,6 +892,34 @@
       "title": "KI-Anbieter",
       "useSaved": "Gespeicherten verwenden:",
       "verifying": "Prüfe…"
+    },
+    "aiAssistants": {
+      "access": {
+        "read": "Nur lesen",
+        "write": "Lesen und schreiben"
+      },
+      "accessHint": {
+        "read": "Liest Daten und ändert nichts.",
+        "write": "Kann auch Notizen hinzufügen. Löscht und sendet nichts. Wer einen Assistenten schon verbunden hat, muss ihn erneut verbinden."
+      },
+      "accessTitle": "Was der Assistent darf",
+      "lead": "Claude und ChatGPT arbeiten im Namen der angemeldeten Person mit CRM-Daten. Sie sehen nur, was diese Person in der App sieht.",
+      "modules": {
+        "calendar": "Kalender",
+        "leads": "Leads",
+        "partners": "Partner"
+      },
+      "modulesHint": {
+        "calendar": "Tagesplan, Termine, Anrufe und Aufgaben mit Firmennamen.",
+        "leads": "Lead-Suche und Lead-Karte.",
+        "partners": "Partnersuche."
+      },
+      "modulesRequired": "Wählen Sie mindestens ein Modul.",
+      "modulesTitle": "Worauf der Assistent Zugriff hat",
+      "save": "Speichern",
+      "saved": "Einstellungen der KI-Assistenten gespeichert.",
+      "saving": "Wird gespeichert…",
+      "title": "KI-Assistenten"
     },
     "catalog": {
       "churn_daily_run_time": {
@@ -1682,6 +1713,7 @@
       "title": "Einführungsfragebogen"
     },
     "tabs": {
+      "aiAssistants": "KI-Assistenten",
       "crm": "CRM-Parameter",
       "documents": "Dokument-Wörterbücher",
       "global": "Globale Parameter",

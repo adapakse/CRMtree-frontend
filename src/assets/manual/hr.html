@@ -235,6 +235,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a href="#p1-campaigns">E-mail kampanje</a>
 <a class="sub" href="#p1-campaigns-new">Nova kampanja</a>
 <a class="sub" href="#p1-campaigns-results">Rezultati kampanja</a>
+<a href="#p1-ai-assistants">AI asistenti: Claude i ChatGPT</a>
 <a class="sub" href="#p1-campaigns-consents">Privole po osobi na kartici</a>
 <div class="part">2. dio · Administrator</div>
 <a href="#p2-start">Kako to radi</a>
@@ -1654,6 +1655,18 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>U odjeljku <b>„Marketinške privole”</b> na kartici leada i partnera svaka kontakt osoba s e-mail adresom ima vlastitu privolu: <b>„Slaže se”</b>, <b>„Ne slaže se”</b> ili <b>„Nepoznato”</b>. Uz „Slaže se” treba upisati kako je privola dobivena. Kampanje koriste samo te privole. Odjava iz e-maila ili prijava spama u SendGridu automatski povlači privolu. Ispod ostaje <b>„Privola tvrtke (stara)”</b> — kampanje je ne koriste.</p>
 </section>
 
+<section class="ch" id="p1-ai-assistants">
+<h3>AI asistenti: Claude i ChatGPT</h3>
+<p>Claude i ChatGPT mogu čitati vaš CRM i odgovarati na pitanja poput „što imam danas u planu?” ili „pokaži moje vruće leadove”. Asistent vidi samo ono što vi vidite u aplikaciji. Prema zadanim postavkama samo čita; ako vaša tvrtka to dopusti, može i dodavati bilješke. Ništa ne briše i ne šalje. Radi kad CRMtree vašoj tvrtki uključi modul „AI asistenti”.</p>
+<ol class="steps">
+<li>U AI aplikaciji dodajte vlastiti konektor (MCP) i zalijepite adresu <b>https://&lt;adresa vaše tvrtke&gt;/api/mcp</b>, npr. <b>https://tvrtka.crmtree.pl/api/mcp</b>.</li>
+<li>Otvorit će se prozor CRMtree. Prijavite se ako je potrebno.</li>
+<li>Na zaslonu <b>„Poveži AI asistenta”</b> provjerite naziv aplikacije i račun, zatim kliknite <b>„Dopusti”</b>. <b>„Odustani”</b> ništa ne povezuje.</li>
+</ol>
+<p>Asistent čita: vaš dan (zadatke i sastanke), leadove, karticu leada, partnere i kalendar. Pročitani podaci idu pružatelju te AI aplikacije. Vezu prekidate u <b>„Moje postavke” → „AI asistenti” → „Odspoji”</b> — aplikacija odmah gubi pristup. Svako povezivanje, odspajanje i čitanje podataka vidi se u revizijskim zapisima; kad se modul isključi, odmah prestaje raditi.</p>
+<p>Administrator tvrtke u <b>„Postavke”</b> → <b>„AI asistenti”</b> bira čemu asistent ima pristup (leadovi, partneri, kalendar) i smije li samo čitati ili i dodavati bilješke. Promjena vrijedi odmah.</p>
+</section>
+
 <h2 class="part-title" id="p2"><span class="num">2</span> Administrator</h2>
 <p class="part-lead">Korisnici, uloge i vidljivost podataka, postavke aplikacije, uvoz podataka i zapisi, s primjerima konfiguracije i kontrolnim popisom za uvođenje.</p>
 
@@ -2122,6 +2135,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td>Analiza poziva</td><td>Stavka izbornika „Analiza poziva”.</td></tr>
 <tr><td>WhatsApp</td><td>Kartica WhatsApp na karticama leadova i partnera. CRMtree postavlja broj tvrtke.</td></tr>
 <tr><td>SEObot</td><td>Stavka izbornika „SEObot”: sadržaj koji piše AI.</td></tr>
+<tr><td>AI asistenti (Claude, ChatGPT)</td><td>Claude i ChatGPT čitaju CRM. Podaci idu pružatelju AI-ja, zato je modul prema zadanim postavkama isključen.</td></tr>
 </table></div>
 <p>Mobilna aplikacija CRMtree dostupna je na Google Playu. U nju se mogu prijaviti osobe s CRM ulogom (prodavači i menadžeri prodaje).</p>
 </section>

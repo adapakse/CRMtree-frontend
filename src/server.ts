@@ -6,6 +6,7 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 import { createProxyMiddleware } from 'http-proxy-middleware';
+import type { ClientRequest, IncomingMessage } from 'node:http';
 import { join } from 'node:path';
 import { matchTenantSlug } from './app/core/tenant-host';
 
@@ -39,6 +40,21 @@ const angularApp = new AngularNodeAppEngine({
 });
 
 /**
+ * changeOrigin rewrites the outbound Host header to match API_UPSTREAM
+ * (api.crmtree.pl) — the backend would otherwise never learn which tenant
+ * subdomain the browser actually used. Forward it separately so the
+ * backend's tenant-subdomain isolation guard (middleware/auth.js) and the
+ * OAuth issuer for AI assistants can read it. x-forwarded-host (set by
+ * Azure's own ingress in front of *this* container, already trusted above
+ * for Angular SSR rendering) is the real external host; req.headers.host is
+ * the local-dev fallback when there's no ingress in front.
+ */
+function forwardTenantHost(proxyReq: ClientRequest, req: IncomingMessage): void {
+  const host = (req.headers['x-forwarded-host'] as string) || req.headers.host;
+  if (host) proxyReq.setHeader('x-crm-tenant-host', host);
+}
+
+/**
  * Reverse-proxy /api/* to the backend — replaces the role nginx used to play
  * in the old static-nginx Docker image (see Dockerfile).
  */
@@ -52,20 +68,19 @@ app.use('/api', createProxyMiddleware({
   // the connection long before the backend responds, and the client just hangs.
   proxyTimeout: 600_000,
   timeout: 600_000,
-  on: {
-    proxyReq: (proxyReq, req) => {
-      // changeOrigin above rewrites the outbound Host header to match
-      // API_UPSTREAM (api.crmtree.pl) — the backend would otherwise never
-      // learn which tenant subdomain the browser actually used. Forward it
-      // separately so the backend's tenant-subdomain isolation guard
-      // (middleware/auth.js) can read it. x-forwarded-host (set by Azure's
-      // own ingress in front of *this* container, already trusted above for
-      // Angular SSR rendering) is the real external host; req.headers.host
-      // is the local-dev fallback when there's no ingress in front.
-      const host = (req.headers['x-forwarded-host'] as string) || req.headers.host;
-      if (host) proxyReq.setHeader('x-crm-tenant-host', host);
-    },
-  },
+  on: { proxyReq: forwardTenantHost },
+}));
+
+/**
+ * OAuth discovery for AI assistants connecting to /api/mcp (Claude, ChatGPT):
+ * the MCP spec makes clients look for these at the root of the address they
+ * connect to, so they are forwarded to the backend's /api/.well-known/*.
+ */
+app.use(['/.well-known/oauth-authorization-server', '/.well-known/oauth-protected-resource'], createProxyMiddleware({
+  target: API_UPSTREAM,
+  changeOrigin: true,
+  pathRewrite: (_path, req) => `/api${(req as express.Request).originalUrl}`,
+  on: { proxyReq: forwardTenantHost },
 }));
 
 /**

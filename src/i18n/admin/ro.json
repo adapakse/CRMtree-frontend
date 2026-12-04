@@ -132,6 +132,9 @@
       "group_updated": "Grup de permisiuni modificat",
       "invoice_generated": "Factură emisă",
       "invoice_voided": "Factură anulată",
+      "mcp_connection_created": "Asistent AI conectat",
+      "mcp_connection_revoked": "Asistent AI deconectat",
+      "mcp_tool_called": "Asistentul AI a folosit date din CRM",
       "metadata_updated": "Datele documentului modificate",
       "project_closed": "Proiect închis",
       "project_config_updated": "Setările proiectelor modificate",
@@ -889,6 +892,34 @@
       "title": "Furnizori AI",
       "useSaved": "Folosește unul salvat:",
       "verifying": "Verific…"
+    },
+    "aiAssistants": {
+      "access": {
+        "read": "Doar citire",
+        "write": "Citire și scriere"
+      },
+      "accessHint": {
+        "read": "Citește datele și nu schimbă nimic.",
+        "write": "Poate și adăuga notițe. Nu șterge și nu trimite nimic. Cine a conectat deja un asistent trebuie să îl conecteze din nou."
+      },
+      "accessTitle": "Ce poate face asistentul",
+      "lead": "Claude și ChatGPT lucrează cu datele din CRM în numele persoanei conectate. Văd doar ce vede acea persoană în aplicație.",
+      "modules": {
+        "calendar": "Calendar",
+        "leads": "Lead-uri",
+        "partners": "Parteneri"
+      },
+      "modulesHint": {
+        "calendar": "Planul zilei, întâlniri, apeluri și sarcini, cu numele companiilor.",
+        "leads": "Căutarea lead-urilor și fișa lead-ului.",
+        "partners": "Căutarea partenerilor."
+      },
+      "modulesRequired": "Alege cel puțin un modul.",
+      "modulesTitle": "La ce are acces asistentul",
+      "save": "Salvează",
+      "saved": "Setările asistenților AI au fost salvate.",
+      "saving": "Se salvează…",
+      "title": "Asistenți AI"
     },
     "catalog": {
       "churn_daily_run_time": {
@@ -1682,6 +1713,7 @@
       "title": "Chestionar de implementare"
     },
     "tabs": {
+      "aiAssistants": "Asistenți AI",
       "crm": "Parametri CRM",
       "documents": "Dicționare documente",
       "global": "Parametri globali",

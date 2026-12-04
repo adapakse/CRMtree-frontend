@@ -132,6 +132,9 @@
       "group_updated": "Groupe d’autorisations modifié",
       "invoice_generated": "Facture émise",
       "invoice_voided": "Facture annulée",
+      "mcp_connection_created": "Assistant IA connecté",
+      "mcp_connection_revoked": "Assistant IA déconnecté",
+      "mcp_tool_called": "L’assistant IA a utilisé des données du CRM",
       "metadata_updated": "Données du document modifiées",
       "project_closed": "Projet clôturé",
       "project_config_updated": "Paramètres des projets modifiés",
@@ -889,6 +892,34 @@
       "title": "Fournisseurs IA",
       "useSaved": "Utiliser un enregistré :",
       "verifying": "Vérification…"
+    },
+    "aiAssistants": {
+      "access": {
+        "read": "Lecture seule",
+        "write": "Lecture et écriture"
+      },
+      "accessHint": {
+        "read": "Lit les données et ne modifie rien.",
+        "write": "Peut aussi ajouter des notes. Ne supprime et n’envoie rien. Toute personne ayant déjà connecté un assistant doit le reconnecter."
+      },
+      "accessTitle": "Ce que l’assistant peut faire",
+      "lead": "Claude et ChatGPT utilisent les données du CRM au nom de la personne connectée. Ils ne voient que ce que cette personne voit dans l’application.",
+      "modules": {
+        "calendar": "Agenda",
+        "leads": "Leads",
+        "partners": "Partenaires"
+      },
+      "modulesHint": {
+        "calendar": "Programme du jour, rendez-vous, appels et tâches avec les noms des entreprises.",
+        "leads": "Recherche de leads et fiche du lead.",
+        "partners": "Recherche de partenaires."
+      },
+      "modulesRequired": "Choisissez au moins un module.",
+      "modulesTitle": "Ce à quoi l’assistant a accès",
+      "save": "Enregistrer",
+      "saved": "Paramètres des assistants IA enregistrés.",
+      "saving": "Enregistrement…",
+      "title": "Assistants IA"
     },
     "catalog": {
       "churn_daily_run_time": {
@@ -1682,6 +1713,7 @@
       "title": "Questionnaire de déploiement"
     },
     "tabs": {
+      "aiAssistants": "Assistants IA",
       "crm": "Paramètres métier CRM",
       "documents": "Dictionnaires de documents",
       "global": "Paramètres globaux",

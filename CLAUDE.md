@@ -193,6 +193,28 @@ formularzy Google Ads” — to decyzje Adama.
 
 ---
 
+## Asystenci AI — konektor MCP (decyzje Kacpra, 2026-12-02)
+
+Claude i ChatGPT korzystają z CRM przez `POST /api/mcp` backendu. Reguły i OAuth:
+`CRMtree-backend/CLAUDE.md`, sekcja „MCP”. Po stronie frontendu:
+
+- **Ekran zgody** `/oauth/consent` (`pages/oauth/oauth-consent.component.ts`, poza shellem,
+  za `authGuard` — po zalogowaniu wraca tu przez `rememberReturnUrl`). Teksty w zakresie
+  `auth` pod `oauthConsent`. Pokazuje nazwę aplikacji AI, konto, zakres i adres powrotu
+  (wymóg specyfikacji MCP); przy wyłączonym module tylko „Wróć do: …”.
+- **`/.well-known/oauth-*`** w korzeniu adresu przekazuje `server.ts` do backendu
+  (`/api/.well-known/...`) z nagłówkiem `x-crm-tenant-host` — klienci AI szukają tych
+  dokumentów pod adresem, z którym się łączą.
+- **Lokalnie** `src/proxy.conf.json` ustawia `x-crm-tenant-host: localhost:4201` dla
+  `/.well-known/oauth-*`, `/api/oauth` i `/api/mcp` (JSON nie pozwala wziąć hosta
+  z żądania). Łącz się przez `http://localhost:4201/api/mcp`, nie `127.0.0.1`.
+- Moduł `mcp` włącza superadmin (Tenants → Moduły), domyślnie wyłączony.
+- **Ustawienia → „Asystenci AI”** (`pages/admin/settings/ai-assistants-settings.component.ts`):
+  admin firmy wybiera moduły dostępne dla asystenta oraz odczyt albo odczyt i notatki.
+- **„Moje ustawienia” → „Asystenci AI”** (`pages/my-settings/my-ai-connections.component.ts`,
+  wzór: `my-devices`): podłączone aplikacje AI z „Odłącz”, widoczne przy włączonym module
+  dla osób z dostępem do CRM. Etykiety akcji audytu `mcp_*` w `admin/*.json` → `logs.actions`.
+
 ## Moduł Projekty
 
 Projekty z zespołem, zadaniami, osią czasu i czatem. Osobny moduł poza CRM, za flagą

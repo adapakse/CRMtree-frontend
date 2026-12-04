@@ -132,6 +132,9 @@
       "group_updated": "Grupo de permisos modificado",
       "invoice_generated": "Factura emitida",
       "invoice_voided": "Factura anulada",
+      "mcp_connection_created": "Asistente de IA conectado",
+      "mcp_connection_revoked": "Asistente de IA desconectado",
+      "mcp_tool_called": "El asistente de IA usó datos del CRM",
       "metadata_updated": "Datos del documento modificados",
       "project_closed": "Proyecto cerrado",
       "project_config_updated": "Configuración de proyectos modificada",
@@ -889,6 +892,34 @@
       "title": "Proveedores de IA",
       "useSaved": "Usar uno guardado:",
       "verifying": "Comprobando…"
+    },
+    "aiAssistants": {
+      "access": {
+        "read": "Solo lectura",
+        "write": "Lectura y escritura"
+      },
+      "accessHint": {
+        "read": "Lee los datos y no cambia nada.",
+        "write": "También puede añadir notas. No borra ni envía nada. Quien ya conectó un asistente tiene que volver a conectarlo."
+      },
+      "accessTitle": "Qué puede hacer el asistente",
+      "lead": "Claude y ChatGPT trabajan con los datos del CRM en nombre de la persona conectada. Solo ven lo que esa persona ve en la aplicación.",
+      "modules": {
+        "calendar": "Calendario",
+        "leads": "Leads",
+        "partners": "Socios"
+      },
+      "modulesHint": {
+        "calendar": "Plan del día, reuniones, llamadas y tareas con los nombres de las empresas.",
+        "leads": "Búsqueda de leads y ficha del lead.",
+        "partners": "Búsqueda de socios."
+      },
+      "modulesRequired": "Elige al menos un módulo.",
+      "modulesTitle": "A qué tiene acceso el asistente",
+      "save": "Guardar",
+      "saved": "Ajustes de los asistentes de IA guardados.",
+      "saving": "Guardando…",
+      "title": "Asistentes de IA"
     },
     "catalog": {
       "churn_daily_run_time": {
@@ -1682,6 +1713,7 @@
       "title": "Cuestionario de implantación"
     },
     "tabs": {
+      "aiAssistants": "Asistentes de IA",
       "crm": "Parámetros CRM",
       "documents": "Catálogos de documentos",
       "global": "Parámetros globales",

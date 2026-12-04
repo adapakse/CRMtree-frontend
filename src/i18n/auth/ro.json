@@ -34,5 +34,34 @@
     "submitting": "Se conectează…",
     "tenantHostMismatch": "Acest cont nu aparține organizației de la această adresă. Conectați-vă din nou.",
     "unknownTenant": "Organizația de la această adresă nu a fost recunoscută."
+  },
+  "oauthConsent": {
+    "approve": "Permite",
+    "back": "Înapoi la: {host}",
+    "canRead": "să citească: {modules} — doar ce vezi în aplicație",
+    "canTitle": "Asistentul va putea:",
+    "canWriteNotes": "să adauge notițe în numele tău",
+    "cannotDelete": "nu va șterge și nu va trimite nimic",
+    "cannotWrite": "nu va modifica, șterge sau trimite nimic",
+    "dataLeaves": "Datele citite ajung la furnizorul acestei aplicații AI.",
+    "deny": "Anulează",
+    "goToApp": "Mergi la CRMtree",
+    "invalidHint": "Pornește din nou conectarea în aplicația AI.",
+    "invalidTitle": "Linkul a expirat sau nu este valid",
+    "loading": "Se încarcă…",
+    "modules": {
+      "calendar": "sarcini și calendar",
+      "leads": "lead-uri",
+      "partners": "parteneri"
+    },
+    "redirectTo": "După decizie vei reveni la: {host}",
+    "redirecting": "Redirecționare…",
+    "request": "{client} vrea să acceseze contul tău CRMtree.",
+    "staysConnected": "să rămână conectat fără o nouă autentificare",
+    "title": "Conectează un asistent AI",
+    "unavailable": {
+      "module_disabled": "Compania ta nu a activat conectarea asistenților AI. Roagă administratorul să o activeze.",
+      "no_crm_access": "Contul tău nu are acces la CRM, deci nu poate fi conectat."
+    }
   }
 }
