@@ -895,30 +895,32 @@
     },
     "aiAssistants": {
       "access": {
-        "read": "Lecture seule",
-        "write": "Lecture et écriture"
+        "none": "Aucun accès",
+        "read": "Lecture",
+        "write": "Lecture et modification"
       },
-      "accessHint": {
-        "read": "Lit les données et ne modifie rien.",
-        "write": "Peut aussi ajouter des notes. Ne supprime et n’envoie rien. Toute personne ayant déjà connecté un assistant doit le reconnecter."
-      },
-      "accessTitle": "Ce que l’assistant peut faire",
       "lead": "Claude et ChatGPT utilisent les données du CRM au nom de la personne connectée. Ils ne voient que ce que cette personne voit dans l’application.",
+      "limits": "L’assistant ne supprime et n’envoie rien. Toute personne qui l’a connecté en lecture seule doit le reconnecter pour qu’il puisse modifier des données.",
       "modules": {
         "calendar": "Agenda",
+        "documents": "Documents",
         "leads": "Leads",
-        "partners": "Partenaires"
+        "partners": "Partenaires",
+        "projects": "Projets"
       },
       "modulesHint": {
-        "calendar": "Programme du jour, rendez-vous, appels et tâches avec les noms des entreprises.",
-        "leads": "Recherche de leads et fiche du lead.",
-        "partners": "Recherche de partenaires."
+        "calendar": "Modifications : appels, tâches et rendez-vous.",
+        "documents": "Numéros, parties, échéances et statuts, sans le contenu des fichiers.",
+        "leads": "Modifications : nouveaux leads, étape et données, notes.",
+        "partners": "Modifications : coordonnées et notes.",
+        "projects": "Modifications : nouvelles tâches et leur statut."
       },
       "modulesRequired": "Choisissez au moins un module.",
       "modulesTitle": "Ce à quoi l’assistant a accès",
       "save": "Enregistrer",
       "saved": "Paramètres des assistants IA enregistrés.",
       "saving": "Enregistrement…",
+      "setAll": "Tout régler sur :",
       "title": "Assistants IA"
     },
     "catalog": {

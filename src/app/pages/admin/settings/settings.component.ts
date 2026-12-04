@@ -1448,7 +1448,8 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
        wychodziły poza szary obszar. Zawijają się teraz pod spód. */
     .tabs { display:flex;flex-wrap:wrap;column-gap:4px;row-gap:4px;margin-bottom:24px;border-bottom:1px solid var(--gray-200);padding-bottom:0; }
     .tab-btn { background:none;border:none;padding:10px 16px;font-size:14px;font-weight:500;color:var(--gray-500);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:all .15s;display:inline-flex;align-items:center;justify-content:center;gap:8px; }
-    .tab-btn.active { color:var(--orange-dark);font-weight:700;border-bottom-color:var(--orange); }
+    /* Ta sama grubość co reszta: pogrubienie poszerzało zakładkę i ostatnia spadała do kolejnego wiersza. */
+    .tab-btn.active { color:var(--orange-dark);font-weight:500;border-bottom-color:var(--orange); }
     .tab-btn:hover:not(.active) { color:var(--gray-700); }
     .cat-header { padding:16px 20px;background:var(--gray-50);border-bottom:1px solid var(--gray-100);display:flex;align-items:center;gap:12px; }
     .cat-title { font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:var(--gray-900); }

@@ -210,7 +210,7 @@ Claude i ChatGPT korzystają z CRM przez `POST /api/mcp` backendu. Reguły i OAu
   z żądania). Łącz się przez `http://localhost:4201/api/mcp`, nie `127.0.0.1`.
 - Moduł `mcp` włącza superadmin (Tenants → Moduły), domyślnie wyłączony.
 - **Ustawienia → „Asystenci AI”** (`pages/admin/settings/ai-assistants-settings.component.ts`):
-  admin firmy wybiera moduły dostępne dla asystenta oraz odczyt albo odczyt i notatki.
+  admin firmy wybiera dla każdego modułu: brak dostępu, odczyt albo odczyt i zmiany.
 - **„Moje ustawienia” → „Asystenci AI”** (`pages/my-settings/my-ai-connections.component.ts`,
   wzór: `my-devices`): podłączone aplikacje AI z „Odłącz”, widoczne przy włączonym module
   dla osób z dostępem do CRM. Etykiety akcji audytu `mcp_*` w `admin/*.json` → `logs.actions`.

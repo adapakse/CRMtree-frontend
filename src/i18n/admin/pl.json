@@ -895,30 +895,32 @@
     },
     "aiAssistants": {
       "access": {
-        "read": "Tylko odczyt",
-        "write": "Odczyt i zapis"
+        "none": "Brak dostępu",
+        "read": "Odczyt",
+        "write": "Odczyt i zmiany"
       },
-      "accessHint": {
-        "read": "Czyta dane i niczego nie zmienia.",
-        "write": "Może też dodawać notatki. Niczego nie usuwa ani nie wysyła. Kto połączył asystenta wcześniej, musi połączyć go jeszcze raz."
-      },
-      "accessTitle": "Co asystent może robić",
       "lead": "Claude i ChatGPT pracują na danych CRM w imieniu zalogowanej osoby. Widzą tylko to, co ta osoba widzi w aplikacji.",
+      "limits": "Asystent niczego nie usuwa ani nie wysyła. Kto połączył go tylko do odczytu, musi połączyć go jeszcze raz, żeby mógł zmieniać dane.",
       "modules": {
         "calendar": "Kalendarz",
+        "documents": "Dokumenty",
         "leads": "Leady",
-        "partners": "Partnerzy"
+        "partners": "Partnerzy",
+        "projects": "Projekty"
       },
       "modulesHint": {
-        "calendar": "Plan dnia, spotkania, telefony i zadania razem z nazwami firm.",
-        "leads": "Wyszukiwanie leadów i karta leada.",
-        "partners": "Wyszukiwanie partnerów."
+        "calendar": "Zmiany: telefony, zadania i spotkania.",
+        "documents": "Numery, strony, terminy i statusy, bez treści plików.",
+        "leads": "Zmiany: nowe leady, etap i dane, notatki.",
+        "partners": "Zmiany: dane kontaktowe i notatki.",
+        "projects": "Zmiany: nowe zadania i ich status."
       },
       "modulesRequired": "Wybierz co najmniej jeden moduł.",
       "modulesTitle": "Do czego asystent ma dostęp",
       "save": "Zapisz",
       "saved": "Zapisano ustawienia asystentów AI.",
       "saving": "Zapisywanie…",
+      "setAll": "Ustaw wszystko na:",
       "title": "Asystenci AI"
     },
     "catalog": {

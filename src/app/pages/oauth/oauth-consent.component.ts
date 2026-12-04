@@ -10,6 +10,7 @@ interface ConsentRequest {
   redirect_host: string;
   scopes: string[];
   modules: string[];
+  writable_modules: string[];
   user: { display_name: string | null; email: string };
   tenant_name: string | null;
   unavailable_reason: 'module_disabled' | 'no_crm_access' | null;
@@ -62,9 +63,9 @@ type ConsentState = 'loading' | 'ready' | 'invalid' | 'redirecting';
                 } @else {
                   <div class="section-label">{{ t('canTitle') }}</div>
                   <ul class="points">
-                    <li>{{ t('canRead', { modules: moduleNames(c) }) }}</li>
+                    <li>{{ t('canRead', { modules: moduleNames(c.modules) }) }}</li>
                     @if (c.scopes.includes('crm.write')) {
-                      <li>{{ t('canWriteNotes') }}</li>
+                      <li>{{ t('canWrite', { modules: moduleNames(c.writable_modules) }) }}</li>
                       <li>{{ t('cannotDelete') }}</li>
                     } @else {
                       <li>{{ t('cannotWrite') }}</li>
@@ -132,7 +133,7 @@ export class OAuthConsentComponent implements OnInit {
     });
   }
 
-  moduleNames({ modules }: ConsentRequest): string {
+  moduleNames(modules: string[]): string {
     return modules.map(module => this.transloco.translate(`auth.oauthConsent.modules.${module}`)).join(', ');
   }
 

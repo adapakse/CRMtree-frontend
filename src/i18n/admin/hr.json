@@ -895,30 +895,32 @@
     },
     "aiAssistants": {
       "access": {
-        "read": "Samo čitanje",
-        "write": "Čitanje i pisanje"
+        "none": "Bez pristupa",
+        "read": "Čitanje",
+        "write": "Čitanje i izmjene"
       },
-      "accessHint": {
-        "read": "Čita podatke i ništa ne mijenja.",
-        "write": "Može i dodavati bilješke. Ništa ne briše i ne šalje. Tko je asistenta povezao ranije, mora ga povezati ponovno."
-      },
-      "accessTitle": "Što asistent može raditi",
       "lead": "Claude i ChatGPT rade s podacima CRM-a u ime prijavljene osobe. Vide samo ono što ta osoba vidi u aplikaciji.",
+      "limits": "Asistent ništa ne briše i ne šalje. Tko ga je povezao samo za čitanje, mora ga povezati ponovno da bi mogao mijenjati podatke.",
       "modules": {
         "calendar": "Kalendar",
+        "documents": "Dokumenti",
         "leads": "Leadovi",
-        "partners": "Partneri"
+        "partners": "Partneri",
+        "projects": "Projekti"
       },
       "modulesHint": {
-        "calendar": "Plan dana, sastanci, pozivi i zadaci s nazivima tvrtki.",
-        "leads": "Pretraga leadova i kartica leada.",
-        "partners": "Pretraga partnera."
+        "calendar": "Izmjene: pozivi, zadaci i sastanci.",
+        "documents": "Brojevi, strane, rokovi i statusi, bez sadržaja datoteka.",
+        "leads": "Izmjene: novi leadovi, faza i podaci, bilješke.",
+        "partners": "Izmjene: kontaktni podaci i bilješke.",
+        "projects": "Izmjene: novi zadaci i njihov status."
       },
       "modulesRequired": "Odaberite barem jedan modul.",
       "modulesTitle": "Čemu asistent ima pristup",
       "save": "Spremi",
       "saved": "Postavke AI asistenata su spremljene.",
       "saving": "Spremanje…",
+      "setAll": "Postavi sve na:",
       "title": "AI asistenti"
     },
     "catalog": {

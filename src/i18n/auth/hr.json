@@ -40,7 +40,7 @@
     "back": "Natrag na: {host}",
     "canRead": "čitati: {modules} — samo ono što vidite u aplikaciji",
     "canTitle": "Asistent će moći:",
-    "canWriteNotes": "dodavati bilješke u vaše ime",
+    "canWrite": "dodavati i mijenjati u vaše ime: {modules}",
     "cannotDelete": "neće ništa obrisati ni poslati",
     "cannotWrite": "neće ništa promijeniti, obrisati ni poslati",
     "dataLeaves": "Pročitani podaci idu pružatelju ove AI aplikacije.",
@@ -51,8 +51,10 @@
     "loading": "Učitavanje…",
     "modules": {
       "calendar": "zadatke i kalendar",
+      "documents": "dokumente",
       "leads": "leadove",
-      "partners": "partnere"
+      "partners": "partnere",
+      "projects": "projekte"
     },
     "redirectTo": "Nakon odluke vratit ćete se na: {host}",
     "redirecting": "Preusmjeravanje…",

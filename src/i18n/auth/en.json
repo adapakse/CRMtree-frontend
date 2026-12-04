@@ -40,7 +40,7 @@
     "back": "Back to: {host}",
     "canRead": "read: {modules} — only what you see in the app",
     "canTitle": "The assistant will be able to:",
-    "canWriteNotes": "add notes on your behalf",
+    "canWrite": "add and change on your behalf: {modules}",
     "cannotDelete": "it will not delete or send anything",
     "cannotWrite": "it will not change, delete or send anything",
     "dataLeaves": "The data it reads goes to the provider of this AI app.",
@@ -51,8 +51,10 @@
     "loading": "Loading…",
     "modules": {
       "calendar": "tasks and calendar",
+      "documents": "documents",
       "leads": "leads",
-      "partners": "partners"
+      "partners": "partners",
+      "projects": "projects"
     },
     "redirectTo": "After you decide, you will return to: {host}",
     "redirecting": "Redirecting…",

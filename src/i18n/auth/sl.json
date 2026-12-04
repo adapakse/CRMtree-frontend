@@ -40,7 +40,7 @@
     "back": "Nazaj na: {host}",
     "canRead": "bral: {modules} — samo to, kar vidite v aplikaciji",
     "canTitle": "Pomočnik bo lahko:",
-    "canWriteNotes": "dodajal zapiske v vašem imenu",
+    "canWrite": "dodajal in spreminjal v vašem imenu: {modules}",
     "cannotDelete": "ničesar ne bo izbrisal ali poslal",
     "cannotWrite": "ničesar ne bo spremenil, izbrisal ali poslal",
     "dataLeaves": "Prebrani podatki gredo ponudniku te aplikacije UI.",
@@ -51,8 +51,10 @@
     "loading": "Nalagam…",
     "modules": {
       "calendar": "naloge in koledar",
+      "documents": "dokumente",
       "leads": "leade",
-      "partners": "partnerje"
+      "partners": "partnerje",
+      "projects": "projekte"
     },
     "redirectTo": "Po odločitvi se vrnete na: {host}",
     "redirecting": "Preusmerjam…",

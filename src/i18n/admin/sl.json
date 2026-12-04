@@ -895,30 +895,32 @@
     },
     "aiAssistants": {
       "access": {
-        "read": "Samo branje",
-        "write": "Branje in pisanje"
+        "none": "Brez dostopa",
+        "read": "Branje",
+        "write": "Branje in spreminjanje"
       },
-      "accessHint": {
-        "read": "Bere podatke in ničesar ne spreminja.",
-        "write": "Lahko tudi dodaja zapiske. Ničesar ne briše in ne pošilja. Kdor je pomočnika povezal prej, ga mora povezati znova."
-      },
-      "accessTitle": "Kaj lahko počne pomočnik",
       "lead": "Claude in ChatGPT delata s podatki CRM v imenu prijavljene osebe. Vidita samo to, kar ta oseba vidi v aplikaciji.",
+      "limits": "Pomočnik ničesar ne briše in ne pošilja. Kdor ga je povezal samo za branje, ga mora povezati znova, da bo lahko spreminjal podatke.",
       "modules": {
         "calendar": "Koledar",
+        "documents": "Dokumenti",
         "leads": "Leadi",
-        "partners": "Partnerji"
+        "partners": "Partnerji",
+        "projects": "Projekti"
       },
       "modulesHint": {
-        "calendar": "Načrt dneva, sestanki, klici in naloge z imeni podjetij.",
-        "leads": "Iskanje leadov in kartica leada.",
-        "partners": "Iskanje partnerjev."
+        "calendar": "Spremembe: klici, naloge in sestanki.",
+        "documents": "Številke, stranke, roki in statusi, brez vsebine datotek.",
+        "leads": "Spremembe: novi leadi, faza in podatki, zapiski.",
+        "partners": "Spremembe: kontaktni podatki in zapiski.",
+        "projects": "Spremembe: nove naloge in njihov status."
       },
       "modulesRequired": "Izberite vsaj en modul.",
       "modulesTitle": "Do česa ima pomočnik dostop",
       "save": "Shrani",
       "saved": "Nastavitve pomočnikov UI so shranjene.",
       "saving": "Shranjevanje…",
+      "setAll": "Nastavi vse na:",
       "title": "Pomočniki UI"
     },
     "catalog": {

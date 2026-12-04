@@ -40,7 +40,7 @@
     "back": "Zurück zu: {host}",
     "canRead": "lesen: {modules} — nur das, was Sie in der App sehen",
     "canTitle": "Der Assistent kann:",
-    "canWriteNotes": "Notizen in Ihrem Namen hinzufügen",
+    "canWrite": "in Ihrem Namen hinzufügen und ändern: {modules}",
     "cannotDelete": "nichts löschen oder senden",
     "cannotWrite": "nichts ändern, löschen oder senden",
     "dataLeaves": "Die gelesenen Daten gehen an den Anbieter dieser KI-App.",
@@ -51,8 +51,10 @@
     "loading": "Wird geladen…",
     "modules": {
       "calendar": "Aufgaben und Kalender",
+      "documents": "Dokumente",
       "leads": "Leads",
-      "partners": "Partner"
+      "partners": "Partner",
+      "projects": "Projekte"
     },
     "redirectTo": "Nach Ihrer Entscheidung kehren Sie zurück zu: {host}",
     "redirecting": "Weiterleitung…",

@@ -895,30 +895,32 @@
     },
     "aiAssistants": {
       "access": {
-        "read": "Nur lesen",
-        "write": "Lesen und schreiben"
+        "none": "Kein Zugriff",
+        "read": "Lesen",
+        "write": "Lesen und ändern"
       },
-      "accessHint": {
-        "read": "Liest Daten und ändert nichts.",
-        "write": "Kann auch Notizen hinzufügen. Löscht und sendet nichts. Wer einen Assistenten schon verbunden hat, muss ihn erneut verbinden."
-      },
-      "accessTitle": "Was der Assistent darf",
       "lead": "Claude und ChatGPT arbeiten im Namen der angemeldeten Person mit CRM-Daten. Sie sehen nur, was diese Person in der App sieht.",
+      "limits": "Der Assistent löscht und sendet nichts. Wer ihn nur zum Lesen verbunden hat, muss ihn erneut verbinden, damit er Daten ändern kann.",
       "modules": {
         "calendar": "Kalender",
+        "documents": "Dokumente",
         "leads": "Leads",
-        "partners": "Partner"
+        "partners": "Partner",
+        "projects": "Projekte"
       },
       "modulesHint": {
-        "calendar": "Tagesplan, Termine, Anrufe und Aufgaben mit Firmennamen.",
-        "leads": "Lead-Suche und Lead-Karte.",
-        "partners": "Partnersuche."
+        "calendar": "Änderungen: Anrufe, Aufgaben und Termine.",
+        "documents": "Nummern, Parteien, Fristen und Status, ohne Dateiinhalte.",
+        "leads": "Änderungen: neue Leads, Phase und Daten, Notizen.",
+        "partners": "Änderungen: Kontaktdaten und Notizen.",
+        "projects": "Änderungen: neue Aufgaben und ihr Status."
       },
       "modulesRequired": "Wählen Sie mindestens ein Modul.",
       "modulesTitle": "Worauf der Assistent Zugriff hat",
       "save": "Speichern",
       "saved": "Einstellungen der KI-Assistenten gespeichert.",
       "saving": "Wird gespeichert…",
+      "setAll": "Alles setzen auf:",
       "title": "KI-Assistenten"
     },
     "catalog": {

@@ -40,7 +40,7 @@
     "back": "Retour à : {host}",
     "canRead": "lire : {modules} — uniquement ce que vous voyez dans l’application",
     "canTitle": "L’assistant pourra :",
-    "canWriteNotes": "ajouter des notes en votre nom",
+    "canWrite": "ajouter et modifier en votre nom : {modules}",
     "cannotDelete": "il ne supprimera et n’enverra rien",
     "cannotWrite": "il ne modifiera, ne supprimera et n’enverra rien",
     "dataLeaves": "Les données lues sont transmises au fournisseur de cette application IA.",
@@ -51,8 +51,10 @@
     "loading": "Chargement…",
     "modules": {
       "calendar": "tâches et agenda",
+      "documents": "documents",
       "leads": "leads",
-      "partners": "partenaires"
+      "partners": "partenaires",
+      "projects": "projets"
     },
     "redirectTo": "Après votre choix, vous reviendrez à : {host}",
     "redirecting": "Redirection…",

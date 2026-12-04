@@ -895,30 +895,32 @@
     },
     "aiAssistants": {
       "access": {
-        "read": "Doar citire",
-        "write": "Citire și scriere"
+        "none": "Fără acces",
+        "read": "Citire",
+        "write": "Citire și modificare"
       },
-      "accessHint": {
-        "read": "Citește datele și nu schimbă nimic.",
-        "write": "Poate și adăuga notițe. Nu șterge și nu trimite nimic. Cine a conectat deja un asistent trebuie să îl conecteze din nou."
-      },
-      "accessTitle": "Ce poate face asistentul",
       "lead": "Claude și ChatGPT lucrează cu datele din CRM în numele persoanei conectate. Văd doar ce vede acea persoană în aplicație.",
+      "limits": "Asistentul nu șterge și nu trimite nimic. Cine l-a conectat doar pentru citire trebuie să îl conecteze din nou ca să poată modifica date.",
       "modules": {
         "calendar": "Calendar",
+        "documents": "Documente",
         "leads": "Lead-uri",
-        "partners": "Parteneri"
+        "partners": "Parteneri",
+        "projects": "Proiecte"
       },
       "modulesHint": {
-        "calendar": "Planul zilei, întâlniri, apeluri și sarcini, cu numele companiilor.",
-        "leads": "Căutarea lead-urilor și fișa lead-ului.",
-        "partners": "Căutarea partenerilor."
+        "calendar": "Modificări: apeluri, sarcini și întâlniri.",
+        "documents": "Numere, părți, termene și statusuri, fără conținutul fișierelor.",
+        "leads": "Modificări: lead-uri noi, etapă și date, notițe.",
+        "partners": "Modificări: date de contact și notițe.",
+        "projects": "Modificări: sarcini noi și statusul lor."
       },
       "modulesRequired": "Alege cel puțin un modul.",
       "modulesTitle": "La ce are acces asistentul",
       "save": "Salvează",
       "saved": "Setările asistenților AI au fost salvate.",
       "saving": "Se salvează…",
+      "setAll": "Setează totul la:",
       "title": "Asistenți AI"
     },
     "catalog": {
