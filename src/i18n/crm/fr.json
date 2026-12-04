@@ -983,7 +983,7 @@
     "importCsv": "Import CSV",
     "kanban": {
       "closed": "Clôturés",
-      "closedCount": "{won}G / {lost}P",
+      "closedCount": "{won} gagnés · {lost} perdus",
       "closedEmpty": "Aucun",
       "empty": "Aucun lead",
       "holdBadge": "En attente",

@@ -650,6 +650,8 @@ quill-editor:focus-within .ql-container.ql-snow {
     margin-top: 6px;
     padding: 8px;
     min-width: anchor-size(width);
+    /* A very long option (e.g. a link) must not stretch the list across the screen */
+    max-width: min(420px, calc(100vw - 32px));
     background: var(--surface);
     border: 1px solid var(--gray-200);
     border-radius: 12px;

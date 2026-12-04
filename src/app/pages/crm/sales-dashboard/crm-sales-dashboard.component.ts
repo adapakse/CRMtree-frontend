@@ -668,6 +668,10 @@ const TODAY_CALLS_GOAL = 37;
     .kpi-trend.pos { color: oklch(from #3baa5d max(l, var(--text-min-l)) c h); }
     .kpi-trend.neg { color: oklch(from #ef4444 max(l, var(--text-min-l)) c h); }
     .kpi-trend span { font-weight: 400; color: var(--gray-400); }
+    @media (max-width: 767px) {
+      .kpi-card { flex-direction: column; gap: 8px; padding: 14px 16px; }
+      .kpi-trend { white-space: normal; }
+    }
 
     /* Grid layout */
     .mid-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 0.85fr); gap: 16px; }
@@ -690,9 +694,9 @@ const TODAY_CALLS_GOAL = 37;
     /* Pipeline */
     .pipeline-list { display: flex; flex-direction: column; gap: 12px; flex: 1; }
     .pipe-row { display: flex; align-items: center; gap: 10px; }
-    .pipe-meta { width: 90px; flex-shrink: 0; }
+    .pipe-meta { width: 136px; flex-shrink: 0; }
     .pipe-label { display: block; font-size: 12px; font-weight: 600; color: var(--gray-700); }
-    .pipe-sub { font-size: 10px; color: var(--gray-400); }
+    .pipe-sub { font-size: 10px; color: var(--gray-400); white-space: nowrap; }
     .pipe-bar-wrap { flex: 1; height: 10px; background: var(--gray-100); border-radius: 5px; overflow: hidden; }
     .pipe-bar { height: 100%; min-width: 4px; background: var(--orange); border-radius: 5px; transition: width .4s ease; }
     .pipe-val { font-size: 12px; font-weight: 600; color: var(--gray-700); min-width: 76px; text-align: right; white-space: nowrap; }
@@ -734,6 +738,7 @@ const TODAY_CALLS_GOAL = 37;
     /* Neutral until hovered, so it reads as an action and not as a "done" status. */
     .task-close-pill:hover { border-color: var(--orange, #3BAA5D); color: var(--orange-dark, oklch(from #2f8f4d max(l, var(--text-min-l)) c h)); background: rgba(59,170,93,.06); }
     .task-close-pill svg { width: 13px; height: 13px; }
+    @media (pointer: coarse), (max-width: 767px) { .task-close-pill { min-height: 40px; } }
     .task-close-pill.done { padding: 4px 6px; background: var(--orange, #3BAA5D); color: #FFFFFF; }
     .task-body { flex: 1; min-width: 0; }
     .task-title { font-size: 12px; font-weight: 600; color: var(--gray-800); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

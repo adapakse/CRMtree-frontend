@@ -258,7 +258,7 @@
       "status": "Status",
       "taxId": "NIP"
     },
-    "title": "Prospekty — Enrichment firm",
+    "title": "Prospekty — wzbogacanie danych firm",
     "toLead": {
       "assignTo": "Przypisz do handlowca",
       "assignToSelf": "— Przypisz do siebie (domyślnie) —",
