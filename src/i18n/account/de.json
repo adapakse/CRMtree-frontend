@@ -1,4 +1,17 @@
 {
+  "myAiConnections": {
+    "connectedSince": "verbunden am {date}",
+    "disconnect": "Trennen",
+    "disconnectConfirm": "{name} von CRMtree trennen?",
+    "disconnectFailed": "Die App konnte nicht getrennt werden.",
+    "disconnected": "{name} getrennt.",
+    "disconnecting": "Wird getrennt…",
+    "empty": "Keine KI-Apps verbunden.",
+    "hint": "KI-Apps (z. B. Claude, ChatGPT), die Ihr CRM lesen können. Nach dem Trennen verliert die App sofort den Zugriff.",
+    "lastUsed": "zuletzt genutzt {date}",
+    "neverUsed": "noch nicht genutzt",
+    "title": "KI-Assistenten"
+  },
   "myDevices": {
     "empty": "Keine angemeldeten Telefone.",
     "hint": "Telefone, auf denen Sie in der mobilen CRMtree-App angemeldet sind. Wenn Sie Ihr Telefon verlieren oder austauschen, melden Sie es hier ab — die App darauf verliert spätestens nach einigen Minuten den Zugriff.",

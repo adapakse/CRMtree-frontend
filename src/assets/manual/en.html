@@ -235,6 +235,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a href="#p1-campaigns">Email campaigns</a>
 <a class="sub" href="#p1-campaigns-new">New campaign</a>
 <a class="sub" href="#p1-campaigns-results">Campaign results</a>
+<a href="#p1-ai-assistants">AI assistants: Claude and ChatGPT</a>
 <a class="sub" href="#p1-campaigns-consents">Per-person consents on the card</a>
 <div class="part">Part 2 · Administrator</div>
 <a href="#p2-start">How it works</a>
@@ -1654,6 +1655,18 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>In the <b>“Marketing consents”</b> section of the lead and partner card, every contact person with an email address has their own consent: <b>“Agrees”</b>, <b>“Does not agree”</b> or <b>“Unknown”</b>. “Agrees” requires a note on how the consent was obtained. Campaigns use only these consents. Unsubscribing from an email or a spam report in SendGrid withdraws the consent automatically. Below stays <b>“Company consent (old)”</b> — campaigns do not use it.</p>
 </section>
 
+<section class="ch" id="p1-ai-assistants">
+<h3>AI assistants: Claude and ChatGPT</h3>
+<p>Claude and ChatGPT can read your CRM and answer questions such as “what is on my plan today?” or “show my hot leads”. The assistant sees only what you see in the app. By default it only reads; if your company allows it, it can also add notes. It never deletes or sends anything. It works once CRMtree has enabled the “AI assistants” module for your company.</p>
+<ol class="steps">
+<li>In the AI app, add a custom connector (MCP) and paste the address <b>https://&lt;your company address&gt;/api/mcp</b>, e.g. <b>https://company.crmtree.pl/api/mcp</b>.</li>
+<li>A CRMtree window opens. Sign in if needed.</li>
+<li>On the <b>“Connect an AI assistant”</b> screen, check the app name and the account, then click <b>“Allow”</b>. <b>“Cancel”</b> connects nothing.</li>
+</ol>
+<p>The assistant reads: your day (tasks and meetings), leads, the lead card, partners and the calendar. The data it reads goes to the provider of that AI app. To end the connection, go to <b>“My settings” → “AI assistants” → “Disconnect”</b> — the app loses access at once. Every connection, disconnection and data read shows in the audit logs; when the module is switched off it stops working at once.</p>
+<p>In <b>“Settings”</b> → <b>“AI assistants”</b> the company admin chooses what the assistant can access (leads, partners, calendar) and whether it only reads or also adds notes. The change works at once.</p>
+</section>
+
 <h2 class="part-title" id="p2"><span class="num">2</span> Administrator</h2>
 <p class="part-lead">Users, roles and data visibility, app settings, data import and logs, with configuration examples and an implementation checklist.</p>
 
@@ -2122,6 +2135,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td>Call analysis</td><td>The “Call analysis” menu item.</td></tr>
 <tr><td>WhatsApp</td><td>A WhatsApp tab on lead and partner cards. CRMtree sets up the company number.</td></tr>
 <tr><td>SEObot</td><td>The “SEObot” menu item: AI-written content.</td></tr>
+<tr><td>AI assistants (Claude, ChatGPT)</td><td>Claude and ChatGPT read the CRM. The data goes to the AI provider, so the module is off by default.</td></tr>
 </table></div>
 <p>The CRMtree mobile app is available on Google Play. People with a CRM role (salespeople and sales managers) can sign in to it.</p>
 </section>

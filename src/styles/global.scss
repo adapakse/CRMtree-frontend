@@ -1060,8 +1060,8 @@ svg.ic {
 .srch-wrap > svg { left: 12px; }
 
 
-/* ── Checkboxes: rounded, CRMtree green, one look everywhere ───────────── */
-input[type="checkbox"]:not([data-n1]):not([data-n2]) {
+/* ── Checkboxes and radios: CRMtree green, one look everywhere ─────────── */
+input:is([type="checkbox"], [type="radio"]):not([data-n1]):not([data-n2]) {
   appearance: none;
   -webkit-appearance: none;
   flex-shrink: 0;
@@ -1077,7 +1077,8 @@ input[type="checkbox"]:not([data-n1]):not([data-n2]) {
   transition: background .15s, border-color .15s, box-shadow .15s;
   &:hover:not(:disabled) { border-color: var(--orange); }
   &:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(59,170,93,.25); }
-  &:checked, &:indeterminate {
+  /* A radio group with nothing selected is :indeterminate too, but must stay empty. */
+  &:checked, &:indeterminate:not(:where([type="radio"])) {
     background-color: var(--orange);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"), var(--green-gradient);
     background-size: 10px 10px, auto;
@@ -1085,8 +1086,13 @@ input[type="checkbox"]:not([data-n1]):not([data-n2]) {
     background-repeat: no-repeat;
     border-color: transparent;
   }
-  &:indeterminate {
+  &:indeterminate:not(:where([type="radio"])) {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E"), var(--green-gradient);
+  }
+  &[type="radio"] { border-radius: 50%; }
+  &[type="radio"]:checked {
+    background-image: radial-gradient(circle, #FFFFFF 3px, transparent 3.5px), var(--green-gradient);
+    background-size: auto;
   }
   &:disabled { opacity: .5; cursor: not-allowed; }
 }

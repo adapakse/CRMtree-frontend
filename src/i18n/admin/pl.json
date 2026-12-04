@@ -132,6 +132,9 @@
       "group_updated": "Zmieniono grupę uprawnień",
       "invoice_generated": "Wystawiono fakturę",
       "invoice_voided": "Anulowano fakturę",
+      "mcp_connection_created": "Podłączono asystenta AI",
+      "mcp_connection_revoked": "Odłączono asystenta AI",
+      "mcp_tool_called": "Asystent AI użył danych z CRM",
       "metadata_updated": "Zmieniono dane dokumentu",
       "project_closed": "Zamknięto projekt",
       "project_config_updated": "Zmieniono ustawienia projektów",
@@ -889,6 +892,34 @@
       "title": "Dostawcy AI",
       "useSaved": "Użyj zapisanego:",
       "verifying": "Sprawdzam…"
+    },
+    "aiAssistants": {
+      "access": {
+        "read": "Tylko odczyt",
+        "write": "Odczyt i zapis"
+      },
+      "accessHint": {
+        "read": "Czyta dane i niczego nie zmienia.",
+        "write": "Może też dodawać notatki. Niczego nie usuwa ani nie wysyła. Kto połączył asystenta wcześniej, musi połączyć go jeszcze raz."
+      },
+      "accessTitle": "Co asystent może robić",
+      "lead": "Claude i ChatGPT pracują na danych CRM w imieniu zalogowanej osoby. Widzą tylko to, co ta osoba widzi w aplikacji.",
+      "modules": {
+        "calendar": "Kalendarz",
+        "leads": "Leady",
+        "partners": "Partnerzy"
+      },
+      "modulesHint": {
+        "calendar": "Plan dnia, spotkania, telefony i zadania razem z nazwami firm.",
+        "leads": "Wyszukiwanie leadów i karta leada.",
+        "partners": "Wyszukiwanie partnerów."
+      },
+      "modulesRequired": "Wybierz co najmniej jeden moduł.",
+      "modulesTitle": "Do czego asystent ma dostęp",
+      "save": "Zapisz",
+      "saved": "Zapisano ustawienia asystentów AI.",
+      "saving": "Zapisywanie…",
+      "title": "Asystenci AI"
     },
     "catalog": {
       "churn_daily_run_time": {
@@ -1682,6 +1713,7 @@
       "title": "Ankieta wdrożeniowa"
     },
     "tabs": {
+      "aiAssistants": "Asystenci AI",
       "crm": "Parametry biznesowe CRM",
       "documents": "Słowniki dokumentów",
       "global": "Parametry globalne",

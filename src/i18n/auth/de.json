@@ -34,5 +34,34 @@
     "submitting": "Anmeldung läuft…",
     "tenantHostMismatch": "Dieses Konto gehört nicht zur Organisation unter dieser Adresse. Bitte melden Sie sich erneut an.",
     "unknownTenant": "Unter dieser Adresse wurde keine Organisation erkannt."
+  },
+  "oauthConsent": {
+    "approve": "Zulassen",
+    "back": "Zurück zu: {host}",
+    "canRead": "lesen: {modules} — nur das, was Sie in der App sehen",
+    "canTitle": "Der Assistent kann:",
+    "canWriteNotes": "Notizen in Ihrem Namen hinzufügen",
+    "cannotDelete": "nichts löschen oder senden",
+    "cannotWrite": "nichts ändern, löschen oder senden",
+    "dataLeaves": "Die gelesenen Daten gehen an den Anbieter dieser KI-App.",
+    "deny": "Abbrechen",
+    "goToApp": "Zu CRMtree",
+    "invalidHint": "Starten Sie die Verbindung in der KI-App erneut.",
+    "invalidTitle": "Der Link ist abgelaufen oder ungültig",
+    "loading": "Wird geladen…",
+    "modules": {
+      "calendar": "Aufgaben und Kalender",
+      "leads": "Leads",
+      "partners": "Partner"
+    },
+    "redirectTo": "Nach Ihrer Entscheidung kehren Sie zurück zu: {host}",
+    "redirecting": "Weiterleitung…",
+    "request": "{client} möchte auf Ihr CRMtree-Konto zugreifen.",
+    "staysConnected": "verbunden bleiben, ohne dass Sie sich erneut anmelden",
+    "title": "KI-Assistenten verbinden",
+    "unavailable": {
+      "module_disabled": "Ihr Unternehmen hat die Verbindung mit KI-Assistenten nicht aktiviert. Bitten Sie Ihren Administrator, sie zu aktivieren.",
+      "no_crm_access": "Ihr Konto hat keinen CRM-Zugang und kann daher nicht verbunden werden."
+    }
   }
 }

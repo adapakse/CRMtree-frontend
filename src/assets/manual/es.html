@@ -235,6 +235,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a href="#p1-campaigns">Campañas de correo</a>
 <a class="sub" href="#p1-campaigns-new">Nueva campaña</a>
 <a class="sub" href="#p1-campaigns-results">Resultados de las campañas</a>
+<a href="#p1-ai-assistants">Asistentes de IA: Claude y ChatGPT</a>
 <a class="sub" href="#p1-campaigns-consents">Consentimientos por persona en la ficha</a>
 <div class="part">Parte 2 · Administrador</div>
 <a href="#p2-start">Cómo funciona</a>
@@ -1653,6 +1654,18 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>En la sección <b>«Consentimientos de marketing»</b> de la ficha del lead y del partner, cada persona de contacto con dirección de correo tiene su propio consentimiento: <b>«Acepta»</b>, <b>«No acepta»</b> o <b>«Desconocido»</b>. Con «Acepta» hay que anotar cómo se obtuvo. Las campañas usan solo estos consentimientos. Una baja o una denuncia de spam en SendGrid retira el consentimiento automáticamente. Debajo queda <b>«Consentimiento de empresa (antiguo)»</b>: las campañas no lo usan.</p>
 </section>
 
+<section class="ch" id="p1-ai-assistants">
+<h3>Asistentes de IA: Claude y ChatGPT</h3>
+<p>Claude y ChatGPT pueden leer tu CRM y responder preguntas como “¿qué tengo previsto hoy?” o “muestra mis leads calientes”. El asistente solo ve lo que tú ves en la aplicación. Por defecto solo lee; si tu empresa lo permite, también puede añadir notas. No borra ni envía nada. Funciona cuando CRMtree ha activado para tu empresa el módulo “Asistentes de IA”.</p>
+<ol class="steps">
+<li>En la aplicación de IA, añade un conector personalizado (MCP) y pega la dirección <b>https://&lt;dirección de tu empresa&gt;/api/mcp</b>, p. ej. <b>https://empresa.crmtree.pl/api/mcp</b>.</li>
+<li>Se abre una ventana de CRMtree. Inicia sesión si hace falta.</li>
+<li>En la pantalla <b>“Conectar un asistente de IA”</b> comprueba el nombre de la aplicación y la cuenta y haz clic en <b>“Permitir”</b>. <b>“Cancelar”</b> no conecta nada.</li>
+</ol>
+<p>El asistente lee: tu día (tareas y reuniones), los leads, la ficha del lead, los socios y el calendario. Los datos que lee van al proveedor de esa aplicación de IA. Para terminar la conexión, ve a <b>“Mi configuración” → “Asistentes de IA” → “Desconectar”</b>: la aplicación pierde el acceso al instante. Cada conexión, desconexión y lectura de datos aparece en los registros de auditoría; si se desactiva el módulo, deja de funcionar al instante.</p>
+<p>El administrador de la empresa elige en <b>«Ajustes»</b> → <b>“Asistentes de IA”</b> a qué tiene acceso el asistente (leads, socios, calendario) y si solo lee o también añade notas. El cambio se aplica al instante.</p>
+</section>
+
 <h2 class="part-title" id="p2"><span class="num">2</span> Administrador</h2>
 <p class="part-lead">Usuarios, roles y visibilidad de los datos, configuración de la aplicación, importación de datos y registros, con ejemplos de configuración y una lista de comprobación de la implantación.</p>
 
@@ -2121,6 +2134,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td>Análisis de llamadas</td><td>El elemento de menú “Análisis de llamadas”.</td></tr>
 <tr><td>WhatsApp</td><td>Una pestaña de WhatsApp en las fichas de leads y partners. CRMtree configura el número de la empresa.</td></tr>
 <tr><td>SEObot</td><td>El elemento de menú “SEObot”: contenidos redactados con IA.</td></tr>
+<tr><td>Asistentes de IA (Claude, ChatGPT)</td><td>Claude y ChatGPT leen el CRM. Los datos van al proveedor de IA, por eso el módulo está desactivado por defecto.</td></tr>
 </table></div>
 <p>La aplicación móvil de CRMtree está disponible en Google Play. Las personas con un rol CRM (comerciales y responsables de ventas) pueden iniciar sesión en ella.</p>
 </section>

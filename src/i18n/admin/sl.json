@@ -132,6 +132,9 @@
       "group_updated": "Skupina pravic spremenjena",
       "invoice_generated": "Račun izdan",
       "invoice_voided": "Račun storniran",
+      "mcp_connection_created": "Pomočnik UI povezan",
+      "mcp_connection_revoked": "Pomočnik UI odklopljen",
+      "mcp_tool_called": "Pomočnik UI je uporabil podatke iz CRM",
       "metadata_updated": "Podatki dokumenta spremenjeni",
       "project_closed": "Projekt zaprt",
       "project_config_updated": "Nastavitve projektov spremenjene",
@@ -889,6 +892,34 @@
       "title": "Ponudniki UI",
       "useSaved": "Uporabi shranjenega:",
       "verifying": "Preverjam…"
+    },
+    "aiAssistants": {
+      "access": {
+        "read": "Samo branje",
+        "write": "Branje in pisanje"
+      },
+      "accessHint": {
+        "read": "Bere podatke in ničesar ne spreminja.",
+        "write": "Lahko tudi dodaja zapiske. Ničesar ne briše in ne pošilja. Kdor je pomočnika povezal prej, ga mora povezati znova."
+      },
+      "accessTitle": "Kaj lahko počne pomočnik",
+      "lead": "Claude in ChatGPT delata s podatki CRM v imenu prijavljene osebe. Vidita samo to, kar ta oseba vidi v aplikaciji.",
+      "modules": {
+        "calendar": "Koledar",
+        "leads": "Leadi",
+        "partners": "Partnerji"
+      },
+      "modulesHint": {
+        "calendar": "Načrt dneva, sestanki, klici in naloge z imeni podjetij.",
+        "leads": "Iskanje leadov in kartica leada.",
+        "partners": "Iskanje partnerjev."
+      },
+      "modulesRequired": "Izberite vsaj en modul.",
+      "modulesTitle": "Do česa ima pomočnik dostop",
+      "save": "Shrani",
+      "saved": "Nastavitve pomočnikov UI so shranjene.",
+      "saving": "Shranjevanje…",
+      "title": "Pomočniki UI"
     },
     "catalog": {
       "churn_daily_run_time": {
@@ -1682,6 +1713,7 @@
       "title": "Vprašalnik za uvedbo"
     },
     "tabs": {
+      "aiAssistants": "Pomočniki UI",
       "crm": "Poslovni parametri CRM",
       "documents": "Šifranti dokumentov",
       "global": "Globalni parametri",

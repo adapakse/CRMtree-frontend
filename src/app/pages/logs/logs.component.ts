@@ -14,6 +14,7 @@ const ACTION_ICONS: Record<string, string> = {
   user_login:         'key', user_logout:        'log-out',
   role_assigned:      'users', role_removed:       'users',
   group_created:      'building', group_updated:      'building',
+  mcp_connection_created: 'bot', mcp_connection_revoked: 'bot', mcp_tool_called: 'bot',
 };
 
 @Component({
@@ -232,6 +233,10 @@ export class LogsComponent implements OnInit {
 
   describeLog(log: AuditLog): string {
     if (log.document_name) return log.document_name;
+    // AI assistants (MCP): which app, and which tool it called.
+    if (typeof log.metadata?.['client_name'] === 'string') {
+      return [log.metadata['client_name'], log.metadata['tool']].filter(Boolean).join(' · ');
+    }
     if (log.after_state) return JSON.stringify(log.after_state).slice(0, 80);
     return log.action;
   }

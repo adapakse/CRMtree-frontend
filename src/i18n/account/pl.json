@@ -1,4 +1,17 @@
 {
+  "myAiConnections": {
+    "connectedSince": "podłączona {date}",
+    "disconnect": "Odłącz",
+    "disconnectConfirm": "Odłączyć {name} od CRMtree?",
+    "disconnectFailed": "Nie udało się odłączyć aplikacji.",
+    "disconnected": "Odłączono {name}.",
+    "disconnecting": "Odłączam…",
+    "empty": "Brak podłączonych aplikacji AI.",
+    "hint": "Aplikacje AI (np. Claude, ChatGPT), które mogą czytać Twój CRM. Po odłączeniu aplikacja od razu traci dostęp.",
+    "lastUsed": "ostatnie użycie {date}",
+    "neverUsed": "jeszcze nieużywana",
+    "title": "Asystenci AI"
+  },
   "myDevices": {
     "empty": "Brak zalogowanych telefonów.",
     "hint": "Telefony, na których jesteś zalogowany w aplikacji mobilnej CRMtree. Jeśli zgubisz telefon albo go wymienisz, wyloguj go tutaj — aplikacja na nim straci dostęp najpóźniej po kilkunastu minutach.",

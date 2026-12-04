@@ -132,6 +132,9 @@
       "group_updated": "Permission group updated",
       "invoice_generated": "Invoice issued",
       "invoice_voided": "Invoice voided",
+      "mcp_connection_created": "AI assistant connected",
+      "mcp_connection_revoked": "AI assistant disconnected",
+      "mcp_tool_called": "AI assistant used CRM data",
       "metadata_updated": "Document details updated",
       "project_closed": "Project closed",
       "project_config_updated": "Project settings updated",
@@ -889,6 +892,34 @@
       "title": "AI providers",
       "useSaved": "Use a saved one:",
       "verifying": "Checking…"
+    },
+    "aiAssistants": {
+      "access": {
+        "read": "Read only",
+        "write": "Read and write"
+      },
+      "accessHint": {
+        "read": "Reads data and changes nothing.",
+        "write": "Can also add notes. Deletes and sends nothing. Anyone who connected an assistant earlier has to connect it again."
+      },
+      "accessTitle": "What the assistant can do",
+      "lead": "Claude and ChatGPT work with CRM data on behalf of the signed-in person. They see only what that person sees in the app.",
+      "modules": {
+        "calendar": "Calendar",
+        "leads": "Leads",
+        "partners": "Partners"
+      },
+      "modulesHint": {
+        "calendar": "Day plan, meetings, calls and tasks, with company names.",
+        "leads": "Lead search and the lead card.",
+        "partners": "Partner search."
+      },
+      "modulesRequired": "Choose at least one module.",
+      "modulesTitle": "What the assistant can access",
+      "save": "Save",
+      "saved": "AI assistant settings saved.",
+      "saving": "Saving…",
+      "title": "AI assistants"
     },
     "catalog": {
       "churn_daily_run_time": {
@@ -1682,6 +1713,7 @@
       "title": "Implementation survey"
     },
     "tabs": {
+      "aiAssistants": "AI assistants",
       "crm": "CRM parameters",
       "documents": "Document dictionaries",
       "global": "Global parameters",

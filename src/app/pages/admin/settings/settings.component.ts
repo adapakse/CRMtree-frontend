@@ -13,6 +13,7 @@ import { AiConfigService, AiConfig, AiProviderOption, AiPurpose } from '../../..
 import { AuthService } from '../../../core/auth/auth.service';
 import { ProjectSettingsComponent } from '../project-settings/project-settings.component';
 import { GoogleAdsSettingsComponent } from './google-ads-settings.component';
+import { AiAssistantsSettingsComponent } from './ai-assistants-settings.component';
 import { TenantFieldsEditorComponent } from './tenant-fields-editor.component';
 import { AiPurposeRowComponent, SavedProvider } from './ai-purpose-row.component';
 import {
@@ -39,7 +40,7 @@ interface SettingField {
 }
 
 // Zakładki
-type Tab = 'global' | 'crm' | 'documents' | 'users' | 'onboarding' | 'tooltips' | 'icp' | 'projects' | 'googleAds';
+type Tab = 'global' | 'crm' | 'documents' | 'users' | 'onboarding' | 'tooltips' | 'icp' | 'projects' | 'googleAds' | 'aiAssistants';
 
 // Klucz, pod którym etapy leada były słownikiem w app_settings. Został tu już
 // tylko po to, żeby karta etapów stała w zakładce CRM w tej samej kolejności co
@@ -248,7 +249,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
 @Component({
   selector: 'wt-settings',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, ProjectSettingsComponent, GoogleAdsSettingsComponent, TenantFieldsEditorComponent, AiPurposeRowComponent, LanguagePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
+  imports: [CommonModule, FormsModule, RouterLink, ProjectSettingsComponent, GoogleAdsSettingsComponent, AiAssistantsSettingsComponent, TenantFieldsEditorComponent, AiPurposeRowComponent, LanguagePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
   // Zakres `crm` obok `admin`: zakładka „Etapy leada" pokazuje wbudowane nazwy
   // etapów (crm.labels.stages.*) jako podpowiedź w polu nazwy — bez tego
   // placeholder pokazywałby surowy kod etapu.
@@ -327,6 +328,11 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
               📣 {{ t('settings.tabs.googleAds') }}
             </button>
           }
+          @if (auth.hasFeature('mcp') && auth.isAdmin()) {
+            <button class="tab-btn" [class.active]="activeTab() === 'aiAssistants'" (click)="activeTab.set('aiAssistants')">
+              🤖 {{ t('settings.tabs.aiAssistants') }}
+            </button>
+          }
         </div>
 
         @if (activeTab() === 'projects') {
@@ -334,6 +340,9 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
         }
         @if (activeTab() === 'googleAds') {
           <wt-google-ads-settings />
+        }
+        @if (activeTab() === 'aiAssistants') {
+          <wt-ai-assistants-settings />
         }
 
         <!-- TAB: Parametry globalne -->

@@ -1,4 +1,17 @@
 {
+  "myAiConnections": {
+    "connectedSince": "connectée le {date}",
+    "disconnect": "Déconnecter",
+    "disconnectConfirm": "Déconnecter {name} de CRMtree ?",
+    "disconnectFailed": "Impossible de déconnecter l’application.",
+    "disconnected": "{name} déconnectée.",
+    "disconnecting": "Déconnexion…",
+    "empty": "Aucune application IA connectée.",
+    "hint": "Applications IA (par ex. Claude, ChatGPT) qui peuvent lire votre CRM. Une fois déconnectée, l’application perd aussitôt l’accès.",
+    "lastUsed": "dernière utilisation {date}",
+    "neverUsed": "pas encore utilisée",
+    "title": "Assistants IA"
+  },
   "myDevices": {
     "empty": "Aucun téléphone connecté.",
     "hint": "Téléphones sur lesquels vous êtes connecté à l’application mobile CRMtree. Si vous perdez votre téléphone ou le remplacez, déconnectez-le ici — l’application qui s’y trouve perdra l’accès au plus tard après une quinzaine de minutes.",
