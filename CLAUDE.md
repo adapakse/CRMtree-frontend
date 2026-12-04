@@ -386,5 +386,12 @@ przed dodaniem jakiegokolwiek tekstu widocznego dla użytkownika.
 - Never log sensitive data (passwords, tokens, personal data) to the console.
 - Validate all data at system boundaries (API responses, user inputs).
 
+## Zanim napiszesz nowy kod
+- Zanim napiszesz funkcję, komponent albo klasę CSS, przeszukaj repo. Jeśli podobna już jest, użyj
+  jej; ta sama reguła ma jedno miejsce w kodzie.
+- Wygląd: kolory, cienie, odstępy i fonty tylko z tokenów projektu, także przy „odśwież” i
+  „ładniej”. Animacje i efekty, o które nikt nie prosił, tylko jako propozycja w raporcie.
+- Korekty o jeden krok: „trochę mniejsze” to jeden stopień skali w dół dla każdej wartości.
+
 ## Styl interfejsu
 Zasady wyglądu (kolory, tekst #333333, siatka 2px, ikony, tryb ciemny, gotowe elementy, grupowanie list): **`docs/ui-style.md`** — przeczytaj przed każdą zmianą widoczną w UI i trzymaj się jej.
