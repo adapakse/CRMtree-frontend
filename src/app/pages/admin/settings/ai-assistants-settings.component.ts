@@ -34,12 +34,6 @@ type AssistantAccess = Record<AssistantModule, AccessLevel>;
       <h2><i class="ei ei-bot"></i> {{ t('title') }}</h2>
       <p class="muted">{{ t('lead') }}</p>
 
-      <div class="quick">
-        <span>{{ t('setAll') }}</span>
-        <button type="button" class="btn btn-g" (click)="setAll('read')">{{ t('access.read') }}</button>
-        <button type="button" class="btn btn-g" (click)="setAll('write')">{{ t('access.write') }}</button>
-      </div>
-
       <fieldset>
         <legend>{{ t('modulesTitle') }} <span class="req">*</span></legend>
         @for (module of modules; track module) {
@@ -72,14 +66,13 @@ type AssistantAccess = Record<AssistantModule, AccessLevel>;
     fieldset { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
     legend { padding: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--gray-800); }
     .muted { display: block; margin: 0; color: var(--gray-500); font-size: 12px; line-height: 1.5; }
-    .quick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; }
     .row { display: grid; grid-template-columns: minmax(0, 1fr) 200px; align-items: center; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--gray-100); font-size: 14px; }
     .row b { font-weight: 600; color: var(--gray-800); }
     .row select { width: 100%; }
     .actions { display: flex; justify-content: flex-end; }
     @media (max-width: 767px) {
       .row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-      .quick .btn, .actions .btn { width: 100%; justify-content: center; }
+      .actions .btn { width: 100%; justify-content: center; }
     }
   `],
 })
@@ -109,14 +102,6 @@ export class AiAssistantsSettingsComponent implements OnInit {
   setLevel(module: AssistantModule, level: AccessLevel): void {
     this.access.update(current => current && { ...current, [module]: level });
     this.isModuleMissing.set(false);
-  }
-
-  /** A module without this level gets its highest one (documents are read-only). */
-  setAll(level: AccessLevel): void {
-    for (const module of this.modules) {
-      const levels: readonly AccessLevel[] = LEVELS[module];
-      this.setLevel(module, levels.includes(level) ? level : levels[levels.length - 1]);
-    }
   }
 
   save(event: Event): void {
