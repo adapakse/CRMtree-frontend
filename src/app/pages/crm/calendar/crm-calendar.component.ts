@@ -43,7 +43,7 @@ interface CalendarDay {
   <span style="flex:1"></span>
 
   <!-- Filtr handlowca (manager) -->
-  <select class="ctl" *ngIf="isManager" [(ngModel)]="filterRep" (ngModelChange)="onFilterRepChange()">
+  <select class="ctl cal-rep" *ngIf="isManager" [(ngModel)]="filterRep" (ngModelChange)="onFilterRepChange()">
     <option value="">{{ t('calendar.filters.allReps') }}</option>
     <optgroup [label]="t('leadsList.filters.peopleGroup')" *ngIf="crmUsers.length > 0">
       <option *ngFor="let u of crmUsers" [value]="u.id"><span class="opt-ini">{{ initials(u.display_name) }}</span>{{ u.display_name }}</option>
@@ -405,7 +405,8 @@ interface CalendarDay {
     @media (max-width: 767px) {
       .cal-title { flex: 1 1 100%; }
       .cal-title + span { display: none; }
-      .cal-period { font-size: 14px !important; flex: 1 1 0 !important; }
+      .cal-period { font-size: 14px !important; flex: 1 1 0 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .cal-topbar > .cal-rep { flex: 1 1 100%; }
     }
     
     .tasks-badge { display:inline-flex;min-width:16px;height:16px;background:#dc2626;color:white;border-radius:10px;font-size:10px;font-weight:700;align-items:center;justify-content:center;padding:0 4px;line-height:1;margin-left:4px;vertical-align:middle; border:var(--pill-border); }

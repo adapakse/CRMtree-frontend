@@ -10,6 +10,7 @@ import { CrmApiService, SalesSummaryRow, SalesByPerson, SalesByPartner, SalesPar
 import { AuthService } from '../../../core/auth/auth.service';
 import { TranslocoDirective, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { LocaleService } from '../../../core/i18n/locale.service';
+import { formatCompactAmount } from '../../../shared/utils/amount-format.util';
 import { LeadStagesService } from '../../../core/services/lead-stages.service';
 
 // ─── Typy lokalne ────────────────────────────────────────────────────────────
@@ -182,7 +183,7 @@ interface KpiData {
               </div>
             </div>
             <div class="funnel-conv" *ngIf="i < funnel.length - 1">
-              {{ convPct(i) }}%↓
+              {{ convLabel(i) }}
             </div>
             <div class="funnel-conv" *ngIf="i === funnel.length - 1"></div>
           </div>
@@ -417,6 +418,8 @@ interface KpiData {
 
     /* Layout */
     .chart-row-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    /* Phone: chart cards one under another (!important beats the inline 1.4fr 1fr) */
+    @media (max-width: 767px) { .chart-row-2 { grid-template-columns:minmax(0, 1fr) !important; } }
     .card { padding:0; }
     .card-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
     .card-title { font-family:'Sora',sans-serif; font-size:14px; font-weight:700; color:var(--gray-900); }
@@ -433,9 +436,10 @@ interface KpiData {
     .funnel-bg { position:absolute; inset:0; background:var(--gray-100); border-radius:4px; }
     .funnel-fill { position:absolute; top:0; left:0; height:100%; border-radius:4px; opacity:.85; transition:width .5s ease; }
     .funnel-txt { position:absolute; inset:0; display:flex; align-items:center; padding:0 8px; }
-    .funnel-n { font-size:10px; font-weight:700; color:white; text-shadow:0 1px 2px rgba(0,0,0,.4); }
-    .funnel-v { font-size:10px; color:white; text-shadow:0 1px 2px rgba(0,0,0,.4); margin-left:auto; }
+    .funnel-n { font-size:10px; font-weight:700; color:var(--gray-700); }
+    .funnel-v { font-size:10px; color:var(--gray-700); margin-left:auto; }
     .funnel-conv { width:36px; text-align:center; font-size:10px; color:var(--gray-400); flex-shrink:0; }
+    @media (max-width: 767px) { .funnel-conv { width:28px; } }
 
     /* Mini stats */
     .mini-stats { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px; }
@@ -632,8 +636,8 @@ export class CrmReportsComponent implements OnInit {
     const total = won.length + lost.length;
 
     this.kpi = {
-      pipeline: open.reduce((s, l) => s + (l.value_pln || 0), 0),
-      won:      won.reduce((s, l) => s + (l.value_pln || 0), 0),
+      pipeline: open.reduce((s, l) => s + Number(l.value_pln || 0), 0),
+      won:      won.reduce((s, l) => s + Number(l.value_pln || 0), 0),
       winRate:  total > 0 ? Math.round(won.length / total * 100) : 0,
       avgCycle: 38, // TODO: oblicz z dat
       active:   open.length,
@@ -644,21 +648,21 @@ export class CrmReportsComponent implements OnInit {
 
     this.projected = active.reduce((s, l) => {
       const p = this.stages.probability(l.stage);
-      return s + (l.value_pln || 0) * p / 100;
+      return s + Number(l.value_pln || 0) * p / 100;
     }, 0);
 
     // Funnel — etapy lejka tenanta w jego kolejności, z jego nazwami i kolorami
     this.funnel = this.stages.funnel().map(stage => ({
       label: this.stages.label(stage.key),
       n:     active.filter(l => l.stage === stage.key).length,
-      val:   active.filter(l => l.stage === stage.key).reduce((x, l) => x + (l.value_pln || 0), 0),
+      val:   active.filter(l => l.stage === stage.key).reduce((x, l) => x + Number(l.value_pln || 0), 0),
       color: this.stages.color(stage.key),
     }));
     // Dodaj zamknięte
     this.funnel.push({
       label: this.transloco.translate('crm.reports.overview.funnel.closed'),
       n:     won.length,
-      val:   won.reduce((x, l) => x + (l.value_pln || 0), 0),
+      val:   won.reduce((x, l) => x + Number(l.value_pln || 0), 0),
       color: '#22C55E',
     });
 
@@ -667,7 +671,7 @@ export class CrmReportsComponent implements OnInit {
     this.miniStats = [
       { label: this.transloco.translate('crm.reports.overview.funnel.conversionNewToQualification'), value: this.convPctStr(0) },
       { label: this.transloco.translate('crm.reports.overview.funnel.conversionOfferToClosed'), value: this.convPctStr(3) },
-      { label: this.transloco.translate('crm.reports.common.kpi.avgWonValue'), value: won.length > 0 ? this.formatPLN(won.reduce((s,l)=>s+(l.value_pln||0),0)/won.length)+' PLN' : '—' },
+      { label: this.transloco.translate('crm.reports.common.kpi.avgWonValue'), value: won.length > 0 ? this.formatPLN(won.reduce((s,l)=>s+Number(l.value_pln||0),0)/won.length)+' PLN' : '—' },
       { label: this.transloco.translate('crm.reports.overview.funnel.projectedValue'), value: this.formatPLN(this.projected)+' PLN', color: 'var(--orange)' },
     ];
 
@@ -681,9 +685,9 @@ export class CrmReportsComponent implements OnInit {
       return {
         m: m.label,
         pipe: inMonth.filter(l => !this.stages.isClosed(l.stage))
-                     .reduce((s, l) => s + (l.value_pln || 0), 0),
+                     .reduce((s, l) => s + Number(l.value_pln || 0), 0),
         won:  inMonth.filter(l => this.stages.isWon(l.stage))
-                     .reduce((s, l) => s + (l.value_pln || 0), 0),
+                     .reduce((s, l) => s + Number(l.value_pln || 0), 0),
       };
     });
     // Zapewnij minimum danych statycznych jeśli brak
@@ -753,9 +757,9 @@ export class CrmReportsComponent implements OnInit {
       if (!id || !name) return;
       if (!repMap[id]) repMap[id] = { leads:0, pipeline:0, won:0, wonCount:0, lostCount:0, name };
       repMap[id].leads++;
-      if (this.stages.isWon(l.stage))       { repMap[id].won += (l.value_pln||0); repMap[id].wonCount++; }
+      if (this.stages.isWon(l.stage))       { repMap[id].won += Number(l.value_pln || 0); repMap[id].wonCount++; }
       else if (this.stages.isLost(l.stage)) repMap[id].lostCount++;
-      else repMap[id].pipeline += (l.value_pln||0);
+      else repMap[id].pipeline += Number(l.value_pln || 0);
     });
     const colors = ['var(--orange)','#22C55E','#3B82F6','#A855F7','#F59E0B'];
     const maxPipe = Math.max(...Object.values(repMap).map(r => r.pipeline), 1);
@@ -825,6 +829,12 @@ export class CrmReportsComponent implements OnInit {
     return a > 0 ? Math.round(b / a * 100) : 0;
   }
 
+  // A stage with more leads than the previous one is not a conversion, so no percentage is shown.
+  convLabel(i: number): string {
+    const pct = this.convPct(i);
+    return pct > 100 ? '—' : pct + '%↓';
+  }
+
   private convPctStr(i: number): string {
     const v = this.convPct(i);
     return v > 0 ? v + '%' : '—';
@@ -844,9 +854,7 @@ export class CrmReportsComponent implements OnInit {
   }
 
   formatPLN(v: number): string {
-    if (v >= 1_000_000) return (v / 1_000_000).toFixed(1) + 'M';
-    if (v >= 1_000)     return Math.round(v / 1_000) + 'k';
-    return String(Math.round(v));
+    return formatCompactAmount(v, this.locale.activeLocale());
   }
 
   initials(name: string | null): string {

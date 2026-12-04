@@ -983,7 +983,7 @@
     "importCsv": "Import CSV",
     "kanban": {
       "closed": "Închise",
-      "closedCount": "{won}C / {lost}P",
+      "closedCount": "{won} câștigate · {lost} pierdute",
       "closedEmpty": "Niciunul",
       "empty": "Niciun lead",
       "holdBadge": "În așteptare",

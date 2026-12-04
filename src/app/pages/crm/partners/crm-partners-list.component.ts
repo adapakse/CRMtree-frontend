@@ -55,9 +55,9 @@ type SortDir = 'asc' | 'desc';
     <button type="button" class="btn-reset" *ngIf="filterStatus||filterManager||filterGroup||filterIndustry||reportFilterLabel||onlyMine" (click)="clearFilters()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>{{ 'list.clearFilters' | transloco }}</button>
     <div class="view-row">
       <div class="seg" role="group" [attr.aria-label]="t('partnersList.view.label')">
-        <button type="button" class="seg-opt" [class.on]="viewMode==='cards'" [attr.aria-pressed]="viewMode==='cards'" (click)="viewMode='cards'">
+        <button type="button" class="seg-opt" [class.on]="viewMode==='cards'" [attr.aria-pressed]="viewMode==='cards'" (click)="setViewMode('cards')">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>{{ t('partnersList.view.cards') }}</button>
-        <button type="button" class="seg-opt" [class.on]="viewMode==='table'" [attr.aria-pressed]="viewMode==='table'" (click)="viewMode='table'">
+        <button type="button" class="seg-opt" [class.on]="viewMode==='table'" [attr.aria-pressed]="viewMode==='table'" (click)="setViewMode('table')">
           <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>{{ t('partnersList.view.table') }}</button>
       </div>
     </div>
@@ -279,6 +279,12 @@ type SortDir = 'asc' | 'desc';
     .srch-wrap svg { position:absolute; left:12px; width:15px; height:15px; color:var(--gray-400); pointer-events:none; }
     /* Cards */
     .cards-grid { flex:1; overflow:auto; display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:16px; padding:8px 16px 20px; align-content:start; margin:-8px -16px -20px; }
+    /* Phone: the page scrolls and the list keeps its own height (instead of 0 px) */
+    @media (max-width: 767px) {
+      :host, .page, .content { overflow-y:auto; }
+      .content .cards-grid { flex:none; overflow:visible; }
+      .content .table-wrap { flex:none; }
+    }
     .partner-card { background:var(--surface); border-radius:var(--radius); padding:16px; cursor:pointer; box-shadow:var(--shadow-sm); transition:box-shadow .15s; }
     .partner-card:hover { box-shadow:var(--shadow); }
     .pc-top { display:flex; align-items:flex-start; gap:8px; margin-bottom:4px; }
@@ -366,7 +372,7 @@ export class CrmPartnersListComponent implements OnInit, OnDestroy {
   filterIndustry = '';
   reportFilterLabel = '';
   onlyMine = false;
-  viewMode: 'cards' | 'table' = 'cards';
+  viewMode: 'cards' | 'table' = this.readStoredViewMode();
   showCreate = false; saving = false;
   crmUsers: CrmUser[] = [];
   partnerGroupNames: string[] = [];
@@ -421,6 +427,15 @@ export class CrmPartnersListComponent implements OnInit, OnDestroy {
   isExpiring(d?: string | null): boolean {
     if (!d) return false;
     return new Date(d).getTime() < Date.now() + 30 * 86_400_000;
+  }
+
+  private readStoredViewMode(): 'cards' | 'table' {
+    try { return localStorage.getItem('crm_partners_view_mode') === 'table' ? 'table' : 'cards'; } catch { return 'cards'; }
+  }
+
+  setViewMode(mode: 'cards' | 'table'): void {
+    this.viewMode = mode;
+    try { localStorage.setItem('crm_partners_view_mode', mode); } catch { /* storage unavailable: the choice just won't be remembered */ }
   }
 
   ngOnInit() {
