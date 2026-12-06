@@ -235,6 +235,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a href="#p1-campaigns">E-poštne kampanje</a>
 <a class="sub" href="#p1-campaigns-new">Nova kampanja</a>
 <a class="sub" href="#p1-campaigns-results">Rezultati kampanj</a>
+<a href="#p1-ai-assistants">Pomočniki UI: Claude in ChatGPT</a>
 <a class="sub" href="#p1-campaigns-consents">Soglasja po osebah na kartici</a>
 <div class="part">2. del · Administrator</div>
 <a href="#p2-start">Kako deluje</a>
@@ -1654,6 +1655,18 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>V razdelku <b>»Trženjska soglasja«</b> na kartici leada in partnerja ima vsaka kontaktna oseba z e-poštnim naslovom svoje soglasje: <b>»Soglaša«</b>, <b>»Ne soglaša«</b> ali <b>»Ni znano«</b>. Pri »Soglaša« je treba vpisati, kako je bilo pridobljeno. Kampanje uporabljajo samo ta soglasja. Odjava iz e-pošte ali prijava vsiljene pošte v SendGrid samodejno odvzame soglasje. Spodaj ostane <b>»Soglasje podjetja (staro)«</b> — kampanje ga ne uporabljajo.</p>
 </section>
 
+<section class="ch" id="p1-ai-assistants">
+<h3>Pomočniki UI: Claude in ChatGPT</h3>
+<p>Claude in ChatGPT lahko bereta vaš CRM in odgovarjata na vprašanja, kot sta »kaj imam danes v načrtu?« ali »pokaži moje vroče leade«. Pomočnik vidi samo to, kar vidite vi v aplikaciji. Privzeto samo bere; če vaše podjetje to dovoli, lahko tudi dodaja in spreminja podatke. Ničesar ne briše in ne pošilja. Deluje, ko CRMtree vašemu podjetju vklopi modul »Pomočniki UI«.</p>
+<ol class="steps">
+<li>V aplikaciji UI dodajte lasten konektor (MCP) in prilepite naslov <b>https://&lt;naslov vašega podjetja&gt;/api/mcp</b>, npr. <b>https://podjetje.crmtree.pl/api/mcp</b>.</li>
+<li>Odpre se okno CRMtree. Po potrebi se prijavite.</li>
+<li>Na zaslonu <b>»Poveži pomočnika UI«</b> preverite ime aplikacije in račun, nato kliknite <b>»Dovoli«</b>. <b>»Prekliči«</b> ničesar ne poveže.</li>
+</ol>
+<p>Pomočnik bere: vaš dan (naloge in sestanke), leade, kartico leada, partnerje in koledar. Prebrani podatki gredo ponudniku te aplikacije UI. Povezavo končate v <b>»Moje nastavitve« → »Pomočniki UI« → »Odklopi«</b> — aplikacija takoj izgubi dostop. Vsaka povezava, odklop in branje podatkov je vidno v revizijskih dnevnikih; ko je modul izklopljen, takoj preneha delovati.</p>
+<p>Skrbnik podjetja v <b>»Nastavitve«</b> → <b>»Pomočniki UI«</b> izbere dostop posebej za leade, partnerje, koledar in projekte: <b>»Brez dostopa«</b>, <b>»Branje«</b> ali <b>»Branje in spreminjanje«</b>. Dokumente lahko pomočnik samo bere. Sestanek s partnerjem dodate samo v CRMtree, ker partner prejme vabilo. Sprememba velja takoj.</p>
+</section>
+
 <h2 class="part-title" id="p2"><span class="num">2</span> Administrator</h2>
 <p class="part-lead">Uporabniki, vloge in vidnost podatkov, nastavitve aplikacije, uvoz podatkov in dnevniki, s primeri konfiguracije in kontrolnim seznamom za uvedbo.</p>
 
@@ -2122,6 +2135,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td>Analiza klicev</td><td>Postavka menija »Analiza klicev«.</td></tr>
 <tr><td>WhatsApp</td><td>Zavihek WhatsApp na karticah leadov in partnerjev. CRMtree nastavi številko podjetja.</td></tr>
 <tr><td>SEObot</td><td>Postavka menija »SEObot«: vsebina, ki jo piše umetna inteligenca.</td></tr>
+<tr><td>Pomočniki UI (Claude, ChatGPT)</td><td>Claude in ChatGPT bereta CRM. Podatki gredo ponudniku UI, zato je modul privzeto izklopljen.</td></tr>
 </table></div>
 <p>Mobilna aplikacija CRMtree je na voljo v trgovini Google Play. Prijavijo se lahko osebe z vlogo v CRM (prodajalci in vodje prodaje).</p>
 </section>

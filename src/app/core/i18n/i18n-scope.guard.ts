@@ -26,6 +26,7 @@ const SCOPES_BY_PATH_PREFIX: Record<string, string[]> = {
   workflow: ['documents'],
   'my-settings': ['account'],
   'change-password': ['auth'],
+  'oauth/consent': ['auth'],
 };
 
 /**

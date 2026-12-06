@@ -1,4 +1,17 @@
 {
+  "myAiConnections": {
+    "connectedSince": "conectată pe {date}",
+    "disconnect": "Deconectează",
+    "disconnectConfirm": "Deconectezi {name} de la CRMtree?",
+    "disconnectFailed": "Aplicația nu a putut fi deconectată.",
+    "disconnected": "{name} a fost deconectată.",
+    "disconnecting": "Se deconectează…",
+    "empty": "Nicio aplicație AI conectată.",
+    "hint": "Aplicații AI (de ex. Claude, ChatGPT) care pot citi CRM-ul tău. După deconectare, aplicația pierde imediat accesul.",
+    "lastUsed": "ultima utilizare {date}",
+    "neverUsed": "încă nefolosită",
+    "title": "Asistenți AI"
+  },
   "myDevices": {
     "empty": "Niciun telefon conectat.",
     "hint": "Telefoanele pe care sunteți conectat în aplicația mobilă CRMtree. Dacă pierdeți telefonul sau îl înlocuiți, deconectați-l aici — aplicația de pe acesta va pierde accesul în cel mult câteva minute.",

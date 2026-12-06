@@ -235,6 +235,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a href="#p1-campaigns">Kampanie e-mail</a>
 <a class="sub" href="#p1-campaigns-new">Nowa kampania</a>
 <a class="sub" href="#p1-campaigns-results">Wyniki kampanii</a>
+<a href="#p1-ai-assistants">Asystenci AI: Claude i ChatGPT</a>
 <a class="sub" href="#p1-campaigns-consents">Zgody imienne na karcie</a>
 <div class="part">Część 2 · Administrator</div>
 <a href="#p2-start">Jak to działa</a>
@@ -1656,6 +1657,18 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>W sekcji <b>„Zgody marketingowe”</b> na karcie leada i partnera każda osoba kontaktowa z adresem e-mail ma własną zgodę: <b>„Zgadza się”</b>, <b>„Nie zgadza się”</b> albo <b>„Nie wiadomo”</b>. Przy „Zgadza się” trzeba wpisać, jak zgoda została pozyskana. Kampanie biorą tylko te zgody. Wypis z maila lub zgłoszenie spamu w SendGrid odbiera zgodę automatycznie. Niżej zostaje <b>„Zgoda firmowa (stara)”</b> — kampanie jej nie używają.</p>
 </section>
 
+<section class="ch" id="p1-ai-assistants">
+<h3>Asystenci AI: Claude i ChatGPT</h3>
+<p>Claude i ChatGPT mogą czytać Twój CRM i odpowiadać na pytania typu „co mam dziś zaplanowane?” albo „pokaż moje gorące leady”. Asystent widzi tylko to, co Ty widzisz w aplikacji. Domyślnie tylko czyta; jeśli Twoja firma na to pozwoli, może też dodawać i zmieniać dane. Niczego nie usuwa ani nie wysyła. Działa, gdy CRMtree włączył Twojej firmie moduł „Asystenci AI”.</p>
+<ol class="steps">
+<li>W aplikacji AI dodaj własny konektor (MCP) i wklej adres <b>https://&lt;adres Twojej firmy&gt;/api/mcp</b>, np. <b>https://firma.crmtree.pl/api/mcp</b>.</li>
+<li>Otworzy się okno CRMtree. Zaloguj się, jeśli trzeba.</li>
+<li>Na ekranie <b>„Połącz asystenta AI”</b> sprawdź nazwę aplikacji i konto, potem kliknij <b>„Zezwól”</b>. <b>„Anuluj”</b> niczego nie łączy.</li>
+</ol>
+<p>Asystent czyta: Twój dzień (zadania i spotkania), leady, kartę leada, partnerów i kalendarz. Odczytane dane trafiają do dostawcy tej aplikacji AI. Połączenie kończysz w <b>„Moje ustawienia” → „Asystenci AI” → „Odłącz”</b> — aplikacja od razu traci dostęp. Każde podłączenie, odłączenie i odczyt danych widać w logach audytowych; po wyłączeniu modułu przestaje działać od razu.</p>
+<p>Administrator firmy wybiera w <b>„Ustawienia”</b> → <b>„Asystenci AI”</b>, osobno dla leadów, partnerów, kalendarza i projektów: <b>„Brak dostępu”</b>, <b>„Odczyt”</b> albo <b>„Odczyt i zmiany”</b>. Dokumenty asystent może tylko czytać. Spotkanie z partnerem dodasz tylko w CRMtree, bo partner dostaje zaproszenie. Zmiana działa od razu.</p>
+</section>
+
 <h2 class="part-title" id="p2"><span class="num">2</span> Administrator</h2>
 <p class="part-lead">Użytkownicy, role i widoczność danych, ustawienia aplikacji, import danych i logi, z przykładami konfiguracji i listą kontrolną wdrożenia.</p>
 
@@ -2123,6 +2136,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td>Analiza rozmów</td><td>Menu „Analiza rozmów”.</td></tr>
 <tr><td>WhatsApp</td><td>Zakładka WhatsApp na kartach leada i partnera. Numer firmy konfiguruje CRMtree.</td></tr>
 <tr><td>SEObot</td><td>Menu „SEObot” – treści tworzone przez AI.</td></tr>
+<tr><td>Asystenci AI (Claude, ChatGPT)</td><td>Odczyt CRM przez Claude i ChatGPT. Dane trafiają do dostawcy AI, dlatego moduł jest domyślnie wyłączony.</td></tr>
 </table></div>
 <p>Aplikacja mobilna CRMtree jest dostępna w Google Play. Zalogują się w niej osoby z rolą CRM (handlowcy i managerowie sprzedaży).</p>
 </section>

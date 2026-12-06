@@ -34,5 +34,36 @@
     "submitting": "Prijavljanje…",
     "tenantHostMismatch": "Ta račun ne pripada organizaciji na tem naslovu. Prijavite se znova.",
     "unknownTenant": "Organizacije na tem naslovu ni bilo mogoče prepoznati."
+  },
+  "oauthConsent": {
+    "approve": "Dovoli",
+    "back": "Nazaj na: {host}",
+    "canRead": "bral: {modules} — samo to, kar vidite v aplikaciji",
+    "canTitle": "Pomočnik bo lahko:",
+    "canWrite": "dodajal in spreminjal v vašem imenu: {modules}",
+    "cannotDelete": "ničesar ne bo izbrisal ali poslal",
+    "cannotWrite": "ničesar ne bo spremenil, izbrisal ali poslal",
+    "dataLeaves": "Prebrani podatki gredo ponudniku te aplikacije UI.",
+    "deny": "Prekliči",
+    "goToApp": "Pojdi v CRMtree",
+    "invalidHint": "Povezovanje začnite znova v aplikaciji UI.",
+    "invalidTitle": "Povezava je potekla ali ni veljavna",
+    "loading": "Nalagam…",
+    "modules": {
+      "calendar": "naloge in koledar",
+      "documents": "dokumente",
+      "leads": "leade",
+      "partners": "partnerje",
+      "projects": "projekte"
+    },
+    "redirectTo": "Po odločitvi se vrnete na: {host}",
+    "redirecting": "Preusmerjam…",
+    "request": "{client} želi dostop do vašega računa CRMtree.",
+    "staysConnected": "ostal povezan brez ponovne prijave",
+    "title": "Poveži pomočnika UI",
+    "unavailable": {
+      "module_disabled": "Vaše podjetje nima vklopljene povezave s pomočniki UI. Prosite skrbnika, naj jo vklopi.",
+      "no_crm_access": "Vaš račun nima dostopa do CRM, zato ga ni mogoče povezati."
+    }
   }
 }

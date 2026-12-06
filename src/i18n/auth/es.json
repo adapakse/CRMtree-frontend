@@ -34,5 +34,36 @@
     "submitting": "Iniciando sesión…",
     "tenantHostMismatch": "Esta cuenta no pertenece a la organización de esta dirección. Vuelve a iniciar sesión.",
     "unknownTenant": "No se ha reconocido ninguna organización en esta dirección."
+  },
+  "oauthConsent": {
+    "approve": "Permitir",
+    "back": "Volver a: {host}",
+    "canRead": "leer: {modules} — solo lo que ves en la aplicación",
+    "canTitle": "El asistente podrá:",
+    "canWrite": "añadir y cambiar en tu nombre: {modules}",
+    "cannotDelete": "no borrará ni enviará nada",
+    "cannotWrite": "no cambiará, borrará ni enviará nada",
+    "dataLeaves": "Los datos que lea se envían al proveedor de esta aplicación de IA.",
+    "deny": "Cancelar",
+    "goToApp": "Ir a CRMtree",
+    "invalidHint": "Vuelve a iniciar la conexión en la aplicación de IA.",
+    "invalidTitle": "El enlace ha caducado o no es válido",
+    "loading": "Cargando…",
+    "modules": {
+      "calendar": "tareas y calendario",
+      "documents": "documentos",
+      "leads": "leads",
+      "partners": "socios",
+      "projects": "proyectos"
+    },
+    "redirectTo": "Después de decidir volverás a: {host}",
+    "redirecting": "Redirigiendo…",
+    "request": "{client} quiere acceder a tu cuenta de CRMtree.",
+    "staysConnected": "seguir conectado sin volver a iniciar sesión",
+    "title": "Conectar un asistente de IA",
+    "unavailable": {
+      "module_disabled": "Tu empresa no ha activado la conexión con asistentes de IA. Pide a tu administrador que la active.",
+      "no_crm_access": "Tu cuenta no tiene acceso al CRM, así que no se puede conectar."
+    }
   }
 }

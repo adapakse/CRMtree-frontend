@@ -132,6 +132,9 @@
       "group_updated": "Skupina pravic spremenjena",
       "invoice_generated": "Račun izdan",
       "invoice_voided": "Račun storniran",
+      "mcp_connection_created": "Pomočnik UI povezan",
+      "mcp_connection_revoked": "Pomočnik UI odklopljen",
+      "mcp_tool_called": "Pomočnik UI je uporabil podatke iz CRM",
       "metadata_updated": "Podatki dokumenta spremenjeni",
       "project_closed": "Projekt zaprt",
       "project_config_updated": "Nastavitve projektov spremenjene",
@@ -889,6 +892,35 @@
       "title": "Ponudniki UI",
       "useSaved": "Uporabi shranjenega:",
       "verifying": "Preverjam…"
+    },
+    "aiAssistants": {
+      "access": {
+        "none": "Brez dostopa",
+        "read": "Branje",
+        "write": "Branje in spreminjanje"
+      },
+      "lead": "Claude in ChatGPT delata s podatki CRM v imenu prijavljene osebe. Vidita samo to, kar ta oseba vidi v aplikaciji.",
+      "limits": "Pomočnik ničesar ne briše in ne pošilja. Kdor ga je povezal samo za branje, ga mora povezati znova, da bo lahko spreminjal podatke.",
+      "modules": {
+        "calendar": "Koledar",
+        "documents": "Dokumenti",
+        "leads": "Leadi",
+        "partners": "Partnerji",
+        "projects": "Projekti"
+      },
+      "modulesHint": {
+        "calendar": "Spremembe: klici, naloge in sestanki.",
+        "documents": "Številke, stranke, roki in statusi, brez vsebine datotek.",
+        "leads": "Spremembe: novi leadi, faza in podatki, zapiski.",
+        "partners": "Spremembe: kontaktni podatki in zapiski.",
+        "projects": "Spremembe: nove naloge in njihov status."
+      },
+      "modulesRequired": "Izberite vsaj en modul.",
+      "modulesTitle": "Do česa ima pomočnik dostop",
+      "save": "Shrani",
+      "saved": "Nastavitve pomočnikov UI so shranjene.",
+      "saving": "Shranjevanje…",
+      "title": "Pomočniki UI"
     },
     "catalog": {
       "churn_daily_run_time": {
@@ -1682,6 +1714,7 @@
       "title": "Vprašalnik za uvedbo"
     },
     "tabs": {
+      "aiAssistants": "Pomočniki UI",
       "crm": "Poslovni parametri CRM",
       "documents": "Šifranti dokumentov",
       "global": "Globalni parametri",

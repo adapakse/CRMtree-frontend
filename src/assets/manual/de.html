@@ -235,6 +235,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a href="#p1-campaigns">E-Mail-Kampagnen</a>
 <a class="sub" href="#p1-campaigns-new">Neue Kampagne</a>
 <a class="sub" href="#p1-campaigns-results">Kampagnenergebnisse</a>
+<a href="#p1-ai-assistants">KI-Assistenten: Claude und ChatGPT</a>
 <a class="sub" href="#p1-campaigns-consents">Einwilligungen pro Person auf der Karte</a>
 <div class="part">Teil 2 · Administrator</div>
 <a href="#p2-start">So funktioniert es</a>
@@ -1654,6 +1655,18 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>Im Abschnitt <b>„Marketing-Einwilligungen“</b> der Lead- und Partnerkarte hat jede Kontaktperson mit E-Mail-Adresse eine eigene Einwilligung: <b>„Stimmt zu“</b>, <b>„Stimmt nicht zu“</b> oder <b>„Unbekannt“</b>. Bei „Stimmt zu“ muss notiert werden, wie die Einwilligung eingeholt wurde. Kampagnen nutzen nur diese Einwilligungen. Eine Abmeldung oder Spam-Meldung in SendGrid entzieht die Einwilligung automatisch. Darunter bleibt <b>„Firmeneinwilligung (alt)“</b> — Kampagnen verwenden sie nicht.</p>
 </section>
 
+<section class="ch" id="p1-ai-assistants">
+<h3>KI-Assistenten: Claude und ChatGPT</h3>
+<p>Claude und ChatGPT können Ihr CRM lesen und Fragen wie „Was steht heute an?“ oder „Zeig meine heißen Leads“ beantworten. Der Assistent sieht nur, was Sie in der App sehen. Standardmäßig liest er nur; wenn Ihr Unternehmen es erlaubt, kann er auch Daten hinzufügen und ändern. Er löscht und sendet nichts. Er funktioniert, sobald CRMtree für Ihr Unternehmen das Modul „KI-Assistenten“ aktiviert hat.</p>
+<ol class="steps">
+<li>Fügen Sie in der KI-App einen eigenen Connector (MCP) hinzu und fügen Sie die Adresse <b>https://&lt;Adresse Ihres Unternehmens&gt;/api/mcp</b> ein, z. B. <b>https://firma.crmtree.pl/api/mcp</b>.</li>
+<li>Ein CRMtree-Fenster öffnet sich. Melden Sie sich bei Bedarf an.</li>
+<li>Prüfen Sie auf dem Bildschirm <b>„KI-Assistenten verbinden“</b> den App-Namen und das Konto und klicken Sie dann auf <b>„Zulassen“</b>. <b>„Abbrechen“</b> verbindet nichts.</li>
+</ol>
+<p>Der Assistent liest: Ihren Tag (Aufgaben und Termine), Leads, die Lead-Karte, Partner und den Kalender. Die gelesenen Daten gehen an den Anbieter dieser KI-App. Die Verbindung beenden Sie unter <b>„Meine Einstellungen“ → „KI-Assistenten“ → „Trennen“</b> — die App verliert sofort den Zugriff. Jede Verbindung, Trennung und jedes Lesen von Daten erscheint in den Audit-Logs; wird das Modul ausgeschaltet, funktioniert sie sofort nicht mehr.</p>
+<p>Der Administrator des Unternehmens wählt unter <b>„Einstellungen“</b> → <b>„KI-Assistenten“</b>, getrennt für Leads, Partner, Kalender und Projekte: <b>„Kein Zugriff“</b>, <b>„Lesen“</b> oder <b>„Lesen und ändern“</b>. Dokumente kann der Assistent nur lesen. Einen Termin mit einem Partner legen Sie nur in CRMtree an, weil der Partner eine Einladung erhält. Die Änderung gilt sofort.</p>
+</section>
+
 <h2 class="part-title" id="p2"><span class="num">2</span> Administrator</h2>
 <p class="part-lead">Benutzer, Rollen und Datensichtbarkeit, App-Einstellungen, Datenimport und Protokolle, mit Konfigurationsbeispielen und einer Checkliste für die Einführung.</p>
 
@@ -2122,6 +2135,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td>Gesprächsanalyse</td><td>Der Menüpunkt „Gesprächsanalyse“.</td></tr>
 <tr><td>WhatsApp</td><td>Eine Registerkarte WhatsApp auf Lead- und Partnerkarten. CRMtree richtet die Firmennummer ein.</td></tr>
 <tr><td>SEObot</td><td>Der Menüpunkt „SEObot“: KI-generierte Inhalte.</td></tr>
+<tr><td>KI-Assistenten (Claude, ChatGPT)</td><td>Claude und ChatGPT lesen das CRM. Die Daten gehen an den KI-Anbieter, daher ist das Modul standardmäßig aus.</td></tr>
 </table></div>
 <p>Die mobile CRMtree-App ist bei Google Play erhältlich. Personen mit einer CRM-Rolle (Vertriebsmitarbeiter und Vertriebsleiter) können sich darin anmelden.</p>
 </section>

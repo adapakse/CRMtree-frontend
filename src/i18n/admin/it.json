@@ -132,6 +132,9 @@
       "group_updated": "Gruppo di autorizzazioni modificato",
       "invoice_generated": "Fattura emessa",
       "invoice_voided": "Fattura annullata",
+      "mcp_connection_created": "Assistente IA collegato",
+      "mcp_connection_revoked": "Assistente IA scollegato",
+      "mcp_tool_called": "L’assistente IA ha usato dati del CRM",
       "metadata_updated": "Dati del documento modificati",
       "project_closed": "Progetto chiuso",
       "project_config_updated": "Impostazioni dei progetti modificate",
@@ -889,6 +892,35 @@
       "title": "Fornitori IA",
       "useSaved": "Usa uno salvato:",
       "verifying": "Controllo…"
+    },
+    "aiAssistants": {
+      "access": {
+        "none": "Nessun accesso",
+        "read": "Lettura",
+        "write": "Lettura e modifica"
+      },
+      "lead": "Claude e ChatGPT lavorano sui dati del CRM per conto della persona che ha effettuato l’accesso. Vedono solo ciò che quella persona vede nell’app.",
+      "limits": "L’assistente non elimina e non invia nulla. Chi lo ha collegato in sola lettura deve ricollegarlo perché possa modificare i dati.",
+      "modules": {
+        "calendar": "Calendario",
+        "documents": "Documenti",
+        "leads": "Lead",
+        "partners": "Partner",
+        "projects": "Progetti"
+      },
+      "modulesHint": {
+        "calendar": "Modifiche: chiamate, attività e appuntamenti.",
+        "documents": "Numeri, parti, scadenze e stati, senza il contenuto dei file.",
+        "leads": "Modifiche: nuovi lead, fase e dati, note.",
+        "partners": "Modifiche: dati di contatto e note.",
+        "projects": "Modifiche: nuove attività e il loro stato."
+      },
+      "modulesRequired": "Scegli almeno un modulo.",
+      "modulesTitle": "A cosa può accedere l’assistente",
+      "save": "Salva",
+      "saved": "Impostazioni degli assistenti IA salvate.",
+      "saving": "Salvataggio…",
+      "title": "Assistenti IA"
     },
     "catalog": {
       "churn_daily_run_time": {
@@ -1682,6 +1714,7 @@
       "title": "Questionario di implementazione"
     },
     "tabs": {
+      "aiAssistants": "Assistenti IA",
       "crm": "Parametri CRM",
       "documents": "Dizionari documenti",
       "global": "Parametri globali",

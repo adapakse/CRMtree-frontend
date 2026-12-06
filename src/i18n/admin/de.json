@@ -132,6 +132,9 @@
       "group_updated": "Berechtigungsgruppe geändert",
       "invoice_generated": "Rechnung ausgestellt",
       "invoice_voided": "Rechnung storniert",
+      "mcp_connection_created": "KI-Assistent verbunden",
+      "mcp_connection_revoked": "KI-Assistent getrennt",
+      "mcp_tool_called": "KI-Assistent hat CRM-Daten verwendet",
       "metadata_updated": "Dokumentdaten geändert",
       "project_closed": "Projekt abgeschlossen",
       "project_config_updated": "Projekteinstellungen geändert",
@@ -889,6 +892,35 @@
       "title": "KI-Anbieter",
       "useSaved": "Gespeicherten verwenden:",
       "verifying": "Prüfe…"
+    },
+    "aiAssistants": {
+      "access": {
+        "none": "Kein Zugriff",
+        "read": "Lesen",
+        "write": "Lesen und ändern"
+      },
+      "lead": "Claude und ChatGPT arbeiten im Namen der angemeldeten Person mit CRM-Daten. Sie sehen nur, was diese Person in der App sieht.",
+      "limits": "Der Assistent löscht und sendet nichts. Wer ihn nur zum Lesen verbunden hat, muss ihn erneut verbinden, damit er Daten ändern kann.",
+      "modules": {
+        "calendar": "Kalender",
+        "documents": "Dokumente",
+        "leads": "Leads",
+        "partners": "Partner",
+        "projects": "Projekte"
+      },
+      "modulesHint": {
+        "calendar": "Änderungen: Anrufe, Aufgaben und Termine.",
+        "documents": "Nummern, Parteien, Fristen und Status, ohne Dateiinhalte.",
+        "leads": "Änderungen: neue Leads, Phase und Daten, Notizen.",
+        "partners": "Änderungen: Kontaktdaten und Notizen.",
+        "projects": "Änderungen: neue Aufgaben und ihr Status."
+      },
+      "modulesRequired": "Wählen Sie mindestens ein Modul.",
+      "modulesTitle": "Worauf der Assistent Zugriff hat",
+      "save": "Speichern",
+      "saved": "Einstellungen der KI-Assistenten gespeichert.",
+      "saving": "Wird gespeichert…",
+      "title": "KI-Assistenten"
     },
     "catalog": {
       "churn_daily_run_time": {
@@ -1682,6 +1714,7 @@
       "title": "Einführungsfragebogen"
     },
     "tabs": {
+      "aiAssistants": "KI-Assistenten",
       "crm": "CRM-Parameter",
       "documents": "Dokument-Wörterbücher",
       "global": "Globale Parameter",

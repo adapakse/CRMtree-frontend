@@ -34,5 +34,36 @@
     "submitting": "Loguję…",
     "tenantHostMismatch": "To konto nie należy do organizacji pod tym adresem. Zaloguj się ponownie.",
     "unknownTenant": "Nie rozpoznano organizacji pod tym adresem."
+  },
+  "oauthConsent": {
+    "approve": "Zezwól",
+    "back": "Wróć do: {host}",
+    "canRead": "czytać: {modules} — tylko to, co widzisz w aplikacji",
+    "canTitle": "Asystent będzie mógł:",
+    "canWrite": "dodawać i zmieniać w Twoim imieniu: {modules}",
+    "cannotDelete": "niczego nie usunie ani nie wyśle",
+    "cannotWrite": "niczego nie zmieni, nie usunie ani nie wyśle",
+    "dataLeaves": "Odczytane dane trafią do dostawcy tej aplikacji AI.",
+    "deny": "Anuluj",
+    "goToApp": "Przejdź do CRMtree",
+    "invalidHint": "Rozpocznij łączenie jeszcze raz w aplikacji AI.",
+    "invalidTitle": "Link wygasł albo jest nieprawidłowy",
+    "loading": "Wczytuję…",
+    "modules": {
+      "calendar": "zadania i kalendarz",
+      "documents": "dokumenty",
+      "leads": "leady",
+      "partners": "partnerów",
+      "projects": "projekty"
+    },
+    "redirectTo": "Po decyzji wrócisz do: {host}",
+    "redirecting": "Przekierowuję…",
+    "request": "{client} chce uzyskać dostęp do Twojego konta CRMtree.",
+    "staysConnected": "pozostać połączony bez ponownego logowania",
+    "title": "Połącz asystenta AI",
+    "unavailable": {
+      "module_disabled": "Twoja firma nie ma włączonego połączenia z asystentami AI. Poproś administratora o włączenie.",
+      "no_crm_access": "Twoje konto nie ma dostępu do CRM, więc nie można go połączyć."
+    }
   }
 }

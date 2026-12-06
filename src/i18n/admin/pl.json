@@ -132,6 +132,9 @@
       "group_updated": "Zmieniono grupę uprawnień",
       "invoice_generated": "Wystawiono fakturę",
       "invoice_voided": "Anulowano fakturę",
+      "mcp_connection_created": "Podłączono asystenta AI",
+      "mcp_connection_revoked": "Odłączono asystenta AI",
+      "mcp_tool_called": "Asystent AI użył danych z CRM",
       "metadata_updated": "Zmieniono dane dokumentu",
       "project_closed": "Zamknięto projekt",
       "project_config_updated": "Zmieniono ustawienia projektów",
@@ -889,6 +892,35 @@
       "title": "Dostawcy AI",
       "useSaved": "Użyj zapisanego:",
       "verifying": "Sprawdzam…"
+    },
+    "aiAssistants": {
+      "access": {
+        "none": "Brak dostępu",
+        "read": "Odczyt",
+        "write": "Odczyt i zmiany"
+      },
+      "lead": "Claude i ChatGPT pracują na danych CRM w imieniu zalogowanej osoby. Widzą tylko to, co ta osoba widzi w aplikacji.",
+      "limits": "Asystent niczego nie usuwa ani nie wysyła. Kto połączył go tylko do odczytu, musi połączyć go jeszcze raz, żeby mógł zmieniać dane.",
+      "modules": {
+        "calendar": "Kalendarz",
+        "documents": "Dokumenty",
+        "leads": "Leady",
+        "partners": "Partnerzy",
+        "projects": "Projekty"
+      },
+      "modulesHint": {
+        "calendar": "Zmiany: telefony, zadania i spotkania.",
+        "documents": "Numery, strony, terminy i statusy, bez treści plików.",
+        "leads": "Zmiany: nowe leady, etap i dane, notatki.",
+        "partners": "Zmiany: dane kontaktowe i notatki.",
+        "projects": "Zmiany: nowe zadania i ich status."
+      },
+      "modulesRequired": "Wybierz co najmniej jeden moduł.",
+      "modulesTitle": "Do czego asystent ma dostęp",
+      "save": "Zapisz",
+      "saved": "Zapisano ustawienia asystentów AI.",
+      "saving": "Zapisywanie…",
+      "title": "Asystenci AI"
     },
     "catalog": {
       "churn_daily_run_time": {
@@ -1682,6 +1714,7 @@
       "title": "Ankieta wdrożeniowa"
     },
     "tabs": {
+      "aiAssistants": "Asystenci AI",
       "crm": "Parametry biznesowe CRM",
       "documents": "Słowniki dokumentów",
       "global": "Parametry globalne",

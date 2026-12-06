@@ -13,6 +13,7 @@ import { AiConfigService, AiConfig, AiProviderOption, AiPurpose } from '../../..
 import { AuthService } from '../../../core/auth/auth.service';
 import { ProjectSettingsComponent } from '../project-settings/project-settings.component';
 import { GoogleAdsSettingsComponent } from './google-ads-settings.component';
+import { AiAssistantsSettingsComponent } from './ai-assistants-settings.component';
 import { TenantFieldsEditorComponent } from './tenant-fields-editor.component';
 import { AiPurposeRowComponent, SavedProvider } from './ai-purpose-row.component';
 import {
@@ -39,7 +40,7 @@ interface SettingField {
 }
 
 // Zakładki
-type Tab = 'global' | 'crm' | 'documents' | 'users' | 'onboarding' | 'tooltips' | 'icp' | 'projects' | 'googleAds';
+type Tab = 'global' | 'crm' | 'documents' | 'users' | 'onboarding' | 'tooltips' | 'icp' | 'projects' | 'googleAds' | 'aiAssistants';
 
 // Klucz, pod którym etapy leada były słownikiem w app_settings. Został tu już
 // tylko po to, żeby karta etapów stała w zakładce CRM w tej samej kolejności co
@@ -248,7 +249,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
 @Component({
   selector: 'wt-settings',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, ProjectSettingsComponent, GoogleAdsSettingsComponent, TenantFieldsEditorComponent, AiPurposeRowComponent, LanguagePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
+  imports: [CommonModule, FormsModule, RouterLink, ProjectSettingsComponent, GoogleAdsSettingsComponent, AiAssistantsSettingsComponent, TenantFieldsEditorComponent, AiPurposeRowComponent, LanguagePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
   // Zakres `crm` obok `admin`: zakładka „Etapy leada" pokazuje wbudowane nazwy
   // etapów (crm.labels.stages.*) jako podpowiedź w polu nazwy — bez tego
   // placeholder pokazywałby surowy kod etapu.
@@ -327,6 +328,11 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
               📣 {{ t('settings.tabs.googleAds') }}
             </button>
           }
+          @if (auth.hasFeature('mcp') && auth.isAdmin()) {
+            <button class="tab-btn" [class.active]="activeTab() === 'aiAssistants'" (click)="activeTab.set('aiAssistants')">
+              🤖 {{ t('settings.tabs.aiAssistants') }}
+            </button>
+          }
         </div>
 
         @if (activeTab() === 'projects') {
@@ -334,6 +340,9 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
         }
         @if (activeTab() === 'googleAds') {
           <wt-google-ads-settings />
+        }
+        @if (activeTab() === 'aiAssistants') {
+          <wt-ai-assistants-settings />
         }
 
         <!-- TAB: Parametry globalne -->
@@ -1439,7 +1448,8 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
        wychodziły poza szary obszar. Zawijają się teraz pod spód. */
     .tabs { display:flex;flex-wrap:wrap;column-gap:4px;row-gap:4px;margin-bottom:24px;border-bottom:1px solid var(--gray-200);padding-bottom:0; }
     .tab-btn { background:none;border:none;padding:10px 16px;font-size:14px;font-weight:500;color:var(--gray-500);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:all .15s;display:inline-flex;align-items:center;justify-content:center;gap:8px; }
-    .tab-btn.active { color:var(--orange-dark);font-weight:700;border-bottom-color:var(--orange); }
+    /* Ta sama grubość co reszta: pogrubienie poszerzało zakładkę i ostatnia spadała do kolejnego wiersza. */
+    .tab-btn.active { color:var(--orange-dark);font-weight:500;border-bottom-color:var(--orange); }
     .tab-btn:hover:not(.active) { color:var(--gray-700); }
     .cat-header { padding:16px 20px;background:var(--gray-50);border-bottom:1px solid var(--gray-100);display:flex;align-items:center;gap:12px; }
     .cat-title { font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:var(--gray-900); }

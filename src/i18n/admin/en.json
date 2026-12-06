@@ -132,6 +132,9 @@
       "group_updated": "Permission group updated",
       "invoice_generated": "Invoice issued",
       "invoice_voided": "Invoice voided",
+      "mcp_connection_created": "AI assistant connected",
+      "mcp_connection_revoked": "AI assistant disconnected",
+      "mcp_tool_called": "AI assistant used CRM data",
       "metadata_updated": "Document details updated",
       "project_closed": "Project closed",
       "project_config_updated": "Project settings updated",
@@ -889,6 +892,35 @@
       "title": "AI providers",
       "useSaved": "Use a saved one:",
       "verifying": "Checking…"
+    },
+    "aiAssistants": {
+      "access": {
+        "none": "No access",
+        "read": "Read",
+        "write": "Read and change"
+      },
+      "lead": "Claude and ChatGPT work with CRM data on behalf of the signed-in person. They see only what that person sees in the app.",
+      "limits": "The assistant never deletes or sends anything. Anyone who connected it as read-only must connect it again before it can change data.",
+      "modules": {
+        "calendar": "Calendar",
+        "documents": "Documents",
+        "leads": "Leads",
+        "partners": "Partners",
+        "projects": "Projects"
+      },
+      "modulesHint": {
+        "calendar": "Changes: calls, tasks and meetings.",
+        "documents": "Numbers, parties, dates and statuses, without file contents.",
+        "leads": "Changes: new leads, stage and data, notes.",
+        "partners": "Changes: contact details and notes.",
+        "projects": "Changes: new tasks and their status."
+      },
+      "modulesRequired": "Choose at least one module.",
+      "modulesTitle": "What the assistant can access",
+      "save": "Save",
+      "saved": "AI assistant settings saved.",
+      "saving": "Saving…",
+      "title": "AI assistants"
     },
     "catalog": {
       "churn_daily_run_time": {
@@ -1682,6 +1714,7 @@
       "title": "Implementation survey"
     },
     "tabs": {
+      "aiAssistants": "AI assistants",
       "crm": "CRM parameters",
       "documents": "Document dictionaries",
       "global": "Global parameters",

@@ -132,6 +132,9 @@
       "group_updated": "Grupa ovlasti izmijenjena",
       "invoice_generated": "Račun izdan",
       "invoice_voided": "Račun storniran",
+      "mcp_connection_created": "AI asistent povezan",
+      "mcp_connection_revoked": "AI asistent odspojen",
+      "mcp_tool_called": "AI asistent koristio je podatke iz CRM-a",
       "metadata_updated": "Podaci dokumenta izmijenjeni",
       "project_closed": "Projekt zatvoren",
       "project_config_updated": "Postavke projekata izmijenjene",
@@ -889,6 +892,35 @@
       "title": "AI dobavljači",
       "useSaved": "Upotrijebi spremljenog:",
       "verifying": "Provjeravam…"
+    },
+    "aiAssistants": {
+      "access": {
+        "none": "Bez pristupa",
+        "read": "Čitanje",
+        "write": "Čitanje i izmjene"
+      },
+      "lead": "Claude i ChatGPT rade s podacima CRM-a u ime prijavljene osobe. Vide samo ono što ta osoba vidi u aplikaciji.",
+      "limits": "Asistent ništa ne briše i ne šalje. Tko ga je povezao samo za čitanje, mora ga povezati ponovno da bi mogao mijenjati podatke.",
+      "modules": {
+        "calendar": "Kalendar",
+        "documents": "Dokumenti",
+        "leads": "Leadovi",
+        "partners": "Partneri",
+        "projects": "Projekti"
+      },
+      "modulesHint": {
+        "calendar": "Izmjene: pozivi, zadaci i sastanci.",
+        "documents": "Brojevi, strane, rokovi i statusi, bez sadržaja datoteka.",
+        "leads": "Izmjene: novi leadovi, faza i podaci, bilješke.",
+        "partners": "Izmjene: kontaktni podaci i bilješke.",
+        "projects": "Izmjene: novi zadaci i njihov status."
+      },
+      "modulesRequired": "Odaberite barem jedan modul.",
+      "modulesTitle": "Čemu asistent ima pristup",
+      "save": "Spremi",
+      "saved": "Postavke AI asistenata su spremljene.",
+      "saving": "Spremanje…",
+      "title": "AI asistenti"
     },
     "catalog": {
       "churn_daily_run_time": {
@@ -1682,6 +1714,7 @@
       "title": "Upitnik za uvođenje"
     },
     "tabs": {
+      "aiAssistants": "AI asistenti",
       "crm": "Poslovni parametri CRM-a",
       "documents": "Šifrarnici dokumenata",
       "global": "Globalni parametri",

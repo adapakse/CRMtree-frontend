@@ -235,6 +235,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a href="#p1-campaigns">Campanii e-mail</a>
 <a class="sub" href="#p1-campaigns-new">Campanie nouă</a>
 <a class="sub" href="#p1-campaigns-results">Rezultatele campaniilor</a>
+<a href="#p1-ai-assistants">Asistenți AI: Claude și ChatGPT</a>
 <a class="sub" href="#p1-campaigns-consents">Consimțăminte pe persoană pe fișă</a>
 <div class="part">Partea 2 · Administrator</div>
 <a href="#p2-start">Cum funcționează</a>
@@ -1654,6 +1655,18 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>În secțiunea <b>„Acorduri de marketing”</b> a fișei leadului și a partenerului, fiecare persoană de contact cu adresă de e-mail are propriul consimțământ: <b>„Este de acord”</b>, <b>„Nu este de acord”</b> sau <b>„Necunoscut”</b>. La „Este de acord” trebuie notat cum a fost obținut. Campaniile folosesc doar aceste consimțăminte. Dezabonarea sau raportarea de spam în SendGrid retrage automat consimțământul. Dedesubt rămâne <b>„Consimțământul firmei (vechi)”</b> — campaniile nu îl folosesc.</p>
 </section>
 
+<section class="ch" id="p1-ai-assistants">
+<h3>Asistenți AI: Claude și ChatGPT</h3>
+<p>Claude și ChatGPT pot citi CRM-ul tău și pot răspunde la întrebări precum „ce am planificat azi?” sau „arată-mi lead-urile fierbinți”. Asistentul vede doar ce vezi tu în aplicație. Implicit doar citește; dacă firma ta permite, poate și adăuga și modifica date. Nu șterge și nu trimite nimic. Funcționează după ce CRMtree a activat pentru compania ta modulul „Asistenți AI”.</p>
+<ol class="steps">
+<li>În aplicația AI adaugă un conector propriu (MCP) și lipește adresa <b>https://&lt;adresa companiei tale&gt;/api/mcp</b>, de ex. <b>https://firma.crmtree.pl/api/mcp</b>.</li>
+<li>Se deschide o fereastră CRMtree. Autentifică-te, dacă este nevoie.</li>
+<li>Pe ecranul <b>„Conectează un asistent AI”</b> verifică numele aplicației și contul, apoi apasă <b>„Permite”</b>. <b>„Anulează”</b> nu conectează nimic.</li>
+</ol>
+<p>Asistentul citește: ziua ta (sarcini și întâlniri), lead-urile, fișa lead-ului, partenerii și calendarul. Datele citite ajung la furnizorul acelei aplicații AI. Încheii conexiunea din <b>„Setările mele” → „Asistenți AI” → „Deconectează”</b> — aplicația pierde imediat accesul. Fiecare conectare, deconectare și citire de date apare în jurnalele de audit; dacă modulul este dezactivat, nu mai funcționează imediat.</p>
+<p>Administratorul firmei alege în <b>„Setări”</b> → <b>„Asistenți AI”</b> accesul separat pentru lead-uri, parteneri, calendar și proiecte: <b>„Fără acces”</b>, <b>„Citire”</b> sau <b>„Citire și modificare”</b>. Documentele pot fi doar citite. O întâlnire cu un partener se adaugă doar în CRMtree, deoarece partenerul primește o invitație. Schimbarea se aplică imediat.</p>
+</section>
+
 <h2 class="part-title" id="p2"><span class="num">2</span> Administrator</h2>
 <p class="part-lead">Utilizatori, roluri și vizibilitatea datelor, setările aplicației, importul datelor și jurnale, cu exemple de configurare și o listă de verificare pentru implementare.</p>
 
@@ -2122,6 +2135,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td>Analiza apelurilor</td><td>Elementul de meniu „Analiza apelurilor”.</td></tr>
 <tr><td>WhatsApp</td><td>O filă WhatsApp pe fișele leadurilor și partenerilor. CRMtree configurează numărul companiei.</td></tr>
 <tr><td>SEObot</td><td>Elementul de meniu „SEObot”: conținut scris cu AI.</td></tr>
+<tr><td>Asistenți AI (Claude, ChatGPT)</td><td>Claude și ChatGPT citesc CRM-ul. Datele ajung la furnizorul AI, de aceea modulul este dezactivat implicit.</td></tr>
 </table></div>
 <p>Aplicația mobilă CRMtree este disponibilă în Google Play. Persoanele cu rol CRM (agenții de vânzări și managerii de vânzări) se pot conecta la ea.</p>
 </section>
