@@ -75,8 +75,9 @@ app.use('/api', createProxyMiddleware({
  * OAuth discovery for AI assistants connecting to /api/mcp (Claude, ChatGPT):
  * the MCP spec makes clients look for these at the root of the address they
  * connect to, so they are forwarded to the backend's /api/.well-known/*.
+ * OpenAI's domain check for the ChatGPT plugin listing goes the same way.
  */
-app.use(['/.well-known/oauth-authorization-server', '/.well-known/oauth-protected-resource'], createProxyMiddleware({
+app.use(['/.well-known/oauth-authorization-server', '/.well-known/oauth-protected-resource', '/.well-known/openai-apps-challenge'], createProxyMiddleware({
   target: API_UPSTREAM,
   changeOrigin: true,
   pathRewrite: (_path, req) => `/api${(req as express.Request).originalUrl}`,

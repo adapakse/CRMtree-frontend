@@ -31,7 +31,7 @@ const FEATURE_LABELS: Record<CrmFeature, string> = {
   projects:         'Projekty',
   email_campaigns:  'Kampanie e-mail (SendGrid)',
   google_ads_leads: 'Leady z Google Ads (formularze)',
-  mcp:              'Asystenci AI (Claude, ChatGPT) — odczyt CRM',
+  mcp:              'Asystenci AI (Claude, ChatGPT)',
 };
 
 const ALL_FEATURES: CrmFeature[] = [
