@@ -235,6 +235,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a href="#p1-campaigns">Kampanie e-mail</a>
 <a class="sub" href="#p1-campaigns-new">Nowa kampania</a>
 <a class="sub" href="#p1-campaigns-results">Wyniki kampanii</a>
+<a href="#p1-ai-assistants">Asystenci AI: Claude i ChatGPT</a>
 <a class="sub" href="#p1-campaigns-consents">Zgody imienne na karcie</a>
 <div class="part">Część 2 · Administrator</div>
 <a href="#p2-start">Jak to działa</a>
@@ -270,6 +271,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p2-ksef">KSeF – faktury kosztowe</a>
 <a href="#p2-pbx">Telefonia i analizator rozmów</a>
 <a href="#p2-sendgrid">Kampanie e-mail: konto SendGrid</a>
+<a href="#p2-google-ads">Leady z formularzy Google Ads</a>
 <a href="#p2-import">Import i eksport CSV</a>
 <a href="#p2-data">Zarządzanie danymi</a>
 <a href="#p2-logs">Logi audytowe</a>
@@ -1655,6 +1657,19 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>W sekcji <b>„Zgody marketingowe”</b> na karcie leada i partnera każda osoba kontaktowa z adresem e-mail ma własną zgodę: <b>„Zgadza się”</b>, <b>„Nie zgadza się”</b> albo <b>„Nie wiadomo”</b>. Przy „Zgadza się” trzeba wpisać, jak zgoda została pozyskana. Kampanie biorą tylko te zgody. Wypis z maila lub zgłoszenie spamu w SendGrid odbiera zgodę automatycznie. Niżej zostaje <b>„Zgoda firmowa (stara)”</b> — kampanie jej nie używają.</p>
 </section>
 
+<section class="ch" id="p1-ai-assistants">
+<h3>Asystenci AI: Claude i ChatGPT</h3>
+<p>Claude i ChatGPT mogą czytać Twój CRM i odpowiadać na pytania typu „co mam dziś zaplanowane?” albo „pokaż moje gorące leady”. Asystent widzi tylko to, co Ty widzisz w aplikacji. Domyślnie tylko czyta; jeśli Twoja firma na to pozwoli, może też dodawać i zmieniać dane. Niczego nie usuwa ani nie wysyła. Działa, gdy CRMtree włączył Twojej firmie moduł „Asystenci AI”.</p>
+<ol class="steps">
+<li>W Claude wyszukaj <b>CRMtree</b> w katalogu konektorów i połącz go. W innej aplikacji AI, np. ChatGPT, dodaj własny konektor (MCP) i wklej adres <b>https://app.crmtree.pl/api/mcp</b>.</li>
+<li>Otworzy się okno CRMtree. Zaloguj się, jeśli trzeba.</li>
+<li>Na ekranie <b>„Połącz asystenta AI”</b> sprawdź nazwę aplikacji i konto, potem kliknij <b>„Zezwól”</b>. <b>„Anuluj”</b> niczego nie łączy.</li>
+</ol>
+<p>Na telefonie: podłącz asystenta raz na komputerze (w przeglądarce albo w aplikacji na komputer). Potem działa też w aplikacji Claude na telefonie.</p>
+<p>Asystent ma dostęp do Twojego dnia (zadania i spotkania), leadów, partnerów, kalendarza, projektów i dokumentów, w zakresie, na który pozwala administrator. Odczytane dane trafiają do dostawcy tej aplikacji AI. Połączenie kończysz w <b>„Moje ustawienia” → „Asystenci AI” → „Odłącz”</b> — aplikacja od razu traci dostęp. Każde podłączenie, odłączenie i użycie asystenta widać w logach audytowych; po wyłączeniu modułu przestaje działać od razu.</p>
+<p>Administrator firmy wybiera w <b>„Ustawienia”</b> → <b>„Asystenci AI”</b>, osobno dla leadów, partnerów, kalendarza i projektów: <b>„Brak dostępu”</b>, <b>„Odczyt”</b> albo <b>„Odczyt i zmiany”</b>. Dokumenty asystent może tylko czytać. Spotkanie z partnerem dodasz tylko w CRMtree, bo partner dostaje zaproszenie. Zmiana działa od razu.</p>
+</section>
+
 <h2 class="part-title" id="p2"><span class="num">2</span> Administrator</h2>
 <p class="part-lead">Użytkownicy, role i widoczność danych, ustawienia aplikacji, import danych i logi, z przykładami konfiguracji i listą kontrolną wdrożenia.</p>
 
@@ -1904,6 +1919,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td>PBX: min. czas trwania rozmowy (sek.)</td><td>Filtr „≥ X s” w panelu „Moje rozmowy telefoniczne” i na wykresie rozmów w Dashboardzie Prospekty.</td></tr>
 <tr><td>Prospekty — minimalny score do konwersji na Lead (domyślnie 45)</td><td>Od tej oceny ICP aktywny jest przycisk „→ Lead”.</td></tr>
 <tr><td>Prospekty — słowa kluczowe blacklisty ICP / kara punktowa (domyślnie 15)</td><td>Firma z takim słowem w nazwie, branży lub PKD dostaje karę punktową.</td></tr>
+<tr><td>Prospekty — opis idealnego klienta</td><td>Kogo szukasz i co sprzedajesz. AI ocenia firmy względem tego opisu. Puste pole oznacza domyślny profil.</td></tr>
 </table></div>
 
 <h4 id="p2-churn">Algorytm Churn i Health Score</h4>
@@ -2033,6 +2049,26 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 </ol>
 </section>
 
+<section class="ch" id="p2-google-ads">
+<h3>Leady z formularzy Google Ads</h3>
+<p>Każde zgłoszenie z formularza w reklamie Google Ads (komponent z formularzem kontaktowym) może od razu założyć leada w CRM. Moduł włącza CRMtree dla Twojej firmy, a konfiguruje go administrator: <b>„Ustawienia”</b> → <b>„Google Ads”</b>.</p>
+<ol class="steps">
+<li>Wybierz <b>„Opiekun nowych leadów”</b> — ta osoba dostaje każdego nowego leada. Opcjonalnie ustaw <b>„Źródło leada”</b>, <b>„Etap startowy”</b> i <b>„Termin pierwszego kontaktu (godziny)”</b>.</li>
+<li>Jeśli formularz pyta o zgodę marketingową, w sekcji <b>„Zgoda marketingowa”</b> wpisz pytanie i wybierz rodzaj zgody. Odpowiedzi na pytania własne możesz zapisać w polach dodatkowych leada w sekcji <b>„Pytania własne → pola dodatkowe”</b>.</li>
+<li>Zaznacz <b>„Przyjmuj leady z Google Ads”</b> i kliknij <b>„Zapisz”</b>.</li>
+<li>W sekcji <b>„Połączenie z Google Ads”</b> skopiuj <b>„Adres URL webhooka”</b> oraz <b>„Klucz”</b> (przycisk <b>„Pokaż”</b>) i wklej je w Google Ads: formularz kontaktowy → opcje dostarczania leadów → webhook.</li>
+<li>W Google Ads kliknij „Wyślij dane testowe”. W tabeli <b>„Odebrane zgłoszenia”</b> pojawi się zgłoszenie z wynikiem „Test” — bez zakładania leada.</li>
+</ol>
+<div class="tbl"><table>
+<tr><th>Zgłoszenie</th><th>Co robi CRMtree</th></tr>
+<tr><td>Nowa osoba</td><td>Zakłada leada (wynik „Nowy lead”) z tagiem <code>google-ads</code> u wybranego opiekuna i dodaje mu pilne zadanie z przypomnieniem. Opiekun dostaje powiadomienie push i e-mail.</td></tr>
+<tr><td>Ten sam e-mail lub telefon co istniejący lead</td><td>Nie tworzy duplikatu: opiekun tego leada dostaje zadanie „Nowe zgłoszenie z Google Ads” (wynik „Dopisano do leada”).</td></tr>
+<tr><td>Nazwa firmy</td><td>Z pytania o firmę w formularzu; gdy go nie ma — domena firmowego e-maila (np. jan@firma.pl → „firma.pl”); dla skrzynek typu gmail.com czy wp.pl — imię i nazwisko.</td></tr>
+<tr><td>Zgoda marketingowa</td><td>Odpowiedź „Tak” na wskazane pytanie zapisuje zgodę dla adresu e-mail (źródło: formularz Google Ads).</td></tr>
+</table></div>
+<div class="callout warn"><b>Nowy adres lub klucz</b>Przycisk „Wygeneruj nowy” od razu unieważnia stary adres lub klucz. Zgłoszenia będą odrzucane, dopóki nie wkleisz nowej wartości w Google Ads.</div>
+</section>
+
 <section class="ch" id="p2-import">
 <h3>Import i eksport CSV</h3>
 <p>Administracja → <b>„Import CSV”</b>. Karty „Leady sprzedażowe”, „Partnerzy” i „Dokumenty (metadane)” mają listę kolumn (wymagane oznaczone *, kolumny słownikowe z podpowiedzią po najechaniu), przycisk <b>„Pobierz szablon”</b>, <b>„Eksportuj dane”</b> i pole „Przeciągnij plik CSV lub kliknij”.</p>
@@ -2101,6 +2137,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td>Analiza rozmów</td><td>Menu „Analiza rozmów”.</td></tr>
 <tr><td>WhatsApp</td><td>Zakładka WhatsApp na kartach leada i partnera. Numer firmy konfiguruje CRMtree.</td></tr>
 <tr><td>SEObot</td><td>Menu „SEObot” – treści tworzone przez AI.</td></tr>
+<tr><td>Asystenci AI (Claude, ChatGPT)</td><td>Claude i ChatGPT pracują na danych CRM; admin firmy ustala w Ustawieniach, co mogą czytać i zmieniać. Dane trafiają do dostawcy AI, dlatego moduł jest domyślnie wyłączony.</td></tr>
 </table></div>
 <p>Aplikacja mobilna CRMtree jest dostępna w Google Play. Zalogują się w niej osoby z rolą CRM (handlowcy i managerowie sprzedaży).</p>
 </section>

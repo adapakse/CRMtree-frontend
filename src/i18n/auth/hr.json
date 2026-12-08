@@ -34,5 +34,36 @@
     "submitting": "Prijava u tijeku…",
     "tenantHostMismatch": "Ovaj račun ne pripada organizaciji na ovoj adresi. Prijavite se ponovno.",
     "unknownTenant": "Organizacija na ovoj adresi nije prepoznata."
+  },
+  "oauthConsent": {
+    "approve": "Dopusti",
+    "back": "Natrag na: {host}",
+    "canRead": "čitati: {modules} — samo ono što vidite u aplikaciji",
+    "canTitle": "Asistent će moći:",
+    "canWrite": "dodavati i mijenjati u vaše ime: {modules}",
+    "cannotDelete": "neće ništa obrisati ni poslati",
+    "cannotWrite": "neće ništa promijeniti, obrisati ni poslati",
+    "dataLeaves": "Pročitani podaci idu pružatelju ove AI aplikacije.",
+    "deny": "Odustani",
+    "goToApp": "Idi na CRMtree",
+    "invalidHint": "Ponovno pokrenite povezivanje u AI aplikaciji.",
+    "invalidTitle": "Poveznica je istekla ili nije valjana",
+    "loading": "Učitavanje…",
+    "modules": {
+      "calendar": "zadatke i kalendar",
+      "documents": "dokumente",
+      "leads": "leadove",
+      "partners": "partnere",
+      "projects": "projekte"
+    },
+    "redirectTo": "Nakon odluke vratit ćete se na: {host}",
+    "redirecting": "Preusmjeravanje…",
+    "request": "{client} želi pristup vašem CRMtree računu.",
+    "staysConnected": "ostati povezan bez ponovne prijave",
+    "title": "Poveži AI asistenta",
+    "unavailable": {
+      "module_disabled": "Vaša tvrtka nema uključeno povezivanje s AI asistentima. Zamolite administratora da ga uključi.",
+      "no_crm_access": "Vaš račun nema pristup CRM-u, pa ga nije moguće povezati."
+    }
   }
 }

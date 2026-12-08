@@ -235,6 +235,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a href="#p1-campaigns">E-Mail-Kampagnen</a>
 <a class="sub" href="#p1-campaigns-new">Neue Kampagne</a>
 <a class="sub" href="#p1-campaigns-results">Kampagnenergebnisse</a>
+<a href="#p1-ai-assistants">KI-Assistenten: Claude und ChatGPT</a>
 <a class="sub" href="#p1-campaigns-consents">Einwilligungen pro Person auf der Karte</a>
 <div class="part">Teil 2 · Administrator</div>
 <a href="#p2-start">So funktioniert es</a>
@@ -270,6 +271,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p2-ksef">KSeF – Eingangsrechnungen</a>
 <a href="#p2-pbx">Telefonie und Gesprächsanalyse</a>
 <a href="#p2-sendgrid">E-Mail-Kampagnen: SendGrid-Konto</a>
+<a href="#p2-google-ads">Leads aus Google-Ads-Lead-Formularen</a>
 <a href="#p2-import">CSV-Import und -Export</a>
 <a href="#p2-data">Datenverwaltung</a>
 <a href="#p2-logs">Audit-Protokolle</a>
@@ -1653,6 +1655,19 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>Im Abschnitt <b>„Marketing-Einwilligungen“</b> der Lead- und Partnerkarte hat jede Kontaktperson mit E-Mail-Adresse eine eigene Einwilligung: <b>„Stimmt zu“</b>, <b>„Stimmt nicht zu“</b> oder <b>„Unbekannt“</b>. Bei „Stimmt zu“ muss notiert werden, wie die Einwilligung eingeholt wurde. Kampagnen nutzen nur diese Einwilligungen. Eine Abmeldung oder Spam-Meldung in SendGrid entzieht die Einwilligung automatisch. Darunter bleibt <b>„Firmeneinwilligung (alt)“</b> — Kampagnen verwenden sie nicht.</p>
 </section>
 
+<section class="ch" id="p1-ai-assistants">
+<h3>KI-Assistenten: Claude und ChatGPT</h3>
+<p>Claude und ChatGPT können Ihr CRM lesen und Fragen wie „Was steht heute an?“ oder „Zeig meine heißen Leads“ beantworten. Der Assistent sieht nur, was Sie in der App sehen. Standardmäßig liest er nur; wenn Ihr Unternehmen es erlaubt, kann er auch Daten hinzufügen und ändern. Er löscht und sendet nichts. Er funktioniert, sobald CRMtree für Ihr Unternehmen das Modul „KI-Assistenten“ aktiviert hat.</p>
+<ol class="steps">
+<li>Suchen Sie in Claude im Connector-Verzeichnis nach <b>CRMtree</b> und verbinden Sie es. Fügen Sie in einer anderen KI-App, z. B. ChatGPT, einen eigenen Connector (MCP) hinzu und fügen Sie die Adresse <b>https://app.crmtree.pl/api/mcp</b> ein.</li>
+<li>Ein CRMtree-Fenster öffnet sich. Melden Sie sich bei Bedarf an.</li>
+<li>Prüfen Sie auf dem Bildschirm <b>„KI-Assistenten verbinden“</b> den App-Namen und das Konto und klicken Sie dann auf <b>„Zulassen“</b>. <b>„Abbrechen“</b> verbindet nichts.</li>
+</ol>
+<p>Auf dem Smartphone: Verbinden Sie den Assistenten einmal am Computer (im Browser oder in der Desktop-App). Danach funktioniert er auch in der Claude-App auf dem Smartphone.</p>
+<p>Der Assistent arbeitet mit Ihrem Tag (Aufgaben und Termine), Leads, Partnern, dem Kalender, Projekten und Dokumenten – in dem Umfang, den der Administrator erlaubt. Die gelesenen Daten gehen an den Anbieter dieser KI-App. Die Verbindung beenden Sie unter <b>„Meine Einstellungen“ → „KI-Assistenten“ → „Trennen“</b> — die App verliert sofort den Zugriff. Jede Verbindung, Trennung und jede Nutzung des Assistenten erscheint in den Audit-Logs; wird das Modul ausgeschaltet, funktioniert sie sofort nicht mehr.</p>
+<p>Der Administrator des Unternehmens wählt unter <b>„Einstellungen“</b> → <b>„KI-Assistenten“</b>, getrennt für Leads, Partner, Kalender und Projekte: <b>„Kein Zugriff“</b>, <b>„Lesen“</b> oder <b>„Lesen und ändern“</b>. Dokumente kann der Assistent nur lesen. Einen Termin mit einem Partner legen Sie nur in CRMtree an, weil der Partner eine Einladung erhält. Die Änderung gilt sofort.</p>
+</section>
+
 <h2 class="part-title" id="p2"><span class="num">2</span> Administrator</h2>
 <p class="part-lead">Benutzer, Rollen und Datensichtbarkeit, App-Einstellungen, Datenimport und Protokolle, mit Konfigurationsbeispielen und einer Checkliste für die Einführung.</p>
 
@@ -1902,6 +1917,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td>PBX: minimale Gesprächsdauer (Sek.)</td><td>Der Filter „≥ X s“ im Panel „Meine Telefonate“ und im Anrufdiagramm des Prospects-Dashboards.</td></tr>
 <tr><td>Prospekte — Mindestscore für die Umwandlung in einen Lead (Standard 45)</td><td>Ab diesem ICP-Score ist die Schaltfläche „→ Lead“ aktiv.</td></tr>
 <tr><td>Prospekte — Stichwörter der ICP-Blacklist / Punktabzug (Standard 15)</td><td>Ein Unternehmen mit einem solchen Stichwort in Name, Branche oder PKD-Code erhält einen Punktabzug.</td></tr>
+<tr><td>Prospekte — Beschreibung des idealen Kunden</td><td>Wen Sie suchen und was Sie verkaufen. Die KI bewertet Firmen anhand dieser Beschreibung. Ein leeres Feld bedeutet das Standardprofil.</td></tr>
 </table></div>
 
 <h4 id="p2-churn">Churn und Health Score</h4>
@@ -2032,6 +2048,26 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 </ol>
 </section>
 
+<section class="ch" id="p2-google-ads">
+<h3>Leads aus Google-Ads-Lead-Formularen</h3>
+<p>Jede Einsendung eines Lead-Formulars in einer Google-Ads-Anzeige (Lead-Formular-Asset) kann sofort einen Lead im CRM anlegen. CRMtree schaltet das Modul für Ihr Unternehmen frei, ein Administrator richtet es ein: <b>„Einstellungen“</b> → <b>„Google Ads“</b>.</p>
+<ol class="steps">
+<li>Wählen Sie <b>„Betreuer neuer Leads“</b> — diese Person erhält jeden neuen Lead. Optional legen Sie <b>„Lead-Quelle“</b>, <b>„Startphase“</b> und <b>„Erster Kontakt fällig in (Stunden)“</b> fest.</li>
+<li>Fragt das Formular nach einer Marketing-Einwilligung, tragen Sie unter <b>„Marketing-Einwilligung“</b> die Frage ein und wählen die Art der Einwilligung. Antworten auf eigene Fragen können Sie unter <b>„Eigene Fragen → Zusatzfelder“</b> in Zusatzfeldern des Leads speichern.</li>
+<li>Aktivieren Sie <b>„Leads aus Google Ads annehmen“</b> und klicken Sie auf <b>„Speichern“</b>.</li>
+<li>Kopieren Sie unter <b>„Verbindung mit Google Ads“</b> die <b>„Webhook-URL“</b> und den <b>„Schlüssel“</b> (Schaltfläche <b>„Anzeigen“</b>) und fügen Sie sie in Google Ads ein: Lead-Formular → Optionen für die Lead-Übermittlung → Webhook.</li>
+<li>Klicken Sie in Google Ads auf „Testdaten senden“. Die Tabelle <b>„Empfangene Einsendungen“</b> zeigt eine Einsendung mit dem Ergebnis „Test“ — ohne Lead.</li>
+</ol>
+<div class="tbl"><table>
+<tr><th>Einsendung</th><th>Was CRMtree macht</th></tr>
+<tr><td>Eine neue Person</td><td>Legt einen Lead an (Ergebnis „Neuer Lead“) mit dem Tag <code>google-ads</code> für den gewählten Betreuer und fügt eine dringende Aufgabe mit Erinnerung hinzu. Der Betreuer erhält eine Push-Benachrichtigung und eine E-Mail.</td></tr>
+<tr><td>Gleiche E-Mail oder Telefonnummer wie ein bestehender Lead</td><td>Kein Duplikat: Der Betreuer dieses Leads erhält die Aufgabe „Neue Google-Ads-Einsendung“ (Ergebnis „Zum Lead hinzugefügt“).</td></tr>
+<tr><td>Firmenname</td><td>Aus der Firmenfrage des Formulars; ohne sie die Domain einer geschäftlichen E-Mail (z. B. max@firma.de → „firma.de“); bei Postfächern wie gmail.com der Name der Person.</td></tr>
+<tr><td>Marketing-Einwilligung</td><td>Die Antwort „Ja“ auf die gewählte Frage speichert die Einwilligung für die E-Mail-Adresse (Quelle: Google-Ads-Formular).</td></tr>
+</table></div>
+<div class="callout warn"><b>Neue URL oder neuer Schlüssel</b>Die Schaltfläche „Neu erzeugen“ macht die alte URL oder den alten Schlüssel sofort ungültig. Einsendungen werden abgelehnt, bis Sie den neuen Wert in Google Ads einfügen.</div>
+</section>
+
 <section class="ch" id="p2-import">
 <h3>CSV-Import und -Export</h3>
 <p>Administration → <b>„CSV-Import“</b>. Die Karten „Vertriebs-Leads“, „Partner“ und „Dokumente (Metadaten)“ listen ihre Spalten auf (Pflichtspalten mit * markiert, Wörterbuchspalten mit einem Hinweis beim Darüberfahren) und bieten <b>„Vorlage herunterladen“</b>, <b>„Daten exportieren“</b> und eine Ablagefläche „CSV-Datei hierher ziehen oder klicken“.</p>
@@ -2100,6 +2136,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td>Gesprächsanalyse</td><td>Der Menüpunkt „Gesprächsanalyse“.</td></tr>
 <tr><td>WhatsApp</td><td>Eine Registerkarte WhatsApp auf Lead- und Partnerkarten. CRMtree richtet die Firmennummer ein.</td></tr>
 <tr><td>SEObot</td><td>Der Menüpunkt „SEObot“: KI-generierte Inhalte.</td></tr>
+<tr><td>KI-Assistenten (Claude, ChatGPT)</td><td>Claude und ChatGPT arbeiten mit CRM-Daten; der Firmenadmin legt in den Einstellungen fest, was sie lesen und ändern dürfen. Die Daten gehen an den KI-Anbieter, daher ist das Modul standardmäßig aus.</td></tr>
 </table></div>
 <p>Die mobile CRMtree-App ist bei Google Play erhältlich. Personen mit einer CRM-Rolle (Vertriebsmitarbeiter und Vertriebsleiter) können sich darin anmelden.</p>
 </section>

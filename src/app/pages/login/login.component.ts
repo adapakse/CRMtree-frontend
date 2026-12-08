@@ -94,6 +94,7 @@ import { localizedApiErrorMessage } from '../../core/services/api-error.util';
       --gray-400: #76767C; --gray-500: #71717A; --gray-600: #52525B; --gray-700: #3F3F46;
       --gray-800: #333333; --gray-900: #333333; --graphite: #28292D;
       --page-bg: #F8F9FB; --surface: #FFFFFF; --ink-strong: #333333;
+      --control-bg: #FFFFFF; --control-border: var(--gray-200);
       --shadow-sm: 0 5px 14px rgba(0,0,0,.081); --shadow: 0 5px 16px rgba(0,0,0,.108);
       --shadow-lg: 0 5px 16px rgba(0,0,0,.126), 0 13px 31px rgba(0,0,0,.09);
       --shadow-field: 0 5px 16px rgba(0,0,0,.099);

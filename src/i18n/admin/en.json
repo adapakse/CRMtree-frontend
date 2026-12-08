@@ -132,6 +132,9 @@
       "group_updated": "Permission group updated",
       "invoice_generated": "Invoice issued",
       "invoice_voided": "Invoice voided",
+      "mcp_connection_created": "AI assistant connected",
+      "mcp_connection_revoked": "AI assistant disconnected",
+      "mcp_tool_called": "AI assistant used CRM data",
       "metadata_updated": "Document details updated",
       "project_closed": "Project closed",
       "project_config_updated": "Project settings updated",
@@ -890,6 +893,35 @@
       "useSaved": "Use a saved one:",
       "verifying": "Checking…"
     },
+    "aiAssistants": {
+      "access": {
+        "none": "No access",
+        "read": "Read",
+        "write": "Read and change"
+      },
+      "lead": "Claude and ChatGPT work with CRM data on behalf of the signed-in person. They see only what that person sees in the app.",
+      "limits": "The assistant never deletes or sends anything. Anyone who connected it as read-only must connect it again before it can change data.",
+      "modules": {
+        "calendar": "Calendar",
+        "documents": "Documents",
+        "leads": "Leads",
+        "partners": "Partners",
+        "projects": "Projects"
+      },
+      "modulesHint": {
+        "calendar": "Changes: calls, tasks and meetings.",
+        "documents": "Numbers, parties, dates and statuses, without file contents.",
+        "leads": "Changes: new leads, stage and data, notes.",
+        "partners": "Changes: contact details and notes.",
+        "projects": "Changes: new tasks and their status."
+      },
+      "modulesRequired": "Choose at least one module.",
+      "modulesTitle": "What the assistant can access",
+      "save": "Save",
+      "saved": "AI assistant settings saved.",
+      "saving": "Saving…",
+      "title": "AI assistants"
+    },
     "catalog": {
       "churn_daily_run_time": {
         "description": "Format HH:MM — at this time the server recalculates the scoring and sends email alerts",
@@ -1195,6 +1227,10 @@
         "description": "How many points to subtract from icp_score when a company matches the ICP blacklist keywords. The result never drops below 0.",
         "label": "Prospects — ICP blacklist point penalty"
       },
+      "prospect_icp_client_profile": {
+        "description": "Who you are looking for and what you sell. AI rates companies against this description. Leave empty to use the default profile.",
+        "label": "Prospects — ideal customer description"
+      },
       "prospect_lead_min_score": {
         "description": "The \"→ Lead\" button in the prospect list becomes active only when the company's Travel Potential Score is greater than or equal to this value (scale 0–100).",
         "label": "Prospects — minimum score for conversion to Lead"
@@ -1352,6 +1388,74 @@
         "urgent": "days → red (urgent)"
       }
     },
+    "googleAds": {
+      "connectionTitle": "Connection with Google Ads",
+      "consentColumn": "Question in the form",
+      "consentColumnPlaceholder": "e.g. Marketing consent",
+      "consentHint": "If the form asks for consent, enter the question name or the Google Ads column ID. A “Yes” answer saves the consent for the e-mail address.",
+      "consentNone": "Do not save consent",
+      "consentTitle": "Marketing consent",
+      "consentType": "Consent type",
+      "copied": "Copied",
+      "copy": "Copy",
+      "enabled": "Accept leads from Google Ads",
+      "events": {
+        "columns": {
+          "campaign": "Campaign (ID)",
+          "date": "Date",
+          "lead": "Lead",
+          "person": "Person",
+          "result": "Result"
+        },
+        "empty": "No submission received yet.",
+        "loading": "Loading…",
+        "noMatches": "No submissions match the filters.",
+        "refresh": "Refresh",
+        "results": {
+          "created": "New lead",
+          "merged": "Added to a lead",
+          "test": "Test"
+        },
+        "title": "Received submissions"
+      },
+      "followUpHint": "The owner gets a “Get in touch” task with this due time and a reminder.",
+      "followUpHours": "First contact due in (hours)",
+      "googleKey": "Key",
+      "lead": "Every submission of a lead form in a Google Ads ad creates a lead in the CRM. If someone with the same e-mail or phone is already a lead, that lead’s owner gets a task instead of a duplicate.",
+      "loading": "Loading…",
+      "mappingAdd": "Add mapping",
+      "mappingColumn": "Question or column ID",
+      "mappingField": "Lead field",
+      "mappingHint": "Answers to custom questions go into the submission description. Pick a lead custom field to save the answer there as well.",
+      "mappingNoFields": "Leads have no custom fields — add them in the CRM tab.",
+      "mappingTitle": "Custom questions → custom fields",
+      "owner": "Owner of new leads",
+      "ownerHint": "If the owner becomes inactive, leads go to a company admin.",
+      "ownerPlaceholder": "Choose a person",
+      "ownerRequired": "Choose the owner before switching the integration on.",
+      "regenerate": "Generate new",
+      "regenerateHint": "A new URL or key stops the old one at once — paste it into Google Ads again.",
+      "regenerateKeyConfirm": "Generate a new key? Submissions with the old key are rejected until you paste the new one into Google Ads.",
+      "regenerateUrlConfirm": "Generate a new webhook URL? The old one stops working until you paste the new one into Google Ads.",
+      "regenerated": "Generated. Paste the new value into Google Ads.",
+      "remove": "Remove",
+      "save": "Save",
+      "saved": "Google Ads settings saved.",
+      "saving": "Saving…",
+      "show": "Show",
+      "source": "Lead source",
+      "sourceDefault": "Google Ads",
+      "stage": "Starting stage",
+      "stageDefault": "First stage of the funnel",
+      "steps": {
+        "four": "Click “Send test data” — the test submission appears in the log below and creates no lead.",
+        "one": "In Google Ads, open the lead form asset of the campaign.",
+        "three": "Paste the webhook URL and the key below.",
+        "two": "Under “Lead delivery options”, choose the webhook integration."
+      },
+      "title": "Leads from Google Ads lead forms",
+      "webhookUrl": "Webhook URL"
+    },
     "groups": {
       "addFailed": "Couldn’t add the group",
       "addGroup": "Add group",
@@ -1435,7 +1539,6 @@
       "retry": "Try again",
       "signalAdded": "Signal added",
       "signalDeleted": "Signal deleted",
-      "signalDisabled": "Signal disabled (it had history — kept to explain old results)",
       "signalUpdated": "Signal updated",
       "systemUpdate": "system update (built-in default CRM Tree signals)",
       "tenantConfig": "Organization configuration"
@@ -1611,9 +1714,11 @@
       "title": "Implementation survey"
     },
     "tabs": {
+      "aiAssistants": "AI assistants",
       "crm": "CRM parameters",
       "documents": "Document dictionaries",
       "global": "Global parameters",
+      "googleAds": "Google Ads",
       "icp": "Enrichment / ICP",
       "onboarding": "Onboarding templates",
       "projects": "Projects",

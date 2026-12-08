@@ -12,6 +12,8 @@ import { ToastService } from '../../../core/services/toast.service';
 import { AiConfigService, AiConfig, AiProviderOption, AiPurpose } from '../../../core/services/ai-config.service';
 import { AuthService } from '../../../core/auth/auth.service';
 import { ProjectSettingsComponent } from '../project-settings/project-settings.component';
+import { GoogleAdsSettingsComponent } from './google-ads-settings.component';
+import { AiAssistantsSettingsComponent } from './ai-assistants-settings.component';
 import { TenantFieldsEditorComponent } from './tenant-fields-editor.component';
 import { AiPurposeRowComponent, SavedProvider } from './ai-purpose-row.component';
 import {
@@ -38,7 +40,7 @@ interface SettingField {
 }
 
 // Zakładki
-type Tab = 'global' | 'crm' | 'documents' | 'users' | 'onboarding' | 'tooltips' | 'icp' | 'projects';
+type Tab = 'global' | 'crm' | 'documents' | 'users' | 'onboarding' | 'tooltips' | 'icp' | 'projects' | 'googleAds' | 'aiAssistants';
 
 // Klucz, pod którym etapy leada były słownikiem w app_settings. Został tu już
 // tylko po to, żeby karta etapów stała w zakładce CRM w tej samej kolejności co
@@ -247,7 +249,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
 @Component({
   selector: 'wt-settings',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, ProjectSettingsComponent, TenantFieldsEditorComponent, AiPurposeRowComponent, LanguagePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
+  imports: [CommonModule, FormsModule, RouterLink, ProjectSettingsComponent, GoogleAdsSettingsComponent, AiAssistantsSettingsComponent, TenantFieldsEditorComponent, AiPurposeRowComponent, LanguagePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
   // Zakres `crm` obok `admin`: zakładka „Etapy leada" pokazuje wbudowane nazwy
   // etapów (crm.labels.stages.*) jako podpowiedź w polu nazwy — bez tego
   // placeholder pokazywałby surowy kod etapu.
@@ -312,7 +314,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                /admin/tenants/:id/icp-* (bez requireFeature), więc flaga jego
                własnego tenanta nie może mu tego ekranu odbierać. -->
           @if (auth.hasFeature('prospects') || auth.isSuperAdmin()) {
-            <button class="tab-btn" [class.active]="activeTab() === 'icp'" (click)="activeTab.set('icp'); loadIcpTenants(); loadIcpConfig()">
+            <button class="tab-btn" [class.active]="activeTab() === 'icp'" (click)="activeTab.set('icp'); loadSuperAdminTenants(); loadIcpConfig()">
               🎯 {{ t('settings.tabs.icp') }}
             </button>
           }
@@ -321,10 +323,26 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
               📋 {{ t('settings.tabs.projects') }}
             </button>
           }
+          @if (auth.hasFeature('google_ads_leads') && auth.isAdmin()) {
+            <button class="tab-btn" [class.active]="activeTab() === 'googleAds'" (click)="activeTab.set('googleAds')">
+              📣 {{ t('settings.tabs.googleAds') }}
+            </button>
+          }
+          @if (auth.hasFeature('mcp') && auth.isAdmin()) {
+            <button class="tab-btn" [class.active]="activeTab() === 'aiAssistants'" (click)="activeTab.set('aiAssistants')">
+              🤖 {{ t('settings.tabs.aiAssistants') }}
+            </button>
+          }
         </div>
 
         @if (activeTab() === 'projects') {
           <wt-project-settings />
+        }
+        @if (activeTab() === 'googleAds') {
+          <wt-google-ads-settings />
+        }
+        @if (activeTab() === 'aiAssistants') {
+          <wt-ai-assistants-settings />
         }
 
         <!-- TAB: Parametry globalne -->
@@ -355,7 +373,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                Funkcje wymagające zdolności, których wybrany dostawca nie ma
                (wyszukiwanie w internecie, wymuszony format odpowiedzi), są
                wyszarzone z podanym powodem — nigdy po cichu nieaktywne. -->
-          @if (aiFeatureEnabled()) {
+          @if (aiFeatureEnabled() || auth.isSuperAdmin()) {
           <div class="card" style="margin-bottom:24px;overflow:hidden">
             <div class="cat-header">
               <span style="font-size:18px;flex-shrink:0">🤖</span>
@@ -365,12 +383,30 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
             <div style="padding:16px 20px">
               <div class="field-desc" style="margin-bottom:6px">{{ t('settings.ai.intro') }}</div>
 
+              @if (auth.isSuperAdmin()) {
+                <!-- Ten sam pasek co w zakładce ICP: nazwa tenanta jest też POZA
+                     selectem, żeby nie wpisać klucza złemu klientowi. -->
+                <div class="icp-tenant-bar">
+                  <label class="fl" style="margin:0;white-space:nowrap">{{ t('settings.icp.tenantConfig') }}</label>
+                  <select class="fsel" style="min-width:240px"
+                          [ngModel]="aiTenantId()"
+                          (ngModelChange)="switchAiTenant($event)"
+                          [disabled]="aiLoading()">
+                    @for (tenant of superAdminTenants(); track tenant.id) {
+                      <option [value]="tenant.id">{{ tenant.name }}{{ tenant.id === auth.user()?.tenant_id ? ' ' + t('settings.icp.ownTenantSuffix') : '' }}</option>
+                    }
+                  </select>
+                  <span class="icp-tenant-current">{{ t('settings.icp.editing') }} <strong>{{ aiTenantName() }}</strong></span>
+                </div>
+              }
+
               @if (aiLoading()) {
                 <div class="state-msg">{{ t('settings.ai.loading') }}</div>
               } @else {
-                @for (p of visibleAiPurposes(); track p.key) {
+                @for (p of visibleAiPurposes(); track aiTenantId() + p.key) {
                   <app-ai-purpose-row
                     [purpose]="p"
+                    [tenantId]="aiForeignTenantId()"
                     [providers]="aiProviders()"
                     [config]="aiConfig()[p.key] ?? null"
                     [savedProviders]="aiSavedProviders()"
@@ -495,6 +531,10 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                          (ngModelChange)="onFieldChange(field)"
                          [class.fi-err]="!!field.error">
                   @if (field.error) { <div class="field-err" style="margin-top:4px">{{ field.error }}</div> }
+                } @else if (field.key === 'prospect.icp_client_profile') {
+                  <textarea class="fi" rows="8" style="width:100%;box-sizing:border-box;resize:vertical"
+                            [(ngModel)]="field.draft"
+                            (ngModelChange)="onFieldChange(field)"></textarea>
                 } @else {
                   <input class="fi" type="text" style="width:100%;box-sizing:border-box"
                          [(ngModel)]="field.draft"
@@ -1257,7 +1297,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                       [ngModel]="icpTenantId()"
                       (ngModelChange)="switchIcpTenant($event)"
                       [disabled]="icpLoading() || icpSaving()">
-                @for (tenant of icpTenants(); track tenant.id) {
+                @for (tenant of superAdminTenants(); track tenant.id) {
                   <option [value]="tenant.id">{{ tenant.name }}{{ tenant.id === auth.user()?.tenant_id ? ' ' + t('settings.icp.ownTenantSuffix') : '' }}</option>
                 }
               </select>
@@ -1408,7 +1448,8 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
        wychodziły poza szary obszar. Zawijają się teraz pod spód. */
     .tabs { display:flex;flex-wrap:wrap;column-gap:4px;row-gap:4px;margin-bottom:24px;border-bottom:1px solid var(--gray-200);padding-bottom:0; }
     .tab-btn { background:none;border:none;padding:10px 16px;font-size:14px;font-weight:500;color:var(--gray-500);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:all .15s;display:inline-flex;align-items:center;justify-content:center;gap:8px; }
-    .tab-btn.active { color:var(--orange-dark);font-weight:700;border-bottom-color:var(--orange); }
+    /* Ta sama grubość co reszta: pogrubienie poszerzało zakładkę i ostatnia spadała do kolejnego wiersza. */
+    .tab-btn.active { color:var(--orange-dark);font-weight:500;border-bottom-color:var(--orange); }
     .tab-btn:hover:not(.active) { color:var(--gray-700); }
     .cat-header { padding:16px 20px;background:var(--gray-50);border-bottom:1px solid var(--gray-100);display:flex;align-items:center;gap:12px; }
     .cat-title { font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:var(--gray-900); }
@@ -1725,20 +1766,27 @@ export class SettingsComponent implements OnInit {
    * A tenant with CRM or Projects alone gets just the assistant row: the other
    * features belong to modules it does not have.
    */
-  visibleAiPurposes = computed(() => this.hasAiModule()
+  visibleAiPurposes = computed(() => this.hasAiModule() || this.aiForeignTenantId()
     ? this.aiPurposes()
     : this.aiPurposes().filter(purpose => purpose.key === AI_ASSISTANT_PURPOSE));
 
+  switchAiTenant(tenantId: string): void {
+    if (!tenantId || tenantId === this.aiTenantId()) return;
+    this.aiTenantId.set(tenantId);
+    this.loadAiConfig();
+  }
+
   loadAiConfig(): void {
-    if (!this.aiFeatureEnabled()) return;
+    if (!this.aiFeatureEnabled() && !this.auth.isSuperAdmin()) return;
+    const tenantId = this.aiForeignTenantId();
     this.aiLoading.set(true);
-    this.aiConfigSvc.get().subscribe({
+    this.aiConfigSvc.get(tenantId).subscribe({
       next: res => {
         this.aiProviders.set(res.providers);
         this.aiPurposes.set(res.purposes);
         this.aiConfig.set(res.config);
         this.aiLoading.set(false);
-        this.recheckFailedAiConfigs(res.config);
+        this.recheckFailedAiConfigs(res.config, tenantId);
       },
       error: () => this.aiLoading.set(false),
     });
@@ -1755,7 +1803,7 @@ export class SettingsComponent implements OnInit {
    * (drobne) wywołanie modelu. Odstęp chroni przed serią wywołań, gdy ktoś
    * przeklikuje zakładki tam i z powrotem.
    */
-  private recheckFailedAiConfigs(config: Record<string, AiConfig>): void {
+  private recheckFailedAiConfigs(config: Record<string, AiConfig>, tenantId: string | null): void {
     const RECHECK_AFTER_MS = 60_000;
     const now = Date.now();
     const stale = Object.values(config).filter(c => {
@@ -1764,7 +1812,7 @@ export class SettingsComponent implements OnInit {
       return !Number.isFinite(checkedAt) || now - checkedAt > RECHECK_AFTER_MS;
     });
     for (const cfg of stale) {
-      this.aiConfigSvc.recheck(cfg.purpose).subscribe({
+      this.aiConfigSvc.recheck(cfg.purpose, tenantId).subscribe({
         next: res => this.aiConfig.update(current => ({
           ...current,
           [res.purpose]: { ...current[res.purpose], status: res.status, last_error: res.last_error },
@@ -1982,6 +2030,7 @@ export class SettingsComponent implements OnInit {
 
   ngOnInit(): void {
     // Karta dostawcy AI stoi w zakładce otwieranej domyślnie, więc wczytujemy ją od razu.
+    this.loadSuperAdminTenants();
     this.loadAiConfig();
     this.loadFieldDefinitions();
     // Załaduj listę userów dla edytora szablonów onboarding
@@ -2418,13 +2467,27 @@ export class SettingsComponent implements OnInit {
   // Tenant, którego konfigurację pokazuje ekran. Admin tenanta ma tu na stałe
   // swój własny; superadmin przestawia to dropdownem (switchIcpTenant).
   icpTenantId = signal<string | null>(this.auth.user()?.tenant_id ?? null);
-  icpTenants  = signal<Tenant[]>([]);
+  superAdminTenants  = signal<Tenant[]>([]);
 
-  icpTenantName = computed(() => {
-    const id = this.icpTenantId();
-    return this.icpTenants().find(t => t.id === id)?.name
-      ?? (id === this.auth.user()?.tenant_id ? this.transloco.translate('admin.settings.icp.ownTenant') : '—');
+  icpTenantName = computed(() => this.tenantName(this.icpTenantId()));
+
+  // Tenant, którego konfigurację AI pokazuje karta „Dostawcy AI". Admin tenanta
+  // ma tu na stałe swój własny; super admin przestawia to dropdownem, żeby wpisać
+  // klucze tenantowi, który nie ma jeszcze własnego admina.
+  aiTenantId = signal<string | null>(this.auth.user()?.tenant_id ?? null);
+
+  /** The other tenant a super admin is configuring; null = own tenant, from the session. */
+  aiForeignTenantId = computed(() => {
+    const id = this.aiTenantId();
+    return this.auth.isSuperAdmin() && id !== this.auth.user()?.tenant_id ? id : null;
   });
+
+  aiTenantName = computed(() => this.tenantName(this.aiTenantId()));
+
+  private tenantName(id: string | null): string {
+    return this.superAdminTenants().find(t => t.id === id)?.name
+      ?? (id === this.auth.user()?.tenant_id ? this.transloco.translate('admin.settings.icp.ownTenant') : '—');
+  }
 
   // Jedyne miejsce, które decyduje, w którą rodzinę endpointów idą żądania ICP.
   // Oba zestawy mają IDENTYCZNY kształt żądania i odpowiedzi, różnią się tylko
@@ -2444,10 +2507,10 @@ export class SettingsComponent implements OnInit {
 
   // Lista tenantów tylko dla superadmina — admin tenanta nie ma dostępu do
   // /admin/tenants (requireSuperAdmin) i nie ma czego wybierać.
-  loadIcpTenants(): void {
-    if (!this.auth.isSuperAdmin() || this.icpTenants().length) return;
+  loadSuperAdminTenants(): void {
+    if (!this.auth.isSuperAdmin() || this.superAdminTenants().length) return;
     this.http.get<Tenant[]>(`${environment.apiUrl}/admin/tenants`).subscribe({
-      next: ts => this.icpTenants.set(ts.filter(t => !t.deleted_at)),
+      next: ts => this.superAdminTenants.set(ts.filter(t => !t.deleted_at)),
       error: () => { /* dropdown zostaje pusty — własny tenant i tak się wczyta */ },
     });
   }
@@ -2604,12 +2667,12 @@ export class SettingsComponent implements OnInit {
     if (!tenantId || !confirm(this.transloco.translate('admin.settings.icp.deleteConfirm', { name: row.signal.label }))) return;
     const cfg = this.icpConfig();
     this.icpSaving.set(true);
-    this.http.delete<{ soft_deleted: boolean }>(this.icpSignalsUrl(row.signal.id), {
+    this.http.delete(this.icpSignalsUrl(row.signal.id), {
       body: { expected_revision: cfg?.config_revision },
     }).subscribe({
-      next: res => {
+      next: () => {
         this.icpSaving.set(false);
-        this.toast.success(this.transloco.translate(res.soft_deleted ? 'admin.settings.icp.signalDisabled' : 'admin.settings.icp.signalDeleted'));
+        this.toast.success(this.transloco.translate('admin.settings.icp.signalDeleted'));
         this.loadIcpConfig();
       },
       error: err => this.handleIcpError(err),

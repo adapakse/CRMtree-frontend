@@ -132,6 +132,9 @@
       "group_updated": "Grup de permisiuni modificat",
       "invoice_generated": "Factură emisă",
       "invoice_voided": "Factură anulată",
+      "mcp_connection_created": "Asistent AI conectat",
+      "mcp_connection_revoked": "Asistent AI deconectat",
+      "mcp_tool_called": "Asistentul AI a folosit date din CRM",
       "metadata_updated": "Datele documentului modificate",
       "project_closed": "Proiect închis",
       "project_config_updated": "Setările proiectelor modificate",
@@ -890,6 +893,35 @@
       "useSaved": "Folosește unul salvat:",
       "verifying": "Verific…"
     },
+    "aiAssistants": {
+      "access": {
+        "none": "Fără acces",
+        "read": "Citire",
+        "write": "Citire și modificare"
+      },
+      "lead": "Claude și ChatGPT lucrează cu datele din CRM în numele persoanei conectate. Văd doar ce vede acea persoană în aplicație.",
+      "limits": "Asistentul nu șterge și nu trimite nimic. Cine l-a conectat doar pentru citire trebuie să îl conecteze din nou ca să poată modifica date.",
+      "modules": {
+        "calendar": "Calendar",
+        "documents": "Documente",
+        "leads": "Lead-uri",
+        "partners": "Parteneri",
+        "projects": "Proiecte"
+      },
+      "modulesHint": {
+        "calendar": "Modificări: apeluri, sarcini și întâlniri.",
+        "documents": "Numere, părți, termene și statusuri, fără conținutul fișierelor.",
+        "leads": "Modificări: lead-uri noi, etapă și date, notițe.",
+        "partners": "Modificări: date de contact și notițe.",
+        "projects": "Modificări: sarcini noi și statusul lor."
+      },
+      "modulesRequired": "Alege cel puțin un modul.",
+      "modulesTitle": "La ce are acces asistentul",
+      "save": "Salvează",
+      "saved": "Setările asistenților AI au fost salvate.",
+      "saving": "Se salvează…",
+      "title": "Asistenți AI"
+    },
     "catalog": {
       "churn_daily_run_time": {
         "description": "Format HH:MM — la această oră serverul recalculează scoringul și trimite alertele pe e-mail",
@@ -1195,6 +1227,10 @@
         "description": "Câte puncte se scad din icp_score atunci când o companie corespunde cuvintelor cheie ale blacklistei ICP. Rezultatul nu scade sub 0.",
         "label": "Prospecți — penalizare de puncte pentru blacklista ICP"
       },
+      "prospect_icp_client_profile": {
+        "description": "Pe cine cauți și ce vinzi. AI evaluează firmele în raport cu această descriere. Un câmp gol înseamnă profilul implicit.",
+        "label": "Prospecți — descrierea clientului ideal"
+      },
       "prospect_lead_min_score": {
         "description": "Butonul „→ Lead” din lista de prospecți se activează doar atunci când Travel Potential Score al companiei este mai mare sau egal cu această valoare (scala 0–100).",
         "label": "Prospecți — scor minim pentru conversia în Lead"
@@ -1352,6 +1388,74 @@
         "urgent": "zile → roșu (urgent)"
       }
     },
+    "googleAds": {
+      "connectionTitle": "Conexiunea cu Google Ads",
+      "consentColumn": "Întrebare din formular",
+      "consentColumnPlaceholder": "de ex. Consimțământ de marketing",
+      "consentHint": "Dacă formularul cere un consimțământ, introdu numele întrebării sau ID-ul coloanei din Google Ads. Răspunsul „Da” salvează consimțământul pentru adresa de e-mail.",
+      "consentNone": "Nu salva consimțământul",
+      "consentTitle": "Consimțământ de marketing",
+      "consentType": "Tipul consimțământului",
+      "copied": "Copiat",
+      "copy": "Copiază",
+      "enabled": "Acceptă lead-uri din Google Ads",
+      "events": {
+        "columns": {
+          "campaign": "Campanie (ID)",
+          "date": "Data",
+          "lead": "Lead",
+          "person": "Persoană",
+          "result": "Rezultat"
+        },
+        "empty": "Nu s-a primit încă nicio trimitere.",
+        "loading": "Se încarcă…",
+        "noMatches": "Nicio trimitere nu corespunde filtrelor.",
+        "refresh": "Reîmprospătează",
+        "results": {
+          "created": "Lead nou",
+          "merged": "Adăugat la un lead",
+          "test": "Test"
+        },
+        "title": "Trimiteri primite"
+      },
+      "followUpHint": "Responsabilul primește o sarcină „Ia legătura” cu acest termen și un memento.",
+      "followUpHours": "Primul contact în (ore)",
+      "googleKey": "Cheie",
+      "lead": "Fiecare trimitere a unui formular de clienți potențiali dintr-un anunț Google Ads creează un lead în CRM. Dacă o persoană cu același e-mail sau telefon este deja lead, responsabilul ei primește o sarcină în loc de un duplicat.",
+      "loading": "Se încarcă…",
+      "mappingAdd": "Adaugă asociere",
+      "mappingColumn": "Întrebare sau ID coloană",
+      "mappingField": "Câmpul lead-ului",
+      "mappingHint": "Răspunsurile la întrebările proprii ajung în descrierea trimiterii. Alege un câmp suplimentar al lead-ului pentru a salva răspunsul și acolo.",
+      "mappingNoFields": "Lead-urile nu au câmpuri suplimentare — adaugă-le în fila CRM.",
+      "mappingTitle": "Întrebări proprii → câmpuri suplimentare",
+      "owner": "Responsabilul lead-urilor noi",
+      "ownerHint": "Dacă responsabilul devine inactiv, lead-urile ajung la un administrator al companiei.",
+      "ownerPlaceholder": "Alege o persoană",
+      "ownerRequired": "Alege responsabilul înainte de a activa integrarea.",
+      "regenerate": "Generează altul",
+      "regenerateHint": "O adresă sau o cheie nouă o anulează imediat pe cea veche — lipește-o din nou în Google Ads.",
+      "regenerateKeyConfirm": "Generezi o cheie nouă? Trimiterile cu cheia veche sunt respinse până nu lipești noua cheie în Google Ads.",
+      "regenerateUrlConfirm": "Generezi o adresă nouă a webhook-ului? Cea veche nu mai funcționează până nu lipești noua adresă în Google Ads.",
+      "regenerated": "Generat. Lipește noua valoare în Google Ads.",
+      "remove": "Elimină",
+      "save": "Salvează",
+      "saved": "Setările Google Ads au fost salvate.",
+      "saving": "Se salvează…",
+      "show": "Arată",
+      "source": "Sursa lead-ului",
+      "sourceDefault": "Google Ads",
+      "stage": "Etapa de pornire",
+      "stageDefault": "Prima etapă a pâlniei",
+      "steps": {
+        "four": "Apasă „Trimite date de test” — trimiterea de test apare în jurnalul de mai jos și nu creează niciun lead.",
+        "one": "În Google Ads, deschide elementul formular pentru clienți potențiali al campaniei.",
+        "three": "Lipește mai jos adresa URL a webhook-ului și cheia.",
+        "two": "La „Opțiuni de livrare a clienților potențiali”, alege integrarea webhook."
+      },
+      "title": "Lead-uri din formularele Google Ads",
+      "webhookUrl": "Adresa URL a webhook-ului"
+    },
     "groups": {
       "addFailed": "Eroare la adăugarea grupului",
       "addGroup": "Adăugare grup",
@@ -1435,7 +1539,6 @@
       "retry": "Reîncercare",
       "signalAdded": "Semnal adăugat",
       "signalDeleted": "Semnal șters",
-      "signalDisabled": "Semnal dezactivat (avea istoric — păstrat pentru explicarea rezultatelor vechi)",
       "signalUpdated": "Semnal actualizat",
       "systemUpdate": "actualizare de sistem (semnalele implicite încorporate CRM Tree)",
       "tenantConfig": "Configurația organizației"
@@ -1611,9 +1714,11 @@
       "title": "Chestionar de implementare"
     },
     "tabs": {
+      "aiAssistants": "Asistenți AI",
       "crm": "Parametri CRM",
       "documents": "Dicționare documente",
       "global": "Parametri globali",
+      "googleAds": "Google Ads",
       "icp": "Îmbogățire / ICP",
       "onboarding": "Șabloane Onboarding",
       "projects": "Proiecte",

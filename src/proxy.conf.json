@@ -1,4 +1,42 @@
 {
+  "/.well-known/oauth-authorization-server": {
+    "target": "http://127.0.0.1:3001",
+    "secure": false,
+    "changeOrigin": true,
+    "headers": {
+      "x-crm-tenant-host": "localhost:4201"
+    },
+    "pathRewrite": {
+      "^/": "/api/"
+    }
+  },
+  "/.well-known/oauth-protected-resource": {
+    "target": "http://127.0.0.1:3001",
+    "secure": false,
+    "changeOrigin": true,
+    "headers": {
+      "x-crm-tenant-host": "localhost:4201"
+    },
+    "pathRewrite": {
+      "^/": "/api/"
+    }
+  },
+  "/api/oauth": {
+    "target": "http://127.0.0.1:3001",
+    "secure": false,
+    "changeOrigin": true,
+    "headers": {
+      "x-crm-tenant-host": "localhost:4201"
+    }
+  },
+  "/api/mcp": {
+    "target": "http://127.0.0.1:3001",
+    "secure": false,
+    "changeOrigin": true,
+    "headers": {
+      "x-crm-tenant-host": "localhost:4201"
+    }
+  },
   "/api": {
     "target": "http://127.0.0.1:3001",
     "secure": false,

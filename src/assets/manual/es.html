@@ -235,6 +235,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a href="#p1-campaigns">Campañas de correo</a>
 <a class="sub" href="#p1-campaigns-new">Nueva campaña</a>
 <a class="sub" href="#p1-campaigns-results">Resultados de las campañas</a>
+<a href="#p1-ai-assistants">Asistentes de IA: Claude y ChatGPT</a>
 <a class="sub" href="#p1-campaigns-consents">Consentimientos por persona en la ficha</a>
 <div class="part">Parte 2 · Administrador</div>
 <a href="#p2-start">Cómo funciona</a>
@@ -270,6 +271,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p2-ksef">KSeF – facturas de costes</a>
 <a href="#p2-pbx">Telefonía y analizador de llamadas</a>
 <a href="#p2-sendgrid">Campañas de correo: cuenta de SendGrid</a>
+<a href="#p2-google-ads">Leads de formularios de Google Ads</a>
 <a href="#p2-import">Importación y exportación CSV</a>
 <a href="#p2-data">Gestión de datos</a>
 <a href="#p2-logs">Registros de auditoría</a>
@@ -1652,6 +1654,19 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>En la sección <b>«Consentimientos de marketing»</b> de la ficha del lead y del partner, cada persona de contacto con dirección de correo tiene su propio consentimiento: <b>«Acepta»</b>, <b>«No acepta»</b> o <b>«Desconocido»</b>. Con «Acepta» hay que anotar cómo se obtuvo. Las campañas usan solo estos consentimientos. Una baja o una denuncia de spam en SendGrid retira el consentimiento automáticamente. Debajo queda <b>«Consentimiento de empresa (antiguo)»</b>: las campañas no lo usan.</p>
 </section>
 
+<section class="ch" id="p1-ai-assistants">
+<h3>Asistentes de IA: Claude y ChatGPT</h3>
+<p>Claude y ChatGPT pueden leer tu CRM y responder preguntas como “¿qué tengo previsto hoy?” o “muestra mis leads calientes”. El asistente solo ve lo que tú ves en la aplicación. Por defecto solo lee; si tu empresa lo permite, también puede añadir y cambiar datos. No borra ni envía nada. Funciona cuando CRMtree ha activado para tu empresa el módulo “Asistentes de IA”.</p>
+<ol class="steps">
+<li>En Claude, busca <b>CRMtree</b> en el catálogo de conectores y conéctalo. En otra aplicación de IA, p. ej. ChatGPT, añade un conector personalizado (MCP) y pega la dirección <b>https://app.crmtree.pl/api/mcp</b>.</li>
+<li>Se abre una ventana de CRMtree. Inicia sesión si hace falta.</li>
+<li>En la pantalla <b>“Conectar un asistente de IA”</b> comprueba el nombre de la aplicación y la cuenta y haz clic en <b>“Permitir”</b>. <b>“Cancelar”</b> no conecta nada.</li>
+</ol>
+<p>En el móvil: conecta el asistente una vez desde el ordenador (en el navegador o en la aplicación de escritorio). Después también funciona en la aplicación Claude del móvil.</p>
+<p>El asistente trabaja con tu día (tareas y reuniones), los leads, los socios, el calendario, los proyectos y los documentos, dentro del acceso que permite el administrador. Los datos que lee van al proveedor de esa aplicación de IA. Para terminar la conexión, ve a <b>“Mi configuración” → “Asistentes de IA” → “Desconectar”</b>: la aplicación pierde el acceso al instante. Cada conexión, desconexión y uso del asistente aparece en los registros de auditoría; si se desactiva el módulo, deja de funcionar al instante.</p>
+<p>El administrador de la empresa elige en <b>«Ajustes»</b> → <b>“Asistentes de IA”</b> el acceso por separado para leads, socios, calendario y proyectos: <b>“Sin acceso”</b>, <b>“Lectura”</b> o <b>“Lectura y cambios”</b>. Los documentos solo se pueden leer. Una reunión con un socio solo se añade en CRMtree, porque el socio recibe una invitación. El cambio se aplica al instante.</p>
+</section>
+
 <h2 class="part-title" id="p2"><span class="num">2</span> Administrador</h2>
 <p class="part-lead">Usuarios, roles y visibilidad de los datos, configuración de la aplicación, importación de datos y registros, con ejemplos de configuración y una lista de comprobación de la implantación.</p>
 
@@ -1901,6 +1916,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td>PBX: duración mínima de la llamada (s)</td><td>El filtro “≥ X s” del panel “Mis llamadas” y del gráfico de llamadas del panel de Prospectos.</td></tr>
 <tr><td>Prospectos — puntuación mínima para convertir en Lead (45 por defecto)</td><td>A partir de esta puntuación ICP, el botón “→ Lead” está activo.</td></tr>
 <tr><td>Prospectos — palabras clave de la lista negra ICP / penalización de puntos (15 por defecto)</td><td>Una empresa con una palabra clave así en su nombre, sector o código PKD recibe una penalización de puntos.</td></tr>
+<tr><td>Prospectos — descripción del cliente ideal</td><td>A quién buscas y qué vendes. La IA evalúa las empresas según esta descripción. Un campo vacío significa el perfil predeterminado.</td></tr>
 </table></div>
 
 <h4 id="p2-churn">Churn y Health Score</h4>
@@ -2031,6 +2047,26 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 </ol>
 </section>
 
+<section class="ch" id="p2-google-ads">
+<h3>Leads de formularios de Google Ads</h3>
+<p>Cada envío de un formulario de clientes potenciales en un anuncio de Google Ads (recurso de formulario) puede crear al instante un lead en el CRM. CRMtree activa el módulo para tu empresa y un administrador lo configura: <b>«Ajustes»</b> → <b>«Google Ads»</b>.</p>
+<ol class="steps">
+<li>Elige <b>«Responsable de los nuevos leads»</b>: esta persona recibe cada lead nuevo. Opcionalmente ajusta <b>«Origen del lead»</b>, <b>«Etapa inicial»</b> y <b>«Primer contacto en (horas)»</b>.</li>
+<li>Si el formulario pide el consentimiento de marketing, en <b>«Consentimiento de marketing»</b> escribe la pregunta y elige el tipo de consentimiento. Las respuestas a las preguntas propias se pueden guardar en campos adicionales del lead en <b>«Preguntas propias → campos adicionales»</b>.</li>
+<li>Marca <b>«Aceptar leads de Google Ads»</b> y haz clic en <b>«Guardar»</b>.</li>
+<li>En <b>«Conexión con Google Ads»</b> copia la <b>«URL del webhook»</b> y la <b>«Clave»</b> (botón <b>«Mostrar»</b>) y pégalas en Google Ads: formulario de clientes potenciales → opciones de entrega → webhook.</li>
+<li>En Google Ads haz clic en «Enviar datos de prueba». La tabla <b>«Envíos recibidos»</b> muestra un envío con el resultado «Prueba», sin crear ningún lead.</li>
+</ol>
+<div class="tbl"><table>
+<tr><th>Envío</th><th>Qué hace CRMtree</th></tr>
+<tr><td>Una persona nueva</td><td>Crea un lead (resultado «Nuevo lead») con la etiqueta <code>google-ads</code> para el responsable elegido y le añade una tarea urgente con recordatorio. El responsable recibe una notificación push y un e-mail.</td></tr>
+<tr><td>Mismo e-mail o teléfono que un lead existente</td><td>Sin duplicado: el responsable de ese lead recibe la tarea «Nuevo envío de Google Ads» (resultado «Añadido a un lead»).</td></tr>
+<tr><td>Nombre de la empresa</td><td>De la pregunta sobre la empresa en el formulario; sin ella, el dominio del e-mail corporativo (p. ej. juan@empresa.es → «empresa.es»); para buzones como gmail.com, el nombre de la persona.</td></tr>
+<tr><td>Consentimiento de marketing</td><td>La respuesta «Sí» a la pregunta elegida guarda el consentimiento para la dirección de e-mail (origen: formulario de Google Ads).</td></tr>
+</table></div>
+<div class="callout warn"><b>Nueva URL o clave</b>El botón «Generar nuevo» anula al instante la URL o la clave anterior. Los envíos se rechazan hasta que pegues el nuevo valor en Google Ads.</div>
+</section>
+
 <section class="ch" id="p2-import">
 <h3>Importación y exportación CSV</h3>
 <p>Administración → <b>“Importar CSV”</b>. Las tarjetas “Leads de ventas”, “Partners” y “Documentos (metadatos)” enumeran sus columnas (las obligatorias marcadas con *, las columnas de catálogo con una ayuda al pasar el cursor) y ofrecen <b>“Descargar plantilla”</b>, <b>“Exportar datos”</b> y una zona de arrastre “Arrastra un archivo CSV o haz clic”.</p>
@@ -2099,6 +2135,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td>Análisis de llamadas</td><td>El elemento de menú “Análisis de llamadas”.</td></tr>
 <tr><td>WhatsApp</td><td>Una pestaña de WhatsApp en las fichas de leads y partners. CRMtree configura el número de la empresa.</td></tr>
 <tr><td>SEObot</td><td>El elemento de menú “SEObot”: contenidos redactados con IA.</td></tr>
+<tr><td>Asistentes de IA (Claude, ChatGPT)</td><td>Claude y ChatGPT trabajan con los datos del CRM; el administrador de la empresa decide en Ajustes qué pueden leer y cambiar. Los datos van al proveedor de IA, por eso el módulo está desactivado por defecto.</td></tr>
 </table></div>
 <p>La aplicación móvil de CRMtree está disponible en Google Play. Las personas con un rol CRM (comerciales y responsables de ventas) pueden iniciar sesión en ella.</p>
 </section>

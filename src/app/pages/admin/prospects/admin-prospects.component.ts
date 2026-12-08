@@ -1846,6 +1846,7 @@ interface DiscoveredCompany {
   `,
   styles: [`
     :host { display:flex; flex-direction:column; height:100%; overflow:hidden; }
+    .page-title { font-family:'Sora',sans-serif; font-size:18px; font-weight:700; color:var(--gray-900); }
 
     /* ── Discovery modal ── */
     .discovery-overlay {

@@ -169,7 +169,7 @@
       "signalsSum": "Totale dei segnali ({trueCount}/{total} true)",
       "subpagesChecked": "sottopagine controllate: {count}",
       "tabAnalysis": "Analisi",
-      "tabPrompt": "Prompt Claude",
+      "tabPrompt": "Prompt IA",
       "tabScoring": "Regole di punteggio"
     },
     "leadButton": {

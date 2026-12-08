@@ -22,7 +22,9 @@ import { LinkedProjectTasksComponent } from '../../../shared/components/linked-p
 import { CustomFieldsComponent } from '../../../shared/components/custom-fields/custom-fields.component';
 import { CalendarEntry, activityCalendarEntry } from '../../../shared/utils/calendar-export.util';
 import { formatAddressDisplay, formatAddressListDisplay, countExtraAddresses, isSameMailboxAddress, decodeAddressEntities } from '../../../shared/utils/email-address.util';
-import { trimEdgeEmptyHtml } from '../../../shared/utils/email-body.util';
+import { trimEdgeEmptyHtml, softenNonBreakingSpaces } from '../../../shared/utils/email-body.util';
+import { ActTypeIconComponent } from '../leads/act-type-icon.component';
+import { ContactBlockComponent } from '../../../shared/components/contact-block/contact-block.component';
 import { formatPhoneDisplay, requiresCountryCode, normalizePhoneDigits, PhonePipe } from '../../../shared/utils/phone-format.util';
 import { isWhatsappWindowOpen } from '../../../shared/utils/whatsapp-window.util';
 import { WhatsappTemplatePickerComponent } from '../../../shared/components/whatsapp-template-picker/whatsapp-template-picker.component';
@@ -70,7 +72,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
 @Component({
   selector: 'wt-crm-partner-detail',
   standalone: true,
-  imports: [PhonePipe, CommonModule, RouterModule, FormsModule, PhoneInputComponent, ActivityCountBadgeComponent, QuillModule,
+  imports: [PhonePipe, CommonModule, RouterModule, FormsModule, PhoneInputComponent, ActivityCountBadgeComponent, ActTypeIconComponent, ContactBlockComponent, QuillModule,
             AddToCalendarComponent, LinkedProjectTasksComponent, EntityAttachmentsComponent, PendingAttachmentsComponent, CustomFieldsComponent, WhatsappTemplatePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent, PersonConsentsComponent, TenantDefaultLabelPipe],
   providers: [EmailOauthListenerService, provideTranslocoScope('crm')],
   template: `
@@ -78,7 +80,10 @@ function getMonthRange(preset: string): { from: string; to: string } {
 <div class="detail-page card-page" *ngIf="partner">
   <div class="detail-header card-hdr">
     <button type="button" class="back-link" routerLink="/crm/partners"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>{{ t('partnerDetail.header.backToPartners') }}</button>
-    <h1>{{(partner.dwh_partner_id ? (partner.dwh_company_name || partner.company) : partner.company)}}</h1>
+    <!-- Like the prospect header: one line, a long name is cut and shown whole on hover -->
+    <div class="card-hdr-name">
+      <h1 [title]="headerName">{{headerName}}</h1>
+    </div>
     <span *ngIf="partner.switched_to_prod_at" style="font-size:12px;color:var(--gray-500);margin-left:8px;align-self:center">
       {{ t('partnerDetail.header.activeSince', { date: (partner.switched_to_prod_at | date:'dd.MM.yyyy') }) }}
     </span>
@@ -89,9 +94,11 @@ function getMonthRange(preset: string): { from: string; to: string } {
           [title]="churnBadgeTitle(partner)">
       <i class="ei ei-flame"></i> {{ t('partnerDetail.header.churn', { level: churnLabel(partner.churn_risk) }) }}
     </span>
-    <button class="btn btn-quiet btn-sm" *ngIf="partner.phone || partner.billing_phone || partner.agent_phone"
+    <div class="card-hdr-actions">
+    <button class="btn btn-quiet btn-sm hdr-btn" *ngIf="partner.phone || partner.billing_phone || partner.agent_phone"
             (click)="makePartnerCall()" [title]="t('calls.call')" [attr.aria-label]="t('calls.call')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></button>
-    <button class="btn btn-quiet btn-sm" (click)="canEdit ? openEdit() : explainNoPermission()" [title]="canEdit ? t('partnerDetail.edit.title') : t('partnerDetail.header.noEditPermission')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>{{ t('partnerDetail.header.edit') }}</button>
+    <button class="btn btn-quiet btn-sm hdr-btn" (click)="canEdit ? openEdit() : explainNoPermission()" [title]="canEdit ? t('partnerDetail.edit.title') : t('partnerDetail.header.noEditPermission')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>{{ t('partnerDetail.header.edit') }}</button>
+    </div>
   </div>
 
   <!-- Onboarding stepper + zadania -->
@@ -117,7 +124,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
     <!-- Withdraw from onboarding back to a funnel stage (managers only) -->
     <div *ngIf="isManager && partner.lead_id" style="margin:10px 16px">
       <button class="btn btn-sm btn-d" *ngIf="!showWithdrawForm" (click)="showWithdrawForm = true">
-        🔄 {{ t('onboardingBoard.withdraw.detailButton') }}
+        <i class="ei ei-refresh"></i> {{ t('onboardingBoard.withdraw.detailButton') }}
       </button>
       <div *ngIf="showWithdrawForm" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
         <span style="font-size:12px;color:var(--gray-400)">{{ t('onboardingBoard.withdraw.detailStagePrompt') }}</span>
@@ -243,10 +250,11 @@ function getMonthRange(preset: string): { from: string; to: string } {
   <div class="detail-body card-body" [class.left-collapsed]="leftCollapsed">
     <div class="info-card card-col-left" [class.is-collapsed]="leftCollapsed">
       <div class="left-panel-hdr">
-        <h3 *ngIf="!leftCollapsed" style="margin:0;font-size:14px;font-weight:700;color:var(--gray-700)">{{ t('partnerDetail.info.title') }}</h3>
-        <button class="panel-collapse-btn" (click)="toggleLeftPanel()" [title]="leftCollapsed ? t('partnerDetail.info.expandPanel') : t('partnerDetail.info.collapsePanel')">{{leftCollapsed?'›':'‹'}}</button>
+        <span *ngIf="!leftCollapsed" class="left-panel-title">{{ t('partnerDetail.info.title') }}</span>
+        <button type="button" class="panel-collapse-btn" (click)="toggleLeftPanel()" [title]="leftCollapsed ? t('partnerDetail.info.expandPanel') : t('partnerDetail.info.collapsePanel')" [attr.aria-label]="leftCollapsed ? t('partnerDetail.info.expandPanel') : t('partnerDetail.info.collapsePanel')">@if (leftCollapsed) { <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/></svg> } @else { <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg> }</button>
       </div>
       <ng-container *ngIf="!leftCollapsed">
+      <div class="info-section">
       <div class="info-grid kv-list">
         <span class="lbl">{{ t('partnerDetail.fields.crmtreeId') }}</span>
         <span>
@@ -278,10 +286,11 @@ function getMonthRange(preset: string): { from: string; to: string } {
         <span>{{ t('partnerDetail.info.activeUsersCount', { count: partner.active_users || 0 }) }}
         </span>
       </div>
+      </div>
 
       <!-- Partner Admin -->
-      <div class="info-subsection" *ngIf="partner.admin_first_name || partner.admin_last_name || partner.admin_email || partner.dwh_partner_id">
-        <div class="info-subsection-title">
+      <div class="info-section" *ngIf="partner.admin_first_name || partner.admin_last_name || partner.admin_email || partner.dwh_partner_id">
+        <div class="info-section-title">
           <i class="ei ei-user"></i> {{ t('partnerDetail.sections.partnerAdmin') }}
           <span class="dwh-badge" *ngIf="partner.admin_first_name_from_dwh || partner.admin_last_name_from_dwh || partner.admin_email_from_dwh">DWH</span>
         </div>
@@ -296,30 +305,21 @@ function getMonthRange(preset: string): { from: string; to: string } {
       </div>
 
       <!-- Kontakt do spraw umowy -->
-      <div class="info-subsection">
-        <div class="info-subsection-title">{{ t('partnerDetail.sections.contractContact') }}</div>
-        <div class="info-grid kv-list">
-          <span class="lbl">{{ t('partnerDetail.fields.fullName') }}</span><span>{{partner.contact_name || '—'}}</span>
-          <span class="lbl">{{ t('partnerDetail.fields.contactTitle') }}</span><span>{{partner.contact_title || '—'}}</span>
-          <span class="lbl">{{ t('partnerDetail.fields.email') }}</span><span>{{partner.email || '—'}}</span>
-          <span class="lbl">{{ t('partnerDetail.fields.phone') }}</span><span>{{(partner.phone | phone) || '—'}}</span>
-        </div>
+      <div class="info-section">
+        <div class="info-section-title">{{ t('partnerDetail.sections.contractContact') }}</div>
+        <wt-contact-block [name]="partner.contact_name" [title]="partner.contact_title" [email]="partner.email" [phone]="partner.phone"></wt-contact-block>
       </div>
 
-      <div class="info-subsection" *ngIf="partner.extra_contacts?.length">
-        <div class="info-subsection-title">{{ t('partnerDetail.sections.extraContacts') }}</div>
+      <div class="info-section" *ngIf="partner.extra_contacts?.length">
+        <div class="info-section-title">{{ t('partnerDetail.sections.extraContacts') }}</div>
         <div *ngFor="let ec of partner.extra_contacts" style="padding:8px 0;border-bottom:1px solid var(--gray-100)">
-          <div style="font-size:12px;font-weight:600;color:var(--gray-700)">
-            {{ec.contact_name || '—'}}<span style="color:var(--gray-400);font-weight:400" *ngIf="ec.contact_title"> · {{ec.contact_title}}</span>
-          </div>
-          <div *ngIf="ec.email" style="font-size:12px;color:var(--gray-500);margin-top:2px"><a class="link" href="mailto:{{ec.email}}">{{ec.email}}</a></div>
-          <div *ngIf="ec.phone" style="font-size:12px;color:var(--gray-500);margin-top:1px"><a class="link" href="tel:{{ec.phone}}">{{ec.phone | phone}}</a></div>
+          <wt-contact-block [name]="ec.contact_name" [title]="ec.contact_title" [email]="ec.email" [phone]="ec.phone"></wt-contact-block>
         </div>
       </div>
 
       <!-- Billing Address -->
-      <div class="info-subsection" *ngIf="partner.billing_address || partner.billing_zip || partner.billing_city || partner.billing_country || partner.billing_email_address || partner.dwh_partner_id">
-        <div class="info-subsection-title">
+      <div class="info-section" *ngIf="partner.billing_address || partner.billing_zip || partner.billing_city || partner.billing_country || partner.billing_email_address || partner.dwh_partner_id">
+        <div class="info-section-title">
           <i class="ei ei-map-pin"></i> {{ t('partnerDetail.sections.billingAddress') }}
           <span class="dwh-badge" *ngIf="partner.billing_address_from_dwh || partner.billing_zip_from_dwh || partner.billing_city_from_dwh || partner.billing_country_from_dwh || partner.billing_email_address_from_dwh">DWH</span>
         </div>
@@ -338,19 +338,14 @@ function getMonthRange(preset: string): { from: string; to: string } {
       </div>
 
       <!-- Kontakt do spraw rozliczeń -->
-      <div class="info-subsection">
-        <div class="info-subsection-title">{{ t('partnerDetail.sections.billingContact') }}</div>
-        <div class="info-grid kv-list">
-          <span class="lbl">{{ t('partnerDetail.fields.fullName') }}</span><span>{{partner.billing_contact_name || '—'}}</span>
-          <span class="lbl">{{ t('partnerDetail.fields.contactTitle') }}</span><span>{{partner.billing_contact_title || '—'}}</span>
-          <span class="lbl">{{ t('partnerDetail.fields.email') }}</span><span>{{partner.billing_email || '—'}}</span>
-          <span class="lbl">{{ t('partnerDetail.fields.phone') }}</span><span>{{(partner.billing_phone | phone) || '—'}}</span>
-        </div>
+      <div class="info-section">
+        <div class="info-section-title">{{ t('partnerDetail.sections.billingContact') }}</div>
+        <wt-contact-block [name]="partner.billing_contact_name" [title]="partner.billing_contact_title" [email]="partner.billing_email" [phone]="partner.billing_phone"></wt-contact-block>
       </div>
 
       <!-- Finansowe dodatkowe -->
-      <div class="info-subsection" *ngIf="partner.credit_limit_value != null || partner.deposit_value != null || partner.commission_value != null">
-        <div class="info-subsection-title">{{ t('partnerDetail.sections.financialTerms') }}</div>
+      <div class="info-section" *ngIf="partner.credit_limit_value != null || partner.deposit_value != null || partner.commission_value != null">
+        <div class="info-section-title">{{ t('partnerDetail.sections.financialTerms') }}</div>
         <div class="info-grid kv-list">
           <ng-container *ngIf="partner.credit_limit_value != null">
             <span class="lbl">{{ t('partnerDetail.fields.creditLimit') }}</span>
@@ -375,7 +370,8 @@ function getMonthRange(preset: string): { from: string; to: string } {
         <span class="lbl">{{ t('partnerDetail.fields.notes') }}</span><span class="notes">{{partner.notes || '—'}}</span>
         <ng-container *ngIf="partner.customer_service_note">
           <span class="lbl">{{ t('partnerDetail.fields.note') }} <span class="dwh-badge">DWH</span></span>
-          <span class="notes dwh-note" [innerHTML]="partner.customer_service_note"></span>
+          <!-- Long text: under the label, across the whole column -->
+          <span class="notes dwh-note dwh-note-full" [innerHTML]="partner.customer_service_note"></span>
         </ng-container>
       </div>
       <!-- Pola dodatkowe tenanta (migracja 0328) — podgląd; edycja w oknie „Edytuj". -->
@@ -386,8 +382,8 @@ function getMonthRange(preset: string): { from: string; to: string } {
       }
 
       <!-- Dane dodatkowe — CRM + DWH -->
-      <div class="info-subsection">
-        <div class="info-subsection-title"><i class="ei ei-settings"></i> {{ t('partnerDetail.sections.additionalData') }}</div>
+      <div class="info-section">
+        <div class="info-section-title"><i class="ei ei-settings"></i> {{ t('partnerDetail.sections.additionalData') }}</div>
         <div class="info-grid kv-list">
           <span class="lbl">{{ t('partnerDetail.fields.onlinePct') }}</span><span>{{partner.online_pct != null ? partner.online_pct + '%' : '—'}}</span>
           <ng-container *ngIf="partner.subdomain || partner.dwh_partner_id">
@@ -419,8 +415,8 @@ function getMonthRange(preset: string): { from: string; to: string } {
 
       <!-- Agent -->
       <div *ngIf="partner.agent_name || partner.agent_email || partner.agent_phone"
-           class="info-subsection">
-        <div class="info-subsection-title"><i class="ei ei-handshake"></i> {{ t('partnerDetail.sections.agent') }}</div>
+           class="info-section">
+        <div class="info-section-title"><i class="ei ei-handshake"></i> {{ t('partnerDetail.sections.agent') }}</div>
         <div class="info-grid kv-list">
           <span class="lbl">{{ t('partnerDetail.fields.fullName') }}</span><span>{{partner.agent_name || '—'}}</span>
           <span class="lbl">{{ t('partnerDetail.fields.email') }}</span><span>{{partner.agent_email || '—'}}</span>
@@ -429,14 +425,14 @@ function getMonthRange(preset: string): { from: string; to: string } {
       </div>
 
       <!-- Powiązane dokumenty -->
-      <div class="info-subsection">
+      <div class="info-section">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-          <div class="info-subsection-title" style="margin-bottom:0"><i class="ei ei-paperclip"></i> {{ t('documents.titleWithCount', { count: linkedDocs.length }) }}</div>
-          <button class="btn-sm" *ngIf="canEdit" (click)="showDocPicker = true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> {{ t('documents.add') }}</button>
+          <div class="info-section-title" style="margin-bottom:0"><i class="ei ei-paperclip"></i> {{ t('documents.titleWithCount', { count: linkedDocs.length }) }}</div>
+          <button class="btn btn-g btn-sm" *ngIf="canEdit" (click)="showDocPicker = true">+ {{ t('documents.add') }}</button>
         </div>
         <div *ngIf="linkedDocs.length === 0" style="font-size:12px;color:var(--gray-400);text-align:center;padding:8px">{{ t('partnerDetail.documents.empty') }}</div>
         <div *ngFor="let d of linkedDocs"
-             style="display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--gray-50);cursor:pointer"
+             style="display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--gray-100);cursor:pointer"
              (click)="openDocument(d)" [title]="t('partnerDetail.documents.goTo')">
           <span style="font-size:14px"><i class="ei ei-file"></i></span>
           <div style="flex:1;min-width:0">
@@ -448,8 +444,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
               <span *ngIf="d.doc_type">{{d.doc_type}}</span>
             </div>
           </div>
-          <button style="background:none;border:none;cursor:pointer;color:#d1d5db;font-size:14px;padding:2px 4px;border-radius:4px"
-                  (click)="$event.stopPropagation(); unlinkDoc(d)" [title]="t('partnerDetail.documents.unlink')">✕</button>
+          <button class="act-ctrl-btn del" (click)="$event.stopPropagation(); unlinkDoc(d)" [title]="t('partnerDetail.documents.unlink')">✕</button>
         </div>
       </div>
 
@@ -499,7 +494,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
         <div class="new-activity-form" *ngIf="showNewActivity">
           <!-- Typ (ustalany kontekstem zakładki, nie wybierany ręcznie — jak w crm-lead-detail.component.ts) -->
           <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h)">
-            <i class="ei ei-{{ actIcon(actForm.type) }}"></i> {{actTypeName(actForm.type)}}
+            <wt-act-type-icon [type]="actForm.type"></wt-act-type-icon> {{actTypeName(actForm.type)}}
           </div>
           <!-- Edytowalny tytuł tylko dla Spotkania i Maila (Mail ma osobny formularz w zakładce „Maile") -->
           <input *ngIf="actForm.type==='meeting'" [(ngModel)]="actForm.title" [placeholder]="t('partnerDetail.activity.meetingSubjectPlaceholder')" class="act-input"
@@ -617,8 +612,8 @@ function getMonthRange(preset: string): { from: string; to: string } {
              (click)="canEdit && inlineEditActId!==a.id && startInlineEdit(a)">
           <ng-container *ngIf="inlineEditActId!==a.id">
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
-              <span style="font-size:16px"><i class="ei ei-{{ actIcon(a.type) }}"></i></span>
-              <span style="font-size:10px;font-weight:700;text-transform:uppercase;color:var(--gray-400);letter-spacing:.4px">{{actTypeName(a.type)}}</span>
+              <span style="font-size:16px;display:inline-flex"><wt-act-type-icon [type]="a.type"></wt-act-type-icon></span>
+              <span class="act-type-name">{{actTypeName(a.type)}}</span>
               <span class="act-status-badge act-status-{{a.status||'new'}}">{{actStatusLabel(a.status||'new')}}</span>
               <span *ngIf="a.type==='task' && a.priority" class="priority-badge priority-{{a.priority}}">{{priorityLabel(a.priority)}}</span>
               <span *ngIf="a.activity_at" style="font-size:10px;color:var(--gray-400);margin-left:auto;white-space:nowrap">{{a.activity_at | date:'dd.MM.yyyy HH:mm'}}</span>
@@ -632,9 +627,10 @@ function getMonthRange(preset: string): { from: string; to: string } {
               <span *ngIf="!a.assigned_to_name && a.created_by_name">{{a.created_by_name}}</span>
             </div>
             <div *ngIf="a.body" class="act-card-body">
-              <div [class.act-body-clamp]="!isActExpanded(a.id)" [innerHTML]="a.body"></div>
+              <div [class.act-body-clamp]="!isActExpanded(a.id)" [innerHTML]="softenNbsp(a.body)"></div>
               <button *ngIf="a.body.length > 200" class="act-expand-btn" (click)="$event.stopPropagation(); toggleActExpand(a.id)">
-                {{isActExpanded(a.id) ? '▲ ' + t('activity.card.collapse') : '▼ ' + t('activity.card.expand')}}
+                <svg class="ic" viewBox="0 0 24 24" [style.transform]="isActExpanded(a.id) ? 'rotate(180deg)' : null"><path d="m6 9 6 6 6-6"/></svg>
+                {{isActExpanded(a.id) ? t('activity.card.collapse') : t('activity.card.expand')}}
               </button>
             </div>
             <wt-entity-attachments *ngIf="a.type==='task' || a.type==='note'" sourceType="partner-activity" [sourceId]="a.id" [compact]="true" [attachmentCount]="a.attachment_count ?? null" [canUpload]="canEdit" (fileCountChange)="a.attachment_count = $event"></wt-entity-attachments>
@@ -1097,8 +1093,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
       <div *ngIf="partner.dwh_partner_id" class="dwh-box">
         <div class="dwh-box-title" style="justify-content:space-between">
           <div style="display:flex;align-items:center;gap:6px">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
-            {{ t('partnerDetail.sales.title') }}
+            <i class="ei ei-package"></i> {{ t('partnerDetail.sales.title') }}
           </div>
           <select [(ngModel)]="salesPeriod" (ngModelChange)="onSalesPeriodChange()"
                   style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:6px;color:white;font-size:10px;padding:2px 4px;cursor:pointer;outline:none;max-width:110px">
@@ -1109,22 +1104,21 @@ function getMonthRange(preset: string): { from: string; to: string } {
             <option value="ytd" style="color:var(--gray-700)">{{ t('partnerDetail.sales.periods.ytd', { year: currentYear }) }}</option>
           </select>
         </div>
-        <div *ngIf="salesDataLoading" style="text-align:center;color:rgba(255,255,255,.5);font-size:12px;padding:8px 0">{{ 'states.loading' | transloco }}</div>
-        <div *ngIf="!salesDataLoading && !partnerSalesKpi" style="text-align:center;color:rgba(255,255,255,.4);font-size:12px;padding:8px 0">{{ t('partnerDetail.sales.noData') }}</div>
+        <div *ngIf="salesDataLoading" style="text-align:center;color:rgba(255,255,255,.75);font-size:12px;padding:8px 0">{{ 'states.loading' | transloco }}</div>
+        <div *ngIf="!salesDataLoading && !partnerSalesKpi" style="text-align:center;color:rgba(255,255,255,.75);font-size:12px;padding:8px 0">{{ t('partnerDetail.sales.noData') }}</div>
         <div *ngIf="partnerSalesKpi" class="dwh-kpi-grid">
           <div class="dwh-kpi"><div class="dwh-kpi-val">{{(partnerSalesKpi.gross_turnover_pln||0)|number:'1.0-0'}}</div><div class="dwh-kpi-lbl">{{ t('partnerDetail.sales.kpi.grossTurnover') }}</div></div>
           <div class="dwh-kpi"><div class="dwh-kpi-val">{{(partnerSalesKpi.net_turnover_pln||0)|number:'1.0-0'}}</div><div class="dwh-kpi-lbl">{{ t('partnerDetail.sales.kpi.netTurnover') }}</div></div>
           <div class="dwh-kpi"><div class="dwh-kpi-val">{{(partnerSalesKpi.transactions_count||0)|number:'1.0-0'}}</div><div class="dwh-kpi-lbl">{{ t('partnerDetail.sales.kpi.transactions') }}</div></div>
           <div class="dwh-kpi"><div class="dwh-kpi-val">{{(partnerSalesKpi.pax_count||0)|number:'1.0-0'}}</div><div class="dwh-kpi-lbl">{{ t('partnerDetail.sales.kpi.products') }}</div></div>
-          <div class="dwh-kpi dwh-kpi-wide"><div class="dwh-kpi-val" style="color:#86efac">{{(partnerSalesKpi.revenue_pln||0)|number:'1.0-0'}}</div><div class="dwh-kpi-lbl">{{ t('partnerDetail.sales.kpi.netRevenue') }}</div></div>
+          <div class="dwh-kpi dwh-kpi-wide"><div class="dwh-kpi-val">{{(partnerSalesKpi.revenue_pln||0)|number:'1.0-0'}}</div><div class="dwh-kpi-lbl">{{ t('partnerDetail.sales.kpi.netRevenue') }}</div></div>
         </div>
       </div>
 
       <!-- Churn risk widget -->
       <div *ngIf="partner.dwh_partner_id" class="churn-widget">
         <div class="churn-widget-title">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><polyline points="22,7 13.5,15.5 8.5,10.5 2,17"/><polyline points="16,7 22,7 22,13"/></svg>
-          {{ t('partnerDetail.churn.title') }}
+          <i class="ei ei-trending-up"></i> {{ t('partnerDetail.churn.title') }}
         </div>
         <div *ngIf="churnLoading" class="churn-widget-loading">{{ 'states.loading' | transloco }}</div>
         <div *ngIf="!churnLoading && !churnData" class="churn-widget-ok">
@@ -1160,10 +1154,10 @@ function getMonthRange(preset: string): { from: string; to: string } {
       </div>
 
       <!-- Historia zmian mini-widget -->
-      <div style="background:var(--surface);border:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));border-radius:10px;padding:14px">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--gray-400)"><i class="ei ei-clock"></i> {{ t('history.title') }}</div>
-          <button *ngIf="history.length" class="btn-sm" (click)="showHistoryModal=true">{{ t('history.showAll') }}</button>
+      <div class="side-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+          <div class="side-box-title" style="margin-bottom:0"><i class="ei ei-clock"></i> {{ t('history.title') }}</div>
+          <button *ngIf="history.length" class="btn btn-g btn-sm" (click)="showHistoryModal=true">{{ t('history.showAll') }}</button>
         </div>
         <div *ngIf="historyLoading" style="text-align:center;color:var(--gray-400);font-size:12px;padding:6px">{{ 'states.loading' | transloco }}</div>
         <div *ngIf="!historyLoading && history.length===0 && historyLoaded" style="font-size:12px;color:var(--gray-400);text-align:center;padding:6px">{{ t('history.empty') }}</div>
@@ -1181,10 +1175,10 @@ function getMonthRange(preset: string): { from: string; to: string } {
       </div>
 
       <!-- Powiazane dokumenty -->
-      <div class="docs-box">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--gray-400)">{{ t('documents.titleWithCount', { count: linkedDocs.length }) }}</div>
-          <button class="btn-sm" *ngIf="canEdit" (click)="showDocPicker=true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> {{ t('documents.add') }}</button>
+      <div class="side-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+          <div class="side-box-title" style="margin-bottom:0"><i class="ei ei-paperclip"></i> {{ t('documents.titleWithCount', { count: linkedDocs.length }) }}</div>
+          <button class="btn btn-g btn-sm" *ngIf="canEdit" (click)="showDocPicker=true">+ {{ t('documents.add') }}</button>
         </div>
         <div *ngIf="linkedDocs.length===0 && partner.crm_uuid"
              style="display:flex;align-items:center;gap:6px;background:color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface));border:1px solid #a7d7b5;border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:12px;color:oklch(from #166534 max(l, var(--text-min-l)) c h)">
@@ -1193,30 +1187,27 @@ function getMonthRange(preset: string): { from: string; to: string } {
         </div>
         <div *ngIf="linkedDocs.length===0" style="font-size:12px;color:var(--gray-400);text-align:center;padding:8px 0">{{ t('partnerDetail.documents.empty') }}</div>
         <div *ngFor="let d of linkedDocs"
-             style="display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--gray-50);cursor:pointer"
+             style="display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--gray-100);cursor:pointer"
              (click)="openDocument(d)">
-          <span style="font-size:14px">&#x1F4C4;</span>
+          <span style="font-size:14px"><i class="ei ei-file"></i></span>
           <div style="flex:1;min-width:0">
             <div style="font-size:12px;font-weight:600;color:var(--gray-700);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{d.document_title || d.doc_number || t('partnerDetail.documents.fallbackTitle', { id: d.document_id })}}</div>
             <div style="font-size:10px;color:var(--gray-400)"><span *ngIf="d.doc_number">#{{d.doc_number}} · </span><span *ngIf="d.doc_type">{{d.doc_type}}</span></div>
           </div>
-          <button style="background:none;border:none;cursor:pointer;color:#d1d5db;font-size:14px;padding:2px 4px;border-radius:4px"
-                  (click)="$event.stopPropagation(); unlinkDoc(d)">&#x2715;</button>
+          <button class="act-ctrl-btn del" (click)="$event.stopPropagation(); unlinkDoc(d)">✕</button>
         </div>
       </div>
 
       <!-- Zgody marketingowe -->
-      <div class="docs-box" style="margin-top:0">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--gray-400)"><i class="ei ei-check-circle"></i> {{ t('consents.title') }}</div>
-        </div>
+      <div class="side-box">
+        <div class="side-box-title" style="margin-bottom:12px"><i class="ei ei-check-circle"></i> {{ t('consents.title') }}</div>
         <!-- Per-person consents: e-mail campaigns use only these -->
         <wt-person-consents kind="partners" [entityId]="partner.crm_uuid || partner.id" [canEdit]="canEdit"
                             [reloadKey]="(partner.email || '') + (partner.extra_contacts | json)"></wt-person-consents>
         <div style="font-size:12px;font-weight:600;color:var(--gray-500);margin:14px 0 8px;padding-top:10px;border-top:1px solid var(--gray-100)">{{ t('personConsents.companyTitle') }}</div>
         <div style="font-size:12px;color:var(--gray-400);line-height:1.5;margin:-4px 0 8px">{{ t('personConsents.companyHint') }}</div>
         <div *ngIf="consentLoading" style="text-align:center;color:var(--gray-400);font-size:12px;padding:8px 0">{{ 'states.loading' | transloco }}</div>
-        <div *ngFor="let ct of consents" style="margin-bottom:12px">
+        <div *ngFor="let ct of consents" style="margin-bottom:14px">
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:4px;margin-bottom:4px">
             <div style="font-size:12px;font-weight:600;color:var(--gray-700);line-height:1.4;flex:1">{{ct.label | tenantLabel:'consentLabels'}}</div>
             <button (click)="toggleConsentExpand(ct.consent_key)"
@@ -1225,7 +1216,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
             </button>
           </div>
           <div *ngIf="expandedConsent===ct.consent_key"
-               style="font-size:12px;color:var(--gray-500);background:var(--gray-50);border-radius:6px;padding:8px 10px;margin-bottom:8px;line-height:1.55;border-left:3px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface))">
+               style="font-size:12px;color:var(--gray-500);background:var(--gray-50);border-radius:8px;padding:8px 12px;margin-bottom:8px;line-height:1.55">
             {{ct.description | tenantLabel:'consentDescriptions'}}
             <div *ngIf="ct.updated_at" style="margin-top:4px;font-size:10px;color:var(--gray-400)">
               {{ t('consents.lastChange') }} {{ct.updated_at | date:'dd.MM.yyyy HH:mm'}}
@@ -1239,18 +1230,16 @@ function getMonthRange(preset: string): { from: string; to: string } {
                     [style.color]="consentDraft[ct.consent_key]===v.val ? 'white' : 'var(--gray-500)'"
                     [style.border]="'1px solid '+(consentDraft[ct.consent_key]===v.val ? v.bg : 'color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface))')"
                     [style.cursor]="canEdit ? 'pointer' : 'default'"
-                    style="flex:1;font-size:10px;font-weight:600;padding:4px 2px;border-radius:6px;transition:all .12s;text-align:center;line-height:1.3">
+                    style="flex:1;font-size:10px;font-weight:600;padding:6px 2px;border-radius:8px;transition:all .12s;text-align:center;line-height:1.3;font-family:inherit">
               {{ t(v.labelKey) }}
             </button>
           </div>
         </div>
-        <button *ngIf="canEdit && consents.length" (click)="saveConsents()"
+        <button *ngIf="canEdit && consents.length" class="btn btn-sm" (click)="saveConsents()"
+                [class.btn-p]="consentsDirty" [class.btn-g]="!consentsDirty"
                 [disabled]="savingConsents || !consentsDirty"
                 [title]="consentsDirty ? '' : ('form.noChanges' | transloco)"
-                style="width:100%;margin-top:2px;font-size:12px;padding:8px;border-radius:8px;font-weight:600;border:none;transition:background .15s"
-                [style.background]="consentsDirty ? '#3BAA5D' : 'var(--gray-100)'"
-                [style.color]="consentsDirty ? 'white' : 'var(--gray-400)'"
-                [style.cursor]="consentsDirty ? 'pointer' : 'default'">
+                style="width:100%;margin-top:4px">
           @if (savingConsents) { {{ t('consents.saving') }} } @else { @if (consentsDirty) { <i class="ei ei-save"></i> {{ t('consents.save') }} } @else { ✓ {{ t('consents.saved') }} } }
         </button>
       </div>
@@ -1867,7 +1856,10 @@ function getMonthRange(preset: string): { from: string; to: string } {
     :host { display:flex; flex-direction:column; flex:1; overflow:hidden; height:100%; }
     .detail-page { padding:24px; max-width:1400px; width:100%; height:100%; display:flex; flex-direction:column; overflow:hidden; box-sizing:border-box; }
     .detail-header { display:flex; align-items:center; gap:8px; margin-bottom:24px; flex-wrap:wrap; flex-shrink:0; }
-    .detail-header h1 { font-size:22px; font-weight:800; margin:0; flex:1; }
+    .detail-header .card-hdr-name { flex:1; min-width:0; }
+    .detail-header h1 { font-size:22px; font-weight:800; margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .detail-header .card-hdr-actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .detail-header .card-hdr-actions .btn-quiet, .detail-header > span { white-space:nowrap; }
     .pbadge { padding:4px 10px; border-radius:10px; font-size:12px; font-weight:700; }
     .pbadge-active{background:color-mix(in srgb, #dcfce7 var(--tint-mix), var(--surface));color:oklch(from #166534 max(l, var(--text-min-l)) c h); border:var(--pill-border); } .pbadge-onboarding{background:color-mix(in srgb, #dbeafe var(--tint-mix), var(--surface));color:oklch(from #1e40af max(l, var(--text-min-l)) c h); border:var(--pill-border); }
     .pbadge-inactive{background:var(--gray-100);color:var(--gray-700); border:var(--pill-border); } .pbadge-churned{background:color-mix(in srgb, #fee2e2 var(--tint-mix), var(--surface));color:oklch(from #991b1b max(l, var(--text-min-l)) c h); border:var(--pill-border); }
@@ -1932,19 +1924,26 @@ function getMonthRange(preset: string): { from: string; to: string } {
     @media (max-width:1279px) { :host { overflow-y:auto; overflow-x:hidden; } }
     /* Left panel collapse */
     .left-panel-hdr { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; flex-shrink:0; }
-    .panel-collapse-btn { width:22px; height:22px; border-radius:50%; border:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface)); background:var(--surface); cursor:pointer; font-size:16px; line-height:1; color:var(--gray-400); display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:all .15s; padding:0; }
-    .panel-collapse-btn:hover { background:color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface)); color:oklch(from #3baa5d max(l, var(--text-min-l)) c h); border-color:#a7d7b5; }
+    .panel-collapse-btn { width:28px; height:28px; border-radius:8px; border:1px solid var(--gray-200); background:var(--surface); cursor:pointer; color:var(--gray-600); display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:border-color .15s, color .15s; padding:0; box-shadow:0 3px 9px rgba(0,0,0,.072); }
+    .panel-collapse-btn:hover { border-color:var(--orange); color:var(--orange-dark); }
+    .left-panel-title { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--gray-800); }
     .info-card.is-collapsed { padding:10px 4px; overflow:hidden; align-items:center; display:flex; flex-direction:column; }
     .info-card { background:var(--surface); border:none; border-radius:12px; box-shadow:var(--shadow-sm); padding:16px; overflow-y:auto; min-height:0; }
     .activities-card { background:var(--surface); border:none; border-radius:12px; box-shadow:var(--shadow-sm); overflow:hidden; min-height:0; display:flex; flex-direction:column; }
     .right-panel { display:flex; flex-direction:column; gap:12px; overflow-y:auto; min-height:0; }
-    .dwh-box { background:linear-gradient(135deg,#166534 0%,#14532d 100%); border-radius:12px; padding:16px; color:white; flex-shrink:0; }
-    .dwh-box-title { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:rgba(255,255,255,.6); margin-bottom:12px; display:flex; align-items:center; gap:6px; }
+    /* DWH sales: the green card, one step lighter than before (lighter green, 700 digits, clearer labels) */
+    .dwh-box { background:linear-gradient(135deg,#2f8f55 0%,#237a47 100%); border-radius:12px; padding:16px; color:white; flex-shrink:0; }
+    .dwh-box-title { font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.5px; color:rgba(255,255,255,.75); margin-bottom:12px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; row-gap:8px; }
+    /* Title on one line; the period filter goes under it when both do not fit the column */
+    .dwh-box-title > div:first-child { white-space:nowrap; }
+    .dwh-box-title select { max-width:100% !important; text-transform:none; letter-spacing:0; }
+    .dwh-box-title wt-period-filter { text-transform:none; letter-spacing:0; }
     .dwh-kpi-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-    .dwh-kpi { background:rgba(255,255,255,.1); border-radius:8px; padding:8px 10px; }
-    .dwh-kpi-val { font-size:16px; font-weight:800; color:white; line-height:1; }
-    .dwh-kpi-lbl { font-size:10px; color:rgba(255,255,255,.6); margin-top:4px; }
+    .dwh-kpi { background:rgba(255,255,255,.14); border-radius:8px; padding:8px 10px; }
+    .dwh-kpi-val { font-size:16px; font-weight:700; color:white; line-height:1; }
+    .dwh-kpi-lbl { font-size:10px; color:rgba(255,255,255,.75); margin-top:4px; }
     .dwh-kpi-wide { grid-column:span 2; }
+    .dwh-kpi-wide .dwh-kpi-val { color:#bbf7d0; }
     .prod-box { background:var(--surface); border:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface)); border-radius:12px; padding:14px; flex-shrink:0; }
     .prod-box-title { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:var(--gray-400); margin-bottom:10px; }
     .prod-row { display:flex; align-items:center; gap:8px; margin-bottom:8px; font-size:12px; }
@@ -1973,7 +1972,6 @@ function getMonthRange(preset: string): { from: string; to: string } {
     .panel-msg { border:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface)); border-radius:8px; padding:8px; margin-bottom:6px; font-size:12px; }
     .panel-msg.unread { border-left:3px solid #ef4444; }
     .panel-msg.read { border-left:3px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface)); }
-    .docs-box { background:var(--surface); border:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface)); border-radius:12px; padding:14px; flex-shrink:0; }
     .info-card h3, .activities-card h3 { font-size:14px; font-weight:700; margin:0 0 12px; }
     .churn-hdr-badge { padding:4px 10px; border-radius:10px; font-size:12px; font-weight:700; }
     .churn-hdr-critical { background:color-mix(in srgb, #fee2e2 var(--tint-mix), var(--surface)); color:oklch(from #991b1b max(l, var(--text-min-l)) c h); }
@@ -1989,6 +1987,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
     .accent { color:oklch(from #3baa5d max(l, var(--text-min-l)) c h); font-weight:700; }
     .notes { white-space:pre-line; }
     .dwh-note { white-space:normal; }
+    .dwh-note-full { grid-column:1 / -1; }
     .dwh-note p { margin:4px 0; }
     .dwh-note ul, .dwh-note ol { margin:4px 0 4px 18px; padding:0; }
     .dwh-note li { margin-bottom:2px; }
@@ -2023,10 +2022,10 @@ function getMonthRange(preset: string): { from: string; to: string } {
     .act-item.act-today { border-left-color:#3BAA5D; background:color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface)); border-radius:6px; }
     .act-item.act-overdue { border-left-color:#fca5a5; background:color-mix(in srgb, #fef2f2 var(--tint-mix), var(--surface)); border-radius:6px; }
     .act-item.act-closed { opacity:.65; }
-    .act-status-badge { font-size:10px; font-weight:700; padding:1px 4px; border-radius:4px; text-transform:uppercase; letter-spacing:.04em; }
-    .act-status-new { background:var(--gray-100); color:var(--gray-500); }
-    .act-status-open { background:color-mix(in srgb, #dbeafe var(--tint-mix), var(--surface)); color:oklch(from #1d4ed8 max(l, var(--text-min-l)) c h); }
-    .act-status-closed { background:color-mix(in srgb, #d1fae5 var(--tint-mix), var(--surface)); color:oklch(from #065f46 max(l, var(--text-min-l)) c h); }
+    .act-status-badge { font-size:10px; font-weight:700; padding:1px 8px; border-radius:9px; white-space:nowrap; }
+    .act-status-new { background:var(--gray-100); color:var(--gray-700); }
+    .act-status-open { background:color-mix(in srgb, #dbeafe var(--tint-mix), var(--surface)); color:oklch(from #1e40af max(l, var(--text-min-l)) c h); }
+    .act-status-closed { background:color-mix(in srgb, #dcfce7 var(--tint-mix), var(--surface)); color:oklch(from #166534 max(l, var(--text-min-l)) c h); }
     .priority-badge { font-size:10px; font-weight:700; padding:1px 4px; border-radius:4px; text-transform:uppercase; letter-spacing:.04em; }
     .priority-asap { background:color-mix(in srgb, #fee2e2 var(--tint-mix), var(--surface)); color:oklch(from #991b1b max(l, var(--text-min-l)) c h); }
     .priority-important { background:color-mix(in srgb, #ffedd5 var(--tint-mix), var(--surface)); color:oklch(from #c2410c max(l, var(--text-min-l)) c h); }
@@ -2079,8 +2078,11 @@ function getMonthRange(preset: string): { from: string; to: string } {
     .edit-row label input:focus, .edit-row label select:focus { border-color:#3BAA5D; }
     .edit-textarea { width:100%; border:1px solid var(--gray-300); border-radius:6px; padding:8px 10px; font-size:14px; font-family:inherit; resize:vertical; outline:none; box-sizing:border-box; }
     .edit-textarea:focus { border-color:#3BAA5D; }
-    .info-subsection { margin-top:14px; padding-top:12px; border-top:1px solid var(--gray-100); }
-    .info-subsection-title { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:oklch(from #3baa5d max(l, var(--text-min-l)) c h); margin-bottom:8px; }
+    .info-section { margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--gray-100); }
+    .info-section:last-child { border-bottom:none; }
+    .info-section-title { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--gray-400); margin-bottom:8px; display:flex; align-items:center; gap:4px; }
+    .side-box { background:var(--surface); border-radius:14px; box-shadow:var(--shadow-sm); padding:16px; flex-shrink:0; }
+    .side-box-title { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--gray-800); margin-bottom:12px; display:flex; align-items:center; gap:6px; }
     .link { color: var(--orange-text); text-decoration:none; }
     .link:hover { text-decoration:underline; }
     .dwh-badge { display:inline-block; background:color-mix(in srgb, #ede9fe var(--tint-mix), var(--surface)); color:oklch(from #7c3aed max(l, var(--text-min-l)) c h); font-size:10px; font-weight:700; padding:1px 4px; border-radius:4px; text-transform:uppercase; letter-spacing:.3px; margin-left:4px; vertical-align:middle; border:var(--pill-border); }
@@ -2110,8 +2112,9 @@ function getMonthRange(preset: string): { from: string; to: string } {
     .act-card.act-card-expanded { border-color:#3BAA5D; }
     .act-card-title { font-size:12px; font-weight:600; color:var(--gray-800); margin-bottom:2px; }
     .act-body-clamp { font-size:12px; color:var(--gray-500); margin-top:6px; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
-    .act-expand-btn { background:none; border:none; cursor:pointer; font-size:12px; color:var(--gray-400); padding:2px 0; margin-top:4px; }
-    .act-expand-btn:hover { color:oklch(from #3baa5d max(l, var(--text-min-l)) c h); }
+    .act-expand-btn { background:none; border:none; cursor:pointer; font-size:10px; color:oklch(from #3baa5d max(l, var(--text-min-l)) c h); padding:2px 0; margin-top:4px; font-weight:600; display:inline-flex; align-items:center; gap:4px; }
+    .act-type-name { font-size:12px; font-weight:600; color:var(--gray-700); }
+    .act-card-body { overflow-wrap:break-word; }
     .act-card-controls { display:flex; gap:4px; align-items:center; flex-shrink:0; margin-top:8px; }
     .act-ctrl-btn { background:none; border:none; cursor:pointer; font-size:12px; padding:2px 6px; border-radius:5px; color:var(--gray-400); line-height:1; }
     .act-ctrl-btn:hover { background:var(--gray-100); color:var(--gray-700); }
@@ -2145,6 +2148,13 @@ export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
   readonly leadStages = inject(LeadStagesService);
   pendingActivityFiles: File[] = [];
   private locale = inject(LocaleService);
+
+  /** Name in the header: the DWH name of a partner from DWH, else the CRM name. */
+  get headerName(): string {
+    const p = this.partner;
+    if (!p) return '';
+    return p.dwh_partner_id ? (p.dwh_company_name || p.company) : p.company;
+  }
 
   // Słowniki z app_settings
   get dictStatuses():  string[] { return this._dictArr('crm_partner_statuses', ['onboarding','active','inactive','churned']); }
@@ -4678,7 +4688,7 @@ export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
       }
       return this.transloco.translate('crm.partnerDetail.history.updated');
     }
-    return a.replace(/_/g, ' ');
+    return this.transloco.translate('crm.partnerDetail.history.updated');
   }
 
   private _partnerFieldLabel(key: string): string {
@@ -4928,9 +4938,7 @@ export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
     if (p.churn_sales_drop_pct != null) parts.push(part('salesDrop', { percent: p.churn_sales_drop_pct }));
     return parts.join(' · ');
   }
-  actIcon(type: string) {
-    return { task:'check-circle', call:'phone', email:'mail', meeting:'handshake', note:'note', training:'graduation', qbr:'chart', doc_sent:'file', opportunity:'bulb', marketing_email:'mail' }[type] || 'message';
-  }
+  readonly softenNbsp = softenNonBreakingSpaces;
   commissionBasisLabel(basis: string | null): string {
     const keys: Record<string, string> = {
       segmenty:       'segments',

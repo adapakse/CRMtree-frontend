@@ -19,6 +19,7 @@ import { leadSourceLabelKey } from '../../../core/i18n/crm-label-keys';
 import { PhoneInputComponent } from '../../../shared/components/phone-input/phone-input.component';
 import { describeHttpError } from '../../../core/services/http-error-message';
 import { amountError, scrollToFirstFieldError } from '../../../shared/utils/field-error.util';
+import { formatCompactAmount } from '../../../shared/utils/amount-format.util';
 import { TenantDefaultLabelPipe } from '../../../core/i18n/tenant-default-label.pipe';
 import { PhonePipe } from '../../../shared/utils/phone-format.util';
 
@@ -892,10 +893,20 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
     .kanban-wrap { display:flex; flex:1; overflow-y:auto; min-height:0; gap:0; padding:0 16px; margin:0 -16px; }
     /* the box bleeds 16px past both page edges, so it must not be capped at the page width */
     @media (max-width: 1279px) { .kanban-wrap { max-width:none; } }
+    /* Phone/tablet: the whole page scrolls and the kanban gets its own height (instead of 0 px) */
+    @media (max-width: 1279px) {
+      :host, #content { overflow-y:auto; }
+      .kanban-wrap { flex:0 0 auto; min-height:min(520px,70vh); }
+    }
+    /* Tablet: five tiles in one row (the global rule gives 4+1) */
+    @media (min-width: 768px) and (max-width: 1279px) {
+      .stats-row { grid-template-columns:repeat(5,minmax(0,1fr)) !important; }
+      .stat-card { padding:10px 14px; }
+    }
     .kanban { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; flex:1; align-items:start; padding-bottom:16px; min-width:900px; }
     .kol { min-width:0; }
-    .kol-head { display:flex; align-items:center; gap:6px; margin-bottom:10px; }
-    .kol-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+    .kol-head { display:flex; align-items:flex-start; gap:6px; margin-bottom:10px; }
+    .kol-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; margin-top:3px; }
     .kol-title { font-size:10px; font-weight:700; color:var(--gray-600); text-transform:uppercase; letter-spacing:.5px; }
     .kol-cnt { margin-left:auto; background:var(--gray-100); border-radius:10px; padding:1px 6px; font-size:12px; font-weight:600; color:var(--gray-500); }
     .kol-val { font-size:10px; color: var(--orange-text); font-weight:600; font-family:'Sora',sans-serif; white-space:nowrap; }
@@ -1231,7 +1242,7 @@ export class CrmLeadsListComponent implements OnInit, OnDestroy {
   loading              = true;
   saving               = false;
   loadingDetail        = false;
-  viewMode: 'kanban' | 'table' = 'kanban';
+  viewMode: 'kanban' | 'table' = this.readStoredViewMode();
   sortCol = 'company';
   sortDir: 'asc' | 'desc' = 'asc';
 
@@ -1487,8 +1498,13 @@ export class CrmLeadsListComponent implements OnInit, OnDestroy {
     if (!isTarget) this.toggleViewMode();
   }
 
+  private readStoredViewMode(): 'kanban' | 'table' {
+    try { return localStorage.getItem('crm_leads_view_mode') === 'table' ? 'table' : 'kanban'; } catch { return 'kanban'; }
+  }
+
   toggleViewMode(): void {
     this.viewMode = this.viewMode === 'kanban' ? 'table' : 'kanban';
+    try { localStorage.setItem('crm_leads_view_mode', this.viewMode); } catch { /* storage unavailable: the choice just won't be remembered */ }
 
     const activeStageFilter = this.filterStage || this.filterStageUI;
     if (this.viewMode === 'kanban' && activeStageFilter && !this.fitsKanban(activeStageFilter)) {
@@ -2003,9 +2019,8 @@ export class CrmLeadsListComponent implements OnInit, OnDestroy {
   trackById(_: number, l: Lead){ return l.id; }
   callPhone(p: string)         { window.location.href = `tel:${p}`; }
   mailTo(e: string)            { window.location.href = `mailto:${e}`; }
-  /** Short amount in the viewer's language: 950 · 12 tys. · 4,5 mln · 11,1 mld (en: 12K, 4.5M, 11.1B). */
   formatPLN(v: number): string {
-    return new Intl.NumberFormat(this.locale.activeLocale(), { notation: 'compact', maximumFractionDigits: 1 }).format(v || 0);
+    return formatCompactAmount(v, this.locale.activeLocale());
   }
 
   hasUnreadReply(lead: any): boolean {

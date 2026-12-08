@@ -169,7 +169,7 @@
       "signalsSum": "Zbroj signala ({trueCount}/{total} true)",
       "subpagesChecked": "provjerene podstranice: {count}",
       "tabAnalysis": "Analiza",
-      "tabPrompt": "Prompt Claude",
+      "tabPrompt": "AI prompt",
       "tabScoring": "Pravila bodovanja"
     },
     "leadButton": {
