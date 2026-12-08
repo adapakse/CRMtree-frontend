@@ -14,6 +14,7 @@ import { NavBackService } from '../../../core/services/nav-back.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { AuthService } from '../../../core/auth/auth.service';
 import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
+import { PhonePipe } from '../../../shared/utils/phone-format.util';
 
 const API = `${environment.apiUrl}/admin/prospects`;
 
@@ -239,7 +240,7 @@ interface DiscoveredCompany {
   selector: 'wt-admin-prospects',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, FormsModule, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent, PageNavComponent],
+  imports: [PhonePipe, CommonModule, FormsModule, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent, PageNavComponent],
   providers: [provideTranslocoScope('prospects')],
   template: `
     <ng-container *transloco="let t; prefix: 'prospects'">
@@ -893,7 +894,7 @@ interface DiscoveredCompany {
                               </div>
                             } @else {
                               <span style="display:inline-flex;align-items:center;gap:4px">
-                                <span style="color:var(--gray-700);font-size:12px"><i class="ei ei-phone"></i> {{ p.decision_maker_phone || '—' }}</span>
+                                <span style="color:var(--gray-700);font-size:12px"><i class="ei ei-phone"></i> {{ (p.decision_maker_phone | phone) || '—' }}</span>
                                 <button class="icon-btn" [title]="t('admin.edit.editPhone')" (click)="startEditContactField(p, 'phone', $event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
                               </span>
                             }
@@ -984,7 +985,7 @@ interface DiscoveredCompany {
                                   <a [href]="'tel:' + c.phone"
                                     style="color:var(--gray-700);text-decoration:none"
                                     (click)="$event.stopPropagation()">
-                                    <i class="ei ei-phone"></i> {{ c.phone }}
+                                    <i class="ei ei-phone"></i> {{ c.phone | phone }}
                                   </a>
                                 }
                               </div>
@@ -1563,7 +1564,7 @@ interface DiscoveredCompany {
                         <a [href]="'mailto:' + c.email" style="color: var(--orange-text);text-decoration:none;font-size:12px" (click)="$event.stopPropagation()"><i class="ei ei-mail"></i> {{ c.email }}</a>
                       }
                       @if (c.phone) {
-                        <span style="color:var(--gray-700);font-size:12px"><i class="ei ei-phone"></i> {{ c.phone }}</span>
+                        <span style="color:var(--gray-700);font-size:12px"><i class="ei ei-phone"></i> {{ c.phone | phone }}</span>
                       }
                     </div>
                   </div>

@@ -1098,7 +1098,7 @@ input:is([type="checkbox"], [type="radio"]):not([data-n1]):not([data-n2]) {
 }
 
 /* ── Arrow buttons (previous/next month, week, stage…) are round ───────── */
-:is(.nav-btn, .stage-arrow-btn, .cal-nav, .vp-arrow):not([data-n1]):not([data-n2]) {
+:is(.nav-btn, .stage-arrow-btn, .vp-arrow):not([data-n1]):not([data-n2]) {
   display: inline-flex;
   align-items: center;
   justify-content: center;

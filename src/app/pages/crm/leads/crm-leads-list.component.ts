@@ -21,6 +21,7 @@ import { describeHttpError } from '../../../core/services/http-error-message';
 import { amountError, scrollToFirstFieldError } from '../../../shared/utils/field-error.util';
 import { formatCompactAmount } from '../../../shared/utils/amount-format.util';
 import { TenantDefaultLabelPipe } from '../../../core/i18n/tenant-default-label.pipe';
+import { PhonePipe } from '../../../shared/utils/phone-format.util';
 
 const ACTIVITY_TYPES_WITH_LABEL = ['task', 'call', 'email', 'meeting', 'note', 'training', 'qbr', 'doc_sent', 'opportunity'];
 const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketing' };
@@ -29,7 +30,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
   selector: 'wt-crm-leads-list',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, RouterModule, FormsModule, ActTypeIconComponent, PhoneInputComponent, TranslocoDirective, TranslocoPipe, TenantDefaultLabelPipe],
+  imports: [PhonePipe, CommonModule, RouterModule, FormsModule, ActTypeIconComponent, PhoneInputComponent, TranslocoDirective, TranslocoPipe, TenantDefaultLabelPipe],
   providers: [provideTranslocoScope('crm')],
   template: `
 <ng-container *transloco="let t; prefix: 'crm'">
@@ -202,9 +203,9 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
             </div>
             <div style="display:flex;align-items:center;gap:4px;margin-top:2px;flex-wrap:wrap">
               <span *ngIf="hasPbxFeature && (lead.missed_call_count ?? 0) > 0" style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><svg width="10" height="10" viewBox="0 0 24 24" fill="white" style="flex-shrink:0"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>{{lead.missed_call_count}}</span>
-              <span *ngIf="hasPbxFeature && (lead.unread_sms_count ?? 0) > 0" style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;line-height:16px"><i class="ei ei-message"></i> {{lead.unread_sms_count}}</span>
+              <span *ngIf="hasPbxFeature && (lead.unread_sms_count ?? 0) > 0" style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><i class="ei ei-message" style="width:10px;height:10px"></i>{{lead.unread_sms_count}}</span>
               <span *ngIf="hasWhatsappFeature && (lead.unread_whatsapp_count ?? 0) > 0" style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><svg width="10" height="10" viewBox="0 0 24 24" fill="#25D366" style="flex-shrink:0"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.9.53 3.68 1.44 5.2L2 22l4.94-1.3A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>{{lead.unread_whatsapp_count}}</span>
-              <span *ngIf="hasUnreadReply(lead)" style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;line-height:16px"><i class="ei ei-mail"></i> {{unreadReplyCount(lead)}}</span>
+              <span *ngIf="hasUnreadReply(lead)" style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><i class="ei ei-mail" style="width:10px;height:10px"></i>{{unreadReplyCount(lead)}}</span>
               <span *ngIf="lead.created_at" class="lead-added">{{ t('leadsList.fields.addedOn') }} {{ lead.created_at | date:'dd.MM.yy' }}</span>
             </div>
           </div>
@@ -278,7 +279,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
             <a class="info-val link" href="mailto:{{ selected.email }}">{{ selected.email }}</a>
           </div>
           <div class="info-row" *ngIf="selected.phone">
-            <span class="info-label">{{ t('leadsList.fields.phone') }}</span><span class="info-val">{{ selected.phone }}</span>
+            <span class="info-label">{{ t('leadsList.fields.phone') }}</span><span class="info-val">{{ selected.phone | phone }}</span>
           </div>
           <div class="info-row" *ngIf="selected.source">
             <span class="info-label">{{ t('leadsList.fields.source') }}</span><span class="info-val">{{ srcLabel(selected.source) }}</span>
@@ -385,11 +386,11 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
             <span *ngIf="hasPbxFeature && (lead.missed_call_count ?? 0) > 0"
                   style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:4px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><svg width="10" height="10" viewBox="0 0 24 24" fill="white" style="flex-shrink:0"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>{{lead.missed_call_count}}</span>
             <span *ngIf="hasPbxFeature && (lead.unread_sms_count ?? 0) > 0"
-                  style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:4px;line-height:16px"><i class="ei ei-message"></i> {{lead.unread_sms_count}}</span>
+                  style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:4px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><i class="ei ei-message" style="width:10px;height:10px"></i>{{lead.unread_sms_count}}</span>
             <span *ngIf="hasWhatsappFeature && (lead.unread_whatsapp_count ?? 0) > 0"
                   style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:4px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><svg width="10" height="10" viewBox="0 0 24 24" fill="#25D366" style="flex-shrink:0"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.9.53 3.68 1.44 5.2L2 22l4.94-1.3A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>{{lead.unread_whatsapp_count}}</span>
             <span *ngIf="hasUnreadReply(lead)"
-                  style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:4px;line-height:16px"><i class="ei ei-mail"></i> {{unreadReplyCount(lead)}}</span>
+                  style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:4px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><i class="ei ei-mail" style="width:10px;height:10px"></i>{{unreadReplyCount(lead)}}</span>
           </div>
           <div style="font-size:12px;color:var(--gray-400)">{{ lead.contact_name }}</div>
           <div *ngIf="lead.converted_at" style="font-size:10px;color:oklch(from #7c3aed max(l, var(--text-min-l)) c h);font-weight:600;margin-top:2px">

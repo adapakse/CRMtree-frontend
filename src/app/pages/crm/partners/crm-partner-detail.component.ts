@@ -25,7 +25,7 @@ import { formatAddressDisplay, formatAddressListDisplay, countExtraAddresses, is
 import { trimEdgeEmptyHtml, softenNonBreakingSpaces } from '../../../shared/utils/email-body.util';
 import { ActTypeIconComponent } from '../leads/act-type-icon.component';
 import { ContactBlockComponent } from '../../../shared/components/contact-block/contact-block.component';
-import { formatPhoneDisplay, requiresCountryCode, normalizePhoneDigits } from '../../../shared/utils/phone-format.util';
+import { formatPhoneDisplay, requiresCountryCode, normalizePhoneDigits, PhonePipe } from '../../../shared/utils/phone-format.util';
 import { isWhatsappWindowOpen } from '../../../shared/utils/whatsapp-window.util';
 import { WhatsappTemplatePickerComponent } from '../../../shared/components/whatsapp-template-picker/whatsapp-template-picker.component';
 import { EMAIL_PROVIDERS, EmailProviderKey } from '../../../core/config/email-providers.config';
@@ -72,7 +72,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
 @Component({
   selector: 'wt-crm-partner-detail',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, PhoneInputComponent, ActivityCountBadgeComponent, ActTypeIconComponent, ContactBlockComponent, QuillModule,
+  imports: [PhonePipe, CommonModule, RouterModule, FormsModule, PhoneInputComponent, ActivityCountBadgeComponent, ActTypeIconComponent, ContactBlockComponent, QuillModule,
             AddToCalendarComponent, LinkedProjectTasksComponent, EntityAttachmentsComponent, PendingAttachmentsComponent, CustomFieldsComponent, WhatsappTemplatePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent, PersonConsentsComponent, TenantDefaultLabelPipe],
   providers: [EmailOauthListenerService, provideTranslocoScope('crm')],
   template: `
@@ -420,7 +420,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
         <div class="info-grid kv-list">
           <span class="lbl">{{ t('partnerDetail.fields.fullName') }}</span><span>{{partner.agent_name || '—'}}</span>
           <span class="lbl">{{ t('partnerDetail.fields.email') }}</span><span>{{partner.agent_email || '—'}}</span>
-          <span class="lbl">{{ t('partnerDetail.fields.phone') }}</span><span>{{partner.agent_phone || '—'}}</span>
+          <span class="lbl">{{ t('partnerDetail.fields.phone') }}</span><span>{{(partner.agent_phone | phone) || '—'}}</span>
         </div>
       </div>
 
@@ -3367,9 +3367,9 @@ export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
   makePartnerCall(): void {
     if (!this.partner) return;
     const phones: { label: string; number: string }[] = [];
-    if (this.partner.phone)         phones.push({ label: this.transloco.translate('crm.partnerDetail.calls.contactNumber', { phone: this.partner.phone }), number: this.partner.phone });
-    if (this.partner.billing_phone) phones.push({ label: this.transloco.translate('crm.partnerDetail.calls.billingNumber', { phone: this.partner.billing_phone }), number: this.partner.billing_phone });
-    if (this.partner.agent_phone)   phones.push({ label: this.transloco.translate('crm.partnerDetail.calls.agentNumber', { phone: this.partner.agent_phone }), number: this.partner.agent_phone });
+    if (this.partner.phone)         phones.push({ label: this.transloco.translate('crm.partnerDetail.calls.contactNumber', { phone: formatPhoneDisplay(this.partner.phone) }), number: this.partner.phone });
+    if (this.partner.billing_phone) phones.push({ label: this.transloco.translate('crm.partnerDetail.calls.billingNumber', { phone: formatPhoneDisplay(this.partner.billing_phone) }), number: this.partner.billing_phone });
+    if (this.partner.agent_phone)   phones.push({ label: this.transloco.translate('crm.partnerDetail.calls.agentNumber', { phone: formatPhoneDisplay(this.partner.agent_phone) }), number: this.partner.agent_phone });
     if (!phones.length) return;
     this.pbx.initiate(phones[0].number, {
       entityType:  'partner',

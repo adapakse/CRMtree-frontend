@@ -31,7 +31,7 @@ import { PhoneCallSimulatorComponent } from '../../../shared/components/phone-ca
 import { PbxService } from '../../../core/services/pbx.service';
 import { formatAddressDisplay, formatAddressListDisplay, countExtraAddresses, isSameMailboxAddress, decodeAddressEntities } from '../../../shared/utils/email-address.util';
 import { trimEdgeEmptyHtml, softenNonBreakingSpaces } from '../../../shared/utils/email-body.util';
-import { formatPhoneDisplay, requiresCountryCode, normalizePhoneDigits } from '../../../shared/utils/phone-format.util';
+import { formatPhoneDisplay, requiresCountryCode, normalizePhoneDigits, PhonePipe } from '../../../shared/utils/phone-format.util';
 import { isWhatsappWindowOpen } from '../../../shared/utils/whatsapp-window.util';
 import { WhatsappTemplatePickerComponent } from '../../../shared/components/whatsapp-template-picker/whatsapp-template-picker.component';
 import { EMAIL_PROVIDERS, EmailProviderKey } from '../../../core/config/email-providers.config';
@@ -66,7 +66,7 @@ interface WhatsappConvUiState {
 @Component({
   selector: 'wt-crm-lead-detail',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, PhoneInputComponent, ActTypeIconComponent, ContactBlockComponent, ActivityCountBadgeComponent, PhoneCallSimulatorComponent, QuillModule,
+  imports: [PhonePipe, CommonModule, RouterModule, FormsModule, PhoneInputComponent, ActTypeIconComponent, ContactBlockComponent, ActivityCountBadgeComponent, PhoneCallSimulatorComponent, QuillModule,
             AddToCalendarComponent, LinkedProjectTasksComponent, EntityAttachmentsComponent, PendingAttachmentsComponent, CustomFieldsComponent, WhatsappTemplatePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent, PersonConsentsComponent, TenantDefaultLabelPipe],
   providers: [EmailOauthListenerService, provideTranslocoScope('crm')],
   template: `
@@ -97,7 +97,7 @@ interface WhatsappConvUiState {
       <button class="btn btn-quiet btn-sm hdr-btn" *ngIf="canEdit && lead.stage !== 'archived'" (click)="archiveLead()" [title]="t('leadDetail.archive.tooltip')">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/></svg>{{ t('leadDetail.archive.action') }}
       </button>
-      <button class="btn btn-quiet btn-sm hdr-btn" *ngIf="lead.phone && canEdit"  (click)="mockCall()"        [title]="t('calls.callNumber', { phone: lead.phone })" [attr.aria-label]="t('calls.callNumber', { phone: lead.phone })"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></button>
+      <button class="btn btn-quiet btn-sm hdr-btn" *ngIf="lead.phone && canEdit"  (click)="mockCall()"        [title]="t('calls.callNumber', { phone: (lead.phone | phone) })" [attr.aria-label]="t('calls.callNumber', { phone: (lead.phone | phone) })"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></button>
       <button class="btn btn-quiet btn-sm hdr-btn" *ngIf="lead.email && canEdit"  (click)="openEmailCompose()"  [title]="t('email.addressTooltip', { email: lead.email })">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>{{ t('email.label') }}
         <span *ngIf="emailActivityCount>0" class="email-badge">{{emailActivityCount}}</span>
@@ -166,7 +166,7 @@ interface WhatsappConvUiState {
           <span class="lbl">{{ t('leadDetail.fields.email') }}</span>
           <a class="val link" href="mailto:{{lead.agent_email}}">{{lead.agent_email}}</a>
         </div>
-        <div class="info-kv kv-row" *ngIf="lead.agent_phone"><span class="lbl">{{ t('leadDetail.fields.phone') }}</span><span class="val">{{lead.agent_phone}}</span></div>
+        <div class="info-kv kv-row" *ngIf="lead.agent_phone"><span class="lbl">{{ t('leadDetail.fields.phone') }}</span><span class="val">{{lead.agent_phone | phone}}</span></div>
       </div>
 
       <!-- Sprzedaż -->
@@ -855,7 +855,7 @@ interface WhatsappConvUiState {
           <span style="font-size:16px"><i class="ei ei-phone"></i></span>
           <div style="flex:1;text-align:left">
             <div style="font-size:12px;font-weight:600">{{ t('calls.call') }}</div>
-            <div style="font-size:10px;color:var(--gray-400)">{{lead.phone || t('calls.noNumber')}}</div>
+            <div style="font-size:10px;color:var(--gray-400)">{{(lead.phone | phone) || t('calls.noNumber')}}</div>
           </div>
         </button>
         <button class="comm-btn" *ngIf="canEdit" (click)="lead.email ? openEmailCompose() : explainMissingContact('email')" style="margin-top:8px">
@@ -4795,9 +4795,9 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
       return;
     }
     const phones: { label: string; number: string }[] = [];
-    if (this.lead.phone) phones.push({ label: this.transloco.translate('crm.calls.mainNumber', { phone: this.lead.phone }), number: this.lead.phone });
+    if (this.lead.phone) phones.push({ label: this.transloco.translate('crm.calls.mainNumber', { phone: formatPhoneDisplay(this.lead.phone) }), number: this.lead.phone });
     this.lead.extra_contacts?.forEach(ec => {
-      if (ec.phone) phones.push({ label: `${ec.contact_name || this.transloco.translate('crm.calls.contactFallback')}: ${ec.phone}`, number: ec.phone });
+      if (ec.phone) phones.push({ label: `${ec.contact_name || this.transloco.translate('crm.calls.contactFallback')}: ${formatPhoneDisplay(ec.phone)}`, number: ec.phone });
     });
     if (!phones.length) return;
     this.pbx.initiate(phones[0].number, {

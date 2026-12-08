@@ -19,13 +19,14 @@ import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoSc
 import { FormErrorSummaryComponent } from '../../shared/forms/form-error-summary.component';
 import { LocaleService } from '../../core/i18n/locale.service';
 import { localizedApiErrorMessage } from '../../core/services/api-error.util';
+import { PhonePipe } from '../../shared/utils/phone-format.util';
 
 const BASE = environment.apiUrl;
 
 @Component({
   selector: 'wt-my-settings',
   standalone: true,
-  imports: [CommonModule, FormsModule, QuillModule, CrmSubstitutionsComponent, MyDevicesComponent, MyAiConnectionsComponent, MyProjectNotificationsComponent, LanguagePickerComponent, ThemePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
+  imports: [PhonePipe, CommonModule, FormsModule, QuillModule, CrmSubstitutionsComponent, MyDevicesComponent, MyAiConnectionsComponent, MyProjectNotificationsComponent, LanguagePickerComponent, ThemePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
   providers: [provideTranslocoScope('account')],
   template: `
 <ng-container *transloco="let t; prefix: 'account'">
@@ -239,7 +240,7 @@ const BASE = environment.apiUrl;
         <div>
           <div style="font-size:14px;font-weight:600;color:oklch(from #166534 max(l, var(--text-min-l)) c h)">{{ t('mySettings.pbx.configured') }}</div>
           <div *ngIf="pbxDirectPhone" style="font-size:12px;color:oklch(from #166534 max(l, var(--text-min-l)) c h);margin-top:1px">
-            {{ t('mySettings.pbx.directPhone') }} <strong>{{pbxDirectPhone}}</strong>
+            {{ t('mySettings.pbx.directPhone') }} <strong>{{pbxDirectPhone | phone}}</strong>
           </div>
           <div *ngIf="!pbxDirectPhone" style="font-size:12px;color:var(--gray-500);margin-top:1px">
             {{ t('mySettings.pbx.noDirectPhone') }}
@@ -291,7 +292,7 @@ const BASE = environment.apiUrl;
       </div>
 
       <div *ngIf="pbxSaveOk" style="margin-top:8px;font-size:12px;color:oklch(from #16a34a max(l, var(--text-min-l)) c h);font-weight:600">
-        ✓ {{ pbxDirectPhone ? t('mySettings.pbx.tokenSavedWithPhone', { phone: pbxDirectPhone }) : t('mySettings.pbx.tokenSaved') }}
+        ✓ {{ pbxDirectPhone ? t('mySettings.pbx.tokenSavedWithPhone', { phone: (pbxDirectPhone | phone) }) : t('mySettings.pbx.tokenSaved') }}
       </div>
       <div *ngIf="pbxSaveErr" style="margin-top:8px;font-size:12px;color:oklch(from #dc2626 max(l, var(--text-min-l)) c h)">
         {{pbxSaveErr}}
