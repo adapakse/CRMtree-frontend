@@ -30,7 +30,7 @@ const HISTORY_TIP_MAX_HEIGHT_PX = 240;
     <ng-container *transloco="let t; prefix: 'projects'">
       <div class="thread" #thread>
         @for (message of messages(); track message.id) {
-          <div class="message" [class.own]="message.author_id === currentUserId">
+          <div class="message" [class.own]="message.author_id === currentUserId" [class.editing]="editingId() === message.id">
             <div class="meta">
               <strong>{{ message.author_name ?? t('chat.deletedUser') }}</strong>
               <span>{{ message.created_at | date:'dd.MM.yyyy HH:mm' }}</span>
@@ -73,7 +73,7 @@ const HISTORY_TIP_MAX_HEIGHT_PX = 240;
             @if (message.is_deleted) {
               <div class="body deleted">{{ t('chat.own.deleted') }}</div>
             } @else if (editingId() === message.id) {
-              <textarea class="fta" rows="2" [(ngModel)]="editDraft" [maxlength]="maxLength"></textarea>
+              <textarea #editBox class="fta" rows="2" [(ngModel)]="editDraft" [maxlength]="maxLength"></textarea>
               <div class="own-actions">
                 <button type="button" class="link" (click)="editingId.set(null)">{{ t('chat.own.cancel') }}</button>
                 <button type="button" class="link strong" [disabled]="!editDraft.trim()" (click)="saveEdit(message)">{{ t('chat.own.save') }}</button>
@@ -116,6 +116,8 @@ const HISTORY_TIP_MAX_HEIGHT_PX = 240;
     .message { flex-shrink:0; }
     .message { align-self:flex-start; max-width:80%; background:var(--gray-100); border-radius:10px; padding:8px 12px; }
     .message.own { align-self:flex-end; background:var(--orange-pale); }
+    /* The bubble is as narrow as its text; while it is corrected it takes its full width, so the box is not cramped. */
+    .message.editing { width:100%; }
     .meta { display:flex; flex-wrap:wrap; gap:0 8px; font-size:12px; color:var(--gray-500); margin-bottom:2px; }
     /* The name, the date and the "edited" mark never break in the middle; a narrow bubble moves a whole one to the next line. */
     .meta > * { white-space:nowrap; }
@@ -162,6 +164,7 @@ export class ProjectChatComponent implements OnInit {
   readonly maxLength = MAX_MESSAGE_LENGTH;
   readonly currentUserId = this.auth.user()?.id;
   private readonly thread = viewChild<ElementRef<HTMLElement>>('thread');
+  private readonly editBox = viewChild<ElementRef<HTMLTextAreaElement>>('editBox');
 
   draft = '';
   editDraft = '';
@@ -213,6 +216,8 @@ export class ProjectChatComponent implements OnInit {
     this.editDraft = message.body;
     this.deletingId.set(null);
     this.editingId.set(message.id);
+    // The box exists only after the next render.
+    setTimeout(() => this.editBox()?.nativeElement.focus());
   }
 
   saveEdit(message: ProjectMessage): void {

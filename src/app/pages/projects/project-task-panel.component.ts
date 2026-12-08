@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, OnInit, computed, inject, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, OnInit, computed, inject, input, output, signal, viewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Observable } from 'rxjs';
@@ -116,7 +116,7 @@ const CREATE_PERMISSIONS: ProjectTaskPermissions = {
                     @if (permissions().can_review) {
                       @if (isReturning()) {
                         <label class="fl">{{ t('panel.review.commentLabel') }} <span class="req">*</span></label>
-                        <textarea class="fta" rows="3" maxlength="4000" [(ngModel)]="returnComment"
+                        <textarea #returnBox class="fta" rows="3" maxlength="4000" [(ngModel)]="returnComment"
                                   [placeholder]="t('panel.review.commentPlaceholder')"
                                   [class.fi-err]="isReturnSubmitted && !returnComment.trim()"></textarea>
                         @if (isReturnSubmitted && !returnComment.trim()) {
@@ -128,7 +128,7 @@ const CREATE_PERMISSIONS: ProjectTaskPermissions = {
                         </div>
                       } @else {
                         <div class="review-actions">
-                          <button class="btn btn-g" [disabled]="isReviewing()" (click)="isReturning.set(true)">{{ t('panel.review.return') }}</button>
+                          <button class="btn btn-g" [disabled]="isReviewing()" (click)="startReturn()">{{ t('panel.review.return') }}</button>
                           <button class="btn btn-p" [disabled]="isReviewing()" (click)="review('accept')">{{ t('panel.review.accept') }}</button>
                         </div>
                       }
@@ -447,6 +447,7 @@ export class ProjectTaskPanelComponent implements OnInit {
   readonly isHistoryOpen = signal(false);
   readonly isReviewing = signal(false);
   readonly isReturning = signal(false);
+  private readonly returnBox = viewChild<ElementRef<HTMLTextAreaElement>>('returnBox');
   returnComment = '';
   isReturnSubmitted = false;
   readonly history = signal<ProjectTaskHistoryEntry[]>([]);
@@ -590,6 +591,12 @@ export class ProjectTaskPanelComponent implements OnInit {
   initialsOf(name: string | null): string {
     const initials = (name ?? '').split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0].toUpperCase()).join('');
     return initials || '–';
+  }
+
+  startReturn(): void {
+    this.isReturning.set(true);
+    // The box exists only after the next render.
+    setTimeout(() => this.returnBox()?.nativeElement.focus());
   }
 
   review(decision: 'accept' | 'return'): void {
