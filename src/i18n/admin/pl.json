@@ -132,6 +132,9 @@
       "group_updated": "Zmieniono grupę uprawnień",
       "invoice_generated": "Wystawiono fakturę",
       "invoice_voided": "Anulowano fakturę",
+      "mcp_connection_created": "Podłączono asystenta AI",
+      "mcp_connection_revoked": "Odłączono asystenta AI",
+      "mcp_tool_called": "Asystent AI użył danych z CRM",
       "metadata_updated": "Zmieniono dane dokumentu",
       "project_closed": "Zamknięto projekt",
       "project_config_updated": "Zmieniono ustawienia projektów",
@@ -890,6 +893,35 @@
       "useSaved": "Użyj zapisanego:",
       "verifying": "Sprawdzam…"
     },
+    "aiAssistants": {
+      "access": {
+        "none": "Brak dostępu",
+        "read": "Odczyt",
+        "write": "Odczyt i zmiany"
+      },
+      "lead": "Claude i ChatGPT pracują na danych CRM w imieniu zalogowanej osoby. Widzą tylko to, co ta osoba widzi w aplikacji.",
+      "limits": "Asystent niczego nie usuwa ani nie wysyła. Kto połączył go tylko do odczytu, musi połączyć go jeszcze raz, żeby mógł zmieniać dane.",
+      "modules": {
+        "calendar": "Kalendarz",
+        "documents": "Dokumenty",
+        "leads": "Leady",
+        "partners": "Partnerzy",
+        "projects": "Projekty"
+      },
+      "modulesHint": {
+        "calendar": "Zmiany: telefony, zadania i spotkania.",
+        "documents": "Numery, strony, terminy i statusy, bez treści plików.",
+        "leads": "Zmiany: nowe leady, etap i dane, notatki.",
+        "partners": "Zmiany: dane kontaktowe i notatki.",
+        "projects": "Zmiany: nowe zadania i ich status."
+      },
+      "modulesRequired": "Wybierz co najmniej jeden moduł.",
+      "modulesTitle": "Do czego asystent ma dostęp",
+      "save": "Zapisz",
+      "saved": "Zapisano ustawienia asystentów AI.",
+      "saving": "Zapisywanie…",
+      "title": "Asystenci AI"
+    },
     "catalog": {
       "churn_daily_run_time": {
         "description": "Format HH:MM — o tej godzinie serwer przelicza scoring i wysyła alerty email",
@@ -1195,6 +1227,10 @@
         "description": "Ile punktów odjąć od icp_score, gdy firma pasuje do słów kluczowych blacklisty ICP. Wynik nie spada poniżej 0.",
         "label": "Prospekty — kara punktowa za blacklistę ICP"
       },
+      "prospect_icp_client_profile": {
+        "description": "Kogo szukasz i co sprzedajesz. AI ocenia firmy względem tego opisu. Puste pole oznacza domyślny profil.",
+        "label": "Prospekty — opis idealnego klienta"
+      },
       "prospect_lead_min_score": {
         "description": "Przycisk \"→ Lead\" na liście prospektów aktywuje się tylko gdy Travel Potential Score firmy jest większy lub równy tej wartości (skala 0–100).",
         "label": "Prospekty — minimalny score do konwersji na Lead"
@@ -1352,6 +1388,74 @@
         "urgent": "dni → czerwony (pilne)"
       }
     },
+    "googleAds": {
+      "connectionTitle": "Połączenie z Google Ads",
+      "consentColumn": "Pytanie w formularzu",
+      "consentColumnPlaceholder": "np. Zgoda marketingowa",
+      "consentHint": "Jeśli formularz ma pytanie o zgodę, wpisz jego nazwę lub ID kolumny z Google Ads. Odpowiedź „Tak” zapisze zgodę dla adresu e-mail.",
+      "consentNone": "Nie zapisuj zgody",
+      "consentTitle": "Zgoda marketingowa",
+      "consentType": "Rodzaj zgody",
+      "copied": "Skopiowano",
+      "copy": "Kopiuj",
+      "enabled": "Przyjmuj leady z Google Ads",
+      "events": {
+        "columns": {
+          "campaign": "Kampania (ID)",
+          "date": "Data",
+          "lead": "Lead",
+          "person": "Osoba",
+          "result": "Wynik"
+        },
+        "empty": "Nie odebrano jeszcze żadnego zgłoszenia.",
+        "loading": "Wczytywanie…",
+        "noMatches": "Brak zgłoszeń spełniających filtry.",
+        "refresh": "Odśwież",
+        "results": {
+          "created": "Nowy lead",
+          "merged": "Dopisano do leada",
+          "test": "Test"
+        },
+        "title": "Odebrane zgłoszenia"
+      },
+      "followUpHint": "Opiekun dostaje zadanie „Skontaktuj się” z tym terminem i przypomnieniem.",
+      "followUpHours": "Termin pierwszego kontaktu (godziny)",
+      "googleKey": "Klucz",
+      "lead": "Każde zgłoszenie z formularza w reklamie Google Ads zakłada leada w CRM. Jeśli osoba z tym samym e-mailem lub telefonem jest już leadem, jej opiekun dostaje zadanie zamiast duplikatu.",
+      "loading": "Wczytywanie…",
+      "mappingAdd": "Dodaj powiązanie",
+      "mappingColumn": "Pytanie lub ID kolumny",
+      "mappingField": "Pole leada",
+      "mappingHint": "Odpowiedzi na pytania własne trafiają do opisu zgłoszenia. Wskaż pole dodatkowe leada, aby zapisać odpowiedź także w nim.",
+      "mappingNoFields": "Lead nie ma pól dodatkowych — dodasz je w zakładce CRM.",
+      "mappingTitle": "Pytania własne → pola dodatkowe",
+      "owner": "Opiekun nowych leadów",
+      "ownerHint": "Gdy opiekun stanie się nieaktywny, leady dostanie administrator firmy.",
+      "ownerPlaceholder": "Wybierz osobę",
+      "ownerRequired": "Wybierz opiekuna, zanim włączysz integrację.",
+      "regenerate": "Wygeneruj nowy",
+      "regenerateHint": "Nowy adres lub klucz od razu unieważnia stary — trzeba go wkleić ponownie w Google Ads.",
+      "regenerateKeyConfirm": "Wygenerować nowy klucz? Zgłoszenia ze starym kluczem będą odrzucane, dopóki nie wkleisz nowego w Google Ads.",
+      "regenerateUrlConfirm": "Wygenerować nowy adres webhooka? Stary przestanie działać, dopóki nie wkleisz nowego w Google Ads.",
+      "regenerated": "Wygenerowano. Wklej nową wartość w Google Ads.",
+      "remove": "Usuń",
+      "save": "Zapisz",
+      "saved": "Zapisano ustawienia Google Ads.",
+      "saving": "Zapisywanie…",
+      "show": "Pokaż",
+      "source": "Źródło leada",
+      "sourceDefault": "Google Ads",
+      "stage": "Etap startowy",
+      "stageDefault": "Pierwszy etap lejka",
+      "steps": {
+        "four": "Kliknij „Wyślij dane testowe” — zgłoszenie testowe pojawi się w logu poniżej i nie utworzy leada.",
+        "one": "W Google Ads otwórz formularz kontaktowy (komponent z formularzem) w kampanii.",
+        "three": "Wklej poniższy adres URL webhooka i klucz.",
+        "two": "W sekcji „Opcje dostarczania leadów” wybierz integrację webhooka."
+      },
+      "title": "Leady z formularzy Google Ads",
+      "webhookUrl": "Adres URL webhooka"
+    },
     "groups": {
       "addFailed": "Błąd dodawania grupy",
       "addGroup": "Dodaj grupę",
@@ -1435,7 +1539,6 @@
       "retry": "Spróbuj ponownie",
       "signalAdded": "Sygnał dodany",
       "signalDeleted": "Sygnał usunięty",
-      "signalDisabled": "Sygnał wyłączony (miał historię — zachowany do wyjaśnienia starych wyników)",
       "signalUpdated": "Sygnał zaktualizowany",
       "systemUpdate": "aktualizacja systemowa (wbudowane domyślne sygnały CRM Tree)",
       "tenantConfig": "Konfiguracja tenanta"
@@ -1611,9 +1714,11 @@
       "title": "Ankieta wdrożeniowa"
     },
     "tabs": {
+      "aiAssistants": "Asystenci AI",
       "crm": "Parametry biznesowe CRM",
       "documents": "Słowniki dokumentów",
       "global": "Parametry globalne",
+      "googleAds": "Google Ads",
       "icp": "Enrichment / ICP",
       "onboarding": "Szablony Onboarding",
       "projects": "Projekty",

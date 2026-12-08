@@ -169,7 +169,7 @@
       "signalsSum": "Signal total ({trueCount}/{total} true)",
       "subpagesChecked": "subpages checked: {count}",
       "tabAnalysis": "Analysis",
-      "tabPrompt": "Claude prompt",
+      "tabPrompt": "AI prompt",
       "tabScoring": "Scoring rules"
     },
     "leadButton": {

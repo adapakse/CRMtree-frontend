@@ -49,6 +49,12 @@ export const routes: Routes = withI18nScopes([
     loadComponent: () => import('./pages/login/change-password.component').then(m => m.ChangePasswordComponent),
   },
   {
+    // Outside the shell: AI assistants open it in a plain browser window.
+    path: 'oauth/consent',
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/oauth/oauth-consent.component').then(m => m.OAuthConsentComponent),
+  },
+  {
     path: 'crm/gmail/callback',
     loadComponent: () => import('./pages/crm/gmail-callback/gmail-callback.component').then(m => m.GmailCallbackComponent),
   },

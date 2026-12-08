@@ -1,6 +1,7 @@
 // src/app/pages/crm/leads/crm-lead-detail.component.ts
 import { Component, OnInit, OnDestroy, Input, inject, ChangeDetectorRef, NgZone, ViewChild } from '@angular/core';
 import { ActTypeIconComponent } from './act-type-icon.component';
+import { ContactBlockComponent } from '../../../shared/components/contact-block/contact-block.component';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { sanitizeEmailHtml } from '../../../shared/utils/email-html.util';
 import { CommonModule } from '@angular/common';
@@ -29,8 +30,8 @@ import { CalendarEntry, activityCalendarEntry } from '../../../shared/utils/cale
 import { PhoneCallSimulatorComponent } from '../../../shared/components/phone-call-simulator/phone-call-simulator.component';
 import { PbxService } from '../../../core/services/pbx.service';
 import { formatAddressDisplay, formatAddressListDisplay, countExtraAddresses, isSameMailboxAddress, decodeAddressEntities } from '../../../shared/utils/email-address.util';
-import { trimEdgeEmptyHtml } from '../../../shared/utils/email-body.util';
-import { formatPhoneDisplay, requiresCountryCode, normalizePhoneDigits } from '../../../shared/utils/phone-format.util';
+import { trimEdgeEmptyHtml, softenNonBreakingSpaces } from '../../../shared/utils/email-body.util';
+import { formatPhoneDisplay, requiresCountryCode, normalizePhoneDigits, PhonePipe } from '../../../shared/utils/phone-format.util';
 import { isWhatsappWindowOpen } from '../../../shared/utils/whatsapp-window.util';
 import { WhatsappTemplatePickerComponent } from '../../../shared/components/whatsapp-template-picker/whatsapp-template-picker.component';
 import { EMAIL_PROVIDERS, EmailProviderKey } from '../../../core/config/email-providers.config';
@@ -65,7 +66,7 @@ interface WhatsappConvUiState {
 @Component({
   selector: 'wt-crm-lead-detail',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, PhoneInputComponent, ActTypeIconComponent, ActivityCountBadgeComponent, PhoneCallSimulatorComponent, QuillModule,
+  imports: [PhonePipe, CommonModule, RouterModule, FormsModule, PhoneInputComponent, ActTypeIconComponent, ContactBlockComponent, ActivityCountBadgeComponent, PhoneCallSimulatorComponent, QuillModule,
             AddToCalendarComponent, LinkedProjectTasksComponent, EntityAttachmentsComponent, PendingAttachmentsComponent, CustomFieldsComponent, WhatsappTemplatePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent, PersonConsentsComponent, TenantDefaultLabelPipe],
   providers: [EmailOauthListenerService, provideTranslocoScope('crm')],
   template: `
@@ -96,7 +97,7 @@ interface WhatsappConvUiState {
       <button class="btn btn-quiet btn-sm hdr-btn" *ngIf="canEdit && lead.stage !== 'archived'" (click)="archiveLead()" [title]="t('leadDetail.archive.tooltip')">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/></svg>{{ t('leadDetail.archive.action') }}
       </button>
-      <button class="btn btn-quiet btn-sm hdr-btn" *ngIf="lead.phone && canEdit"  (click)="mockCall()"        [title]="t('calls.callNumber', { phone: lead.phone })" [attr.aria-label]="t('calls.callNumber', { phone: lead.phone })"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></button>
+      <button class="btn btn-quiet btn-sm hdr-btn" *ngIf="lead.phone && canEdit"  (click)="mockCall()"        [title]="t('calls.callNumber', { phone: (lead.phone | phone) })" [attr.aria-label]="t('calls.callNumber', { phone: (lead.phone | phone) })"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></button>
       <button class="btn btn-quiet btn-sm hdr-btn" *ngIf="lead.email && canEdit"  (click)="openEmailCompose()"  [title]="t('email.addressTooltip', { email: lead.email })">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>{{ t('email.label') }}
         <span *ngIf="emailActivityCount>0" class="email-badge">{{emailActivityCount}}</span>
@@ -142,24 +143,9 @@ interface WhatsappConvUiState {
       <!-- Główny kontakt -->
       <div class="info-section" *ngIf="lead.contact_name || lead.email || lead.phone">
         <div class="info-section-title">{{ t('leadDetail.sections.contact') }}</div>
-        <div class="info-kv kv-row" *ngIf="lead.contact_name">
-          <span class="lbl">{{ t('leadDetail.fields.person') }}</span>
-          <span class="val">{{lead.contact_name}}<span style="color:var(--gray-400)" *ngIf="lead.contact_title"> · {{lead.contact_title}}</span></span>
-        </div>
-        <div class="info-kv kv-row" *ngIf="lead.email">
-          <span class="lbl">{{ t('leadDetail.fields.email') }}</span>
-          <span class="val val-line">
-            <a class="link" href="mailto:{{lead.email}}" [title]="lead.email">{{lead.email}}</a>
-            <button type="button" class="info-icon-btn" (click)="openEmailCompose()" [title]="t('email.send')"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></button>
-          </span>
-        </div>
-        <div class="info-kv kv-row" *ngIf="lead.phone">
-          <span class="lbl">{{ t('leadDetail.fields.phone') }}</span>
-          <span class="val val-line">
-            <a class="link" href="tel:{{lead.phone}}" [title]="lead.phone">{{lead.phone}}</a>
-            <button type="button" *ngIf="canEdit" class="info-icon-btn" (click)="mockCall()" [title]="t('calls.call')"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button>
-          </span>
-        </div>
+        <wt-contact-block [name]="lead.contact_name" [title]="lead.contact_title"
+                          [email]="lead.email" [emailActionTitle]="t('email.send')" (emailAction)="openEmailCompose()"
+                          [phone]="lead.phone" [phoneActionTitle]="canEdit ? t('calls.call') : null" (phoneAction)="mockCall()"></wt-contact-block>
       </div>
 
       <!-- Dodatkowe kontakty -->
@@ -167,11 +153,7 @@ interface WhatsappConvUiState {
         <div class="info-section-title">{{ t('leadDetail.sections.extraContacts') }}</div>
         @for (ec of lead.extra_contacts || []; track ec.id) {
           <div style="padding:8px 0;border-bottom:1px solid var(--gray-100)">
-            <div style="font-size:12px;font-weight:600;color:var(--gray-700)">
-              {{ec.contact_name || '—'}}<span style="color:var(--gray-400);font-weight:400" *ngIf="ec.contact_title"> · {{ec.contact_title}}</span>
-            </div>
-            <div *ngIf="ec.email" style="font-size:12px;color:var(--gray-500);margin-top:2px"><a class="link" href="mailto:{{ec.email}}">{{ec.email}}</a></div>
-            <div *ngIf="ec.phone" style="font-size:12px;color:var(--gray-500);margin-top:1px"><a class="link" href="tel:{{ec.phone}}">{{ec.phone}}</a></div>
+            <wt-contact-block [name]="ec.contact_name" [title]="ec.contact_title" [email]="ec.email" [phone]="ec.phone"></wt-contact-block>
           </div>
         }
       </div>
@@ -184,7 +166,7 @@ interface WhatsappConvUiState {
           <span class="lbl">{{ t('leadDetail.fields.email') }}</span>
           <a class="val link" href="mailto:{{lead.agent_email}}">{{lead.agent_email}}</a>
         </div>
-        <div class="info-kv kv-row" *ngIf="lead.agent_phone"><span class="lbl">{{ t('leadDetail.fields.phone') }}</span><span class="val">{{lead.agent_phone}}</span></div>
+        <div class="info-kv kv-row" *ngIf="lead.agent_phone"><span class="lbl">{{ t('leadDetail.fields.phone') }}</span><span class="val">{{lead.agent_phone | phone}}</span></div>
       </div>
 
       <!-- Sprzedaż -->
@@ -226,52 +208,6 @@ interface WhatsappConvUiState {
           <app-custom-fields [fields]="lead.custom_fields!" [readonly]="true" />
         </div>
       }
-
-      <!-- Zgody marketingowe -->
-      <div class="info-section">
-        <div class="info-section-title" style="margin-bottom:12px"><i class="ei ei-check-circle"></i> {{ t('consents.title') }}</div>
-        <!-- Per-person consents: e-mail campaigns use only these -->
-        <wt-person-consents kind="leads" [entityId]="lead.id" [canEdit]="canEditConsents"
-                            [reloadKey]="(lead.email || '') + (lead.extra_contacts | json)"></wt-person-consents>
-        <div style="font-size:12px;font-weight:600;color:var(--gray-500);margin:14px 0 8px;padding-top:10px;border-top:1px solid var(--gray-100)">{{ t('personConsents.companyTitle') }}</div>
-        <div style="font-size:12px;color:var(--gray-400);line-height:1.5;margin:-4px 0 8px">{{ t('personConsents.companyHint') }}</div>
-        <div *ngIf="consentLoading" style="text-align:center;color:var(--gray-400);font-size:12px;padding:8px">{{ 'states.loading' | transloco }}</div>
-        <div *ngFor="let ct of consents" style="margin-bottom:14px">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:4px;margin-bottom:4px">
-            <div style="font-size:12px;font-weight:600;color:var(--gray-700);line-height:1.4;flex:1">{{ct.label | tenantLabel:'consentLabels'}}</div>
-            <button (click)="toggleConsentExpand(ct.consent_key)"
-                    style="background:none;border:none;cursor:pointer;font-size:10px;color:var(--gray-400);white-space:nowrap;padding:0;flex-shrink:0;line-height:1.8">
-              {{expandedConsent===ct.consent_key ? '▲ ' + t('consents.collapse') : '▾ ' + t('consents.details')}}
-            </button>
-          </div>
-          <div *ngIf="expandedConsent===ct.consent_key"
-               style="font-size:12px;color:var(--gray-500);background:var(--gray-50);border-radius:8px;padding:8px 12px;margin-bottom:8px;line-height:1.55">
-            {{ct.description | tenantLabel:'consentDescriptions'}}
-            <div *ngIf="ct.updated_at" style="margin-top:4px;font-size:10px;color:var(--gray-400)">
-              {{ t('consents.lastChange') }} {{ct.updated_at | date:'dd.MM.yyyy HH:mm'}}
-              <span *ngIf="ct.updated_by_name"> · {{ct.updated_by_name}}</span>
-            </div>
-          </div>
-          <div style="display:flex;gap:4px">
-            <button *ngFor="let v of consentOptions"
-                    (click)="canEditConsents && setConsentDraft(ct.consent_key, v.val)"
-                    [style.background]="consentDraft[ct.consent_key]===v.val ? v.bg : 'var(--gray-50)'"
-                    [style.color]="consentDraft[ct.consent_key]===v.val ? 'white' : 'var(--gray-500)'"
-                    [style.border]="'1px solid '+(consentDraft[ct.consent_key]===v.val ? v.bg : 'color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface))')"
-                    [style.cursor]="canEditConsents ? 'pointer' : 'default'"
-                    style="flex:1;font-size:10px;font-weight:600;padding:6px 2px;border-radius:8px;transition:all .12s;text-align:center;line-height:1.3;font-family:inherit">
-              {{ t(v.labelKey) }}
-            </button>
-          </div>
-        </div>
-        <button *ngIf="canEditConsents && consents.length" class="btn btn-sm" (click)="saveConsents()"
-                [class.btn-p]="consentsDirty" [class.btn-g]="!consentsDirty"
-                [disabled]="savingConsents || !consentsDirty"
-                [title]="consentsDirty ? '' : ('form.noChanges' | transloco)"
-                style="width:100%;margin-top:4px">
-          @if (savingConsents) { {{ t('consents.saving') }} } @else { @if (consentsDirty) { <i class="ei ei-save"></i> {{ t('consents.save') }} } @else { ✓ {{ t('consents.saved') }} } }
-        </button>
-      </div>
 
       </div>
     </div>
@@ -460,7 +396,7 @@ interface WhatsappConvUiState {
           <ng-container *ngIf="inlineEditActId !== a.id">
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
               <span style="font-size:16px;display:inline-flex"><wt-act-type-icon [type]="a.type"></wt-act-type-icon></span>
-              <span style="font-size:10px;font-weight:700;text-transform:uppercase;color:var(--gray-400);letter-spacing:.4px">{{actTypeName(a.type)}}</span>
+              <span class="act-type-name">{{actTypeName(a.type)}}</span>
               <span class="act-status-badge act-status-{{a.status||'new'}}">{{actStatusLabel(a.status||'new')}}</span>
               <span *ngIf="a.type==='task' && a.priority" class="priority-badge priority-{{a.priority}}">{{priorityLabel(a.priority)}}</span>
               <span *ngIf="a.activity_at" style="font-size:10px;color:var(--gray-400);margin-left:auto;white-space:nowrap">{{a.activity_at|date:'dd.MM.yyyy HH:mm'}}</span>
@@ -474,9 +410,10 @@ interface WhatsappConvUiState {
               <span *ngIf="!a.assigned_to_name && a.created_by_name">{{a.created_by_name}}</span>
             </div>
             <div *ngIf="a.body" class="act-card-body">
-              <div [class.act-body-clamp]="!isActExpanded(a.id)" [innerHTML]="a.body"></div>
+              <div [class.act-body-clamp]="!isActExpanded(a.id)" [innerHTML]="softenNbsp(a.body)"></div>
               <button *ngIf="a.body.length > 200" class="act-expand-btn" (click)="$event.stopPropagation(); toggleActExpand(a.id)">
-                {{isActExpanded(a.id) ? '▲ ' + t('activity.card.collapse') : '▼ ' + t('activity.card.expand')}}
+                <svg class="ic" viewBox="0 0 24 24" [style.transform]="isActExpanded(a.id) ? 'rotate(180deg)' : null"><path d="m6 9 6 6 6-6"/></svg>
+                {{isActExpanded(a.id) ? t('activity.card.collapse') : t('activity.card.expand')}}
               </button>
             </div>
             <wt-entity-attachments *ngIf="a.type==='task' || a.type==='note'" sourceType="lead-activity" [sourceId]="a.id" [compact]="true" [attachmentCount]="a.attachment_count ?? null" [canUpload]="canEdit" (fileCountChange)="a.attachment_count = $event"></wt-entity-attachments>
@@ -918,7 +855,7 @@ interface WhatsappConvUiState {
           <span style="font-size:16px"><i class="ei ei-phone"></i></span>
           <div style="flex:1;text-align:left">
             <div style="font-size:12px;font-weight:600">{{ t('calls.call') }}</div>
-            <div style="font-size:10px;color:var(--gray-400)">{{lead.phone || t('calls.noNumber')}}</div>
+            <div style="font-size:10px;color:var(--gray-400)">{{(lead.phone | phone) || t('calls.noNumber')}}</div>
           </div>
         </button>
         <button class="comm-btn" *ngIf="canEdit" (click)="lead.email ? openEmailCompose() : explainMissingContact('email')" style="margin-top:8px">
@@ -946,6 +883,52 @@ interface WhatsappConvUiState {
           </div>
           <button class="act-ctrl-btn del" (click)="$event.stopPropagation();unlinkDoc(d)">✕</button>
         </div>
+      </div>
+
+      <!-- Zgody marketingowe -->
+      <div class="side-box">
+        <div class="side-box-title" style="margin-bottom:12px"><i class="ei ei-check-circle"></i> {{ t('consents.title') }}</div>
+        <!-- Per-person consents: e-mail campaigns use only these -->
+        <wt-person-consents kind="leads" [entityId]="lead.id" [canEdit]="canEditConsents"
+                            [reloadKey]="(lead.email || '') + (lead.extra_contacts | json)"></wt-person-consents>
+        <div style="font-size:12px;font-weight:600;color:var(--gray-500);margin:14px 0 8px;padding-top:10px;border-top:1px solid var(--gray-100)">{{ t('personConsents.companyTitle') }}</div>
+        <div style="font-size:12px;color:var(--gray-400);line-height:1.5;margin:-4px 0 8px">{{ t('personConsents.companyHint') }}</div>
+        <div *ngIf="consentLoading" style="text-align:center;color:var(--gray-400);font-size:12px;padding:8px">{{ 'states.loading' | transloco }}</div>
+        <div *ngFor="let ct of consents" style="margin-bottom:14px">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:4px;margin-bottom:4px">
+            <div style="font-size:12px;font-weight:600;color:var(--gray-700);line-height:1.4;flex:1">{{ct.label | tenantLabel:'consentLabels'}}</div>
+            <button (click)="toggleConsentExpand(ct.consent_key)"
+                    style="background:none;border:none;cursor:pointer;font-size:10px;color:var(--gray-400);white-space:nowrap;padding:0;flex-shrink:0;line-height:1.8">
+              {{expandedConsent===ct.consent_key ? '▲ ' + t('consents.collapse') : '▾ ' + t('consents.details')}}
+            </button>
+          </div>
+          <div *ngIf="expandedConsent===ct.consent_key"
+               style="font-size:12px;color:var(--gray-500);background:var(--gray-50);border-radius:8px;padding:8px 12px;margin-bottom:8px;line-height:1.55">
+            {{ct.description | tenantLabel:'consentDescriptions'}}
+            <div *ngIf="ct.updated_at" style="margin-top:4px;font-size:10px;color:var(--gray-400)">
+              {{ t('consents.lastChange') }} {{ct.updated_at | date:'dd.MM.yyyy HH:mm'}}
+              <span *ngIf="ct.updated_by_name"> · {{ct.updated_by_name}}</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:4px">
+            <button *ngFor="let v of consentOptions"
+                    (click)="canEditConsents && setConsentDraft(ct.consent_key, v.val)"
+                    [style.background]="consentDraft[ct.consent_key]===v.val ? v.bg : 'var(--gray-50)'"
+                    [style.color]="consentDraft[ct.consent_key]===v.val ? 'white' : 'var(--gray-500)'"
+                    [style.border]="'1px solid '+(consentDraft[ct.consent_key]===v.val ? v.bg : 'color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface))')"
+                    [style.cursor]="canEditConsents ? 'pointer' : 'default'"
+                    style="flex:1;font-size:10px;font-weight:600;padding:6px 2px;border-radius:8px;transition:all .12s;text-align:center;line-height:1.3;font-family:inherit">
+              {{ t(v.labelKey) }}
+            </button>
+          </div>
+        </div>
+        <button *ngIf="canEditConsents && consents.length" class="btn btn-sm" (click)="saveConsents()"
+                [class.btn-p]="consentsDirty" [class.btn-g]="!consentsDirty"
+                [disabled]="savingConsents || !consentsDirty"
+                [title]="consentsDirty ? '' : ('form.noChanges' | transloco)"
+                style="width:100%;margin-top:4px">
+          @if (savingConsents) { {{ t('consents.saving') }} } @else { @if (consentsDirty) { <i class="ei ei-save"></i> {{ t('consents.save') }} } @else { ✓ {{ t('consents.saved') }} } }
+        </button>
       </div>
 
       <!-- Historia zmian — mini sekcja -->
@@ -1760,7 +1743,9 @@ interface WhatsappConvUiState {
     .tabs > .tab-btn { flex:0 0 auto; padding:10px 12px; white-space:nowrap; display:inline-flex; align-items:center; gap:4px; }
     /* Kolory etapu idą inline z LeadStagesService — etapy są konfigurowalne,
        więc etap dodany przez tenanta nie miałby tu swojej klasy. */
-    .stage-badge { padding:2px 8px; border-radius:10px; font-size:12px; font-weight:700; }
+    /* inline-block: w wąskiej kolumnie dwuwyrazowa nazwa etapu zawija się wewnątrz jednej pastylki,
+       a nie rozpada na dwie osobne ramki. */
+    .stage-badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; font-weight:700; }
     .stage-btn { display:flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid var(--gray-200); border-radius:10px; background:var(--surface); font-size:12px; cursor:pointer; transition:all .15s; text-align:left; width:100%; }
     .stage-btn:hover:not(:disabled) { background:var(--orange-pale); border-color:var(--orange); }
     .stage-btn.active { background:var(--orange-pale); border-color:var(--orange); color:var(--orange-dark); font-weight:600; }
@@ -1775,15 +1760,17 @@ interface WhatsappConvUiState {
     .act-item.act-closed { opacity:.6; }
     .act-item.act-overdue { border-left:3px solid #ef4444; padding-left:8px; }
     .act-item.act-today { border-left:3px solid #3BAA5D; padding-left:8px; }
-    .act-card { background:var(--surface); border:none; border-radius:14px; box-shadow:var(--shadow-sm); padding:12px 16px; margin-bottom:12px; position:relative; transition:box-shadow .15s; flex-shrink:0; }
+    /* Cienka obwódka: biały kafelek na białym panelu odcinał się samym cieniem i ginął w tle. */
+    .act-card { background:var(--surface); border:1px solid var(--gray-200); border-radius:14px; box-shadow:var(--shadow-sm); padding:12px 16px; margin-bottom:12px; position:relative; transition:box-shadow .15s; flex-shrink:0; }
     .act-card:hover { box-shadow:0 7px 18px rgba(0,0,0,0.099); }
     .act-card.act-card-editable { cursor:pointer; }
     .act-card.act-card-closed { opacity:.65; }
     .act-card.act-card-overdue { border-left:3px solid #ef4444; }
     .act-card.act-card-today { border-left:3px solid #3BAA5D; }
-    .act-card-body { margin-top:4px; font-size:12px; color:var(--gray-500); }
+    .act-card-body { margin-top:4px; font-size:12px; color:var(--gray-500); overflow-wrap:break-word; }
     .act-body-clamp { display:-webkit-box; -webkit-line-clamp:7; -webkit-box-orient:vertical; overflow:hidden; }
-    .act-expand-btn { background:none; border:none; cursor:pointer; font-size:10px; color:oklch(from #3baa5d max(l, var(--text-min-l)) c h); padding:2px 0; font-weight:600; }
+    .act-expand-btn { background:none; border:none; cursor:pointer; font-size:10px; color:oklch(from #3baa5d max(l, var(--text-min-l)) c h); padding:2px 0; font-weight:600; display:inline-flex; align-items:center; gap:4px; }
+    .act-type-name { font-size:12px; font-weight:600; color:var(--gray-700); }
     .act-card-controls { display:flex; gap:4px; margin-top:8px; opacity:0; transition:opacity .15s; }
     .act-card:hover .act-card-controls { opacity:1; }
     .act-status-badge { font-size:10px; font-weight:700; padding:1px 8px; border-radius:9px; white-space:nowrap; }
@@ -1874,7 +1861,7 @@ interface WhatsappConvUiState {
     .att-action-btn.view { color:var(--gray-700); }
     .stepper-slot { height:18px; display:flex; align-items:center; justify-content:center; }
     .stepper-dot { box-sizing:border-box;width:14px;height:14px;border-radius:50%;background:var(--gray-300);border:2px solid var(--gray-300);transition:background .2s,border-color .2s,transform .2s;flex-shrink:0; }
-    .stepper-label { display:block;height:14px;line-height:14px;font-size:10px;font-weight:500;color:var(--gray-400);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:64px;transition:color .2s; }
+    .stepper-label { display:block;min-height:28px;line-height:14px;font-size:10px;font-weight:500;color:var(--gray-400);text-align:center;white-space:normal;overflow-wrap:break-word;transition:color .2s; }
     /* Left panel collapse */
     .left-panel-hdr { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:12px 16px; flex-shrink:0; border-bottom:1px solid var(--gray-100); }
     .left-panel-collapsed .left-panel-hdr { padding:12px 4px; justify-content:center; border-bottom:none; }
@@ -4730,6 +4717,9 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
         label: lbl, from: before.label || before.value || '—', to: after.label || after.value || '—',
       });
     }
+    if (a === 'crm_activity_create') return this.transloco.translate('crm.history.activityAdded', { title: after.title || '' });
+    if (a === 'crm_activity_close')  return this.transloco.translate('crm.history.activityClosed', { title: after.title || '' });
+    if (a === 'crm_activity_update') return this.transloco.translate('crm.history.activityUpdated', { title: after.title || '' });
     if (a === 'crm_lead_update') {
       if (after.activity_action === 'created') return this.transloco.translate('crm.history.activityAdded', { title: after.title || '' });
       if (after.activity_action === 'deleted') return this.transloco.translate('crm.history.activityDeleted', { title: before.title || '' });
@@ -4744,7 +4734,7 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
       }
       return this.transloco.translate('crm.leadDetail.history.updated');
     }
-    return a.replace(/_/g, ' ');
+    return this.transloco.translate('crm.leadDetail.history.updated');
   }
 
   private fieldLabel(key: string): string {
@@ -4805,9 +4795,9 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
       return;
     }
     const phones: { label: string; number: string }[] = [];
-    if (this.lead.phone) phones.push({ label: this.transloco.translate('crm.calls.mainNumber', { phone: this.lead.phone }), number: this.lead.phone });
+    if (this.lead.phone) phones.push({ label: this.transloco.translate('crm.calls.mainNumber', { phone: formatPhoneDisplay(this.lead.phone) }), number: this.lead.phone });
     this.lead.extra_contacts?.forEach(ec => {
-      if (ec.phone) phones.push({ label: `${ec.contact_name || this.transloco.translate('crm.calls.contactFallback')}: ${ec.phone}`, number: ec.phone });
+      if (ec.phone) phones.push({ label: `${ec.contact_name || this.transloco.translate('crm.calls.contactFallback')}: ${formatPhoneDisplay(ec.phone)}`, number: ec.phone });
     });
     if (!phones.length) return;
     this.pbx.initiate(phones[0].number, {
@@ -4933,6 +4923,7 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
   }
 
   stageLabel(s: string): string { return this.stages.label(s); }
+  readonly softenNbsp = softenNonBreakingSpaces;
   actIcon(type: string) {
     return { task:'check-circle', call:'phone', email:'mail', meeting:'handshake', note:'note', doc_sent:'file', marketing_email:'mail' }[type] || 'message';
   }

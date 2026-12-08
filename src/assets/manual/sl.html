@@ -236,6 +236,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a href="#p1-campaigns">E-poštne kampanje</a>
 <a class="sub" href="#p1-campaigns-new">Nova kampanja</a>
 <a class="sub" href="#p1-campaigns-results">Rezultati kampanj</a>
+<a href="#p1-ai-assistants">Pomočniki UI: Claude in ChatGPT</a>
 <a class="sub" href="#p1-campaigns-consents">Soglasja po osebah na kartici</a>
 <div class="part">2. del · Administrator</div>
 <a href="#p2-start">Kako deluje</a>
@@ -271,6 +272,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p2-ksef">KSeF – stroškovni računi</a>
 <a href="#p2-pbx">Telefonija in analizator klicev</a>
 <a href="#p2-sendgrid">E-poštne kampanje: račun SendGrid</a>
+<a href="#p2-google-ads">Leadi iz obrazcev Google Ads</a>
 <a href="#p2-import">Uvoz in izvoz CSV</a>
 <a href="#p2-data">Upravljanje podatkov</a>
 <a href="#p2-logs">Revizijski dnevniki</a>
@@ -1666,6 +1668,19 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>V razdelku <b>»Trženjska soglasja«</b> na kartici leada in partnerja ima vsaka kontaktna oseba z e-poštnim naslovom svoje soglasje: <b>»Soglaša«</b>, <b>»Ne soglaša«</b> ali <b>»Ni znano«</b>. Pri »Soglaša« je treba vpisati, kako je bilo pridobljeno. Kampanje uporabljajo samo ta soglasja. Odjava iz e-pošte ali prijava vsiljene pošte v SendGrid samodejno odvzame soglasje. Spodaj ostane <b>»Soglasje podjetja (staro)«</b> — kampanje ga ne uporabljajo.</p>
 </section>
 
+<section class="ch" id="p1-ai-assistants">
+<h3>Pomočniki UI: Claude in ChatGPT</h3>
+<p>Claude in ChatGPT lahko bereta vaš CRM in odgovarjata na vprašanja, kot sta »kaj imam danes v načrtu?« ali »pokaži moje vroče leade«. Pomočnik vidi samo to, kar vidite vi v aplikaciji. Privzeto samo bere; če vaše podjetje to dovoli, lahko tudi dodaja in spreminja podatke. Ničesar ne briše in ne pošilja. Deluje, ko CRMtree vašemu podjetju vklopi modul »Pomočniki UI«.</p>
+<ol class="steps">
+<li>V Claude poiščite <b>CRMtree</b> v katalogu konektorjev in ga povežite. V drugi aplikaciji UI, npr. ChatGPT, dodajte lasten konektor (MCP) in prilepite naslov <b>https://app.crmtree.pl/api/mcp</b>.</li>
+<li>Odpre se okno CRMtree. Po potrebi se prijavite.</li>
+<li>Na zaslonu <b>»Poveži pomočnika UI«</b> preverite ime aplikacije in račun, nato kliknite <b>»Dovoli«</b>. <b>»Prekliči«</b> ničesar ne poveže.</li>
+</ol>
+<p>Na telefonu: pomočnika enkrat povežite na računalniku (v brskalniku ali namizni aplikaciji). Nato deluje tudi v aplikaciji Claude na telefonu.</p>
+<p>Pomočnik dela z vašim dnem (naloge in sestanki), leadi, partnerji, koledarjem, projekti in dokumenti, v obsegu, ki ga dovoli skrbnik. Prebrani podatki gredo ponudniku te aplikacije UI. Povezavo končate v <b>»Moje nastavitve« → »Pomočniki UI« → »Odklopi«</b> — aplikacija takoj izgubi dostop. Vsaka povezava, odklop in uporaba pomočnika je vidna v revizijskih dnevnikih; ko je modul izklopljen, takoj preneha delovati.</p>
+<p>Skrbnik podjetja v <b>»Nastavitve«</b> → <b>»Pomočniki UI«</b> izbere dostop posebej za leade, partnerje, koledar in projekte: <b>»Brez dostopa«</b>, <b>»Branje«</b> ali <b>»Branje in spreminjanje«</b>. Dokumente lahko pomočnik samo bere. Sestanek s partnerjem dodate samo v CRMtree, ker partner prejme vabilo. Sprememba velja takoj.</p>
+</section>
+
 <h2 class="part-title" id="p2"><span class="num">2</span> Administrator</h2>
 <p class="part-lead">Uporabniki, vloge in vidnost podatkov, nastavitve aplikacije, uvoz podatkov in dnevniki, s primeri konfiguracije in kontrolnim seznamom za uvedbo.</p>
 
@@ -1915,6 +1930,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td>PBX: najkrajše trajanje klica (sek.)</td><td>Filter »≥ X s« v plošči »Moji telefonski klici« in v grafikonu klicev na nadzorni plošči potencialnih strank.</td></tr>
 <tr><td>Prospekti — najnižji score za pretvorbo v Lead (privzeto 45)</td><td>Od te ocene ICP naprej je gumb »→ Lead« aktiven.</td></tr>
 <tr><td>Prospekti — ključne besede črnega seznama ICP / kazen v točkah (privzeto 15)</td><td>Podjetje s takšno ključno besedo v nazivu, panogi ali kodi PKD dobi kazenske točke.</td></tr>
+<tr><td>Prospekti — opis idealne stranke</td><td>Koga iščete in kaj prodajate. UI ocenjuje podjetja glede na ta opis. Prazno polje pomeni privzeti profil.</td></tr>
 </table></div>
 
 <h4 id="p2-churn">Churn in Health Score</h4>
@@ -2045,6 +2061,26 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 </ol>
 </section>
 
+<section class="ch" id="p2-google-ads">
+<h3>Leadi iz obrazcev Google Ads</h3>
+<p>Vsaka oddaja obrazca za potencialne stranke v oglasu Google Ads (sredstvo obrazca) lahko takoj ustvari lead v CRM. CRMtree vklopi modul za vaše podjetje, skrbnik pa ga nastavi: <b>»Nastavitve«</b> → <b>»Google Ads«</b>.</p>
+<ol class="steps">
+<li>Izberite <b>»Skrbnik novih leadov«</b> — ta oseba dobi vsak nov lead. Po želji nastavite <b>»Vir leada«</b>, <b>»Začetna faza«</b> in <b>»Prvi stik v (urah)«</b>.</li>
+<li>Če obrazec sprašuje po trženjskem soglasju, v razdelku <b>»Trženjsko soglasje«</b> vpišite vprašanje in izberite vrsto soglasja. Odgovore na lastna vprašanja lahko shranite v dodatna polja leada v razdelku <b>»Lastna vprašanja → dodatna polja«</b>.</li>
+<li>Označite <b>»Sprejemaj leade iz Google Ads«</b> in kliknite <b>»Shrani«</b>.</li>
+<li>V razdelku <b>»Povezava z Google Ads«</b> kopirajte <b>»URL spletnega kavlja«</b> in <b>»Ključ«</b> (gumb <b>»Prikaži«</b>) ter ju prilepite v Google Ads: obrazec za potencialne stranke → možnosti dostave → spletni kavelj.</li>
+<li>V Google Ads kliknite »Pošlji testne podatke«. Tabela <b>»Prejete oddaje«</b> prikaže oddajo z rezultatom »Test« — lead ni ustvarjen.</li>
+</ol>
+<div class="tbl"><table>
+<tr><th>Oddaja</th><th>Kaj naredi CRMtree</th></tr>
+<tr><td>Nova oseba</td><td>Ustvari lead (rezultat »Nov lead«) z oznako <code>google-ads</code> pri izbranem skrbniku in mu doda nujno opravilo z opomnikom. Skrbnik dobi potisno obvestilo in e-pošto.</td></tr>
+<tr><td>Isti e-naslov ali telefon kot obstoječi lead</td><td>Brez dvojnika: skrbnik tega leada dobi opravilo »Nova oddaja iz Google Ads« (rezultat »Dodano k leadu«).</td></tr>
+<tr><td>Ime podjetja</td><td>Iz vprašanja o podjetju v obrazcu; brez njega domena poslovnega e-naslova (npr. janez@podjetje.si → »podjetje.si«); za predale, kot je gmail.com, ime osebe.</td></tr>
+<tr><td>Trženjsko soglasje</td><td>Odgovor »Da« na izbrano vprašanje shrani soglasje za e-naslov (vir: obrazec Google Ads).</td></tr>
+</table></div>
+<div class="callout warn"><b>Nov URL ali ključ</b>Gumb »Ustvari novega« takoj razveljavi stari URL ali ključ. Oddaje so zavrnjene, dokler nove vrednosti ne prilepite v Google Ads.</div>
+</section>
+
 <section class="ch" id="p2-import">
 <h3>Uvoz in izvoz CSV</h3>
 <p>Administracija → <b>»Uvoz CSV«</b>. Kartice »Prodajni leadi«, »Partnerji« in »Dokumenti (metapodatki)« navajajo svoje stolpce (obvezne označene z *, stolpce šifrantov z namigom ob premiku miške) in ponujajo <b>»Prenesi predlogo«</b>, <b>»Izvozi podatke«</b> ter območje za spust »Povlecite datoteko CSV ali kliknite«.</p>
@@ -2113,6 +2149,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td>Analiza klicev</td><td>Postavka menija »Analiza klicev«.</td></tr>
 <tr><td>WhatsApp</td><td>Zavihek WhatsApp na karticah leadov in partnerjev. CRMtree nastavi številko podjetja.</td></tr>
 <tr><td>SEObot</td><td>Postavka menija »SEObot«: vsebina, ki jo piše umetna inteligenca.</td></tr>
+<tr><td>Pomočniki UI (Claude, ChatGPT)</td><td>Claude in ChatGPT delata s podatki CRM; skrbnik podjetja v Nastavitvah določi, kaj smeta brati in spreminjati. Podatki gredo ponudniku UI, zato je modul privzeto izklopljen.</td></tr>
 </table></div>
 <p>Mobilna aplikacija CRMtree je na voljo v trgovini Google Play. Prijavijo se lahko osebe z vlogo v CRM (prodajalci in vodje prodaje).</p>
 </section>

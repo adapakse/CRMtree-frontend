@@ -30,11 +30,13 @@ const FEATURE_LABELS: Record<CrmFeature, string> = {
   call_analysis:    'Analiza rozmów',
   projects:         'Projekty',
   email_campaigns:  'Kampanie e-mail (SendGrid)',
+  google_ads_leads: 'Leady z Google Ads (formularze)',
+  mcp:              'Asystenci AI (Claude, ChatGPT)',
 };
 
 const ALL_FEATURES: CrmFeature[] = [
   'documents', 'leads', 'sales_reports', 'onboarding',
-  'partner_registry', 'dwh_integration', 'performance', 'seo_bot', 'whatsapp', 'prospects', 'pbx', 'call_analysis', 'projects', 'email_campaigns',
+  'partner_registry', 'dwh_integration', 'performance', 'seo_bot', 'whatsapp', 'prospects', 'pbx', 'call_analysis', 'projects', 'email_campaigns', 'google_ads_leads', 'mcp',
 ];
 
 interface TenantUser {
@@ -123,10 +125,11 @@ const BILLING_CYCLE_LABELS: Record<BillingCycle, string> = { monthly: 'Miesięcz
 const PLAN_DISPLAY_ORDER: Record<string, number> = { lite: 0, standard: 1, professional: 2 };
 
 import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summary.component';
+import { PhonePipe } from '../../../shared/utils/phone-format.util';
 @Component({
   selector: 'app-tenants',
   standalone: true,
-  imports: [CommonModule, FormsModule, OnboardingSurveyAnswersComponent, FormErrorSummaryComponent],
+  imports: [PhonePipe, CommonModule, FormsModule, OnboardingSurveyAnswersComponent, FormErrorSummaryComponent],
   template: `
     <div class="page">
 
@@ -745,7 +748,7 @@ import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summ
                                 </div>
                                 @if (whatsappConfig()?.configured) {
                                   <div class="provider-meta">
-                                    Numer: <strong>{{ whatsappConfig()!.display_phone_number }}</strong>
+                                    Numer: <strong>{{ whatsappConfig()!.display_phone_number | phone }}</strong>
                                     @if (whatsappConfig()!.verified_name) { · {{ whatsappConfig()!.verified_name }} }
                                     @if (whatsappConfig()!.code_verification_status === 'VERIFIED') {
                                       <span class="badge badge-on">ZWERYFIKOWANY</span>

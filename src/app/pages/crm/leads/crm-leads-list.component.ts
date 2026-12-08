@@ -19,7 +19,9 @@ import { leadSourceLabelKey } from '../../../core/i18n/crm-label-keys';
 import { PhoneInputComponent } from '../../../shared/components/phone-input/phone-input.component';
 import { describeHttpError } from '../../../core/services/http-error-message';
 import { amountError, scrollToFirstFieldError } from '../../../shared/utils/field-error.util';
+import { formatCompactAmount } from '../../../shared/utils/amount-format.util';
 import { TenantDefaultLabelPipe } from '../../../core/i18n/tenant-default-label.pipe';
+import { PhonePipe } from '../../../shared/utils/phone-format.util';
 
 const ACTIVITY_TYPES_WITH_LABEL = ['task', 'call', 'email', 'meeting', 'note', 'training', 'qbr', 'doc_sent', 'opportunity'];
 const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketing' };
@@ -28,7 +30,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
   selector: 'wt-crm-leads-list',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, RouterModule, FormsModule, ActTypeIconComponent, PhoneInputComponent, TranslocoDirective, TranslocoPipe, TenantDefaultLabelPipe],
+  imports: [PhonePipe, CommonModule, RouterModule, FormsModule, ActTypeIconComponent, PhoneInputComponent, TranslocoDirective, TranslocoPipe, TenantDefaultLabelPipe],
   providers: [provideTranslocoScope('crm')],
   template: `
 <ng-container *transloco="let t; prefix: 'crm'">
@@ -201,9 +203,9 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
             </div>
             <div style="display:flex;align-items:center;gap:4px;margin-top:2px;flex-wrap:wrap">
               <span *ngIf="hasPbxFeature && (lead.missed_call_count ?? 0) > 0" style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><svg width="10" height="10" viewBox="0 0 24 24" fill="white" style="flex-shrink:0"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>{{lead.missed_call_count}}</span>
-              <span *ngIf="hasPbxFeature && (lead.unread_sms_count ?? 0) > 0" style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;line-height:16px"><i class="ei ei-message"></i> {{lead.unread_sms_count}}</span>
+              <span *ngIf="hasPbxFeature && (lead.unread_sms_count ?? 0) > 0" style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><i class="ei ei-message" style="width:10px;height:10px"></i>{{lead.unread_sms_count}}</span>
               <span *ngIf="hasWhatsappFeature && (lead.unread_whatsapp_count ?? 0) > 0" style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><svg width="10" height="10" viewBox="0 0 24 24" fill="#25D366" style="flex-shrink:0"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.9.53 3.68 1.44 5.2L2 22l4.94-1.3A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>{{lead.unread_whatsapp_count}}</span>
-              <span *ngIf="hasUnreadReply(lead)" style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;line-height:16px"><i class="ei ei-mail"></i> {{unreadReplyCount(lead)}}</span>
+              <span *ngIf="hasUnreadReply(lead)" style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><i class="ei ei-mail" style="width:10px;height:10px"></i>{{unreadReplyCount(lead)}}</span>
               <span *ngIf="lead.created_at" class="lead-added">{{ t('leadsList.fields.addedOn') }} {{ lead.created_at | date:'dd.MM.yy' }}</span>
             </div>
           </div>
@@ -277,7 +279,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
             <a class="info-val link" href="mailto:{{ selected.email }}">{{ selected.email }}</a>
           </div>
           <div class="info-row" *ngIf="selected.phone">
-            <span class="info-label">{{ t('leadsList.fields.phone') }}</span><span class="info-val">{{ selected.phone }}</span>
+            <span class="info-label">{{ t('leadsList.fields.phone') }}</span><span class="info-val">{{ selected.phone | phone }}</span>
           </div>
           <div class="info-row" *ngIf="selected.source">
             <span class="info-label">{{ t('leadsList.fields.source') }}</span><span class="info-val">{{ srcLabel(selected.source) }}</span>
@@ -384,11 +386,11 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
             <span *ngIf="hasPbxFeature && (lead.missed_call_count ?? 0) > 0"
                   style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:4px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><svg width="10" height="10" viewBox="0 0 24 24" fill="white" style="flex-shrink:0"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>{{lead.missed_call_count}}</span>
             <span *ngIf="hasPbxFeature && (lead.unread_sms_count ?? 0) > 0"
-                  style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:4px;line-height:16px"><i class="ei ei-message"></i> {{lead.unread_sms_count}}</span>
+                  style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:4px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><i class="ei ei-message" style="width:10px;height:10px"></i>{{lead.unread_sms_count}}</span>
             <span *ngIf="hasWhatsappFeature && (lead.unread_whatsapp_count ?? 0) > 0"
                   style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:4px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><svg width="10" height="10" viewBox="0 0 24 24" fill="#25D366" style="flex-shrink:0"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.9.53 3.68 1.44 5.2L2 22l4.94-1.3A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>{{lead.unread_whatsapp_count}}</span>
             <span *ngIf="hasUnreadReply(lead)"
-                  style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:4px;line-height:16px"><i class="ei ei-mail"></i> {{unreadReplyCount(lead)}}</span>
+                  style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:4px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><i class="ei ei-mail" style="width:10px;height:10px"></i>{{unreadReplyCount(lead)}}</span>
           </div>
           <div style="font-size:12px;color:var(--gray-400)">{{ lead.contact_name }}</div>
           <div *ngIf="lead.converted_at" style="font-size:10px;color:oklch(from #7c3aed max(l, var(--text-min-l)) c h);font-weight:600;margin-top:2px">
@@ -891,10 +893,20 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
     .kanban-wrap { display:flex; flex:1; overflow-y:auto; min-height:0; gap:0; padding:0 16px; margin:0 -16px; }
     /* the box bleeds 16px past both page edges, so it must not be capped at the page width */
     @media (max-width: 1279px) { .kanban-wrap { max-width:none; } }
+    /* Phone/tablet: the whole page scrolls and the kanban gets its own height (instead of 0 px) */
+    @media (max-width: 1279px) {
+      :host, #content { overflow-y:auto; }
+      .kanban-wrap { flex:0 0 auto; min-height:min(520px,70vh); }
+    }
+    /* Tablet: five tiles in one row (the global rule gives 4+1) */
+    @media (min-width: 768px) and (max-width: 1279px) {
+      .stats-row { grid-template-columns:repeat(5,minmax(0,1fr)) !important; }
+      .stat-card { padding:10px 14px; }
+    }
     .kanban { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; flex:1; align-items:start; padding-bottom:16px; min-width:900px; }
     .kol { min-width:0; }
-    .kol-head { display:flex; align-items:center; gap:6px; margin-bottom:10px; }
-    .kol-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+    .kol-head { display:flex; align-items:flex-start; gap:6px; margin-bottom:10px; }
+    .kol-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; margin-top:3px; }
     .kol-title { font-size:10px; font-weight:700; color:var(--gray-600); text-transform:uppercase; letter-spacing:.5px; }
     .kol-cnt { margin-left:auto; background:var(--gray-100); border-radius:10px; padding:1px 6px; font-size:12px; font-weight:600; color:var(--gray-500); }
     .kol-val { font-size:10px; color: var(--orange-text); font-weight:600; font-family:'Sora',sans-serif; white-space:nowrap; }
@@ -1230,7 +1242,7 @@ export class CrmLeadsListComponent implements OnInit, OnDestroy {
   loading              = true;
   saving               = false;
   loadingDetail        = false;
-  viewMode: 'kanban' | 'table' = 'kanban';
+  viewMode: 'kanban' | 'table' = this.readStoredViewMode();
   sortCol = 'company';
   sortDir: 'asc' | 'desc' = 'asc';
 
@@ -1486,8 +1498,13 @@ export class CrmLeadsListComponent implements OnInit, OnDestroy {
     if (!isTarget) this.toggleViewMode();
   }
 
+  private readStoredViewMode(): 'kanban' | 'table' {
+    try { return localStorage.getItem('crm_leads_view_mode') === 'table' ? 'table' : 'kanban'; } catch { return 'kanban'; }
+  }
+
   toggleViewMode(): void {
     this.viewMode = this.viewMode === 'kanban' ? 'table' : 'kanban';
+    try { localStorage.setItem('crm_leads_view_mode', this.viewMode); } catch { /* storage unavailable: the choice just won't be remembered */ }
 
     const activeStageFilter = this.filterStage || this.filterStageUI;
     if (this.viewMode === 'kanban' && activeStageFilter && !this.fitsKanban(activeStageFilter)) {
@@ -2002,9 +2019,8 @@ export class CrmLeadsListComponent implements OnInit, OnDestroy {
   trackById(_: number, l: Lead){ return l.id; }
   callPhone(p: string)         { window.location.href = `tel:${p}`; }
   mailTo(e: string)            { window.location.href = `mailto:${e}`; }
-  /** Short amount in the viewer's language: 950 · 12 tys. · 4,5 mln · 11,1 mld (en: 12K, 4.5M, 11.1B). */
   formatPLN(v: number): string {
-    return new Intl.NumberFormat(this.locale.activeLocale(), { notation: 'compact', maximumFractionDigits: 1 }).format(v || 0);
+    return formatCompactAmount(v, this.locale.activeLocale());
   }
 
   hasUnreadReply(lead: any): boolean {

@@ -1,4 +1,17 @@
 {
+  "myAiConnections": {
+    "connectedSince": "povezana {date}",
+    "disconnect": "Odspoji",
+    "disconnectConfirm": "Odspojiti {name} od CRMtree?",
+    "disconnectFailed": "Aplikaciju nije bilo moguće odspojiti.",
+    "disconnected": "{name} je odspojena.",
+    "disconnecting": "Odspajanje…",
+    "empty": "Nema povezanih AI aplikacija.",
+    "hint": "AI aplikacije (npr. Claude, ChatGPT) koje mogu čitati vaš CRM. Nakon odspajanja aplikacija odmah gubi pristup.",
+    "lastUsed": "zadnja upotreba {date}",
+    "neverUsed": "još nije korištena",
+    "title": "AI asistenti"
+  },
   "myDevices": {
     "empty": "Nema prijavljenih telefona.",
     "hint": "Telefoni na kojima ste prijavljeni u mobilnu aplikaciju CRMtree. Ako izgubite telefon ili ga zamijenite, odjavite ga ovdje — aplikacija na njemu izgubit će pristup najkasnije za petnaestak minuta.",

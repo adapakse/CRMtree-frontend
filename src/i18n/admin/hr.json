@@ -132,6 +132,9 @@
       "group_updated": "Grupa ovlasti izmijenjena",
       "invoice_generated": "Račun izdan",
       "invoice_voided": "Račun storniran",
+      "mcp_connection_created": "AI asistent povezan",
+      "mcp_connection_revoked": "AI asistent odspojen",
+      "mcp_tool_called": "AI asistent koristio je podatke iz CRM-a",
       "metadata_updated": "Podaci dokumenta izmijenjeni",
       "project_closed": "Projekt zatvoren",
       "project_config_updated": "Postavke projekata izmijenjene",
@@ -890,6 +893,35 @@
       "useSaved": "Upotrijebi spremljenog:",
       "verifying": "Provjeravam…"
     },
+    "aiAssistants": {
+      "access": {
+        "none": "Bez pristupa",
+        "read": "Čitanje",
+        "write": "Čitanje i izmjene"
+      },
+      "lead": "Claude i ChatGPT rade s podacima CRM-a u ime prijavljene osobe. Vide samo ono što ta osoba vidi u aplikaciji.",
+      "limits": "Asistent ništa ne briše i ne šalje. Tko ga je povezao samo za čitanje, mora ga povezati ponovno da bi mogao mijenjati podatke.",
+      "modules": {
+        "calendar": "Kalendar",
+        "documents": "Dokumenti",
+        "leads": "Leadovi",
+        "partners": "Partneri",
+        "projects": "Projekti"
+      },
+      "modulesHint": {
+        "calendar": "Izmjene: pozivi, zadaci i sastanci.",
+        "documents": "Brojevi, strane, rokovi i statusi, bez sadržaja datoteka.",
+        "leads": "Izmjene: novi leadovi, faza i podaci, bilješke.",
+        "partners": "Izmjene: kontaktni podaci i bilješke.",
+        "projects": "Izmjene: novi zadaci i njihov status."
+      },
+      "modulesRequired": "Odaberite barem jedan modul.",
+      "modulesTitle": "Čemu asistent ima pristup",
+      "save": "Spremi",
+      "saved": "Postavke AI asistenata su spremljene.",
+      "saving": "Spremanje…",
+      "title": "AI asistenti"
+    },
     "catalog": {
       "churn_daily_run_time": {
         "description": "Format HH:MM — u to vrijeme poslužitelj ponovno izračunava scoring i šalje e-mail upozorenja",
@@ -1195,6 +1227,10 @@
         "description": "Koliko se bodova odbija od icp_score kada firma odgovara ključnim riječima ICP crne liste. Rezultat ne pada ispod 0.",
         "label": "Prospekti — kazneni bodovi za ICP crnu listu"
       },
+      "prospect_icp_client_profile": {
+        "description": "Koga tražite i što prodajete. AI ocjenjuje tvrtke prema ovom opisu. Prazno polje znači zadani profil.",
+        "label": "Prospekti — opis idealnog klijenta"
+      },
       "prospect_lead_min_score": {
         "description": "Gumb „→ Lead” na popisu prospekata aktivira se samo kada je Travel Potential Score firme veći ili jednak ovoj vrijednosti (skala 0–100).",
         "label": "Prospekti — minimalni score za pretvorbu u Lead"
@@ -1352,6 +1388,74 @@
         "urgent": "dana → crveno (hitno)"
       }
     },
+    "googleAds": {
+      "connectionTitle": "Povezivanje s Google Ads",
+      "consentColumn": "Pitanje u obrascu",
+      "consentColumnPlaceholder": "npr. Marketinška privola",
+      "consentHint": "Ako obrazac traži privolu, upišite naziv pitanja ili ID stupca iz Google Ads. Odgovor „Da” sprema privolu za e-mail adresu.",
+      "consentNone": "Ne spremaj privolu",
+      "consentTitle": "Marketinška privola",
+      "consentType": "Vrsta privole",
+      "copied": "Kopirano",
+      "copy": "Kopiraj",
+      "enabled": "Primaj leadove iz Google Ads",
+      "events": {
+        "columns": {
+          "campaign": "Kampanja (ID)",
+          "date": "Datum",
+          "lead": "Lead",
+          "person": "Osoba",
+          "result": "Rezultat"
+        },
+        "empty": "Još nije primljena nijedna prijava.",
+        "loading": "Učitavanje…",
+        "noMatches": "Nijedna prijava ne odgovara filtrima.",
+        "refresh": "Osvježi",
+        "results": {
+          "created": "Novi lead",
+          "merged": "Dodano leadu",
+          "test": "Test"
+        },
+        "title": "Primljene prijave"
+      },
+      "followUpHint": "Odgovorna osoba dobiva zadatak „Javite se” s ovim rokom i podsjetnikom.",
+      "followUpHours": "Prvi kontakt za (sati)",
+      "googleKey": "Ključ",
+      "lead": "Svaka prijava putem obrasca za potencijalne klijente u oglasu Google Ads stvara lead u CRM-u. Ako je osoba s istim e-mailom ili telefonom već lead, njezin odgovorni dobiva zadatak umjesto duplikata.",
+      "loading": "Učitavanje…",
+      "mappingAdd": "Dodaj povezivanje",
+      "mappingColumn": "Pitanje ili ID stupca",
+      "mappingField": "Polje leada",
+      "mappingHint": "Odgovori na vlastita pitanja idu u opis prijave. Odaberite dodatno polje leada da se odgovor spremi i tamo.",
+      "mappingNoFields": "Leadovi nemaju dodatnih polja — dodajte ih na kartici CRM.",
+      "mappingTitle": "Vlastita pitanja → dodatna polja",
+      "owner": "Odgovorni za nove leadove",
+      "ownerHint": "Ako odgovorna osoba postane neaktivna, leadove dobiva administrator tvrtke.",
+      "ownerPlaceholder": "Odaberite osobu",
+      "ownerRequired": "Odaberite odgovornu osobu prije uključivanja integracije.",
+      "regenerate": "Generiraj novi",
+      "regenerateHint": "Novi URL ili ključ odmah poništava stari — ponovno ga zalijepite u Google Ads.",
+      "regenerateKeyConfirm": "Generirati novi ključ? Prijave sa starim ključem bit će odbijene dok novi ne zalijepite u Google Ads.",
+      "regenerateUrlConfirm": "Generirati novi URL webhooka? Stari prestaje raditi dok novi ne zalijepite u Google Ads.",
+      "regenerated": "Generirano. Zalijepite novu vrijednost u Google Ads.",
+      "remove": "Ukloni",
+      "save": "Spremi",
+      "saved": "Postavke Google Ads su spremljene.",
+      "saving": "Spremanje…",
+      "show": "Prikaži",
+      "source": "Izvor leada",
+      "sourceDefault": "Google Ads",
+      "stage": "Početna faza",
+      "stageDefault": "Prva faza lijevka",
+      "steps": {
+        "four": "Kliknite „Pošalji testne podatke” — testna prijava pojavit će se u zapisniku dolje i neće stvoriti lead.",
+        "one": "U Google Ads otvorite element obrasca za potencijalne klijente u kampanji.",
+        "three": "Zalijepite dolje URL webhooka i ključ.",
+        "two": "U odjeljku „Opcije isporuke potencijalnih klijenata” odaberite integraciju webhooka."
+      },
+      "title": "Leadovi iz obrazaca Google Ads",
+      "webhookUrl": "URL webhooka"
+    },
     "groups": {
       "addFailed": "Pogreška pri dodavanju grupe",
       "addGroup": "Dodaj grupu",
@@ -1435,7 +1539,6 @@
       "retry": "Pokušajte ponovno",
       "signalAdded": "Signal je dodan",
       "signalDeleted": "Signal je izbrisan",
-      "signalDisabled": "Signal je isključen (imao je povijest — zadržan radi objašnjenja starih rezultata)",
       "signalUpdated": "Signal je ažuriran",
       "systemUpdate": "sustavsko ažuriranje (ugrađeni zadani signali CRM Tree)",
       "tenantConfig": "Konfiguracija organizacije"
@@ -1611,9 +1714,11 @@
       "title": "Upitnik za uvođenje"
     },
     "tabs": {
+      "aiAssistants": "AI asistenti",
       "crm": "Poslovni parametri CRM-a",
       "documents": "Šifrarnici dokumenata",
       "global": "Globalni parametri",
+      "googleAds": "Google Ads",
       "icp": "Obogaćivanje / ICP",
       "onboarding": "Predlošci Onboarding",
       "projects": "Projekti",

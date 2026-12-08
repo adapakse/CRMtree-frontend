@@ -13,18 +13,20 @@ import { AuthService } from '../../core/auth/auth.service';
 import { CrmSubstitutionsComponent } from '../crm/substitutions/crm-substitutions.component';
 import { MyProjectNotificationsComponent } from './my-project-notifications.component';
 import { MyDevicesComponent } from './my-devices.component';
+import { MyAiConnectionsComponent } from './my-ai-connections.component';
 import { ThemePickerComponent } from '../../shared/components/theme-picker/theme-picker.component';
 import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { FormErrorSummaryComponent } from '../../shared/forms/form-error-summary.component';
 import { LocaleService } from '../../core/i18n/locale.service';
 import { localizedApiErrorMessage } from '../../core/services/api-error.util';
+import { PhonePipe } from '../../shared/utils/phone-format.util';
 
 const BASE = environment.apiUrl;
 
 @Component({
   selector: 'wt-my-settings',
   standalone: true,
-  imports: [CommonModule, FormsModule, QuillModule, CrmSubstitutionsComponent, MyDevicesComponent, MyProjectNotificationsComponent, LanguagePickerComponent, ThemePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
+  imports: [PhonePipe, CommonModule, FormsModule, QuillModule, CrmSubstitutionsComponent, MyDevicesComponent, MyAiConnectionsComponent, MyProjectNotificationsComponent, LanguagePickerComponent, ThemePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
   providers: [provideTranslocoScope('account')],
   template: `
 <ng-container *transloco="let t; prefix: 'account'">
@@ -32,7 +34,8 @@ const BASE = environment.apiUrl;
   <span class="page-title">{{ t('mySettings.title') }}</span>
 </div>
 
-<div id="content" style="padding:24px;max-width:860px;display:flex;flex-direction:column;gap:24px">
+<div id="content">
+<div class="content-col" style="padding:24px;max-width:860px;display:flex;flex-direction:column;gap:24px">
 
   <div class="card settings-head">
     <wt-language-picker mode="user" />
@@ -215,6 +218,8 @@ const BASE = environment.apiUrl;
 
   <wt-my-devices />
 
+  @if (auth.hasFeature('mcp') && auth.isCrmUser()) { <wt-my-ai-connections /> }
+
   <!-- ── Softphone PBX ──────────────────────────────────────────────────── -->
   <div class="card" style="padding:24px" *ngIf="auth.hasFeature('pbx')">
     <h2 style="font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:var(--gray-800);margin:0 0 4px;display:flex;align-items:center;gap:8px">
@@ -235,7 +240,7 @@ const BASE = environment.apiUrl;
         <div>
           <div style="font-size:14px;font-weight:600;color:oklch(from #166534 max(l, var(--text-min-l)) c h)">{{ t('mySettings.pbx.configured') }}</div>
           <div *ngIf="pbxDirectPhone" style="font-size:12px;color:oklch(from #166534 max(l, var(--text-min-l)) c h);margin-top:1px">
-            {{ t('mySettings.pbx.directPhone') }} <strong>{{pbxDirectPhone}}</strong>
+            {{ t('mySettings.pbx.directPhone') }} <strong>{{pbxDirectPhone | phone}}</strong>
           </div>
           <div *ngIf="!pbxDirectPhone" style="font-size:12px;color:var(--gray-500);margin-top:1px">
             {{ t('mySettings.pbx.noDirectPhone') }}
@@ -287,7 +292,7 @@ const BASE = environment.apiUrl;
       </div>
 
       <div *ngIf="pbxSaveOk" style="margin-top:8px;font-size:12px;color:oklch(from #16a34a max(l, var(--text-min-l)) c h);font-weight:600">
-        ✓ {{ pbxDirectPhone ? t('mySettings.pbx.tokenSavedWithPhone', { phone: pbxDirectPhone }) : t('mySettings.pbx.tokenSaved') }}
+        ✓ {{ pbxDirectPhone ? t('mySettings.pbx.tokenSavedWithPhone', { phone: (pbxDirectPhone | phone) }) : t('mySettings.pbx.tokenSaved') }}
       </div>
       <div *ngIf="pbxSaveErr" style="margin-top:8px;font-size:12px;color:oklch(from #dc2626 max(l, var(--text-min-l)) c h)">
         {{pbxSaveErr}}
@@ -332,6 +337,7 @@ const BASE = environment.apiUrl;
     <wt-crm-substitutions></wt-crm-substitutions>
   </div>
 
+</div>
 </div>
 </ng-container>
   `,

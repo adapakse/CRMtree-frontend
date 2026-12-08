@@ -274,6 +274,9 @@ const MAX_CSV_BYTES = 5 * 1024 * 1024;
     .ece-name { flex: 1 1 260px; min-width: 0; font: 600 16px 'Sora', sans-serif; border: 1px solid transparent; border-radius: 8px; padding: 6px 10px;
                 background: transparent; color: var(--gray-900); }
     .ece-name:hover, .ece-name:focus { border-color: var(--gray-200); background: var(--surface); outline: none; }
+    /* W spoczynku i po zablokowaniu (kampania wysłana) tytuł ma wyglądać jak nagłówek, nie jak pole:
+       globalna reguła pól dokłada cień i tło, stąd !important. */
+    .ece-name:disabled, .ece-name:not(:hover):not(:focus) { box-shadow: none !important; background: transparent !important; border-color: transparent !important; }
     .ece-confirm { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
     .ece-confirm p { margin: 4px 0 0; font-size: 14px; }
     .ece-confirm-acts { display: flex; gap: 8px; }

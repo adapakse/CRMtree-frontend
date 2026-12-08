@@ -169,7 +169,7 @@
       "signalsSum": "Suma sygnałów ({trueCount}/{total} true)",
       "subpagesChecked": "sprawdzono podstrony: {count}",
       "tabAnalysis": "Analiza",
-      "tabPrompt": "Prompt Claude",
+      "tabPrompt": "Prompt AI",
       "tabScoring": "Zasady naliczania punktów"
     },
     "leadButton": {
@@ -258,7 +258,7 @@
       "status": "Status",
       "taxId": "NIP"
     },
-    "title": "Prospekty — Enrichment firm",
+    "title": "Prospekty — wzbogacanie danych firm",
     "toLead": {
       "assignTo": "Przypisz do handlowca",
       "assignToSelf": "— Przypisz do siebie (domyślnie) —",

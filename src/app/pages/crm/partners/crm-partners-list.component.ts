@@ -55,9 +55,9 @@ type SortDir = 'asc' | 'desc';
     <button type="button" class="btn-reset" *ngIf="filterStatus||filterManager||filterGroup||filterIndustry||reportFilterLabel||onlyMine" (click)="clearFilters()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>{{ 'list.clearFilters' | transloco }}</button>
     <div class="view-row">
       <div class="seg" role="group" [attr.aria-label]="t('partnersList.view.label')">
-        <button type="button" class="seg-opt" [class.on]="viewMode==='cards'" [attr.aria-pressed]="viewMode==='cards'" (click)="viewMode='cards'">
+        <button type="button" class="seg-opt" [class.on]="viewMode==='cards'" [attr.aria-pressed]="viewMode==='cards'" (click)="setViewMode('cards')">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>{{ t('partnersList.view.cards') }}</button>
-        <button type="button" class="seg-opt" [class.on]="viewMode==='table'" [attr.aria-pressed]="viewMode==='table'" (click)="viewMode='table'">
+        <button type="button" class="seg-opt" [class.on]="viewMode==='table'" [attr.aria-pressed]="viewMode==='table'" (click)="setViewMode('table')">
           <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>{{ t('partnersList.view.table') }}</button>
       </div>
     </div>
@@ -99,9 +99,9 @@ type SortDir = 'asc' | 'desc';
       </div>
       <div *ngIf="hasUnreadReply(p)||(hasPbxFeature&&(p.missed_call_count??0)>0)||(hasPbxFeature&&(p.unread_sms_count??0)>0)||(hasWhatsappFeature&&(p.unread_whatsapp_count??0)>0)" style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap">
         <span *ngIf="hasPbxFeature && (p.missed_call_count??0)>0" style="background:#ef4444;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><svg width="10" height="10" viewBox="0 0 24 24" fill="white" style="flex-shrink:0"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>{{p.missed_call_count}}</span>
-        <span *ngIf="hasPbxFeature && (p.unread_sms_count??0)>0" style="background:#ef4444;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;line-height:16px"><i class="ei ei-message"></i> {{p.unread_sms_count}}</span>
+        <span *ngIf="hasPbxFeature && (p.unread_sms_count??0)>0" style="background:#ef4444;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><i class="ei ei-message" style="width:10px;height:10px"></i>{{p.unread_sms_count}}</span>
         <span *ngIf="hasWhatsappFeature && (p.unread_whatsapp_count??0)>0" style="background:#ef4444;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><svg width="10" height="10" viewBox="0 0 24 24" fill="#25D366" style="flex-shrink:0"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.9.53 3.68 1.44 5.2L2 22l4.94-1.3A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>{{p.unread_whatsapp_count}}</span>
-        <span *ngIf="hasUnreadReply(p)" style="background:#ef4444;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;line-height:16px"><i class="ei ei-mail"></i> {{unreadReplyCount(p)}}</span>
+        <span *ngIf="hasUnreadReply(p)" style="background:#ef4444;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><i class="ei ei-mail" style="width:10px;height:10px"></i>{{unreadReplyCount(p)}}</span>
       </div>
       <div class="pc-financials">
         <span *ngIf="p.contract_value" class="pc-arr">{{p.contract_value | number:'1.0-0'}} {{p.annual_turnover_currency || 'PLN'}}<span *ngIf="p.online_pct != null" class="pc-online"> · {{p.online_pct}}% online</span></span>
@@ -148,11 +148,11 @@ type SortDir = 'asc' | 'desc';
           <span *ngIf="hasPbxFeature && (p.missed_call_count??0)>0"
                 style="background:#ef4444;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:4px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><svg width="10" height="10" viewBox="0 0 24 24" fill="white" style="flex-shrink:0"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>{{p.missed_call_count}}</span>
           <span *ngIf="hasPbxFeature && (p.unread_sms_count??0)>0"
-                style="background:#ef4444;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:4px;line-height:16px"><i class="ei ei-message"></i> {{p.unread_sms_count}}</span>
+                style="background:#ef4444;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:4px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><i class="ei ei-message" style="width:10px;height:10px"></i>{{p.unread_sms_count}}</span>
           <span *ngIf="hasWhatsappFeature && (p.unread_whatsapp_count??0)>0"
                 style="background:#ef4444;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:4px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><svg width="10" height="10" viewBox="0 0 24 24" fill="#25D366" style="flex-shrink:0"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.9.53 3.68 1.44 5.2L2 22l4.94-1.3A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>{{p.unread_whatsapp_count}}</span>
           <span *ngIf="hasUnreadReply(p)"
-                style="background:#ef4444;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:4px;line-height:16px"><i class="ei ei-mail"></i> {{unreadReplyCount(p)}}</span>
+                style="background:#ef4444;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:4px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><i class="ei ei-mail" style="width:10px;height:10px"></i>{{unreadReplyCount(p)}}</span>
           <span *ngIf="(p.doc_count??0)===0" [title]="t('partnersList.documents.noContract')" style="color:oklch(from #f97316 max(l, var(--text-min-l)) c h);font-size:14px;margin-left:4px;vertical-align:middle"><i class="ei ei-file"></i> <i class="ei ei-warn"></i></span>
           <span *ngIf="p.crm_uuid && (p.doc_count??0)>0"
                 [title]="t('partnersList.documents.linkedCount', { count: p.doc_count })"
@@ -279,6 +279,12 @@ type SortDir = 'asc' | 'desc';
     .srch-wrap svg { position:absolute; left:12px; width:15px; height:15px; color:var(--gray-400); pointer-events:none; }
     /* Cards */
     .cards-grid { flex:1; overflow:auto; display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:16px; padding:8px 16px 20px; align-content:start; margin:-8px -16px -20px; }
+    /* Phone: the page scrolls and the list keeps its own height (instead of 0 px) */
+    @media (max-width: 767px) {
+      :host, .page, .content { overflow-y:auto; }
+      .content .cards-grid { flex:none; overflow:visible; }
+      .content .table-wrap { flex:none; }
+    }
     .partner-card { background:var(--surface); border-radius:var(--radius); padding:16px; cursor:pointer; box-shadow:var(--shadow-sm); transition:box-shadow .15s; }
     .partner-card:hover { box-shadow:var(--shadow); }
     .pc-top { display:flex; align-items:flex-start; gap:8px; margin-bottom:4px; }
@@ -366,7 +372,7 @@ export class CrmPartnersListComponent implements OnInit, OnDestroy {
   filterIndustry = '';
   reportFilterLabel = '';
   onlyMine = false;
-  viewMode: 'cards' | 'table' = 'cards';
+  viewMode: 'cards' | 'table' = this.readStoredViewMode();
   showCreate = false; saving = false;
   crmUsers: CrmUser[] = [];
   partnerGroupNames: string[] = [];
@@ -421,6 +427,15 @@ export class CrmPartnersListComponent implements OnInit, OnDestroy {
   isExpiring(d?: string | null): boolean {
     if (!d) return false;
     return new Date(d).getTime() < Date.now() + 30 * 86_400_000;
+  }
+
+  private readStoredViewMode(): 'cards' | 'table' {
+    try { return localStorage.getItem('crm_partners_view_mode') === 'table' ? 'table' : 'cards'; } catch { return 'cards'; }
+  }
+
+  setViewMode(mode: 'cards' | 'table'): void {
+    this.viewMode = mode;
+    try { localStorage.setItem('crm_partners_view_mode', mode); } catch { /* storage unavailable: the choice just won't be remembered */ }
   }
 
   ngOnInit() {

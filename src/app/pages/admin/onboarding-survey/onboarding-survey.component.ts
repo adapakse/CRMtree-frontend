@@ -117,6 +117,11 @@ const SURVEY_URL = `${environment.apiUrl}/admin/onboarding-survey`;
     </ng-container>
   `,
   styles: [`
+    #topbar { height:60px;background:var(--surface);border-bottom:1px solid var(--gray-200);display:flex;align-items:center;gap:8px;padding:0 24px;flex-shrink:0; }
+    .page-title { font-family:'Sora',sans-serif;font-size:18px;font-weight:700;color:var(--gray-900); }
+    .tsp { flex:1; }
+    #content { flex:1;overflow-y:auto;padding:24px; }
+    @media (max-width: 767px) { #topbar .page-title { flex: 1 1 100%; } }
     .survey { max-width: 820px; }
     .survey-intro {
       background: color-mix(in srgb, #eff6ff var(--tint-mix), var(--surface)); border: 1px solid color-mix(in srgb, #bfdbfe var(--tint-mix), var(--surface)); border-radius: 10px;

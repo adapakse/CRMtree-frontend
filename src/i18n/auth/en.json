@@ -34,5 +34,36 @@
     "submitting": "Signing in…",
     "tenantHostMismatch": "This account doesn't belong to the organization at this address. Please sign in again.",
     "unknownTenant": "No organization was found at this address."
+  },
+  "oauthConsent": {
+    "approve": "Allow",
+    "back": "Back to: {host}",
+    "canRead": "read: {modules} — only what you see in the app",
+    "canTitle": "The assistant will be able to:",
+    "canWrite": "add and change on your behalf: {modules}",
+    "cannotDelete": "it will not delete or send anything",
+    "cannotWrite": "it will not change, delete or send anything",
+    "dataLeaves": "The data it reads goes to the provider of this AI app.",
+    "deny": "Cancel",
+    "goToApp": "Go to CRMtree",
+    "invalidHint": "Start connecting again in the AI app.",
+    "invalidTitle": "The link has expired or is invalid",
+    "loading": "Loading…",
+    "modules": {
+      "calendar": "tasks and calendar",
+      "documents": "documents",
+      "leads": "leads",
+      "partners": "partners",
+      "projects": "projects"
+    },
+    "redirectTo": "After you decide, you will return to: {host}",
+    "redirecting": "Redirecting…",
+    "request": "{client} wants to access your CRMtree account.",
+    "staysConnected": "stay connected without signing in again",
+    "title": "Connect an AI assistant",
+    "unavailable": {
+      "module_disabled": "Your company has not enabled connecting AI assistants. Ask your administrator to enable it.",
+      "no_crm_access": "Your account has no CRM access, so it cannot be connected."
+    }
   }
 }

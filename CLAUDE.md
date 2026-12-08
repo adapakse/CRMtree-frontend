@@ -179,6 +179,42 @@ zamiast porównywać stringi bezpośrednio.**
 
 ---
 
+## Leady z formularzy Google Ads (2026-11-29)
+
+Reguły (opiekun, duplikaty, nazwa firmy, zgody) są w `CRMtree-backend/CLAUDE.md` → „Leady z
+formularzy Google Ads” — to decyzje Adama.
+
+- **Gdzie w UI:** Ustawienia → zakładka „Google Ads” (tylko admin firmy, za flagą
+  `google_ads_leads`) — `pages/admin/settings/google-ads-settings.component.ts` (ustawienia,
+  adres webhooka i klucz do wklejenia w Google Ads) i `google-ads-events.component.ts` (log
+  odebranych zgłoszeń: strony, filtr wyniku i osoby). API: `core/services/google-ads-leads.service.ts`.
+- Flagę włącza superadmin w Tenants → Moduły (`tenants.component.ts`).
+- Instrukcja: rozdział `#p2-google-ads` w części Administrator (10 plików).
+
+---
+
+## Asystenci AI — konektor MCP (decyzje Kacpra, 2026-12-02)
+
+Claude i ChatGPT korzystają z CRM przez `POST /api/mcp` backendu. Reguły i OAuth:
+`CRMtree-backend/.claude/rules/mcp.md`. Po stronie frontendu:
+
+- **Ekran zgody** `/oauth/consent` (`pages/oauth/oauth-consent.component.ts`, poza shellem,
+  za `authGuard` — po zalogowaniu wraca tu przez `rememberReturnUrl`). Teksty w zakresie
+  `auth` pod `oauthConsent`. Pokazuje nazwę aplikacji AI, konto, zakres i adres powrotu
+  (wymóg specyfikacji MCP); przy wyłączonym module tylko „Wróć do: …”.
+- **`/.well-known/oauth-*`** w korzeniu adresu przekazuje `server.ts` do backendu
+  (`/api/.well-known/...`) z nagłówkiem `x-crm-tenant-host` — klienci AI szukają tych
+  dokumentów pod adresem, z którym się łączą.
+- **Lokalnie** `src/proxy.conf.json` ustawia `x-crm-tenant-host: localhost:4201` dla
+  `/.well-known/oauth-*`, `/api/oauth` i `/api/mcp` (JSON nie pozwala wziąć hosta
+  z żądania). Łącz się przez `http://localhost:4201/api/mcp`, nie `127.0.0.1`.
+- Moduł `mcp` włącza superadmin (Tenants → Moduły), domyślnie wyłączony.
+- **Ustawienia → „Asystenci AI”** (`pages/admin/settings/ai-assistants-settings.component.ts`):
+  admin firmy wybiera dla każdego modułu: brak dostępu, odczyt albo odczyt i zmiany.
+- **„Moje ustawienia” → „Asystenci AI”** (`pages/my-settings/my-ai-connections.component.ts`,
+  wzór: `my-devices`): podłączone aplikacje AI z „Odłącz”, widoczne przy włączonym module
+  dla osób z dostępem do CRM. Etykiety akcji audytu `mcp_*` w `admin/*.json` → `logs.actions`.
+
 ## Moduł Projekty
 
 Projekty z zespołem, zadaniami, osią czasu i czatem. Osobny moduł poza CRM, za flagą
@@ -371,6 +407,13 @@ przed dodaniem jakiegokolwiek tekstu widocznego dla użytkownika.
 - Never interpolate user input directly into HTML (XSS risk).
 - Never log sensitive data (passwords, tokens, personal data) to the console.
 - Validate all data at system boundaries (API responses, user inputs).
+
+## Zanim napiszesz nowy kod
+- Zanim napiszesz funkcję, komponent albo klasę CSS, przeszukaj repo. Jeśli podobna już jest, użyj
+  jej; ta sama reguła ma jedno miejsce w kodzie.
+- Wygląd: kolory, cienie, odstępy i fonty tylko z tokenów projektu, także przy „odśwież” i
+  „ładniej”. Animacje i efekty, o które nikt nie prosił, tylko jako propozycja w raporcie.
+- Korekty o jeden krok: „trochę mniejsze” to jeden stopień skali w dół dla każdej wartości.
 
 ## Styl interfejsu
 Zasady wyglądu (kolory, tekst #333333, siatka 2px, ikony, tryb ciemny, gotowe elementy, grupowanie list): **`docs/ui-style.md`** — przeczytaj przed każdą zmianą widoczną w UI i trzymaj się jej.

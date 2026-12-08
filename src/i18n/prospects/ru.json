@@ -169,7 +169,7 @@
       "signalsSum": "Сумма сигналов ({trueCount}/{total} true)",
       "subpagesChecked": "проверено подстраниц: {count}",
       "tabAnalysis": "Анализ",
-      "tabPrompt": "Промпт Claude",
+      "tabPrompt": "Промпт ИИ",
       "tabScoring": "Правила начисления баллов"
     },
     "leadButton": {

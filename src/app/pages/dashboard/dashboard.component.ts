@@ -70,7 +70,7 @@ import { LocaleService } from '../../core/i18n/locale.service';
             <div class="loading-overlay"><div class="spinner"></div></div>
           } @else {
             <div class="tw">
-              <div class="thead" style="grid-template-columns:130px 1fr 130px 110px 80px">
+              <div class="thead" style="grid-template-columns:130px minmax(0,1fr) 130px 110px 80px">
                 <div class="th">{{ t('labels.columns.number') }}</div>
                 <div class="th">{{ t('labels.columns.name') }}</div>
                 <div class="th">{{ t('labels.fields.group') }}</div>
@@ -78,7 +78,7 @@ import { LocaleService } from '../../core/i18n/locale.service';
                 <div class="th">{{ t('labels.columns.validity') }}</div>
               </div>
               @for (doc of recentDocs(); track doc.id) {
-                <div class="tr" style="grid-template-columns:130px 1fr 130px 110px 80px;align-items:start"
+                <div class="tr" style="grid-template-columns:130px minmax(0,1fr) 130px 110px 80px;align-items:start"
                      [routerLink]="['/documents']" [queryParams]="{ open: doc.id }">
                   <div class="td td-num" style="padding-top:14px">{{ doc.doc_number }}</div>
                   <div class="td td-n" style="overflow:visible">
@@ -189,7 +189,7 @@ import { LocaleService } from '../../core/i18n/locale.service';
     .tr:last-child { border-bottom: none; }
     .tr:hover { background: var(--gray-50); }
     .td { padding: 12px 8px; font-size: 14px; color: var(--gray-700); overflow: hidden; }
-    .td-n { overflow: visible; }
+    .td-n { overflow: visible; min-width: 0; }
     .td-num { font-family: 'Sora', monospace; font-size: 12px; color: var(--gray-500); font-weight: 600; }
 
     /* ── Task strip ── */

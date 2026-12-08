@@ -169,7 +169,7 @@
       "signalsSum": "Vsota signalov ({trueCount}/{total} true)",
       "subpagesChecked": "preverjene podstrani: {count}",
       "tabAnalysis": "Analiza",
-      "tabPrompt": "Prompt Claude",
+      "tabPrompt": "Prompt UI",
       "tabScoring": "Pravila točkovanja"
     },
     "leadButton": {

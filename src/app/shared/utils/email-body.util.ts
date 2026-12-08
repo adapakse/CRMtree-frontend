@@ -35,3 +35,9 @@ export function trimEdgeEmptyHtml(html: string): string {
 
   return container.innerHTML;
 }
+
+// Mail clients paste text glued with non-breaking spaces; the browser then sees one
+// huge "word" and wraps it mid-word. Turn them into ordinary spaces for display.
+export function softenNonBreakingSpaces(html: string): string {
+  return (html || '').replace(/ |&nbsp;/g, ' ');
+}

@@ -1,4 +1,17 @@
 {
+  "myAiConnections": {
+    "connectedSince": "connected {date}",
+    "disconnect": "Disconnect",
+    "disconnectConfirm": "Disconnect {name} from CRMtree?",
+    "disconnectFailed": "Could not disconnect the app.",
+    "disconnected": "{name} disconnected.",
+    "disconnecting": "Disconnecting…",
+    "empty": "No AI apps connected.",
+    "hint": "AI apps (e.g. Claude, ChatGPT) that can read your CRM. Once disconnected, an app loses access at once.",
+    "lastUsed": "last used {date}",
+    "neverUsed": "not used yet",
+    "title": "AI assistants"
+  },
   "myDevices": {
     "empty": "No signed-in phones.",
     "hint": "Phones on which you are signed in to the CRMtree mobile app. If you lose your phone or replace it, sign it out here — the app on it will lose access within a dozen or so minutes at the latest.",
