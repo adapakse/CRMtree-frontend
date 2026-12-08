@@ -68,12 +68,26 @@
       "empty": "Vnesite besedilo sporočila"
     },
     "hint": "Enter pošlje sporočilo, Shift+Enter doda novo vrstico.",
+    "own": {
+      "cancel": "Prekliči",
+      "confirmDelete": "Izbrišem to sporočilo?",
+      "delete": "Izbriši",
+      "deleteFailed": "Sporočila ni bilo mogoče izbrisati",
+      "deleted": "Sporočilo izbrisano",
+      "edit": "Uredi",
+      "editFailed": "Sporočila ni bilo mogoče shraniti",
+      "edited": "urejeno",
+      "editedAt": "urejeno {time}",
+      "previousVersion": "Prejšnje besedilo",
+      "save": "Shrani"
+    },
     "placeholder": "Napišite sporočilo…",
     "read": {
       "readBy": "Prebrali: {names}",
       "readByAll": "Prebrali vsi: {names}",
       "sent": "Poslano"
     },
+    "reviewReturn": "Vrnitev v popravek",
     "send": "Pošlji",
     "sendFailed": "Sporočila ni bilo mogoče poslati",
     "unreadCount": "Neprebrana sporočila: {count}"
@@ -696,7 +710,8 @@
     "views": {
       "myTasks": "Moje naloge",
       "portfolio": "Pregled projektov",
-      "projects": "Projekti"
+      "projects": "Projekti",
+      "ranking": "Lestvica"
     }
   },
   "myTasks": {
@@ -770,6 +785,8 @@
         "type": "vrsta"
       },
       "loadFailed": "Zgodovine ni bilo mogoče naložiti",
+      "reviewAccepted": "Vodja projekta je potrdil nalogo",
+      "reviewReturned": "Vodja projekta je nalogo vrnil v popravek",
       "systemUser": "Sistem",
       "title": "Zgodovina sprememb"
     },
@@ -780,6 +797,25 @@
       "hint": "Opomnik bo poslan vsem dodeljenim osebam ob 9:00 in zahteva datum konca.",
       "label": "Opomnik po e-pošti",
       "none": "Brez"
+    },
+    "review": {
+      "accept": "Potrdi",
+      "accepted": "Naloga potrjena",
+      "commentLabel": "Kaj je treba popraviti",
+      "commentPlaceholder": "Opišite, kaj je treba popraviti…",
+      "commentRequired": "Vpišite, kaj je treba popraviti",
+      "confirmReturn": "Vrni nalogo",
+      "failed": "Odločitve ni bilo mogoče shraniti",
+      "return": "Vrni v popravek",
+      "returned": "Naloga vrnjena v popravek",
+      "returnedBy": "je nalogo vrnil(a) v popravek",
+      "returnedCount": "Vrnitve: {count}",
+      "returnedTitle": "Vrnjeno v popravek ({count}×)",
+      "submit": "Oddaj v pregled",
+      "submitHint": "Vodja projekta bo nalogo potrdil ali jo vrnil v popravek.",
+      "submitted": "Naloga oddana v pregled",
+      "waiting": "Naloga čaka na vašo potrditev",
+      "waitingForPm": "Naloga čaka na potrditev vodje projekta"
     },
     "saveFailed": "Naloge ni bilo mogoče shraniti",
     "saved": "Naloga shranjena",
@@ -807,6 +843,71 @@
       "timeline": "Časovnica"
     }
   },
+  "ranking": {
+    "allProjects": "Vsi projekti",
+    "completed": "Zaključene in potrjene",
+    "customRange": "Lastno obdobje",
+    "delay": "Zamuda",
+    "delayed": "V zamudi",
+    "deltaFewer": "▼ {count} manj kot v prejšnjem obdobju",
+    "deltaMore": "▲ {count} več kot v prejšnjem obdobju",
+    "deltaSame": "brez spremembe glede na prejšnje obdobje",
+    "dueDate": "Rok",
+    "empty": "Za izbrano obdobje ni podatkov.",
+    "from": "Od",
+    "legendCompleted": "Naloge, dodeljene osebi, ki so bile v izbranem obdobju zaključene (potrdil jih je vodja projekta).",
+    "legendMoved": "Rok naloge je bil v izbranem obdobju spremenjen. Prva nastavitev roka ni prestavitev.",
+    "legendOnTime": "Delež tistih, ki so bile zaključene najpozneje do roka – štejeta datum in ura naloge. Naloge brez roka v ta rezultat niso vključene. Rok, ki je ob ustvarjanju naloge že potekel, se ne upošteva – ne tukaj ne pri „Zamujene“.",
+    "legendOpen": "Nezaključene naloge osebe – trenutno stanje, ne glede na obdobje.",
+    "legendOverdue": "Nezaključene naloge osebe, ki jim je rok že potekel (trenutno stanje, rok najpozneje do konca obdobja).",
+    "legendPrevious": "Isti kazalnik, izračunan za enako dolgo obdobje tik pred izbranim.",
+    "legendProgress": "Koliko nalog projekta je zaključenih od vseh. Vsaka naloga šteje enako.",
+    "legendReturns": "Kolikokrat je vodja projekta v izbranem obdobju nalogo osebe vrnil v popravek.",
+    "legendTitle": "Kako štejemo",
+    "loadFailed": "Lestvice ni bilo mogoče naložiti",
+    "moved": "Prestavljene",
+    "movedBy": "Prestavil",
+    "movedDays": "Za (dni)",
+    "movesHint": "zadnji v obdobju – kdo, za koliko in zakaj",
+    "movesTitle": "Prestavljeni roki",
+    "noDeadline": "ni rokov",
+    "noMoves": "V tem obdobju ni bil prestavljen noben rok.",
+    "noReason": "brez utemeljitve",
+    "onTime": "Pravočasno",
+    "open": "Odprte",
+    "overdue": "Zamujene",
+    "peopleTitle": "Osebe",
+    "period": "Obdobje",
+    "person": "Oseba",
+    "pm": "Vodja",
+    "position": "Mesto",
+    "previousMonth": "Prejšnji mesec",
+    "previousPeriod": "Sprememba glede na prejšnje obdobje",
+    "progress": "Napredek",
+    "project": "Projekt",
+    "projectsTitle": "Projekti",
+    "reason": "Utemeljitev",
+    "returns": "Vrnitve v popravek",
+    "smallSample": "majhen vzorec",
+    "smallSampleHint": "Manj kot 5 zaključenih nalog z rokom – pri tako majhnem številu je odstotek naključen.",
+    "task": "Naloga",
+    "thisMonth": "Tekoči mesec",
+    "tileLate": "Zaključene z zamudo",
+    "tileLateAverage": "povprečna zamuda (dni): {days}",
+    "tileMoved": "Rok prestavljen",
+    "tileMovedReasons": "z utemeljitvijo: {withReason} · brez: {withoutReason}",
+    "tileOnTime": "Zaključene pravočasno",
+    "tileOnTimeShare": "{percent}% zaključenih v obdobju",
+    "tileOpen": "Zdaj odprte",
+    "tileOpenAtRisk": "ogrožene: {count} · rok v dneh: {days}",
+    "tileOverdue": "Zdaj zamujene",
+    "tileOverdueDays": "skupaj dni zamude: {days}",
+    "to": "Do",
+    "trendHint": "naloge, zaključene v tednu",
+    "trendLate": "z zamudo",
+    "trendOnTime": "pravočasno",
+    "trendTitle": "Tedenski trend"
+  },
   "settings": {
     "costCategories": {
       "hint": "Kategorije ni mogoče izbrisati — neuporabljeno izklopite. Izklopljene kategorije ni mogoče izbrati pri novem strošku, obstoječe postavke pa jo ohranijo.",
@@ -829,6 +930,7 @@
       "moveDown": "Dol",
       "moveUp": "Gor",
       "newItemPlaceholder": "Nova postavka…",
+      "review": "Čaka na potrditev vodje",
       "saveFailed": "Šifranta ni bilo mogoče shraniti"
     },
     "fields": {

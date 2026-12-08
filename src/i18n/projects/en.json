@@ -68,12 +68,26 @@
       "empty": "Enter the message text"
     },
     "hint": "Enter sends the message, Shift+Enter adds a new line.",
+    "own": {
+      "cancel": "Cancel",
+      "confirmDelete": "Delete this message?",
+      "delete": "Delete",
+      "deleteFailed": "The message could not be deleted",
+      "deleted": "Message deleted",
+      "edit": "Edit",
+      "editFailed": "The message could not be saved",
+      "edited": "edited",
+      "editedAt": "edited {time}",
+      "previousVersion": "Previous wording",
+      "save": "Save"
+    },
     "placeholder": "Write a message…",
     "read": {
       "readBy": "Read by: {names}",
       "readByAll": "Read by everyone: {names}",
       "sent": "Sent"
     },
+    "reviewReturn": "Returned for revision",
     "send": "Send",
     "sendFailed": "Couldn't send the message",
     "unreadCount": "Unread messages: {count}"
@@ -696,7 +710,8 @@
     "views": {
       "myTasks": "My tasks",
       "portfolio": "Project overview",
-      "projects": "Projects"
+      "projects": "Projects",
+      "ranking": "Ranking"
     }
   },
   "myTasks": {
@@ -770,6 +785,8 @@
         "type": "type"
       },
       "loadFailed": "Couldn't load the history",
+      "reviewAccepted": "The project manager accepted the task",
+      "reviewReturned": "The project manager returned the task for revision",
       "systemUser": "System",
       "title": "Change history"
     },
@@ -780,6 +797,25 @@
       "hint": "The reminder is sent to all assignees at 9:00 and requires an end date.",
       "label": "Email reminder",
       "none": "None"
+    },
+    "review": {
+      "accept": "Accept",
+      "accepted": "Task accepted",
+      "commentLabel": "What needs to be corrected",
+      "commentPlaceholder": "Describe what needs to be corrected…",
+      "commentRequired": "Say what needs to be corrected",
+      "confirmReturn": "Return the task",
+      "failed": "The decision could not be saved",
+      "return": "Return for revision",
+      "returned": "Task returned for revision",
+      "returnedBy": "returned the task for revision",
+      "returnedCount": "Returns: {count}",
+      "returnedTitle": "Returned for revision ({count}×)",
+      "submit": "Hand over for review",
+      "submitHint": "The project manager will accept the task or return it for revision.",
+      "submitted": "Task handed over for review",
+      "waiting": "The task is waiting for your approval",
+      "waitingForPm": "The task is waiting for the project manager’s approval"
     },
     "saveFailed": "Couldn't save the task",
     "saved": "Task saved",
@@ -807,6 +843,71 @@
       "timeline": "Timeline"
     }
   },
+  "ranking": {
+    "allProjects": "All projects",
+    "completed": "Closed and accepted",
+    "customRange": "Custom range",
+    "delay": "Delay",
+    "delayed": "Delayed",
+    "deltaFewer": "▼ {count} fewer than in the previous period",
+    "deltaMore": "▲ {count} more than in the previous period",
+    "deltaSame": "no change from the previous period",
+    "dueDate": "Due date",
+    "empty": "No data for the selected period.",
+    "from": "From",
+    "legendCompleted": "Tasks assigned to the person that were finished in the selected period (accepted by the project manager).",
+    "legendMoved": "The task’s due date was changed in the selected period. Setting the first due date is not a move.",
+    "legendOnTime": "The share of them finished no later than the deadline – the task’s date and hour count. Tasks without a deadline are left out of this figure. A due date that had already passed when the task was created is not taken into account – neither here nor in “Overdue”.",
+    "legendOpen": "The person’s unfinished tasks – as of now, whatever the period.",
+    "legendOverdue": "The person’s unfinished tasks whose deadline has passed (as of now, deadline no later than the end of the period).",
+    "legendPrevious": "The same figure counted for the period of the same length just before the selected one.",
+    "legendProgress": "How many of the project’s tasks are finished out of all. Every task weighs the same.",
+    "legendReturns": "How many times in the selected period the project manager returned the person’s task for revision.",
+    "legendTitle": "How we count",
+    "loadFailed": "The ranking could not be loaded",
+    "moved": "Moved",
+    "movedBy": "Moved by",
+    "movedDays": "By (days)",
+    "movesHint": "the latest in the period — who, by how much and why",
+    "movesTitle": "Moved due dates",
+    "noDeadline": "no deadlines",
+    "noMoves": "No due date was moved in this period.",
+    "noReason": "no reason given",
+    "onTime": "On time",
+    "open": "Open",
+    "overdue": "Overdue",
+    "peopleTitle": "People",
+    "period": "Period",
+    "person": "Person",
+    "pm": "PM",
+    "position": "Place",
+    "previousMonth": "Previous month",
+    "previousPeriod": "Change from the previous period",
+    "progress": "Progress",
+    "project": "Project",
+    "projectsTitle": "Projects",
+    "reason": "Reason",
+    "returns": "Returns for revision",
+    "smallSample": "small sample",
+    "smallSampleHint": "Fewer than 5 finished tasks with a deadline – with so few the percentage is a matter of chance.",
+    "task": "Task",
+    "thisMonth": "This month",
+    "tileLate": "Finished late",
+    "tileLateAverage": "average delay (days): {days}",
+    "tileMoved": "Due date moved",
+    "tileMovedReasons": "with a reason: {withReason} · without: {withoutReason}",
+    "tileOnTime": "Finished on time",
+    "tileOnTimeShare": "{percent}% of those finished in the period",
+    "tileOpen": "Open now",
+    "tileOpenAtRisk": "at risk: {count} · due within days: {days}",
+    "tileOverdue": "Overdue now",
+    "tileOverdueDays": "days overdue in total: {days}",
+    "to": "To",
+    "trendHint": "tasks finished in the week",
+    "trendLate": "late",
+    "trendOnTime": "on time",
+    "trendTitle": "Weekly trend"
+  },
   "settings": {
     "costCategories": {
       "hint": "A category cannot be deleted — deactivate one you no longer use. A deactivated category cannot be chosen for a new cost, while existing items keep it.",
@@ -829,6 +930,7 @@
       "moveDown": "Move down",
       "moveUp": "Move up",
       "newItemPlaceholder": "New item…",
+      "review": "Waits for the PM’s approval",
       "saveFailed": "Couldn't save the dictionary"
     },
     "fields": {

@@ -240,6 +240,10 @@ export const routes: Routes = withI18nScopes([
         loadComponent: () => import('./pages/projects/project-portfolio.component').then(m => m.ProjectPortfolioComponent),
       },
       {
+        path: 'projects/ranking',
+        loadComponent: () => import('./pages/projects/project-ranking.component').then(m => m.ProjectRankingComponent),
+      },
+      {
         path: 'projects/:id',
         loadComponent: () => import('./pages/projects/project-detail.component').then(m => m.ProjectDetailComponent),
       },

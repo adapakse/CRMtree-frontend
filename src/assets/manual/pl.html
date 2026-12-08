@@ -199,6 +199,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p1-proj-status">Statusy i przejścia</a>
 <a class="sub" href="#p1-proj-deadlines">Terminy i opóźnienia</a>
 <a class="sub" href="#p1-proj-gantt">Oś czasu</a>
+<a class="sub" href="#p1-proj-ranking">Ranking</a>
 <a class="sub" href="#p1-proj-card">Karta projektu i CRM</a>
 <a class="sub" href="#p1-proj-external">Osoba z zewnątrz</a>
 <a href="#p1-proj-finance">Finanse projektu</a>
@@ -1157,6 +1158,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <div class="example"><span class="lbl">PRZYKŁAD · PRZYJĘCIE ZADANIA</span>
 <p>Ewa Wiśniewska ma zadanie WCA-3 „Import danych” w statusie Do zrobienia. Na liście statusów widzi tylko „Do zrobienia” i „W toku”. Po pracy przestawia W toku → Do weryfikacji. Od tej chwili jej lista statusów jest nieaktywna.</p>
 <p class="res">Karol Mazur (kontroler) przyjmuje zadanie (Zakończone) albo zwraca je do poprawy (W toku). PM Anna Nowicka może w każdej chwili ustawić dowolny status, także ponownie otworzyć zakończone zadanie.</p></div>
+<p><b>Akceptacja zadania przez PM-a.</b> Osoba przypisana kończy pracę przyciskiem <b>„Oddaj do sprawdzenia”</b> – zadanie przechodzi do statusu „Do weryfikacji”. PM widzi wtedy w zadaniu dwa przyciski: <b>„Akceptuj”</b> (zadanie staje się zakończone) i <b>„Zwróć do poprawy”</b>. Zwrot wymaga komentarza: trafia on do rozmowy o zadaniu, osoba przypisana dostaje powiadomienie, a zadanie wraca do statusu „W toku”. Komentarz i liczba zwrotów są widoczne w zadaniu i w historii zmian. Działa tak samo w przeglądarce i w telefonie. Który status oznacza oczekiwanie na akceptację, wskazuje administrator w ustawieniach Projektów (pole „Czeka na akceptację PM-a”).</p>
 
 <h4 id="p1-proj-deadlines">Terminy: po terminie, zagrożone, opóźniony projekt</h4>
 <p>CRMtree sam oznacza zadania według daty zakończenia i dzisiejszej daty:</p>
@@ -1182,9 +1184,20 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>Zakładka <b>„Oś czasu”</b> pokazuje zadania jako paski (wykres Gantta), z tymi samymi filtrami co lista. Skalę zmieniasz przyciskami <b>„Dni”</b>, <b>„Tygodnie”</b>, <b>„Miesiące”</b>. Czerwona obwódka oznacza zadanie po terminie, pomarańczowa zagrożone, szary ślad pierwotny termin. Czerwona pionowa linia to dziś, fioletowa przerywana to termin projektu, a zakreskowana część paska wychodzi poza termin projektu. Oś czasu służy do podglądu. Kliknięcie paska otwiera panel zadania.</p>
 <figure class="webfig"><img loading="lazy" src="img/pl_p05_gantt.jpg?v=20261113" width="1440" height="900" alt="Oś czasu projektu"><figcaption>„Oś czasu” w tygodniach: WCA-5 wychodzi poza termin projektu (zakreskowany koniec paska).</figcaption></figure>
 
+<h4 id="p1-proj-ranking"><span class="tag web">WEB</span>Ranking</h4>
+<p>Widok <b>„Ranking”</b> (przełącznik u góry modułu Projekty) pokazuje wyniki zespołu w wybranym okresie – domyślnie w bieżącym miesiącu. Widzą go wszyscy pracownicy firmy należący do projektów, z imionami i nazwiskami; konta zewnętrzne nie. Liczą się projekty, do których należysz (administrator widzi wszystkie). Kliknięcie nagłówka kolumny sortuje tabelę.</p>
+<ul>
+<li><b>Zamknięte i zaakceptowane</b>: Zadania przypisane do osoby, które w wybranym okresie zostały zakończone (zaakceptowane przez PM-a).</li>
+<li><b>W terminie</b>: Jaka część z nich została zakończona najpóźniej w terminie – liczy się data i godzina zadania. Zadania bez terminu nie wchodzą do tego wyniku.</li>
+<li><b>Po terminie</b>: Niezakończone zadania osoby, których termin już minął (stan na teraz, termin najpóźniej do końca okresu).</li>
+<li><b>Zwroty do poprawy</b>: Ile razy w wybranym okresie PM zwrócił zadanie tej osoby do poprawy.</li>
+</ul>
+<p data-ranking-dashboard>Nad tabelą osób są kafelki okresu: zadania zakończone w terminie i po terminie (ze średnim spóźnieniem), przesunięte terminy (z uzasadnieniem i bez), zadania po terminie i otwarte teraz. Pod pierwszymi trzema widać zmianę wobec poprzedniego okresu tej samej długości. Niżej znajdziesz trend tygodniowy (zadania zakończone w każdym z pięciu ostatnich tygodni), tabelę projektów (postęp, terminowość, przesunięcia, zadania po terminie, opóźnienie) oraz listę ostatnich przesunięć terminów: kto przesunął, z kiedy na kiedy i dlaczego. Kliknięcie projektu albo zadania otwiera je.</p>
+
 <h4 id="p1-proj-chat">Czat i załączniki</h4>
 <p>Zakładka <b>„Czat”</b> to wspólna rozmowa projektu. Pisze każdy członek otwartego projektu. Enter wysyła wiadomość, Shift+Enter dodaje nową linię. Każde zadanie ma też własną rozmowę w panelu zadania.</p>
 <p>Nieprzeczytane wiadomości pokazuje zielona liczba: w menu przy module Projekty, na karcie projektu na liście, na zakładce czatu i przy zadaniu, w którego rozmowie ktoś napisał. Liczba znika, gdy otworzysz rozmowę. Przy własnej wiadomości widzisz znacznik: jeden ptaszek – wysłano, dwa – ktoś ją przeczytał, dwa zielone – przeczytali wszyscy. Po najechaniu kursorem zobaczysz, kto.</p>
+<p>Własną wiadomość możesz poprawić albo usunąć: w przeglądarce linkami <b>„Edytuj”</b> i <b>„Usuń”</b> pod wiadomością, w telefonie przez dłuższe przytrzymanie wiadomości. Poprawiona wiadomość ma dopisek „edytowano”, a po usuniętej zostaje wpis „Wiadomość usunięta” – przestaje też liczyć się jako nieprzeczytana. Komentarza do zwrotu zadania nie da się zmienić. Na poprawienie albo usunięcie wiadomości masz 24 godziny od wysłania – potem linki znikają. PM i administrator po najechaniu na „(edytowano)” widzą poprzednią treść wiadomości; treści usuniętej wiadomości nie widzi nikt.</p>
 <p>Zakładka <b>„Załączniki”</b> zbiera pliki projektu: <b>„Dodaj plik”</b>, wyszukiwanie po nazwie, filtr osoby i daty dodania, <b>„Pobierz”</b> i <b>„Usuń”</b>. Pliki dodaje PM i uczestnik wewnętrzny z pełnym dostępem. Dozwolone są m.in. PDF, dokumenty Office, obrazy, CSV i ZIP.</p>
 <div class="twocol">
 <figure><img loading="lazy" src="img/pl_p06_chat.jpg?v=20261113" width="1440" height="900" alt="Czat projektu"><figcaption>Czat projektu: Anna, Piotr i Marta Lis.</figcaption></figure>

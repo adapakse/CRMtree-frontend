@@ -68,12 +68,26 @@
       "empty": "Geben Sie den Nachrichtentext ein"
     },
     "hint": "Enter sendet die Nachricht, Shift+Enter fügt eine neue Zeile ein.",
+    "own": {
+      "cancel": "Abbrechen",
+      "confirmDelete": "Diese Nachricht löschen?",
+      "delete": "Löschen",
+      "deleteFailed": "Die Nachricht konnte nicht gelöscht werden",
+      "deleted": "Nachricht gelöscht",
+      "edit": "Bearbeiten",
+      "editFailed": "Die Nachricht konnte nicht gespeichert werden",
+      "edited": "bearbeitet",
+      "editedAt": "bearbeitet {time}",
+      "previousVersion": "Vorheriger Wortlaut",
+      "save": "Speichern"
+    },
     "placeholder": "Nachricht schreiben…",
     "read": {
       "readBy": "Gelesen von: {names}",
       "readByAll": "Von allen gelesen: {names}",
       "sent": "Gesendet"
     },
+    "reviewReturn": "Zur Überarbeitung",
     "send": "Senden",
     "sendFailed": "Nachricht konnte nicht gesendet werden",
     "unreadCount": "Ungelesene Nachrichten: {count}"
@@ -696,7 +710,8 @@
     "views": {
       "myTasks": "Meine Aufgaben",
       "portfolio": "Projektübersicht",
-      "projects": "Projekte"
+      "projects": "Projekte",
+      "ranking": "Rangliste"
     }
   },
   "myTasks": {
@@ -770,6 +785,8 @@
         "type": "Typ"
       },
       "loadFailed": "Verlauf konnte nicht geladen werden",
+      "reviewAccepted": "Der Projektleiter hat die Aufgabe freigegeben",
+      "reviewReturned": "Der Projektleiter hat die Aufgabe zur Überarbeitung zurückgegeben",
       "systemUser": "System",
       "title": "Änderungsverlauf"
     },
@@ -780,6 +797,25 @@
       "hint": "Die Erinnerung geht um 9:00 Uhr an alle zugewiesenen Personen und setzt ein Enddatum voraus.",
       "label": "E-Mail-Erinnerung",
       "none": "Keine"
+    },
+    "review": {
+      "accept": "Freigeben",
+      "accepted": "Aufgabe freigegeben",
+      "commentLabel": "Was korrigiert werden muss",
+      "commentPlaceholder": "Beschreiben Sie, was korrigiert werden muss…",
+      "commentRequired": "Geben Sie an, was korrigiert werden muss",
+      "confirmReturn": "Aufgabe zurückgeben",
+      "failed": "Die Entscheidung konnte nicht gespeichert werden",
+      "return": "Zur Überarbeitung zurückgeben",
+      "returned": "Aufgabe zur Überarbeitung zurückgegeben",
+      "returnedBy": "hat die Aufgabe zur Überarbeitung zurückgegeben",
+      "returnedCount": "Rückgaben: {count}",
+      "returnedTitle": "Zur Überarbeitung zurückgegeben ({count}×)",
+      "submit": "Zur Prüfung übergeben",
+      "submitHint": "Der Projektleiter gibt die Aufgabe frei oder gibt sie zur Überarbeitung zurück.",
+      "submitted": "Aufgabe zur Prüfung übergeben",
+      "waiting": "Die Aufgabe wartet auf Ihre Freigabe",
+      "waitingForPm": "Die Aufgabe wartet auf die Freigabe durch den Projektleiter"
     },
     "saveFailed": "Aufgabe konnte nicht gespeichert werden",
     "saved": "Aufgabe gespeichert",
@@ -807,6 +843,71 @@
       "timeline": "Zeitachse"
     }
   },
+  "ranking": {
+    "allProjects": "Alle Projekte",
+    "completed": "Abgeschlossen und freigegeben",
+    "customRange": "Eigener Zeitraum",
+    "delay": "Verzug",
+    "delayed": "In Verzug",
+    "deltaFewer": "▼ {count} weniger als im vorherigen Zeitraum",
+    "deltaMore": "▲ {count} mehr als im vorherigen Zeitraum",
+    "deltaSame": "unverändert gegenüber dem vorherigen Zeitraum",
+    "dueDate": "Termin",
+    "empty": "Keine Daten für den gewählten Zeitraum.",
+    "from": "Von",
+    "legendCompleted": "Der Person zugewiesene Aufgaben, die im gewählten Zeitraum abgeschlossen (vom Projektleiter freigegeben) wurden.",
+    "legendMoved": "Der Termin der Aufgabe wurde im gewählten Zeitraum geändert. Das erste Setzen eines Termins ist keine Verschiebung.",
+    "legendOnTime": "Anteil davon, der spätestens zum Termin abgeschlossen wurde – es zählen Datum und Uhrzeit der Aufgabe. Aufgaben ohne Termin bleiben unberücksichtigt. Ein Termin, der beim Anlegen der Aufgabe bereits verstrichen war, wird nicht berücksichtigt – weder hier noch bei „Überfällig“.",
+    "legendOpen": "Nicht abgeschlossene Aufgaben der Person – Stand jetzt, unabhängig vom Zeitraum.",
+    "legendOverdue": "Nicht abgeschlossene Aufgaben der Person, deren Termin verstrichen ist (Stand jetzt, Termin spätestens am Ende des Zeitraums).",
+    "legendPrevious": "Dieselbe Kennzahl für den gleich langen Zeitraum unmittelbar davor.",
+    "legendProgress": "Wie viele Aufgaben des Projekts von allen abgeschlossen sind. Jede Aufgabe zählt gleich.",
+    "legendReturns": "Wie oft der Projektleiter im gewählten Zeitraum eine Aufgabe der Person zur Überarbeitung zurückgegeben hat.",
+    "legendTitle": "So zählen wir",
+    "loadFailed": "Die Rangliste konnte nicht geladen werden",
+    "moved": "Verschoben",
+    "movedBy": "Verschoben von",
+    "movedDays": "Um (Tage)",
+    "movesHint": "die letzten im Zeitraum – wer, um wie viel und warum",
+    "movesTitle": "Terminverschiebungen",
+    "noDeadline": "keine Termine",
+    "noMoves": "In diesem Zeitraum wurde kein Termin verschoben.",
+    "noReason": "ohne Begründung",
+    "onTime": "Termingerecht",
+    "open": "Offen",
+    "overdue": "Überfällig",
+    "peopleTitle": "Personen",
+    "period": "Zeitraum",
+    "person": "Person",
+    "pm": "Projektleiter",
+    "position": "Platz",
+    "previousMonth": "Vormonat",
+    "previousPeriod": "Veränderung zum vorherigen Zeitraum",
+    "progress": "Fortschritt",
+    "project": "Projekt",
+    "projectsTitle": "Projekte",
+    "reason": "Begründung",
+    "returns": "Rückgaben zur Überarbeitung",
+    "smallSample": "kleine Stichprobe",
+    "smallSampleHint": "Weniger als 5 abgeschlossene Aufgaben mit Termin – bei so wenigen ist der Prozentwert zufällig.",
+    "task": "Aufgabe",
+    "thisMonth": "Aktueller Monat",
+    "tileLate": "Verspätet abgeschlossen",
+    "tileLateAverage": "durchschnittliche Verspätung (Tage): {days}",
+    "tileMoved": "Termin verschoben",
+    "tileMovedReasons": "mit Begründung: {withReason} · ohne: {withoutReason}",
+    "tileOnTime": "Termingerecht abgeschlossen",
+    "tileOnTimeShare": "{percent}% der im Zeitraum abgeschlossenen",
+    "tileOpen": "Jetzt offen",
+    "tileOpenAtRisk": "gefährdet: {count} · fällig binnen Tagen: {days}",
+    "tileOverdue": "Jetzt überfällig",
+    "tileOverdueDays": "Tage überfällig insgesamt: {days}",
+    "to": "Bis",
+    "trendHint": "in der Woche abgeschlossene Aufgaben",
+    "trendLate": "verspätet",
+    "trendOnTime": "termingerecht",
+    "trendTitle": "Wochentrend"
+  },
   "settings": {
     "costCategories": {
       "hint": "Kategorien können nicht gelöscht werden — deaktivieren Sie nicht verwendete. Eine deaktivierte Kategorie kann bei neuen Kosten nicht ausgewählt werden, bestehende Positionen behalten sie.",
@@ -829,6 +930,7 @@
       "moveDown": "Nach unten",
       "moveUp": "Nach oben",
       "newItemPlaceholder": "Neuer Eintrag…",
+      "review": "Wartet auf Freigabe durch den PL",
       "saveFailed": "Wörterbuch konnte nicht gespeichert werden"
     },
     "fields": {

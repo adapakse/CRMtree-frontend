@@ -12,7 +12,7 @@ import { SoftphoneOverlayComponent } from '../../shared/components/softphone/sof
 import { NavSection, SidebarLayout, loadSidebarLayout, orderItems, saveSidebarLayout } from './sidebar-layout';
 import { ProjectUnreadService } from '../../core/services/project-unread.service';
 
-const PROJECT_UNREAD_POLL_MS = 60_000;
+const PROJECT_UNREAD_POLL_MS = 20_000;
 
 @Component({
   selector: 'wt-shell',

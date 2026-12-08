@@ -199,6 +199,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p1-proj-status">Statusi in prehodi</a>
 <a class="sub" href="#p1-proj-deadlines">Roki in zamude</a>
 <a class="sub" href="#p1-proj-gantt">Časovnica</a>
+<a class="sub" href="#p1-proj-ranking">Lestvica</a>
 <a class="sub" href="#p1-proj-card">Kartica projekta in povezava s CRM</a>
 <a class="sub" href="#p1-proj-external">Zunanji udeleženci</a>
 <a href="#p1-proj-finance">Projektne finance</a>
@@ -1155,6 +1156,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <div class="example"><span class="lbl">PRIMER · SPREJEM NALOGE</span>
 <p>Naloga WCA-3 »Import danych« Ewe Wiśniewske je še »za opraviti«. Njen seznam statusov ponuja samo »za opraviti« in »v teku«. Ko konča, jo premakne v »v pregledu« in od takrat je njen seznam statusov onemogočen.</p>
 <p class="res">Karol Mazur, pregledovalec, nalogo sprejme (končano) ali jo vrne (v teku). Anna Nowicka lahko kot PM kadar koli nastavi katerikoli status, tudi ponovno odpre končano nalogo.</p></div>
+<p><b>Potrditev naloge s strani vodje projekta.</b> Dodeljena oseba delo zaključi z gumbom <b>„Oddaj v pregled“</b> – naloga preide v status „V pregledu“. Vodja projekta nato v nalogi vidi dva gumba: <b>„Potrdi“</b> (naloga postane zaključena) in <b>„Vrni v popravek“</b>. Vrnitev zahteva komentar: ta se zapiše v pogovor o nalogi, dodeljena oseba prejme obvestilo, naloga pa se vrne v delo. Komentar in število vrnitev sta vidna v nalogi in v zgodovini sprememb. Deluje enako v brskalniku in na telefonu. Kateri status pomeni čakanje na potrditev, določi skrbnik v nastavitvah Projektov (polje „Čaka na potrditev vodje“).</p>
 
 <h4 id="p1-proj-deadlines">Roki: po roku, ogroženo, projekt v zamudi</h4>
 <p>CRMtree samodejno označuje naloge glede na datum konca in današnji datum:</p>
@@ -1180,9 +1182,20 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>Zavihek <b>»Časovnica«</b> prikazuje naloge kot stolpce (Ganttov diagram) in uporablja iste filtre kot seznam. Merilo preklopite z <b>»Dnevi«</b>, <b>»Tedni«</b> in <b>»Meseci«</b>. Rdeč obris pomeni po roku, jantarni ogroženo, siva sled pa kaže izvirni datum konca. Rdeča navpična črta je danes, črtkana vijolična črta je konec projekta, črtkani konec stolpca pa sega čez njo. Časovnica je namenjena ogledu; kliknite stolpec, da odprete ploščo naloge.</p>
 <figure class="webfig"><img loading="lazy" src="img/en_p05_gantt.jpg?v=20261113" width="1440" height="900" alt="Časovnica projekta"><figcaption>»Časovnica« v tednih: WCA-5 sega čez konec projekta (črtkani konec stolpca).</figcaption></figure>
 
+<h4 id="p1-proj-ranking"><span class="tag web">WEB</span>Lestvica</h4>
+<p>Pogled <b>„Lestvica“</b> (preklopnik na vrhu modula Projekti) prikazuje rezultate ekipe v izbranem obdobju – privzeto v tekočem mesecu. Vidijo ga vsi zaposleni v podjetju, ki so člani projektov, z imeni; zunanji računi ne. Štejejo projekti, katerih član ste (skrbnik vidi vse). Klik na glavo stolpca razvrsti tabelo.</p>
+<ul>
+<li><b>Zaključene in potrjene</b>: Naloge, dodeljene osebi, ki so bile v izbranem obdobju zaključene (potrdil jih je vodja projekta).</li>
+<li><b>Pravočasno</b>: Delež tistih, ki so bile zaključene najpozneje do roka – štejeta datum in ura naloge. Naloge brez roka v ta rezultat niso vključene.</li>
+<li><b>Zamujene</b>: Nezaključene naloge osebe, ki jim je rok že potekel (trenutno stanje, rok najpozneje do konca obdobja).</li>
+<li><b>Vrnitve v popravek</b>: Kolikokrat je vodja projekta v izbranem obdobju nalogo osebe vrnil v popravek.</li>
+</ul>
+<p data-ranking-dashboard>Nad tabelo oseb so ploščice obdobja: naloge, zaključene pravočasno in z zamudo (s povprečno zamudo), prestavljeni roki (z utemeljitvijo in brez), zdaj zamujene in odprte naloge. Pod prvimi tremi vidite spremembo glede na prejšnje enako dolgo obdobje. Nižje so tedenski trend (naloge, zaključene v vsakem od zadnjih petih tednov), tabela projektov (napredek, pravočasnost, prestavljeni roki, zamujene naloge, zamuda) in seznam zadnjih prestavljenih rokov: kdo ga je prestavil, s katerega na kateri datum in zakaj. Klik na projekt ali nalogo ga odpre.</p>
+
 <h4 id="p1-proj-chat">Klepet in priloge</h4>
 <p>Zavihek <b>»Klepet«</b> je skupni pogovor projekta; objavlja lahko vsak član odprtega projekta. Enter pošlje sporočilo, Shift+Enter doda novo vrstico. Vsaka naloga ima tudi svoj pogovor v plošči naloge.</p>
 <p>Neprebrana sporočila prikazuje zelena številka: v meniju pri modulu Projekti, na kartici projekta na seznamu, na zavihku klepeta in pri nalogi, v katere pogovoru je nekdo pisal. Številka izgine, ko odprete pogovor. Vaše sporočilo ima oznako: ena kljukica – poslano, dve kljukici – nekdo ga je prebral, dve zeleni kljukici – prebrali so ga vsi. Z miško se pomaknite na oznako in videli boste, kdo.</p>
+<p>Svoje sporočilo lahko popravite ali izbrišete: v brskalniku s povezavama <b>„Uredi“</b> in <b>„Izbriši“</b> pod sporočilom, na telefonu z dolgim pritiskom na sporočilo. Popravljeno sporočilo ima oznako „urejeno“, za izbrisanim pa ostane vnos „Sporočilo izbrisano“ – ne šteje več kot neprebrano. Komentarja vrnjene naloge ni mogoče spremeniti. Za to imate 24 ur od pošiljanja – nato povezavi izgineta. Vodja projekta in skrbnik ob prehodu z miško čez „(urejeno)“ vidita prejšnje besedilo; besedila izbrisanega sporočila ne vidi nihče.</p>
 <p>Zavihek <b>»Priloge«</b> zbira projektne datoteke: <b>»Dodaj datoteko«</b>, iskanje po imenu datoteke, filtri po osebi in datumu dodajanja, <b>»Prenesi«</b> in <b>»Izbriši«</b>. Datoteke lahko dodajajo PM in notranji udeleženci s polnim dostopom. Sprejeti formati vključujejo PDF, dokumente Office, slike, CSV in ZIP.</p>
 <div class="twocol">
 <figure><img loading="lazy" src="img/en_p06_chat.jpg?v=20261113" width="1440" height="900" alt="Klepet projekta"><figcaption>Klepet projekta z Anno, Piotrom in Marto Lis.</figcaption></figure>

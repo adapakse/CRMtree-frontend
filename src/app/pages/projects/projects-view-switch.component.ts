@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
+import { AuthService } from '../../core/auth/auth.service';
 
-export type ProjectsView = 'projects' | 'my-tasks' | 'portfolio';
+export type ProjectsView = 'projects' | 'my-tasks' | 'portfolio' | 'ranking';
 
 /** Switches between the top-level views of the Projects module; each has its own address. */
 @Component({
@@ -19,6 +20,9 @@ export type ProjectsView = 'projects' | 'my-tasks' | 'portfolio';
       </a>
       @if (showsPortfolio()) {
         <a class="view" [class.active]="active() === 'portfolio'" routerLink="/projects/portfolio">{{ t('list.views.portfolio') }}</a>
+      }
+      @if (showsRanking) {
+        <a class="view" [class.active]="active() === 'ranking'" routerLink="/projects/ranking">{{ t('list.views.ranking') }}</a>
       }
     </ng-container>
   `,
@@ -38,4 +42,6 @@ export class ProjectsViewSwitchComponent {
   readonly active = input.required<ProjectsView>();
   /** The cross-project view exists only for a tenant admin and for PMs / controllers of an open project. */
   readonly showsPortfolio = input(false);
+  /** The team ranking is for the company's own people; an external account does not get it. */
+  readonly showsRanking = inject(AuthService).user()?.is_external !== true;
 }

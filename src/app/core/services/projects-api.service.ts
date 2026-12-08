@@ -47,8 +47,93 @@ export interface ProjectFinanceAccess {
   can_add_own_costs: boolean;
 }
 
+/** One person of the team ranking; the rules of each number are the server's. */
+export interface ProjectRankingRow {
+  user_id: string;
+  display_name: string | null;
+  completed: number;
+  /** null when none of the completed tasks had a deadline. */
+  on_time_percent: number | null;
+  /** How many finished tasks with a deadline the percentage rests on. */
+  on_time_sample: number;
+  overdue: number;
+  returns: number;
+  /** Due dates moved on the person's tasks in the period. */
+  moved: number;
+  /** The person's unfinished tasks now. */
+  open: number;
+}
+
+/** What happened in a period; `previous` is the period of the same length just before. */
+export interface ProjectRankingPeriodNumbers {
+  completed: number;
+  completed_on_time: number;
+  completed_late: number;
+  average_days_late: number | null;
+  moved: number;
+  moved_with_reason: number;
+}
+
+export interface ProjectRankingSummary extends ProjectRankingPeriodNumbers {
+  open: number;
+  overdue: number;
+  overdue_days: number;
+  at_risk: number;
+  at_risk_threshold_days: number;
+  previous: ProjectRankingPeriodNumbers;
+}
+
+export interface ProjectRankingWeek {
+  week_start: string;
+  week_end: string;
+  on_time: number;
+  late: number;
+}
+
+export interface ProjectRankingProjectRow {
+  id: string;
+  key: string;
+  name: string;
+  pm_names: string | null;
+  progress_percent: number;
+  on_time_percent: number | null;
+  moved: number;
+  overdue: number;
+  is_delayed: boolean;
+}
+
+export interface ProjectRankingDeadlineMove {
+  id: string;
+  created_at: string;
+  user_name: string | null;
+  reason: string | null;
+  previous_end_date: string;
+  new_end_date: string;
+  days_moved: number;
+  task_id: string;
+  task_number: number;
+  task_name: string;
+  project_id: string;
+  project_key: string;
+}
+
+export interface ProjectRanking {
+  from: string;
+  to: string;
+  /** Every project the ranking may draw from — the choices of its project filter. */
+  projects: { id: string; key: string; name: string }[];
+  people: ProjectRankingRow[];
+  /** null when the user has no project to draw from. */
+  summary: ProjectRankingSummary | null;
+  weeks: ProjectRankingWeek[];
+  project_rows: ProjectRankingProjectRow[];
+  deadline_moves: ProjectRankingDeadlineMove[];
+}
+
 export interface ProjectTaskStatus extends ProjectDictionaryItem {
   category: TaskStatusCategory;
+  /** A task in this status waits for the PM to accept it or return it. */
+  is_review?: boolean;
 }
 
 export interface ProjectStatusTransition {
@@ -365,10 +450,22 @@ export interface ProjectTaskPermissions {
   can_edit_content: boolean;
   can_edit_structure: boolean;
   allowed_status_ids: string[];
+  /** The user may accept the task or return it for revision. */
+  can_review?: boolean;
+}
+
+export interface ProjectTaskReturn {
+  comment: string;
+  reviewer_name: string | null;
+  created_at: string;
 }
 
 export interface ProjectTaskDetail extends ProjectTask {
   permissions: ProjectTaskPermissions;
+  status_category?: TaskStatusCategory;
+  is_in_review?: boolean;
+  return_count?: number;
+  last_return?: ProjectTaskReturn | null;
 }
 
 export interface ProjectTaskPayload {
@@ -397,6 +494,8 @@ export interface ProjectTaskHistoryEntry {
   before_state: Record<string, unknown> | null;
   after_state: Record<string, unknown> | null;
   end_date_change_reason: string | null;
+  review_decision?: 'accepted' | 'returned' | null;
+  review_comment?: string | null;
   created_at: string;
 }
 
@@ -406,6 +505,13 @@ export interface ProjectMessage {
   created_at: string;
   author_id: string | null;
   author_name: string | null;
+  /** 'review_return' — the comment of a task returned for revision. */
+  kind?: string | null;
+  edited_at?: string | null;
+  /** The author took the message back; the body is then empty. */
+  is_deleted?: boolean;
+  /** What the message said before each correction, oldest first; only for whoever manages the project. */
+  previous_versions?: { body: string; written_at: string; replaced_at: string }[];
   /** The other people of the thread who have read the message. */
   read_by?: { user_id: string; display_name: string | null }[];
   is_read_by_all?: boolean;
@@ -428,6 +534,12 @@ export class ProjectsApiService {
   private readonly http = inject(HttpClient);
   private readonly base = `${environment.apiUrl}/projects`;
   private readonly adminBase = `${environment.apiUrl}/admin/project-config`;
+
+  /** The team ranking for a period (calendar days, both included). */
+  getRanking(from: string, to: string, projectId: string | null = null): Observable<ProjectRanking> {
+    const params = { from, to, ...(projectId ? { project_id: projectId } : {}) };
+    return this.http.get<ProjectRanking>(`${this.base}/ranking`, { params });
+  }
 
   getConfig(): Observable<ProjectConfig> {
     return this.http.get<ProjectConfig>(`${this.base}/config`);
@@ -535,6 +647,11 @@ export class ProjectsApiService {
     return this.http.patch<ProjectTaskDetail>(`${this.base}/${projectId}/tasks/${taskId}`, payload);
   }
 
+  /** The PM's decision on a task waiting for review; a return needs a comment. */
+  reviewTask(projectId: string, taskId: string, decision: 'accept' | 'return', comment?: string): Observable<ProjectTaskDetail> {
+    return this.http.post<ProjectTaskDetail>(`${this.base}/${projectId}/tasks/${taskId}/review`, { decision, comment });
+  }
+
   listTaskHistory(projectId: string, taskId: string): Observable<ProjectTaskHistoryEntry[]> {
     return this.http.get<ProjectTaskHistoryEntry[]>(`${this.base}/${projectId}/tasks/${taskId}/history`);
   }
@@ -569,6 +686,15 @@ export class ProjectsApiService {
     return this.http.post<ProjectMessage>(this.messagesUrl(projectId, taskId), { body });
   }
 
+  /** The author corrects an own message; one address serves the project chat and the task chats. */
+  editMessage(projectId: string, messageId: string, body: string): Observable<ProjectMessage> {
+    return this.http.patch<ProjectMessage>(`${this.base}/${projectId}/messages/${messageId}`, { body });
+  }
+
+  deleteMessage(projectId: string, messageId: string): Observable<void> {
+    return this.http.delete<void>(`${this.base}/${projectId}/messages/${messageId}`);
+  }
+
   /** Tells the server how far the user has read the thread (the newest message shown). */
   markMessagesRead(projectId: string, taskId: string | null, lastMessageId: string): Observable<void> {
     return this.http.put<void>(`${this.messagesUrl(projectId, taskId)}/read`, { last_message_id: lastMessageId });
@@ -591,7 +717,7 @@ export class ProjectsApiService {
   updateDictionaryItem(
     dictionary: ProjectDictionary,
     itemId: string,
-    payload: { name?: string; color?: string; category?: TaskStatusCategory; is_active?: boolean },
+    payload: { name?: string; color?: string; category?: TaskStatusCategory; is_active?: boolean; is_review?: boolean },
   ): Observable<ProjectConfig> {
     return this.http.patch<ProjectConfig>(`${this.adminBase}/dictionaries/${dictionary}/${itemId}`, payload);
   }

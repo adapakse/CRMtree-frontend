@@ -68,12 +68,26 @@
       "empty": "Wpisz treść wiadomości"
     },
     "hint": "Enter wysyła wiadomość, Shift+Enter dodaje nową linię.",
+    "own": {
+      "cancel": "Anuluj",
+      "confirmDelete": "Usunąć tę wiadomość?",
+      "delete": "Usuń",
+      "deleteFailed": "Nie udało się usunąć wiadomości",
+      "deleted": "Wiadomość usunięta",
+      "edit": "Edytuj",
+      "editFailed": "Nie udało się zapisać wiadomości",
+      "edited": "edytowano",
+      "editedAt": "edytowano {time}",
+      "previousVersion": "Poprzednia treść",
+      "save": "Zapisz"
+    },
     "placeholder": "Napisz wiadomość…",
     "read": {
       "readBy": "Przeczytali: {names}",
       "readByAll": "Przeczytali wszyscy: {names}",
       "sent": "Wysłano"
     },
+    "reviewReturn": "Zwrot do poprawy",
     "send": "Wyślij",
     "sendFailed": "Nie udało się wysłać wiadomości",
     "unreadCount": "Nieprzeczytane wiadomości: {count}"
@@ -696,7 +710,8 @@
     "views": {
       "myTasks": "Moje zadania",
       "portfolio": "Przegląd projektów",
-      "projects": "Projekty"
+      "projects": "Projekty",
+      "ranking": "Ranking"
     }
   },
   "myTasks": {
@@ -770,6 +785,8 @@
         "type": "typ"
       },
       "loadFailed": "Nie udało się pobrać historii",
+      "reviewAccepted": "PM zaakceptował zadanie",
+      "reviewReturned": "PM zwrócił zadanie do poprawy",
       "systemUser": "System",
       "title": "Historia zmian"
     },
@@ -780,6 +797,25 @@
       "hint": "Przypomnienie trafi do wszystkich przypisanych osób o 9:00 i wymaga daty zakończenia.",
       "label": "Przypomnienie e-mail",
       "none": "Brak"
+    },
+    "review": {
+      "accept": "Akceptuj",
+      "accepted": "Zadanie zaakceptowane",
+      "commentLabel": "Co trzeba poprawić",
+      "commentPlaceholder": "Opisz, co wymaga poprawy…",
+      "commentRequired": "Wpisz, co trzeba poprawić",
+      "confirmReturn": "Zwróć zadanie",
+      "failed": "Nie udało się zapisać decyzji",
+      "return": "Zwróć do poprawy",
+      "returned": "Zadanie zwrócone do poprawy",
+      "returnedBy": "zwrócił(a) zadanie do poprawy",
+      "returnedCount": "Zwroty: {count}",
+      "returnedTitle": "Zwrócone do poprawy ({count}×)",
+      "submit": "Oddaj do sprawdzenia",
+      "submitHint": "PM zaakceptuje zadanie albo zwróci je do poprawy.",
+      "submitted": "Zadanie oddane do sprawdzenia",
+      "waiting": "Zadanie czeka na Twoją akceptację",
+      "waitingForPm": "Zadanie czeka na akceptację PM-a"
     },
     "saveFailed": "Nie udało się zapisać zadania",
     "saved": "Zadanie zapisane",
@@ -807,6 +843,71 @@
       "timeline": "Oś czasu"
     }
   },
+  "ranking": {
+    "allProjects": "Wszystkie projekty",
+    "completed": "Zamknięte i zaakceptowane",
+    "customRange": "Własny zakres",
+    "delay": "Opóźnienie",
+    "delayed": "Opóźniony",
+    "deltaFewer": "▼ o {count} mniej niż w poprzednim okresie",
+    "deltaMore": "▲ o {count} więcej niż w poprzednim okresie",
+    "deltaSame": "bez zmian wobec poprzedniego okresu",
+    "dueDate": "Termin",
+    "empty": "Brak danych w wybranym okresie.",
+    "from": "Od",
+    "legendCompleted": "Zadania przypisane do osoby, które w wybranym okresie zostały zakończone (zaakceptowane przez PM-a).",
+    "legendMoved": "Termin zadania zmieniono w wybranym okresie. Pierwsze ustawienie terminu nie jest przesunięciem.",
+    "legendOnTime": "Jaka część z nich została zakończona najpóźniej w terminie – liczy się data i godzina zadania. Zadania bez terminu nie wchodzą do tego wyniku. Termin, który minął już w chwili założenia zadania, nie jest brany pod uwagę – ani tu, ani w „Po terminie”.",
+    "legendOpen": "Niezakończone zadania osoby – stan na teraz, niezależnie od okresu.",
+    "legendOverdue": "Niezakończone zadania osoby, których termin już minął (stan na teraz, termin najpóźniej do końca okresu).",
+    "legendPrevious": "Ten sam wskaźnik policzony dla okresu tej samej długości tuż przed wybranym.",
+    "legendProgress": "Ile zadań projektu jest zakończonych spośród wszystkich. Każde zadanie waży tyle samo.",
+    "legendReturns": "Ile razy w wybranym okresie PM zwrócił zadanie tej osoby do poprawy.",
+    "legendTitle": "Jak liczymy",
+    "loadFailed": "Nie udało się wczytać rankingu",
+    "moved": "Przesunięte",
+    "movedBy": "Kto przesunął",
+    "movedDays": "O ile (dni)",
+    "movesHint": "ostatnie w okresie — kto, o ile i dlaczego",
+    "movesTitle": "Przesunięcia terminów",
+    "noDeadline": "brak terminów",
+    "noMoves": "W tym okresie nie przesunięto żadnego terminu.",
+    "noReason": "bez uzasadnienia",
+    "onTime": "W terminie",
+    "open": "Otwarte",
+    "overdue": "Po terminie",
+    "peopleTitle": "Osoby",
+    "period": "Okres",
+    "person": "Osoba",
+    "pm": "PM",
+    "position": "Miejsce",
+    "previousMonth": "Poprzedni miesiąc",
+    "previousPeriod": "Zmiana wobec poprzedniego okresu",
+    "progress": "Postęp",
+    "project": "Projekt",
+    "projectsTitle": "Projekty",
+    "reason": "Uzasadnienie",
+    "returns": "Zwroty do poprawy",
+    "smallSample": "mała próba",
+    "smallSampleHint": "Mniej niż 5 zamkniętych zadań z terminem – przy tak małej liczbie procent jest przypadkowy.",
+    "task": "Zadanie",
+    "thisMonth": "Bieżący miesiąc",
+    "tileLate": "Zakończone po terminie",
+    "tileLateAverage": "średnie spóźnienie (dni): {days}",
+    "tileMoved": "Termin przesunięty",
+    "tileMovedReasons": "z uzasadnieniem: {withReason} · bez: {withoutReason}",
+    "tileOnTime": "Zakończone w terminie",
+    "tileOnTimeShare": "{percent}% zakończonych w okresie",
+    "tileOpen": "Otwarte teraz",
+    "tileOpenAtRisk": "zagrożone: {count} · termin w ciągu dni: {days}",
+    "tileOverdue": "Po terminie teraz",
+    "tileOverdueDays": "łącznie dni po terminie: {days}",
+    "to": "Do",
+    "trendHint": "zadania zakończone w tygodniu",
+    "trendLate": "po terminie",
+    "trendOnTime": "w terminie",
+    "trendTitle": "Trend tygodniowy"
+  },
   "settings": {
     "costCategories": {
       "hint": "Kategorii nie można usunąć — nieużywaną wyłącz. Wyłączonej kategorii nie da się wybrać w nowym koszcie, a istniejące pozycje ją zachowują.",
@@ -829,6 +930,7 @@
       "moveDown": "W dół",
       "moveUp": "W górę",
       "newItemPlaceholder": "Nowa pozycja…",
+      "review": "Czeka na akceptację PM-a",
       "saveFailed": "Nie udało się zapisać słownika"
     },
     "fields": {
