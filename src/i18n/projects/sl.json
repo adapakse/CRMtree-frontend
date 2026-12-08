@@ -897,6 +897,7 @@
     "tileMoved": "Rok prestavljen",
     "tileMovedReasons": "z utemeljitvijo: {withReason} · brez: {withoutReason}",
     "tileOnTime": "Zaključene pravočasno",
+    "tileOnTimeNone": "ni nalog, zaključenih v obdobju",
     "tileOnTimeShare": "{percent}% zaključenih v obdobju",
     "tileOpen": "Zdaj odprte",
     "tileOpenAtRisk": "ogrožene: {count} · rok v dneh: {days}",

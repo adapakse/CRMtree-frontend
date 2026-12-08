@@ -897,6 +897,7 @@
     "tileMoved": "Termin przesunięty",
     "tileMovedReasons": "z uzasadnieniem: {withReason} · bez: {withoutReason}",
     "tileOnTime": "Zakończone w terminie",
+    "tileOnTimeNone": "brak zadań zakończonych w okresie",
     "tileOnTimeShare": "{percent}% zakończonych w okresie",
     "tileOpen": "Otwarte teraz",
     "tileOpenAtRisk": "zagrożone: {count} · termin w ciągu dni: {days}",

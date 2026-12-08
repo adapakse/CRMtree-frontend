@@ -422,7 +422,9 @@ export class ProjectRankingComponent implements OnInit {
     const previous = summary.previous;
     return [
       {
-        titleKey: 'ranking.tileOnTime', value: summary.completed_on_time, noteKey: 'ranking.tileOnTimeShare',
+        titleKey: 'ranking.tileOnTime', value: summary.completed_on_time,
+        // With nothing finished in the period there is no share to show: "0%" would read as "all late".
+        noteKey: summary.completed ? 'ranking.tileOnTimeShare' : 'ranking.tileOnTimeNone',
         noteParams: { percent: summary.completed ? Math.round((summary.completed_on_time / summary.completed) * 100) : 0 },
         delta: summary.completed_on_time - previous.completed_on_time, isRiseGood: true,
       },

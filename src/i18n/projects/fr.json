@@ -897,6 +897,7 @@
     "tileMoved": "Échéance déplacée",
     "tileMovedReasons": "avec motif : {withReason} · sans : {withoutReason}",
     "tileOnTime": "Terminées dans les délais",
+    "tileOnTimeNone": "aucune tâche terminée sur la période",
     "tileOnTimeShare": "{percent}% des tâches terminées sur la période",
     "tileOpen": "Ouvertes actuellement",
     "tileOpenAtRisk": "à risque : {count} · échéance sous jours : {days}",

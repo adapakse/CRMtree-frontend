@@ -897,6 +897,7 @@
     "tileMoved": "Срок перенесён",
     "tileMovedReasons": "с обоснованием: {withReason} · без: {withoutReason}",
     "tileOnTime": "Завершено в срок",
+    "tileOnTimeNone": "нет задач, завершённых за период",
     "tileOnTimeShare": "{percent}% от завершённых за период",
     "tileOpen": "Открыто сейчас",
     "tileOpenAtRisk": "под угрозой: {count} · срок в течение дней: {days}",

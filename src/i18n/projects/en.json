@@ -897,6 +897,7 @@
     "tileMoved": "Due date moved",
     "tileMovedReasons": "with a reason: {withReason} · without: {withoutReason}",
     "tileOnTime": "Finished on time",
+    "tileOnTimeNone": "no tasks completed in the period",
     "tileOnTimeShare": "{percent}% of those finished in the period",
     "tileOpen": "Open now",
     "tileOpenAtRisk": "at risk: {count} · due within days: {days}",

@@ -897,6 +897,7 @@
     "tileMoved": "Rok pomaknut",
     "tileMovedReasons": "s obrazloženjem: {withReason} · bez: {withoutReason}",
     "tileOnTime": "Završeno na vrijeme",
+    "tileOnTimeNone": "nema zadataka završenih u razdoblju",
     "tileOnTimeShare": "{percent}% završenih u razdoblju",
     "tileOpen": "Trenutačno otvoreno",
     "tileOpenAtRisk": "ugroženo: {count} · rok unutar dana: {days}",

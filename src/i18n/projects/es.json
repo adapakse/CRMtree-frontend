@@ -897,6 +897,7 @@
     "tileMoved": "Plazo movido",
     "tileMovedReasons": "con motivo: {withReason} · sin motivo: {withoutReason}",
     "tileOnTime": "Finalizadas a tiempo",
+    "tileOnTimeNone": "ninguna tarea finalizada en el periodo",
     "tileOnTimeShare": "{percent}% de las finalizadas en el periodo",
     "tileOpen": "Abiertas ahora",
     "tileOpenAtRisk": "en riesgo: {count} · vencen en días: {days}",

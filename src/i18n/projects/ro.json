@@ -897,6 +897,7 @@
     "tileMoved": "Termen mutat",
     "tileMovedReasons": "cu motiv: {withReason} · fără: {withoutReason}",
     "tileOnTime": "Finalizate la termen",
+    "tileOnTimeNone": "nicio sarcină finalizată în perioadă",
     "tileOnTimeShare": "{percent}% din cele finalizate în perioadă",
     "tileOpen": "Deschise acum",
     "tileOpenAtRisk": "în pericol: {count} · termen în zile: {days}",

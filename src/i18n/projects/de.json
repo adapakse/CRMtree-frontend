@@ -897,6 +897,7 @@
     "tileMoved": "Termin verschoben",
     "tileMovedReasons": "mit Begründung: {withReason} · ohne: {withoutReason}",
     "tileOnTime": "Termingerecht abgeschlossen",
+    "tileOnTimeNone": "keine im Zeitraum abgeschlossenen Aufgaben",
     "tileOnTimeShare": "{percent}% der im Zeitraum abgeschlossenen",
     "tileOpen": "Jetzt offen",
     "tileOpenAtRisk": "gefährdet: {count} · fällig binnen Tagen: {days}",

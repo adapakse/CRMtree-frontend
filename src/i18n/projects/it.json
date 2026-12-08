@@ -897,6 +897,7 @@
     "tileMoved": "Scadenza spostata",
     "tileMovedReasons": "con motivazione: {withReason} · senza: {withoutReason}",
     "tileOnTime": "Concluse nei tempi",
+    "tileOnTimeNone": "nessuna attività completata nel periodo",
     "tileOnTimeShare": "{percent}% di quelle concluse nel periodo",
     "tileOpen": "Aperte ora",
     "tileOpenAtRisk": "a rischio: {count} · scadenza entro giorni: {days}",
