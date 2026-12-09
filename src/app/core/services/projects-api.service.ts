@@ -1,7 +1,8 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpContext } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { SHOWS_OWN_ERROR } from './http-error-message';
 import { ListParams, PagedResult } from '../../shared/list/list-query';
 
 export type ProjectRole = 'pm' | 'internal_participant' | 'external_participant' | 'controller';
@@ -529,6 +530,9 @@ export interface ProjectUnreadMessages {
   }[];
 }
 
+// The screens that call these show the failure themselves; the shared toast would repeat it.
+const OWN_ERROR = { context: new HttpContext().set(SHOWS_OWN_ERROR, true) };
+
 @Injectable({ providedIn: 'root' })
 export class ProjectsApiService {
   private readonly http = inject(HttpClient);
@@ -644,12 +648,12 @@ export class ProjectsApiService {
   }
 
   updateTask(projectId: string, taskId: string, payload: ProjectTaskPayload): Observable<ProjectTaskDetail> {
-    return this.http.patch<ProjectTaskDetail>(`${this.base}/${projectId}/tasks/${taskId}`, payload);
+    return this.http.patch<ProjectTaskDetail>(`${this.base}/${projectId}/tasks/${taskId}`, payload, OWN_ERROR);
   }
 
   /** The PM's decision on a task waiting for review; a return needs a comment. */
   reviewTask(projectId: string, taskId: string, decision: 'accept' | 'return', comment?: string): Observable<ProjectTaskDetail> {
-    return this.http.post<ProjectTaskDetail>(`${this.base}/${projectId}/tasks/${taskId}/review`, { decision, comment });
+    return this.http.post<ProjectTaskDetail>(`${this.base}/${projectId}/tasks/${taskId}/review`, { decision, comment }, OWN_ERROR);
   }
 
   listTaskHistory(projectId: string, taskId: string): Observable<ProjectTaskHistoryEntry[]> {
@@ -688,11 +692,11 @@ export class ProjectsApiService {
 
   /** The author corrects an own message; one address serves the project chat and the task chats. */
   editMessage(projectId: string, messageId: string, body: string): Observable<ProjectMessage> {
-    return this.http.patch<ProjectMessage>(`${this.base}/${projectId}/messages/${messageId}`, { body });
+    return this.http.patch<ProjectMessage>(`${this.base}/${projectId}/messages/${messageId}`, { body }, OWN_ERROR);
   }
 
   deleteMessage(projectId: string, messageId: string): Observable<void> {
-    return this.http.delete<void>(`${this.base}/${projectId}/messages/${messageId}`);
+    return this.http.delete<void>(`${this.base}/${projectId}/messages/${messageId}`, OWN_ERROR);
   }
 
   /** Tells the server how far the user has read the thread (the newest message shown). */

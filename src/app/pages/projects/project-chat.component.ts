@@ -173,6 +173,8 @@ export class ProjectChatComponent implements OnInit {
   /** Where the earlier wording of a corrected message is shown: under its "edited" mark, or above it near the window's bottom. */
   readonly historyTip = signal<{ messageId: string; left: number; top: number | null; bottom: number | null } | null>(null);
   private lastReadMessageId: string | null = null;
+  /** Grows with every own change the server confirmed; a refresh that started before one is dropped, it may hold the old state. */
+  private confirmedChanges = 0;
 
   ngOnInit(): void {
     this.loadMessages();
@@ -225,6 +227,7 @@ export class ProjectChatComponent implements OnInit {
     if (!body) return;
     this.api.editMessage(this.projectId(), message.id, body).subscribe({
       next: saved => {
+        this.confirmedChanges++;
         this.editingId.set(null);
         this.replaceMessage(message.id, { body: saved.body, edited_at: saved.edited_at });
       },
@@ -236,6 +239,7 @@ export class ProjectChatComponent implements OnInit {
   deleteMessage(message: ProjectMessage): void {
     this.api.deleteMessage(this.projectId(), message.id).subscribe({
       next: () => {
+        this.confirmedChanges++;
         this.deletingId.set(null);
         this.replaceMessage(message.id, { body: '', is_deleted: true });
       },
@@ -265,6 +269,7 @@ export class ProjectChatComponent implements OnInit {
     this.isSending.set(true);
     this.api.postMessage(this.projectId(), this.taskId(), body).subscribe({
       next: message => {
+        this.confirmedChanges++;
         this.draft = '';
         this.isSending.set(false);
         this.messages.update(messages => [...messages, message]);
@@ -280,8 +285,10 @@ export class ProjectChatComponent implements OnInit {
   }
 
   private loadMessages(): void {
+    const changesAtStart = this.confirmedChanges;
     this.api.listMessages(this.projectId(), this.taskId()).subscribe({
       next: messages => {
+        if (changesAtStart !== this.confirmedChanges) return;
         const hasNewMessages = messages.length !== this.messages().length;
         this.messages.set(messages);
         this.isLoading.set(false);

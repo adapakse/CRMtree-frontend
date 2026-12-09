@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, OnInit, computed, inject, input, output, signal, viewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Observable } from 'rxjs';
+import { Observable, switchMap } from 'rxjs';
 import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { AuthService } from '../../core/auth/auth.service';
 import { ToastService } from '../../core/services/toast.service';
@@ -449,6 +449,8 @@ export class ProjectTaskPanelComponent implements OnInit {
   readonly isReturning = signal(false);
   private readonly returnBox = viewChild<ElementRef<HTMLTextAreaElement>>('returnBox');
   returnComment = '';
+  /** The form as sent for the task just loaded; a different one now means unsaved edits. */
+  private loadedPayload = '';
   isReturnSubmitted = false;
   readonly history = signal<ProjectTaskHistoryEntry[]>([]);
   private readonly loadedTask = signal<ProjectTaskDetail | null>(null);
@@ -606,16 +608,42 @@ export class ProjectTaskPanelComponent implements OnInit {
       this.isReturnSubmitted = true;
       return;
     }
+    if (!this.hasUnsavedEdits()) {
+      this.finishReviewStep(this.sendDecision(taskId, decision), decision === 'accept' ? 'accepted' : 'returned');
+      return;
+    }
+    if (!this.isNameFilled()) return;
+    // What the reviewer changed in the form is saved first; the decision alone sets the status.
+    const { status_id: _status, ...edits } = this.buildPayload();
     this.finishReviewStep(
-      this.api.reviewTask(this.projectId(), taskId, decision, decision === 'return' ? this.returnComment.trim() : undefined),
+      this.api.updateTask(this.projectId(), taskId, edits).pipe(switchMap(() => this.sendDecision(taskId, decision))),
       decision === 'accept' ? 'accepted' : 'returned',
     );
+  }
+
+  private sendDecision(taskId: string, decision: 'accept' | 'return'): Observable<ProjectTaskDetail> {
+    return this.api.reviewTask(this.projectId(), taskId, decision, decision === 'return' ? this.returnComment.trim() : undefined);
+  }
+
+  /** True when the form differs from the task as it was loaded. */
+  private hasUnsavedEdits(): boolean {
+    return JSON.stringify(this.buildPayload()) !== this.loadedPayload;
+  }
+
+  private isNameFilled(): boolean {
+    this.isSaveSubmitted = !this.form.name.trim();
+    if (this.isSaveSubmitted) scrollToFirstError(this.host.nativeElement);
+    return !this.isSaveSubmitted;
   }
 
   submitForReview(reviewStatusId: string): void {
     const taskId = this.taskId();
     if (taskId === null) return;
-    this.finishReviewStep(this.api.updateTask(this.projectId(), taskId, { status_id: reviewStatusId }), 'submitted');
+    // Edits made in the form go with the hand-over, so they are not lost when the panel closes.
+    const hasEdits = this.hasUnsavedEdits();
+    if (hasEdits && !this.isNameFilled()) return;
+    const payload = hasEdits ? { ...this.buildPayload(), status_id: reviewStatusId } : { status_id: reviewStatusId };
+    this.finishReviewStep(this.api.updateTask(this.projectId(), taskId, payload), 'submitted');
   }
 
   private finishReviewStep(request: Observable<ProjectTaskDetail>, doneKey: 'accepted' | 'returned' | 'submitted'): void {
@@ -650,12 +678,7 @@ export class ProjectTaskPanelComponent implements OnInit {
   }
 
   save(): void {
-    if (!this.form.name.trim()) {
-      this.isSaveSubmitted = true;
-      scrollToFirstError(this.host.nativeElement);
-      return;
-    }
-    this.isSaveSubmitted = false;
+    if (!this.isNameFilled()) return;
     const taskId = this.taskId();
     const payload = this.buildPayload();
     const request = taskId === null
@@ -715,6 +738,7 @@ export class ProjectTaskPanelComponent implements OnInit {
       currencies,
     };
     this.loadedTask.set(task);
+    this.loadedPayload = JSON.stringify(this.buildPayload());
   }
 
   // Sends only the groups of fields this user may change; the backend rejects the rest.
