@@ -236,6 +236,9 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a href="#p1-campaigns">Campanii e-mail</a>
 <a class="sub" href="#p1-campaigns-new">Campanie nouă</a>
 <a class="sub" href="#p1-campaigns-results">Rezultatele campaniilor</a>
+<a href="#p1-inbox">Mesaje primite</a>
+<a class="sub" href="#p1-inbox-lead">Lead dintr-un mesaj</a>
+<a class="sub" href="#p1-inbox-ignore">Ignorare și expeditori blocați</a>
 <a href="#p1-ai-assistants">Asistenți AI: Claude și ChatGPT</a>
 <a class="sub" href="#p1-campaigns-consents">Consimțăminte pe persoană pe fișă</a>
 <div class="part">Partea 2 · Administrator</div>
@@ -272,6 +275,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p2-ksef">KSeF – facturi de costuri</a>
 <a href="#p2-pbx">Telefonie și analizorul de apeluri</a>
 <a href="#p2-sendgrid">Campanii e-mail: contul SendGrid</a>
+<a href="#p2-inbox">Mesaje primite: păstrare și import inițial</a>
 <a href="#p2-google-ads">Lead-uri din formularele Google Ads</a>
 <a href="#p2-import">Import și export CSV</a>
 <a href="#p2-data">Gestionarea datelor</a>
@@ -1668,6 +1672,24 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>În secțiunea <b>„Acorduri de marketing”</b> a fișei leadului și a partenerului, fiecare persoană de contact cu adresă de e-mail are propriul consimțământ: <b>„Este de acord”</b>, <b>„Nu este de acord”</b> sau <b>„Necunoscut”</b>. La „Este de acord” trebuie notat cum a fost obținut. Campaniile folosesc doar aceste consimțăminte. Dezabonarea sau raportarea de spam în SendGrid retrage automat consimțământul. Dedesubt rămâne <b>„Consimțământul firmei (vechi)”</b> — campaniile nu îl folosesc.</p>
 </section>
 
+<section class="ch" id="p1-inbox">
+<h3>Mesaje primite</h3>
+<p>Mesaje primite afișează în CRM e-mailurile primite în căsuța dvs. conectată, inclusiv de la persoane care nu se află încă printre leaduri și parteneri. Căsuța este vizibilă doar pentru dvs.; administratorul nu are acces la ea. CRM salvează expeditorul, subiectul și începutul mesajului și preia conținutul de la furnizorul de e-mail doar la deschidere. Meniul CRM → <b>„Mesaje primite”</b> apare când modulul este activat pentru compania dvs. Dacă nu aveți încă o căsuță conectată, faceți clic pe <b>„Conectare căsuță”</b>.</p>
+<p>Filele <b>„Toate”</b>, <b>„De la necunoscuți”</b> și <b>„Asociate”</b> restrâng lista, iar câmpul de căutare caută după expeditor și subiect. Numărul de lângă elementul de meniu reprezintă mesajele necitite de la expeditori necunoscuți. Newsletterele, răspunsurile automate și adresele no-reply sunt omise de CRM (marcajul <b>„Omis automat”</b>).</p>
+
+<h4 id="p1-inbox-lead">Lead dintr-un mesaj</h4>
+<ol class="steps">
+<li>Deschideți mesajul unui expeditor necunoscut și faceți clic pe <b>„Creare lead”</b>.</li>
+<li>Verificați câmpurile completate din mesaj: companie, persoană de contact, e-mail și sursă.</li>
+<li>Faceți clic pe <b>„Creare lead”</b> în panou. Se deschide fișa noului lead.</li>
+<li>De acum, toate mesajele acestui expeditor din căsuța dvs. se află pe fișa leadului, în fila e-mail.</li>
+</ol>
+<p>Dacă compania expeditorului este deja în CRM, nu se creează un al doilea lead — vedeți cine gestionează înregistrarea existentă. Dacă aveți acces la ea, folosiți <b>„Asociere cu…”</b>: alegeți leadul sau partenerul și lăsați bifat <b>„Adăugare expeditor ca persoană de contact”</b>.</p>
+
+<h4 id="p1-inbox-ignore">Ignorare și expeditori blocați</h4>
+<p>Butonul <b>„Ignorare”</b> ascunde un mesaj sau blochează adresa ori întregul domeniu al expeditorului. Expeditorii blocați se văd și se elimină din <b>„Expeditori blocați”</b>. Lista este doar a dvs.</p>
+</section>
+
 <section class="ch" id="p1-ai-assistants">
 <h3>Asistenți AI: Claude și ChatGPT</h3>
 <p>Claude și ChatGPT pot citi CRM-ul tău și pot răspunde la întrebări precum „ce am planificat azi?” sau „arată-mi lead-urile fierbinți”. Asistentul vede doar ce vezi tu în aplicație. Implicit doar citește; dacă firma ta permite, poate și adăuga și modifica date. Nu șterge și nu trimite nimic. Funcționează după ce CRMtree a activat pentru compania ta modulul „Asistenți AI”.</p>
@@ -2061,6 +2083,11 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 </ol>
 </section>
 
+<section class="ch" id="p2-inbox">
+<h3>Mesaje primite: păstrare și import inițial</h3>
+<p>Modulul Mesaje primite este activat pentru compania dvs. de CRMtree. În <b>„Setări aplicație”</b> → <b>„Parametri CRM”</b> setați <b>„Păstrarea mesajelor neasociate (zile)”</b> și <b>„Import inițial (zile în urmă)”</b>. După perioada de păstrare, mesajele de la expeditori necunoscuți dispar; cele asociate cu un lead sau partener rămân. Importul inițial nu poate depăși perioada de păstrare. Căsuțele agenților de vânzări rămân private și față de administrator.</p>
+</section>
+
 <section class="ch" id="p2-google-ads">
 <h3>Lead-uri din formularele Google Ads</h3>
 <p>Fiecare trimitere a unui formular de clienți potențiali dintr-un anunț Google Ads (element formular) poate crea imediat un lead în CRM. CRMtree activează modulul pentru compania ta, iar un administrator îl configurează: <b>„Setări”</b> → <b>„Google Ads”</b>.</p>
@@ -2150,6 +2177,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td>WhatsApp</td><td>O filă WhatsApp pe fișele leadurilor și partenerilor. CRMtree configurează numărul companiei.</td></tr>
 <tr><td>SEObot</td><td>Elementul de meniu „SEObot”: conținut scris cu AI.</td></tr>
 <tr><td>Asistenți AI (Claude, ChatGPT)</td><td>Claude și ChatGPT lucrează cu datele din CRM; administratorul firmei stabilește în Setări ce pot citi și modifica. Datele ajung la furnizorul AI, de aceea modulul este dezactivat implicit.</td></tr>
+<tr><td>Mesaje primite</td><td>Meniul „Mesaje primite” – e-mailurile agentului de vânzări în CRM și leaduri create din mesajele expeditorilor necunoscuți. Modul plătit suplimentar.</td></tr>
 </table></div>
 <p>Aplicația mobilă CRMtree este disponibilă în Google Play. Persoanele cu rol CRM (agenții de vânzări și managerii de vânzări) se pot conecta la ea.</p>
 </section>

@@ -1,0 +1,121 @@
+{
+  "actions": {
+    "blockAddress": "Block the address {address}",
+    "blockDomain": "Block the whole domain {domain}",
+    "cancel": "Cancel",
+    "close": "Close",
+    "createLead": "Create lead",
+    "ignore": "Ignore",
+    "ignoreMessage": "Ignore this message",
+    "link": "Link to…"
+  },
+  "blocklist": {
+    "add": "Address or domain",
+    "addButton": "Add",
+    "empty": "The list is empty.",
+    "hint": "Mail from these addresses and domains does not appear among unknown senders. The list is yours only.",
+    "invalid": "Enter an e-mail address or a domain.",
+    "placeholder": "e.g. newsletter@company.com or company.com",
+    "remove": "Remove",
+    "removeHint": "Removing an entry applies to new mail. Messages skipped earlier stay skipped.",
+    "title": "Blocked senders"
+  },
+  "connect": {
+    "body": "Once connected, you will see incoming mail here, also from people who are not in CRM yet.",
+    "button": "Connect mailbox",
+    "notConfiguredBody": "Your organization’s administrator has to choose a mail provider in the settings first.",
+    "notConfiguredTitle": "E-mail is not set up",
+    "privacy": "CRM stores only the sender, the subject and the beginning of a message. The content is fetched from the provider when you open it.",
+    "title": "Connect your mailbox"
+  },
+  "createLead": {
+    "company": "Company",
+    "companyRequired": "Enter the company name.",
+    "contact": "Contact person",
+    "email": "E-mail",
+    "exists": {
+      "canLink": "A second lead is not created. You can link the sender to that record.",
+      "cannotLink": "A second lead is not created. Contact the owner of that record.",
+      "leadNoOwner": "It is a lead with no salesperson assigned.",
+      "leadOwner": "It is a lead owned by {owner}.",
+      "partnerNoOwner": "It is a partner with no manager assigned.",
+      "partnerOwner": "It is a partner managed by {owner}.",
+      "title": "The company {company} is already in CRM"
+    },
+    "hint": "The fields are filled in from the message. Correct them before saving.",
+    "moveHint": "After the lead is created, all messages from this sender in your mailbox move to the lead card.",
+    "notes": "Note",
+    "phone": "Phone",
+    "source": "Source",
+    "title": "New lead from a message",
+    "website": "Website"
+  },
+  "link": {
+    "addAsContact": "Add the sender as a contact person",
+    "forbidden": "You do not have access to this record.",
+    "hint": "Pick the lead or partner {sender} belongs to.",
+    "lead": "Lead",
+    "moveHint": "All messages from this sender in your mailbox move to the card of the chosen record.",
+    "noResults": "Nothing found.",
+    "partner": "Partner",
+    "pickRequired": "Search and pick a record from the list.",
+    "recordType": "Record type",
+    "search": "Search",
+    "searchPlaceholder": "Company name",
+    "title": "Link the sender to a record"
+  },
+  "list": {
+    "clearSearch": "Clear search",
+    "empty": {
+      "all": "The inbox is empty",
+      "linked": "No linked messages",
+      "unknown": "No mail from unknown senders"
+    },
+    "emptyHint": "New mail will appear here on its own.",
+    "hasAttachments": "Has attachments",
+    "noMatch": "No messages match the search",
+    "noSubject": "(no subject)"
+  },
+  "page": {
+    "blocklist": "Blocked senders",
+    "loading": "Loading…",
+    "search": "Search by sender or subject",
+    "subtitle": "Your mail inside CRM. Turn a message from an unknown sender into a lead in one click. Only you can see this mailbox.",
+    "title": "Inbox",
+    "views": "Inbox views"
+  },
+  "preview": {
+    "back": "Back to the list",
+    "linkedHidden": "The sender is linked to a record you do not have access to.",
+    "linkedLead": "Linked to the lead:",
+    "linkedPartner": "Linked to the partner:",
+    "loadFailed": "The content could not be fetched from the mail provider. Try again in a moment.",
+    "notFound": "This message is no longer in the inbox.",
+    "notInCrm": {
+      "dismissed": "This message is ignored.",
+      "ignored": "Skipped automatically (newsletter, auto-reply or blocked sender).",
+      "internal": "A message from your own company.",
+      "unknown": "This sender is not in CRM yet."
+    },
+    "pick": "Pick a message from the list",
+    "showQuoted": "Show quoted text"
+  },
+  "status": {
+    "dismissed": "Ignored",
+    "ignored": "Skipped automatically",
+    "internal": "Internal",
+    "matched": "Linked",
+    "unknown": "Unknown sender"
+  },
+  "toast": {
+    "blocked": "Blocked: {pattern}",
+    "dismissed": "Message ignored",
+    "leadCreated": "Lead {company} created. Messages moved: {count}",
+    "linked": "Linked to: {company}. Messages moved: {count}"
+  },
+  "views": {
+    "all": "All",
+    "linked": "Linked",
+    "unknown": "From unknown senders"
+  }
+}

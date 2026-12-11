@@ -236,6 +236,9 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a href="#p1-campaigns">E-Mail-Kampagnen</a>
 <a class="sub" href="#p1-campaigns-new">Neue Kampagne</a>
 <a class="sub" href="#p1-campaigns-results">Kampagnenergebnisse</a>
+<a href="#p1-inbox">Posteingang</a>
+<a class="sub" href="#p1-inbox-lead">Lead aus einer Nachricht</a>
+<a class="sub" href="#p1-inbox-ignore">Ignorieren und blockierte Absender</a>
 <a href="#p1-ai-assistants">KI-Assistenten: Claude und ChatGPT</a>
 <a class="sub" href="#p1-campaigns-consents">Einwilligungen pro Person auf der Karte</a>
 <div class="part">Teil 2 · Administrator</div>
@@ -272,6 +275,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p2-ksef">KSeF – Eingangsrechnungen</a>
 <a href="#p2-pbx">Telefonie und Gesprächsanalyse</a>
 <a href="#p2-sendgrid">E-Mail-Kampagnen: SendGrid-Konto</a>
+<a href="#p2-inbox">Posteingang: Aufbewahrung und Erstimport</a>
 <a href="#p2-google-ads">Leads aus Google-Ads-Lead-Formularen</a>
 <a href="#p2-import">CSV-Import und -Export</a>
 <a href="#p2-data">Datenverwaltung</a>
@@ -1668,6 +1672,24 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>Im Abschnitt <b>„Marketing-Einwilligungen“</b> der Lead- und Partnerkarte hat jede Kontaktperson mit E-Mail-Adresse eine eigene Einwilligung: <b>„Stimmt zu“</b>, <b>„Stimmt nicht zu“</b> oder <b>„Unbekannt“</b>. Bei „Stimmt zu“ muss notiert werden, wie die Einwilligung eingeholt wurde. Kampagnen nutzen nur diese Einwilligungen. Eine Abmeldung oder Spam-Meldung in SendGrid entzieht die Einwilligung automatisch. Darunter bleibt <b>„Firmeneinwilligung (alt)“</b> — Kampagnen verwenden sie nicht.</p>
 </section>
 
+<section class="ch" id="p1-inbox">
+<h3>Posteingang</h3>
+<p>Der Posteingang zeigt im CRM die eingehenden E-Mails Ihres verbundenen Postfachs, auch von Personen, die noch nicht unter Ihren Leads und Partnern sind. Nur Sie sehen Ihr Postfach; der Administrator hat keinen Zugriff darauf. Das CRM speichert Absender, Betreff und den Anfang der Nachricht und ruft den Inhalt erst beim Öffnen vom E-Mail-Anbieter ab. Den Menüpunkt CRM → <b>„Posteingang“</b> sehen Sie, wenn das Modul für Ihre Firma aktiviert ist. Ist Ihr Postfach noch nicht verbunden, klicken Sie auf <b>„Postfach verbinden“</b>.</p>
+<p>Die Reiter <b>„Alle“</b>, <b>„Von Unbekannten“</b> und <b>„Verknüpft“</b> grenzen die Liste ein, das Suchfeld durchsucht Absender und Betreff. Die Zahl am Menüpunkt zeigt ungelesene E-Mails unbekannter Absender. Newsletter, automatische Antworten und No-Reply-Adressen überspringt das CRM selbst (Kennzeichnung <b>„Automatisch übersprungen“</b>).</p>
+
+<h4 id="p1-inbox-lead">Lead aus einer Nachricht</h4>
+<ol class="steps">
+<li>Öffnen Sie die Nachricht eines unbekannten Absenders und klicken Sie auf <b>„Lead erstellen“</b>.</li>
+<li>Prüfen Sie die aus der Nachricht ausgefüllten Felder: Unternehmen, Ansprechpartner, E-Mail und Quelle.</li>
+<li>Klicken Sie im Panel auf <b>„Lead erstellen“</b>. Die Karte des neuen Leads öffnet sich.</li>
+<li>Alle Nachrichten dieses Absenders aus Ihrem Postfach liegen ab jetzt auf der Lead-Karte im E-Mail-Reiter.</li>
+</ol>
+<p>Ist das Unternehmen des Absenders bereits im CRM, wird kein zweiter Lead erstellt — Sie sehen, wer den vorhandenen Datensatz betreut. Haben Sie Zugriff darauf, verwenden Sie <b>„Verknüpfen mit…“</b>: Wählen Sie den Lead oder Partner und lassen Sie <b>„Absender als Ansprechpartner hinzufügen“</b> aktiviert.</p>
+
+<h4 id="p1-inbox-ignore">Ignorieren und blockierte Absender</h4>
+<p>Die Schaltfläche <b>„Ignorieren“</b> blendet eine einzelne Nachricht aus oder blockiert die Adresse bzw. die gesamte Domain des Absenders. Blockierte Absender sehen und entfernen Sie unter <b>„Blockierte Absender“</b>. Die Liste gilt nur für Sie.</p>
+</section>
+
 <section class="ch" id="p1-ai-assistants">
 <h3>KI-Assistenten: Claude und ChatGPT</h3>
 <p>Claude und ChatGPT können Ihr CRM lesen und Fragen wie „Was steht heute an?“ oder „Zeig meine heißen Leads“ beantworten. Der Assistent sieht nur, was Sie in der App sehen. Standardmäßig liest er nur; wenn Ihr Unternehmen es erlaubt, kann er auch Daten hinzufügen und ändern. Er löscht und sendet nichts. Er funktioniert, sobald CRMtree für Ihr Unternehmen das Modul „KI-Assistenten“ aktiviert hat.</p>
@@ -2061,6 +2083,11 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 </ol>
 </section>
 
+<section class="ch" id="p2-inbox">
+<h3>Posteingang: Aufbewahrung und Erstimport</h3>
+<p>Das Modul Posteingang wird von CRMtree für Ihre Firma aktiviert. Unter <b>„App-Einstellungen“</b> → <b>„CRM-Parameter“</b> legen Sie <b>„Aufbewahrung nicht verknüpfter E-Mails (Tage)“</b> und <b>„Erstimport (Tage zurück)“</b> fest. Nach Ablauf der Aufbewahrung verschwinden E-Mails unbekannter Absender aus dem Posteingang; mit einem Lead oder Partner verknüpfte E-Mails bleiben. Der Erstimport darf nicht länger sein als die Aufbewahrung. Die Postfächer der Vertriebsmitarbeiter bleiben auch für den Administrator privat.</p>
+</section>
+
 <section class="ch" id="p2-google-ads">
 <h3>Leads aus Google-Ads-Lead-Formularen</h3>
 <p>Jede Einsendung eines Lead-Formulars in einer Google-Ads-Anzeige (Lead-Formular-Asset) kann sofort einen Lead im CRM anlegen. CRMtree schaltet das Modul für Ihr Unternehmen frei, ein Administrator richtet es ein: <b>„Einstellungen“</b> → <b>„Google Ads“</b>.</p>
@@ -2150,6 +2177,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td>WhatsApp</td><td>Eine Registerkarte WhatsApp auf Lead- und Partnerkarten. CRMtree richtet die Firmennummer ein.</td></tr>
 <tr><td>SEObot</td><td>Der Menüpunkt „SEObot“: KI-generierte Inhalte.</td></tr>
 <tr><td>KI-Assistenten (Claude, ChatGPT)</td><td>Claude und ChatGPT arbeiten mit CRM-Daten; der Firmenadmin legt in den Einstellungen fest, was sie lesen und ändern dürfen. Die Daten gehen an den KI-Anbieter, daher ist das Modul standardmäßig aus.</td></tr>
+<tr><td>Posteingang</td><td>Menüpunkt „Posteingang“ – E-Mails des Vertriebsmitarbeiters im CRM und Leads aus Nachrichten unbekannter Absender. Zusätzlich kostenpflichtiges Modul.</td></tr>
 </table></div>
 <p>Die mobile CRMtree-App ist bei Google Play erhältlich. Personen mit einer CRM-Rolle (Vertriebsmitarbeiter und Vertriebsleiter) können sich darin anmelden.</p>
 </section>

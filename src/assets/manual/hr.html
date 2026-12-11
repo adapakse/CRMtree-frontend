@@ -236,6 +236,9 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a href="#p1-campaigns">E-mail kampanje</a>
 <a class="sub" href="#p1-campaigns-new">Nova kampanja</a>
 <a class="sub" href="#p1-campaigns-results">Rezultati kampanja</a>
+<a href="#p1-inbox">Pristigla pošta</a>
+<a class="sub" href="#p1-inbox-lead">Lead iz poruke</a>
+<a class="sub" href="#p1-inbox-ignore">Zanemarivanje i blokirani pošiljatelji</a>
 <a href="#p1-ai-assistants">AI asistenti: Claude i ChatGPT</a>
 <a class="sub" href="#p1-campaigns-consents">Privole po osobi na kartici</a>
 <div class="part">2. dio · Administrator</div>
@@ -272,6 +275,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p2-ksef">KSeF – ulazni računi</a>
 <a href="#p2-pbx">Telefonija i analizator poziva</a>
 <a href="#p2-sendgrid">E-mail kampanje: SendGrid račun</a>
+<a href="#p2-inbox">Pristigla pošta: čuvanje i početni uvoz</a>
 <a href="#p2-google-ads">Leadovi iz obrazaca Google Ads</a>
 <a href="#p2-import">Uvoz i izvoz CSV-a</a>
 <a href="#p2-data">Upravljanje podacima</a>
@@ -1668,6 +1672,24 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>U odjeljku <b>„Marketinške privole”</b> na kartici leada i partnera svaka kontakt osoba s e-mail adresom ima vlastitu privolu: <b>„Slaže se”</b>, <b>„Ne slaže se”</b> ili <b>„Nepoznato”</b>. Uz „Slaže se” treba upisati kako je privola dobivena. Kampanje koriste samo te privole. Odjava iz e-maila ili prijava spama u SendGridu automatski povlači privolu. Ispod ostaje <b>„Privola tvrtke (stara)”</b> — kampanje je ne koriste.</p>
 </section>
 
+<section class="ch" id="p1-inbox">
+<h3>Pristigla pošta</h3>
+<p>Pristigla pošta u CRM-u prikazuje dolaznu poštu vašeg povezanog sandučića, i od osoba kojih još nema među leadovima i partnerima. Svoj sandučić vidite samo vi; administrator mu nema pristup. CRM sprema pošiljatelja, predmet i početak poruke, a sadržaj dohvaća od pružatelja e-pošte tek pri otvaranju. Izbornik CRM → <b>„Pristigla pošta”</b> vidite kada je modul uključen za vašu tvrtku. Ako sandučić još nije povezan, kliknite <b>„Poveži sandučić”</b>.</p>
+<p>Kartice <b>„Sve”</b>, <b>„Od nepoznatih”</b> i <b>„Povezane”</b> sužavaju popis, a polje za pretragu traži po pošiljatelju i predmetu. Broj uz stavku izbornika su nepročitane poruke nepoznatih pošiljatelja. Biltene, automatske odgovore i adrese no-reply CRM preskače sam (oznaka <b>„Automatski preskočeno”</b>).</p>
+
+<h4 id="p1-inbox-lead">Lead iz poruke</h4>
+<ol class="steps">
+<li>Otvorite poruku nepoznatog pošiljatelja i kliknite <b>„Stvori lead”</b>.</li>
+<li>Provjerite polja popunjena iz poruke: tvrtku, kontakt osobu, e-poštu i izvor.</li>
+<li>Kliknite <b>„Stvori lead”</b> u panelu. Otvara se kartica novog leada.</li>
+<li>Od sada su sve poruke ovog pošiljatelja iz vašeg sandučića na kartici leada, u kartici e-pošte.</li>
+</ol>
+<p>Ako je tvrtka pošiljatelja već u CRM-u, drugi lead se ne stvara — vidite tko vodi postojeći zapis. Ako mu imate pristup, upotrijebite <b>„Poveži s…”</b>: odaberite lead ili partnera i ostavite označeno <b>„Dodaj pošiljatelja kao kontakt osobu”</b>.</p>
+
+<h4 id="p1-inbox-ignore">Zanemarivanje i blokirani pošiljatelji</h4>
+<p>Gumb <b>„Zanemari”</b> skriva pojedinu poruku ili blokira adresu odnosno cijelu domenu pošiljatelja. Blokirane pošiljatelje vidite i uklanjate pod <b>„Blokirani pošiljatelji”</b>. Popis je samo vaš.</p>
+</section>
+
 <section class="ch" id="p1-ai-assistants">
 <h3>AI asistenti: Claude i ChatGPT</h3>
 <p>Claude i ChatGPT mogu čitati vaš CRM i odgovarati na pitanja poput „što imam danas u planu?” ili „pokaži moje vruće leadove”. Asistent vidi samo ono što vi vidite u aplikaciji. Prema zadanim postavkama samo čita; ako vaša tvrtka to dopusti, može i dodavati i mijenjati podatke. Ništa ne briše i ne šalje. Radi kad CRMtree vašoj tvrtki uključi modul „AI asistenti”.</p>
@@ -2061,6 +2083,11 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 </ol>
 </section>
 
+<section class="ch" id="p2-inbox">
+<h3>Pristigla pošta: čuvanje i početni uvoz</h3>
+<p>Modul Pristigla pošta za vašu tvrtku uključuje CRMtree. U <b>„Postavke aplikacije”</b> → <b>„Poslovni parametri CRM-a”</b> postavljate <b>„Čuvanje nepovezane pošte (dani)”</b> i <b>„Početni uvoz (dana unatrag)”</b>. Nakon isteka čuvanja pošta nepoznatih pošiljatelja nestaje; pošta povezana s leadom ili partnerom ostaje. Početni uvoz ne može biti dulji od čuvanja. Sandučići prodavača ostaju privatni i za administratora.</p>
+</section>
+
 <section class="ch" id="p2-google-ads">
 <h3>Leadovi iz obrazaca Google Ads</h3>
 <p>Svaka prijava putem obrasca za potencijalne klijente u oglasu Google Ads (element obrasca) može odmah stvoriti lead u CRM-u. CRMtree uključuje modul za vašu tvrtku, a administrator ga postavlja: <b>„Postavke”</b> → <b>„Google Ads”</b>.</p>
@@ -2150,6 +2177,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td>WhatsApp</td><td>Kartica WhatsApp na karticama leadova i partnera. CRMtree postavlja broj tvrtke.</td></tr>
 <tr><td>SEObot</td><td>Stavka izbornika „SEObot”: sadržaj koji piše AI.</td></tr>
 <tr><td>AI asistenti (Claude, ChatGPT)</td><td>Claude i ChatGPT rade s podacima CRM-a; administrator tvrtke u Postavkama određuje što smiju čitati i mijenjati. Podaci idu pružatelju AI-ja, zato je modul prema zadanim postavkama isključen.</td></tr>
+<tr><td>Pristigla pošta</td><td>Izbornik „Pristigla pošta” – pošta prodavača u CRM-u i leadovi stvoreni iz poruka nepoznatih pošiljatelja. Dodatno plaćeni modul.</td></tr>
 </table></div>
 <p>Mobilna aplikacija CRMtree dostupna je na Google Playu. U nju se mogu prijaviti osobe s CRM ulogom (prodavači i menadžeri prodaje).</p>
 </section>

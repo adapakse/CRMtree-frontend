@@ -135,5 +135,11 @@
   "src/app/pages/crm/email-campaigns/crm-email-campaign-settings.component.ts",
   "src/app/pages/crm/email-campaigns/crm-email-campaign-templates.component.ts",
   "src/app/pages/crm/email-campaigns/crm-email-campaigns.component.ts",
-  "src/app/pages/crm/email-campaigns/email-campaigns.styles.ts"
+  "src/app/pages/crm/email-campaigns/email-campaigns.styles.ts",
+  "src/app/core/services/mailbox-api.service.ts",
+  "src/app/pages/admin/settings/inbox-settings.component.ts",
+  "src/app/pages/crm/inbox/crm-inbox.component.ts",
+  "src/app/pages/crm/inbox/crm-inbox-create-lead.component.ts",
+  "src/app/pages/crm/inbox/crm-inbox-link.component.ts",
+  "src/app/pages/crm/inbox/crm-inbox-blocklist.component.ts"
 ]

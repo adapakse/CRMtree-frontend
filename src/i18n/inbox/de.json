@@ -1,0 +1,121 @@
+{
+  "actions": {
+    "blockAddress": "Adresse {address} blockieren",
+    "blockDomain": "Gesamte Domain {domain} blockieren",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "createLead": "Lead erstellen",
+    "ignore": "Ignorieren",
+    "ignoreMessage": "Diese Nachricht ignorieren",
+    "link": "Verknüpfen mit…"
+  },
+  "blocklist": {
+    "add": "Adresse oder Domain",
+    "addButton": "Hinzufügen",
+    "empty": "Die Liste ist leer.",
+    "hint": "E-Mails von diesen Adressen und Domains erscheinen nicht unter den unbekannten Absendern. Die Liste gilt nur für Sie.",
+    "invalid": "Geben Sie eine E-Mail-Adresse oder eine Domain ein.",
+    "placeholder": "z. B. newsletter@firma.de oder firma.de",
+    "remove": "Entfernen",
+    "removeHint": "Das Entfernen gilt für neue E-Mails. Zuvor übersprungene Nachrichten bleiben übersprungen.",
+    "title": "Blockierte Absender"
+  },
+  "connect": {
+    "body": "Nach dem Verbinden sehen Sie hier eingehende E-Mails, auch von Personen, die noch nicht im CRM sind.",
+    "button": "Postfach verbinden",
+    "notConfiguredBody": "Der Administrator Ihrer Organisation muss zuerst in den Einstellungen einen E-Mail-Anbieter auswählen.",
+    "notConfiguredTitle": "E-Mail ist nicht eingerichtet",
+    "privacy": "Das CRM speichert nur Absender, Betreff und den Anfang der Nachricht. Der Inhalt wird erst beim Öffnen vom Anbieter abgerufen.",
+    "title": "Verbinden Sie Ihr Postfach"
+  },
+  "createLead": {
+    "company": "Unternehmen",
+    "companyRequired": "Geben Sie den Unternehmensnamen ein.",
+    "contact": "Ansprechpartner",
+    "email": "E-Mail",
+    "exists": {
+      "canLink": "Es wird kein zweiter Lead erstellt. Sie können den Absender mit diesem Datensatz verknüpfen.",
+      "cannotLink": "Es wird kein zweiter Lead erstellt. Wenden Sie sich an den Betreuer dieses Datensatzes.",
+      "leadNoOwner": "Es ist ein Lead ohne zugewiesenen Vertriebsmitarbeiter.",
+      "leadOwner": "Es ist ein Lead, den {owner} betreut.",
+      "partnerNoOwner": "Es ist ein Partner ohne zugewiesenen Betreuer.",
+      "partnerOwner": "Es ist ein Partner, den {owner} betreut.",
+      "title": "Das Unternehmen {company} ist bereits im CRM"
+    },
+    "hint": "Die Felder wurden aus der Nachricht ausgefüllt. Korrigieren Sie sie vor dem Speichern.",
+    "moveHint": "Nach dem Erstellen werden alle Nachrichten dieses Absenders aus Ihrem Postfach der Lead-Karte zugeordnet.",
+    "notes": "Notiz",
+    "phone": "Telefon",
+    "source": "Quelle",
+    "title": "Neuer Lead aus einer Nachricht",
+    "website": "Website"
+  },
+  "link": {
+    "addAsContact": "Absender als Ansprechpartner hinzufügen",
+    "forbidden": "Sie haben keinen Zugriff auf diesen Datensatz.",
+    "hint": "Wählen Sie den Lead oder Partner, zu dem {sender} gehört.",
+    "lead": "Lead",
+    "moveHint": "Alle Nachrichten dieses Absenders aus Ihrem Postfach werden der Karte des gewählten Datensatzes zugeordnet.",
+    "noResults": "Nichts gefunden.",
+    "partner": "Partner",
+    "pickRequired": "Suchen und wählen Sie einen Datensatz aus der Liste.",
+    "recordType": "Datensatztyp",
+    "search": "Suchen",
+    "searchPlaceholder": "Unternehmensname",
+    "title": "Absender mit einem Datensatz verknüpfen"
+  },
+  "list": {
+    "clearSearch": "Suche löschen",
+    "empty": {
+      "all": "Der Posteingang ist leer",
+      "linked": "Keine verknüpften Nachrichten",
+      "unknown": "Keine E-Mails von unbekannten Absendern"
+    },
+    "emptyHint": "Neue E-Mails erscheinen hier automatisch.",
+    "hasAttachments": "Mit Anhängen",
+    "noMatch": "Keine Nachrichten entsprechen der Suche",
+    "noSubject": "(kein Betreff)"
+  },
+  "page": {
+    "blocklist": "Blockierte Absender",
+    "loading": "Wird geladen…",
+    "search": "Nach Absender oder Betreff suchen",
+    "subtitle": "Ihre E-Mails im CRM. Aus der Nachricht eines unbekannten Absenders erstellen Sie mit einem Klick einen Lead. Nur Sie sehen dieses Postfach.",
+    "title": "Posteingang",
+    "views": "Ansichten des Posteingangs"
+  },
+  "preview": {
+    "back": "Zurück zur Liste",
+    "linkedHidden": "Der Absender ist mit einem Datensatz verknüpft, auf den Sie keinen Zugriff haben.",
+    "linkedLead": "Verknüpft mit dem Lead:",
+    "linkedPartner": "Verknüpft mit dem Partner:",
+    "loadFailed": "Der Inhalt konnte nicht vom E-Mail-Anbieter abgerufen werden. Versuchen Sie es gleich noch einmal.",
+    "notFound": "Diese Nachricht ist nicht mehr im Posteingang.",
+    "notInCrm": {
+      "dismissed": "Diese Nachricht wird ignoriert.",
+      "ignored": "Automatisch übersprungen (Newsletter, automatische Antwort oder blockierter Absender).",
+      "internal": "Nachricht aus Ihrem eigenen Unternehmen.",
+      "unknown": "Dieser Absender ist noch nicht im CRM."
+    },
+    "pick": "Wählen Sie eine Nachricht aus der Liste",
+    "showQuoted": "Zitierten Text anzeigen"
+  },
+  "status": {
+    "dismissed": "Ignoriert",
+    "ignored": "Automatisch übersprungen",
+    "internal": "Intern",
+    "matched": "Verknüpft",
+    "unknown": "Unbekannter Absender"
+  },
+  "toast": {
+    "blocked": "Blockiert: {pattern}",
+    "dismissed": "Nachricht ignoriert",
+    "leadCreated": "Lead {company} erstellt. Verschobene Nachrichten: {count}",
+    "linked": "Verknüpft mit: {company}. Verschobene Nachrichten: {count}"
+  },
+  "views": {
+    "all": "Alle",
+    "linked": "Verknüpft",
+    "unknown": "Von Unbekannten"
+  }
+}

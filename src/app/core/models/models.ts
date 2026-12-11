@@ -56,7 +56,7 @@ export interface User {
 }
 
 // ── Tenant ────────────────────────────────────────────────
-export type CrmFeature = 'documents' | 'leads' | 'sales_reports' | 'onboarding' | 'partner_registry' | 'dwh_integration' | 'performance' | 'seo_bot' | 'whatsapp' | 'prospects' | 'pbx' | 'call_analysis' | 'projects' | 'email_campaigns' | 'google_ads_leads' | 'mcp';
+export type CrmFeature = 'documents' | 'leads' | 'sales_reports' | 'onboarding' | 'partner_registry' | 'dwh_integration' | 'performance' | 'seo_bot' | 'whatsapp' | 'prospects' | 'pbx' | 'call_analysis' | 'projects' | 'email_campaigns' | 'google_ads_leads' | 'mcp' | 'email_inbox';
 
 export interface TenantFeature {
   feature: CrmFeature;

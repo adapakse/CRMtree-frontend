@@ -1,0 +1,121 @@
+{
+  "actions": {
+    "blockAddress": "Blocare adresă {address}",
+    "blockDomain": "Blocare întreg domeniul {domain}",
+    "cancel": "Anulare",
+    "close": "Închidere",
+    "createLead": "Creare lead",
+    "ignore": "Ignorare",
+    "ignoreMessage": "Ignorare acest mesaj",
+    "link": "Asociere cu…"
+  },
+  "blocklist": {
+    "add": "Adresă sau domeniu",
+    "addButton": "Adăugare",
+    "empty": "Lista este goală.",
+    "hint": "Mesajele de la aceste adrese și domenii nu apar printre expeditorii necunoscuți. Lista este doar a dvs.",
+    "invalid": "Introduceți o adresă de e-mail sau un domeniu.",
+    "placeholder": "ex. newsletter@firma.ro sau firma.ro",
+    "remove": "Eliminare",
+    "removeHint": "Eliminarea se aplică mesajelor noi. Mesajele omise anterior rămân omise.",
+    "title": "Expeditori blocați"
+  },
+  "connect": {
+    "body": "După conectare, aici apar mesajele primite, inclusiv de la persoane care nu sunt încă în CRM.",
+    "button": "Conectare căsuță",
+    "notConfiguredBody": "Administratorul organizației trebuie să aleagă mai întâi un furnizor de e-mail în setări.",
+    "notConfiguredTitle": "E-mailul nu este configurat",
+    "privacy": "CRM salvează doar expeditorul, subiectul și începutul mesajului. Conținutul este preluat de la furnizor la deschidere.",
+    "title": "Conectați căsuța de e-mail"
+  },
+  "createLead": {
+    "company": "Companie",
+    "companyRequired": "Introduceți numele companiei.",
+    "contact": "Persoană de contact",
+    "email": "E-mail",
+    "exists": {
+      "canLink": "Nu se creează un al doilea lead. Puteți asocia expeditorul cu acea înregistrare.",
+      "cannotLink": "Nu se creează un al doilea lead. Contactați responsabilul acelei înregistrări.",
+      "leadNoOwner": "Este un lead fără agent de vânzări alocat.",
+      "leadOwner": "Este un lead gestionat de {owner}.",
+      "partnerNoOwner": "Este un partener fără responsabil alocat.",
+      "partnerOwner": "Este un partener gestionat de {owner}.",
+      "title": "Compania {company} este deja în CRM"
+    },
+    "hint": "Câmpurile sunt completate din mesaj. Corectați-le înainte de salvare.",
+    "moveHint": "După creare, toate mesajele acestui expeditor din căsuța dvs. trec pe fișa leadului.",
+    "notes": "Notă",
+    "phone": "Telefon",
+    "source": "Sursă",
+    "title": "Lead nou dintr-un mesaj",
+    "website": "Site web"
+  },
+  "link": {
+    "addAsContact": "Adăugare expeditor ca persoană de contact",
+    "forbidden": "Nu aveți acces la această înregistrare.",
+    "hint": "Alegeți leadul sau partenerul de care aparține {sender}.",
+    "lead": "Lead",
+    "moveHint": "Toate mesajele acestui expeditor din căsuța dvs. trec pe fișa înregistrării alese.",
+    "noResults": "Nu s-a găsit nimic.",
+    "partner": "Partener",
+    "pickRequired": "Căutați și alegeți o înregistrare din listă.",
+    "recordType": "Tip înregistrare",
+    "search": "Căutare",
+    "searchPlaceholder": "Numele companiei",
+    "title": "Asociere expeditor cu o înregistrare"
+  },
+  "list": {
+    "clearSearch": "Ștergere căutare",
+    "empty": {
+      "all": "Nu există mesaje",
+      "linked": "Niciun mesaj asociat",
+      "unknown": "Niciun mesaj de la expeditori necunoscuți"
+    },
+    "emptyHint": "Mesajele noi apar aici automat.",
+    "hasAttachments": "Are atașamente",
+    "noMatch": "Niciun mesaj nu corespunde căutării",
+    "noSubject": "(fără subiect)"
+  },
+  "page": {
+    "blocklist": "Expeditori blocați",
+    "loading": "Se încarcă…",
+    "search": "Căutare după expeditor sau subiect",
+    "subtitle": "E-mailurile dvs. în CRM. Dintr-un mesaj de la un expeditor necunoscut se creează un lead cu un clic. Căsuța este vizibilă doar pentru dvs.",
+    "title": "Mesaje primite",
+    "views": "Vizualizări mesaje"
+  },
+  "preview": {
+    "back": "Înapoi la listă",
+    "linkedHidden": "Expeditorul este asociat unei înregistrări la care nu aveți acces.",
+    "linkedLead": "Asociat cu leadul:",
+    "linkedPartner": "Asociat cu partenerul:",
+    "loadFailed": "Conținutul nu a putut fi preluat de la furnizorul de e-mail. Încercați din nou peste puțin timp.",
+    "notFound": "Acest mesaj nu mai există în căsuță.",
+    "notInCrm": {
+      "dismissed": "Acest mesaj este ignorat.",
+      "ignored": "Omis automat (newsletter, răspuns automat sau expeditor blocat).",
+      "internal": "Mesaj din propria companie.",
+      "unknown": "Acest expeditor nu este încă în CRM."
+    },
+    "pick": "Alegeți un mesaj din listă",
+    "showQuoted": "Afișare text citat"
+  },
+  "status": {
+    "dismissed": "Ignorat",
+    "ignored": "Omis automat",
+    "internal": "Intern",
+    "matched": "Asociat",
+    "unknown": "Expeditor necunoscut"
+  },
+  "toast": {
+    "blocked": "Blocat: {pattern}",
+    "dismissed": "Mesaj ignorat",
+    "leadCreated": "Lead {company} creat. Mesaje mutate: {count}",
+    "linked": "Asociat cu: {company}. Mesaje mutate: {count}"
+  },
+  "views": {
+    "all": "Toate",
+    "linked": "Asociate",
+    "unknown": "De la necunoscuți"
+  }
+}

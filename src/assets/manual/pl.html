@@ -236,6 +236,9 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a href="#p1-campaigns">Kampanie e-mail</a>
 <a class="sub" href="#p1-campaigns-new">Nowa kampania</a>
 <a class="sub" href="#p1-campaigns-results">Wyniki kampanii</a>
+<a href="#p1-inbox">Skrzynka</a>
+<a class="sub" href="#p1-inbox-lead">Lead z maila</a>
+<a class="sub" href="#p1-inbox-ignore">Ignorowanie i lista blokowanych</a>
 <a href="#p1-ai-assistants">Asystenci AI: Claude i ChatGPT</a>
 <a class="sub" href="#p1-campaigns-consents">Zgody imienne na karcie</a>
 <div class="part">Część 2 · Administrator</div>
@@ -272,6 +275,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p2-ksef">KSeF – faktury kosztowe</a>
 <a href="#p2-pbx">Telefonia i analizator rozmów</a>
 <a href="#p2-sendgrid">Kampanie e-mail: konto SendGrid</a>
+<a href="#p2-inbox">Skrzynka: przechowywanie i pierwsze pobranie</a>
 <a href="#p2-google-ads">Leady z formularzy Google Ads</a>
 <a href="#p2-import">Import i eksport CSV</a>
 <a href="#p2-data">Zarządzanie danymi</a>
@@ -1670,6 +1674,24 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>W sekcji <b>„Zgody marketingowe”</b> na karcie leada i partnera każda osoba kontaktowa z adresem e-mail ma własną zgodę: <b>„Zgadza się”</b>, <b>„Nie zgadza się”</b> albo <b>„Nie wiadomo”</b>. Przy „Zgadza się” trzeba wpisać, jak zgoda została pozyskana. Kampanie biorą tylko te zgody. Wypis z maila lub zgłoszenie spamu w SendGrid odbiera zgodę automatycznie. Niżej zostaje <b>„Zgoda firmowa (stara)”</b> — kampanie jej nie używają.</p>
 </section>
 
+<section class="ch" id="p1-inbox">
+<h3>Skrzynka</h3>
+<p>Skrzynka pokazuje w CRM pocztę przychodzącą z Twojej podłączonej skrzynki, także od osób, których nie ma jeszcze wśród leadów i partnerów. Skrzynkę widzisz tylko Ty; administrator nie ma do niej wglądu. CRM zapisuje nadawcę, temat i początek wiadomości, a treść pobiera od dostawcy poczty dopiero, gdy otworzysz maila. Menu CRM → <b>„Skrzynka”</b> widzisz, gdy moduł jest włączony dla Twojej firmy. Jeśli nie masz jeszcze podłączonej poczty, kliknij <b>„Podłącz skrzynkę”</b>.</p>
+<p>Zakładki <b>„Wszystkie”</b>, <b>„Od nieznanych”</b> i <b>„Powiązane”</b> zawężają listę, a pole wyszukiwania szuka po nadawcy i temacie. Liczba przy pozycji w menu to nieprzeczytane maile od nieznanych nadawców. Newslettery, autoodpowiedzi i adresy typu no-reply CRM pomija sam (oznaczenie <b>„Pominięty automatycznie”</b>).</p>
+
+<h4 id="p1-inbox-lead">Lead z maila</h4>
+<ol class="steps">
+<li>Otwórz wiadomość od nieznanego nadawcy i kliknij <b>„Utwórz leada”</b>.</li>
+<li>Sprawdź pola wypełnione z wiadomości: firmę, osobę kontaktową, e-mail i źródło.</li>
+<li>Kliknij <b>„Utwórz leada”</b> w panelu. Otworzy się karta nowego leada.</li>
+<li>Wszystkie maile tego nadawcy z Twojej skrzynki są od tej chwili na karcie leada, w zakładce e-mail.</li>
+</ol>
+<p>Gdy firma nadawcy jest już w CRM, drugi lead nie powstaje — zobaczysz, kto opiekuje się istniejącym rekordem. Jeśli masz do niego dostęp, użyj <b>„Podepnij do…”</b>: wybierz leada lub partnera i zostaw zaznaczone <b>„Dodaj nadawcę jako osobę kontaktową”</b>.</p>
+
+<h4 id="p1-inbox-ignore">Ignorowanie i lista blokowanych</h4>
+<p>Przycisk <b>„Ignoruj”</b> chowa pojedynczą wiadomość albo blokuje adres lub całą domenę nadawcy. Zablokowanych nadawców zobaczysz i usuniesz pod przyciskiem <b>„Lista blokowanych”</b>. Lista jest tylko Twoja.</p>
+</section>
+
 <section class="ch" id="p1-ai-assistants">
 <h3>Asystenci AI: Claude i ChatGPT</h3>
 <p>Claude i ChatGPT mogą czytać Twój CRM i odpowiadać na pytania typu „co mam dziś zaplanowane?” albo „pokaż moje gorące leady”. Asystent widzi tylko to, co Ty widzisz w aplikacji. Domyślnie tylko czyta; jeśli Twoja firma na to pozwoli, może też dodawać i zmieniać dane. Niczego nie usuwa ani nie wysyła. Działa, gdy CRMtree włączył Twojej firmie moduł „Asystenci AI”.</p>
@@ -2062,6 +2084,11 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 </ol>
 </section>
 
+<section class="ch" id="p2-inbox">
+<h3>Skrzynka: przechowywanie i pierwsze pobranie</h3>
+<p>Moduł Skrzynka włącza CRMtree dla Twojej firmy. W <b>„Ustawienia aplikacji”</b> → <b>„Parametry biznesowe CRM”</b> ustawiasz <b>„Przechowywanie niepowiązanych maili (dni)”</b> oraz <b>„Pierwsze pobranie poczty (dni wstecz)”</b>. Po upływie przechowywania maile od nieznanych nadawców znikają ze Skrzynki; maile powiązane z leadem lub partnerem zostają. Pierwsze pobranie nie może być dłuższe niż przechowywanie. Skrzynki handlowców pozostają prywatne także dla administratora.</p>
+</section>
+
 <section class="ch" id="p2-google-ads">
 <h3>Leady z formularzy Google Ads</h3>
 <p>Każde zgłoszenie z formularza w reklamie Google Ads (komponent z formularzem kontaktowym) może od razu założyć leada w CRM. Moduł włącza CRMtree dla Twojej firmy, a konfiguruje go administrator: <b>„Ustawienia”</b> → <b>„Google Ads”</b>.</p>
@@ -2151,6 +2178,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td>WhatsApp</td><td>Zakładka WhatsApp na kartach leada i partnera. Numer firmy konfiguruje CRMtree.</td></tr>
 <tr><td>SEObot</td><td>Menu „SEObot” – treści tworzone przez AI.</td></tr>
 <tr><td>Asystenci AI (Claude, ChatGPT)</td><td>Claude i ChatGPT pracują na danych CRM; admin firmy ustala w Ustawieniach, co mogą czytać i zmieniać. Dane trafiają do dostawcy AI, dlatego moduł jest domyślnie wyłączony.</td></tr>
+<tr><td>Skrzynka</td><td>Menu „Skrzynka” – poczta handlowca w CRM i tworzenie leadów z maili od nieznanych nadawców. Moduł dodatkowo płatny.</td></tr>
 </table></div>
 <p>Aplikacja mobilna CRMtree jest dostępna w Google Play. Zalogują się w niej osoby z rolą CRM (handlowcy i managerowie sprzedaży).</p>
 </section>

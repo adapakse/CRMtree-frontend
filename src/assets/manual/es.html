@@ -236,6 +236,9 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a href="#p1-campaigns">Campañas de correo</a>
 <a class="sub" href="#p1-campaigns-new">Nueva campaña</a>
 <a class="sub" href="#p1-campaigns-results">Resultados de las campañas</a>
+<a href="#p1-inbox">Bandeja de entrada</a>
+<a class="sub" href="#p1-inbox-lead">Un lead desde un mensaje</a>
+<a class="sub" href="#p1-inbox-ignore">Ignorar y remitentes bloqueados</a>
 <a href="#p1-ai-assistants">Asistentes de IA: Claude y ChatGPT</a>
 <a class="sub" href="#p1-campaigns-consents">Consentimientos por persona en la ficha</a>
 <div class="part">Parte 2 · Administrador</div>
@@ -272,6 +275,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p2-ksef">KSeF – facturas de costes</a>
 <a href="#p2-pbx">Telefonía y analizador de llamadas</a>
 <a href="#p2-sendgrid">Campañas de correo: cuenta de SendGrid</a>
+<a href="#p2-inbox">Bandeja de entrada: conservación e importación inicial</a>
 <a href="#p2-google-ads">Leads de formularios de Google Ads</a>
 <a href="#p2-import">Importación y exportación CSV</a>
 <a href="#p2-data">Gestión de datos</a>
@@ -1667,6 +1671,24 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>En la sección <b>«Consentimientos de marketing»</b> de la ficha del lead y del partner, cada persona de contacto con dirección de correo tiene su propio consentimiento: <b>«Acepta»</b>, <b>«No acepta»</b> o <b>«Desconocido»</b>. Con «Acepta» hay que anotar cómo se obtuvo. Las campañas usan solo estos consentimientos. Una baja o una denuncia de spam en SendGrid retira el consentimiento automáticamente. Debajo queda <b>«Consentimiento de empresa (antiguo)»</b>: las campañas no lo usan.</p>
 </section>
 
+<section class="ch" id="p1-inbox">
+<h3>Bandeja de entrada</h3>
+<p>La Bandeja de entrada muestra en el CRM el correo entrante de tu buzón conectado, también de personas que aún no están entre tus leads y partners. Solo tú ves tu buzón; el administrador no tiene acceso. El CRM guarda el remitente, el asunto y el inicio del mensaje, y obtiene el contenido del proveedor de correo solo cuando lo abres. Ves CRM → <b>«Bandeja de entrada»</b> en el menú cuando el módulo está activado para tu empresa. Si tu buzón aún no está conectado, haz clic en <b>«Conectar buzón»</b>.</p>
+<p>Las pestañas <b>«Todos»</b>, <b>«De desconocidos»</b> y <b>«Vinculados»</b> acotan la lista, y el campo de búsqueda busca por remitente y asunto. El número junto al elemento del menú son los correos no leídos de remitentes desconocidos. El CRM omite por sí mismo boletines, respuestas automáticas y direcciones no-reply (marca <b>«Omitido automáticamente»</b>).</p>
+
+<h4 id="p1-inbox-lead">Un lead desde un mensaje</h4>
+<ol class="steps">
+<li>Abre el mensaje de un remitente desconocido y haz clic en <b>«Crear lead»</b>.</li>
+<li>Revisa los campos rellenados con el mensaje: empresa, persona de contacto, correo y origen.</li>
+<li>Haz clic en <b>«Crear lead»</b> en el panel. Se abre la ficha del nuevo lead.</li>
+<li>Desde ahora todos los mensajes de este remitente en tu buzón están en la ficha del lead, en la pestaña de correo.</li>
+</ol>
+<p>Si la empresa del remitente ya está en el CRM, no se crea un segundo lead — verás quién gestiona el registro existente. Si tienes acceso, usa <b>«Vincular a…»</b>: elige el lead o partner y deja marcado <b>«Añadir el remitente como persona de contacto»</b>.</p>
+
+<h4 id="p1-inbox-ignore">Ignorar y remitentes bloqueados</h4>
+<p>El botón <b>«Ignorar»</b> oculta un mensaje o bloquea la dirección o todo el dominio del remitente. Los remitentes bloqueados se ven y se quitan en <b>«Remitentes bloqueados»</b>. La lista es solo tuya.</p>
+</section>
+
 <section class="ch" id="p1-ai-assistants">
 <h3>Asistentes de IA: Claude y ChatGPT</h3>
 <p>Claude y ChatGPT pueden leer tu CRM y responder preguntas como “¿qué tengo previsto hoy?” o “muestra mis leads calientes”. El asistente solo ve lo que tú ves en la aplicación. Por defecto solo lee; si tu empresa lo permite, también puede añadir y cambiar datos. No borra ni envía nada. Funciona cuando CRMtree ha activado para tu empresa el módulo “Asistentes de IA”.</p>
@@ -2060,6 +2082,11 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 </ol>
 </section>
 
+<section class="ch" id="p2-inbox">
+<h3>Bandeja de entrada: conservación e importación inicial</h3>
+<p>CRMtree activa el módulo Bandeja de entrada para tu empresa. En <b>«Configuración de la aplicación»</b> → <b>«Parámetros CRM»</b> defines <b>«Conservación del correo no vinculado (días)»</b> y <b>«Importación inicial (días atrás)»</b>. Pasado el periodo de conservación, el correo de remitentes desconocidos desaparece; el vinculado a un lead o partner se conserva. La importación inicial no puede superar el periodo de conservación. Los buzones de los comerciales son privados también para el administrador.</p>
+</section>
+
 <section class="ch" id="p2-google-ads">
 <h3>Leads de formularios de Google Ads</h3>
 <p>Cada envío de un formulario de clientes potenciales en un anuncio de Google Ads (recurso de formulario) puede crear al instante un lead en el CRM. CRMtree activa el módulo para tu empresa y un administrador lo configura: <b>«Ajustes»</b> → <b>«Google Ads»</b>.</p>
@@ -2149,6 +2176,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td>WhatsApp</td><td>Una pestaña de WhatsApp en las fichas de leads y partners. CRMtree configura el número de la empresa.</td></tr>
 <tr><td>SEObot</td><td>El elemento de menú “SEObot”: contenidos redactados con IA.</td></tr>
 <tr><td>Asistentes de IA (Claude, ChatGPT)</td><td>Claude y ChatGPT trabajan con los datos del CRM; el administrador de la empresa decide en Ajustes qué pueden leer y cambiar. Los datos van al proveedor de IA, por eso el módulo está desactivado por defecto.</td></tr>
+<tr><td>Bandeja de entrada</td><td>Menú «Bandeja de entrada»: el correo del comercial en el CRM y leads creados desde mensajes de remitentes desconocidos. Módulo de pago adicional.</td></tr>
 </table></div>
 <p>La aplicación móvil de CRMtree está disponible en Google Play. Las personas con un rol CRM (comerciales y responsables de ventas) pueden iniciar sesión en ella.</p>
 </section>
