@@ -68,12 +68,26 @@
       "empty": "Inserisci il testo del messaggio"
     },
     "hint": "Invio manda il messaggio, Maiusc+Invio aggiunge una nuova riga.",
+    "own": {
+      "cancel": "Annulla",
+      "confirmDelete": "Eliminare questo messaggio?",
+      "delete": "Elimina",
+      "deleteFailed": "Impossibile eliminare il messaggio",
+      "deleted": "Messaggio eliminato",
+      "edit": "Modifica",
+      "editFailed": "Impossibile salvare il messaggio",
+      "edited": "modificato",
+      "editedAt": "modificato {time}",
+      "previousVersion": "Testo precedente",
+      "save": "Salva"
+    },
     "placeholder": "Scrivi un messaggio…",
     "read": {
       "readBy": "Letto da: {names}",
       "readByAll": "Letto da tutti: {names}",
       "sent": "Inviato"
     },
+    "reviewReturn": "Rimandata in revisione",
     "send": "Invia",
     "sendFailed": "Impossibile inviare il messaggio",
     "unreadCount": "Messaggi non letti: {count}"
@@ -696,7 +710,8 @@
     "views": {
       "myTasks": "Le mie attività",
       "portfolio": "Panoramica progetti",
-      "projects": "Progetti"
+      "projects": "Progetti",
+      "ranking": "Classifica"
     }
   },
   "myTasks": {
@@ -770,6 +785,8 @@
         "type": "tipo"
       },
       "loadFailed": "Impossibile caricare la cronologia",
+      "reviewAccepted": "Il project manager ha approvato l’attività",
+      "reviewReturned": "Il project manager ha rimandato l’attività in revisione",
       "systemUser": "Sistema",
       "title": "Cronologia delle modifiche"
     },
@@ -780,6 +797,25 @@
       "hint": "Il promemoria verrà inviato a tutte le persone assegnate alle 9:00 e richiede una data di fine.",
       "label": "Promemoria e-mail",
       "none": "Nessuno"
+    },
+    "review": {
+      "accept": "Approva",
+      "accepted": "Attività approvata",
+      "commentLabel": "Cosa va corretto",
+      "commentPlaceholder": "Descrivi cosa va corretto…",
+      "commentRequired": "Indica cosa va corretto",
+      "confirmReturn": "Rimanda l’attività",
+      "failed": "Impossibile salvare la decisione",
+      "return": "Rimanda in revisione",
+      "returned": "Attività rimandata in revisione",
+      "returnedBy": "ha rimandato l’attività in revisione",
+      "returnedCount": "Rinvii: {count}",
+      "returnedTitle": "Rimandata in revisione ({count}×)",
+      "submit": "Invia in revisione",
+      "submitHint": "Il project manager approverà l’attività o la rimanderà in revisione.",
+      "submitted": "Attività inviata in revisione",
+      "waiting": "L’attività attende la tua approvazione",
+      "waitingForPm": "L’attività attende l’approvazione del project manager"
     },
     "saveFailed": "Impossibile salvare l'attività",
     "saved": "Attività salvata",
@@ -807,6 +843,72 @@
       "timeline": "Timeline"
     }
   },
+  "ranking": {
+    "allProjects": "Tutti i progetti",
+    "completed": "Chiuse e approvate",
+    "customRange": "Intervallo personalizzato",
+    "delay": "Ritardo",
+    "delayed": "In ritardo",
+    "deltaFewer": "▼ {count} in meno rispetto al periodo precedente",
+    "deltaMore": "▲ {count} in più rispetto al periodo precedente",
+    "deltaSame": "invariato rispetto al periodo precedente",
+    "dueDate": "Scadenza",
+    "empty": "Nessun dato nel periodo selezionato.",
+    "from": "Dal",
+    "legendCompleted": "Attività assegnate alla persona concluse nel periodo selezionato (approvate dal project manager).",
+    "legendMoved": "La scadenza dell’attività è stata modificata nel periodo selezionato. La prima impostazione della scadenza non è uno spostamento.",
+    "legendOnTime": "Quota di esse concluse entro la scadenza: contano data e ora dell’attività. Le attività senza scadenza non rientrano in questo valore. Una scadenza già passata al momento della creazione dell’attività non viene considerata, né qui né in «In ritardo».",
+    "legendOpen": "Attività non concluse della persona: stato attuale, indipendentemente dal periodo.",
+    "legendOverdue": "Attività non concluse della persona con scadenza già passata (stato attuale, scadenza entro la fine del periodo).",
+    "legendPrevious": "Lo stesso valore calcolato per il periodo di pari durata immediatamente precedente.",
+    "legendProgress": "Quante attività del progetto sono concluse sul totale. Ogni attività ha lo stesso peso.",
+    "legendReturns": "Quante volte nel periodo selezionato il project manager ha rimandato in revisione un’attività della persona.",
+    "legendTitle": "Come contiamo",
+    "loadFailed": "Impossibile caricare la classifica",
+    "moved": "Spostate",
+    "movedBy": "Spostata da",
+    "movedDays": "Di (giorni)",
+    "movesHint": "le ultime nel periodo: chi, di quanto e perché",
+    "movesTitle": "Scadenze spostate",
+    "noDeadline": "nessuna scadenza",
+    "noMoves": "In questo periodo non è stata spostata alcuna scadenza.",
+    "noReason": "senza motivazione",
+    "onTime": "Nei tempi",
+    "open": "Aperte",
+    "overdue": "In ritardo",
+    "peopleTitle": "Persone",
+    "period": "Periodo",
+    "person": "Persona",
+    "pm": "PM",
+    "position": "Posizione",
+    "previousMonth": "Mese precedente",
+    "previousPeriod": "Variazione rispetto al periodo precedente",
+    "progress": "Avanzamento",
+    "project": "Progetto",
+    "projectsTitle": "Progetti",
+    "reason": "Motivazione",
+    "returns": "Rinvii in revisione",
+    "smallSample": "campione ridotto",
+    "smallSampleHint": "Meno di 5 attività concluse con scadenza: con così poche la percentuale è casuale.",
+    "task": "Attività",
+    "thisMonth": "Mese corrente",
+    "tileLate": "Concluse in ritardo",
+    "tileLateAverage": "ritardo medio (giorni): {days}",
+    "tileMoved": "Scadenza spostata",
+    "tileMovedReasons": "con motivazione: {withReason} · senza: {withoutReason}",
+    "tileOnTime": "Concluse nei tempi",
+    "tileOnTimeNone": "nessuna attività completata nel periodo",
+    "tileOnTimeShare": "{percent}% di quelle concluse nel periodo",
+    "tileOpen": "Aperte ora",
+    "tileOpenAtRisk": "a rischio: {count} · scadenza entro giorni: {days}",
+    "tileOverdue": "In ritardo ora",
+    "tileOverdueDays": "giorni di ritardo in totale: {days}",
+    "to": "Al",
+    "trendHint": "attività concluse nella settimana",
+    "trendLate": "in ritardo",
+    "trendOnTime": "nei tempi",
+    "trendTitle": "Andamento settimanale"
+  },
   "settings": {
     "costCategories": {
       "hint": "Una categoria non può essere eliminata — disattiva quella che non usi. Una categoria disattivata non può essere scelta per un nuovo costo, mentre le voci esistenti la conservano.",
@@ -829,6 +931,7 @@
       "moveDown": "Giù",
       "moveUp": "Su",
       "newItemPlaceholder": "Nuova voce…",
+      "review": "In attesa di approvazione del PM",
       "saveFailed": "Impossibile salvare il dizionario"
     },
     "fields": {

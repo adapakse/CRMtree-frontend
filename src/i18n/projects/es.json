@@ -68,12 +68,26 @@
       "empty": "Escribe el texto del mensaje"
     },
     "hint": "Enter envía el mensaje, Shift+Enter añade una línea nueva.",
+    "own": {
+      "cancel": "Cancelar",
+      "confirmDelete": "¿Eliminar este mensaje?",
+      "delete": "Eliminar",
+      "deleteFailed": "No se pudo eliminar el mensaje",
+      "deleted": "Mensaje eliminado",
+      "edit": "Editar",
+      "editFailed": "No se pudo guardar el mensaje",
+      "edited": "editado",
+      "editedAt": "editado {time}",
+      "previousVersion": "Texto anterior",
+      "save": "Guardar"
+    },
     "placeholder": "Escribe un mensaje…",
     "read": {
       "readBy": "Leído por: {names}",
       "readByAll": "Leído por todos: {names}",
       "sent": "Enviado"
     },
+    "reviewReturn": "Devuelta para corregir",
     "send": "Enviar",
     "sendFailed": "No se pudo enviar el mensaje",
     "unreadCount": "Mensajes no leídos: {count}"
@@ -696,7 +710,8 @@
     "views": {
       "myTasks": "Mis tareas",
       "portfolio": "Resumen de proyectos",
-      "projects": "Proyectos"
+      "projects": "Proyectos",
+      "ranking": "Clasificación"
     }
   },
   "myTasks": {
@@ -770,6 +785,8 @@
         "type": "tipo"
       },
       "loadFailed": "No se pudo cargar el historial",
+      "reviewAccepted": "El jefe de proyecto aceptó la tarea",
+      "reviewReturned": "El jefe de proyecto devolvió la tarea para corregir",
       "systemUser": "Sistema",
       "title": "Historial de cambios"
     },
@@ -780,6 +797,25 @@
       "hint": "El recordatorio se enviará a todas las personas asignadas a las 9:00 y requiere una fecha de finalización.",
       "label": "Recordatorio por correo electrónico",
       "none": "Ninguno"
+    },
+    "review": {
+      "accept": "Aceptar",
+      "accepted": "Tarea aceptada",
+      "commentLabel": "Qué hay que corregir",
+      "commentPlaceholder": "Describe qué hay que corregir…",
+      "commentRequired": "Indica qué hay que corregir",
+      "confirmReturn": "Devolver la tarea",
+      "failed": "No se pudo guardar la decisión",
+      "return": "Devolver para corregir",
+      "returned": "Tarea devuelta para corregir",
+      "returnedBy": "devolvió la tarea para corregir",
+      "returnedCount": "Devoluciones: {count}",
+      "returnedTitle": "Devuelta para corregir ({count}×)",
+      "submit": "Entregar para revisión",
+      "submitHint": "El jefe de proyecto aceptará la tarea o la devolverá para corregir.",
+      "submitted": "Tarea entregada para revisión",
+      "waiting": "La tarea espera tu aprobación",
+      "waitingForPm": "La tarea espera la aprobación del jefe de proyecto"
     },
     "saveFailed": "No se pudo guardar la tarea",
     "saved": "Tarea guardada",
@@ -807,6 +843,72 @@
       "timeline": "Cronograma"
     }
   },
+  "ranking": {
+    "allProjects": "Todos los proyectos",
+    "completed": "Cerradas y aceptadas",
+    "customRange": "Rango personalizado",
+    "delay": "Retraso",
+    "delayed": "Retrasado",
+    "deltaFewer": "▼ {count} menos que en el periodo anterior",
+    "deltaMore": "▲ {count} más que en el periodo anterior",
+    "deltaSame": "sin cambios respecto al periodo anterior",
+    "dueDate": "Plazo",
+    "empty": "No hay datos en el periodo seleccionado.",
+    "from": "Desde",
+    "legendCompleted": "Tareas asignadas a la persona que se finalizaron en el periodo seleccionado (aceptadas por el jefe de proyecto).",
+    "legendMoved": "El plazo de la tarea se cambió en el periodo seleccionado. Fijar el primer plazo no cuenta como cambio.",
+    "legendOnTime": "Parte de ellas finalizada a más tardar en el plazo: cuentan la fecha y la hora de la tarea. Las tareas sin plazo no entran en esta cifra. Un plazo que ya había vencido al crear la tarea no se tiene en cuenta, ni aquí ni en «Vencidas».",
+    "legendOpen": "Tareas sin finalizar de la persona: estado actual, sea cual sea el periodo.",
+    "legendOverdue": "Tareas sin finalizar de la persona cuyo plazo ya venció (estado actual, plazo como máximo al final del periodo).",
+    "legendPrevious": "La misma cifra calculada para el periodo de igual duración justo anterior.",
+    "legendProgress": "Cuántas tareas del proyecto están finalizadas del total. Cada tarea pesa lo mismo.",
+    "legendReturns": "Cuántas veces en el periodo seleccionado el jefe de proyecto devolvió una tarea de la persona para corregir.",
+    "legendTitle": "Cómo contamos",
+    "loadFailed": "No se pudo cargar la clasificación",
+    "moved": "Movidas",
+    "movedBy": "Movido por",
+    "movedDays": "Cuánto (días)",
+    "movesHint": "los últimos del periodo: quién, cuánto y por qué",
+    "movesTitle": "Plazos movidos",
+    "noDeadline": "sin plazos",
+    "noMoves": "En este periodo no se movió ningún plazo.",
+    "noReason": "sin motivo",
+    "onTime": "A tiempo",
+    "open": "Abiertas",
+    "overdue": "Vencidas",
+    "peopleTitle": "Personas",
+    "period": "Periodo",
+    "person": "Persona",
+    "pm": "PM",
+    "position": "Puesto",
+    "previousMonth": "Mes anterior",
+    "previousPeriod": "Cambio respecto al periodo anterior",
+    "progress": "Progreso",
+    "project": "Proyecto",
+    "projectsTitle": "Proyectos",
+    "reason": "Motivo",
+    "returns": "Devoluciones para corregir",
+    "smallSample": "muestra pequeña",
+    "smallSampleHint": "Menos de 5 tareas finalizadas con plazo: con tan pocas el porcentaje es casual.",
+    "task": "Tarea",
+    "thisMonth": "Mes actual",
+    "tileLate": "Finalizadas con retraso",
+    "tileLateAverage": "retraso medio (días): {days}",
+    "tileMoved": "Plazo movido",
+    "tileMovedReasons": "con motivo: {withReason} · sin motivo: {withoutReason}",
+    "tileOnTime": "Finalizadas a tiempo",
+    "tileOnTimeNone": "ninguna tarea finalizada en el periodo",
+    "tileOnTimeShare": "{percent}% de las finalizadas en el periodo",
+    "tileOpen": "Abiertas ahora",
+    "tileOpenAtRisk": "en riesgo: {count} · vencen en días: {days}",
+    "tileOverdue": "Vencidas ahora",
+    "tileOverdueDays": "días de retraso en total: {days}",
+    "to": "Hasta",
+    "trendHint": "tareas finalizadas en la semana",
+    "trendLate": "con retraso",
+    "trendOnTime": "a tiempo",
+    "trendTitle": "Tendencia semanal"
+  },
   "settings": {
     "costCategories": {
       "hint": "Las categorías no se pueden eliminar: desactiva la que no uses. Una categoría desactivada no se puede elegir en un coste nuevo, y las partidas existentes la conservan.",
@@ -829,6 +931,7 @@
       "moveDown": "Bajar",
       "moveUp": "Subir",
       "newItemPlaceholder": "Nuevo elemento…",
+      "review": "Espera la aprobación del PM",
       "saveFailed": "No se pudo guardar el diccionario"
     },
     "fields": {

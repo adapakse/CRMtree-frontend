@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, ElementRef, OnInit, computed, inject, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, OnInit, computed, inject, input, output, signal, viewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Observable, switchMap } from 'rxjs';
 import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { AuthService } from '../../core/auth/auth.service';
 import { ToastService } from '../../core/services/toast.service';
@@ -108,6 +109,52 @@ const CREATE_PERMISSIONS: ProjectTaskPermissions = {
             <div class="empty-state">{{ 'states.loading' | transloco }}</div>
           } @else {
             <div class="panel-body">
+              @if (savedTask(); as saved) {
+                @if (saved.is_in_review) {
+                  <div class="review">
+                    <div class="review-title">{{ permissions().can_review ? t('panel.review.waiting') : t('panel.review.waitingForPm') }}</div>
+                    @if (permissions().can_review) {
+                      @if (isReturning()) {
+                        <label class="fl">{{ t('panel.review.commentLabel') }} <span class="req">*</span></label>
+                        <textarea #returnBox class="fta" rows="3" maxlength="4000" [(ngModel)]="returnComment"
+                                  [placeholder]="t('panel.review.commentPlaceholder')"
+                                  [class.fi-err]="isReturnSubmitted && !returnComment.trim()"></textarea>
+                        @if (isReturnSubmitted && !returnComment.trim()) {
+                          <div class="review-error">{{ t('panel.review.commentRequired') }}</div>
+                        }
+                        <div class="review-actions">
+                          <button class="btn btn-g" [disabled]="isReviewing()" (click)="isReturning.set(false)">{{ 'actions.cancel' | transloco }}</button>
+                          <button class="btn btn-p" [disabled]="isReviewing()" (click)="review('return')">{{ t('panel.review.confirmReturn') }}</button>
+                        </div>
+                      } @else {
+                        <div class="review-actions">
+                          <button class="btn btn-g" [disabled]="isReviewing()" (click)="startReturn()">{{ t('panel.review.return') }}</button>
+                          <button class="btn btn-p" [disabled]="isReviewing()" (click)="review('accept')">{{ t('panel.review.accept') }}</button>
+                        </div>
+                      }
+                    }
+                  </div>
+                } @else if (saved.last_return && saved.status_category !== 'done') {
+                  <div class="returned">
+                    <span class="returned-avatar" aria-hidden="true">{{ initialsOf(saved.last_return.reviewer_name) }}</span>
+                    <div class="returned-main">
+                      <div class="returned-line">
+                        <strong>{{ saved.last_return.reviewer_name ?? t('panel.history.systemUser') }}</strong>
+                        <span>{{ t('panel.review.returnedBy') }}</span>
+                        <span class="returned-time">· {{ saved.last_return.created_at | date:'dd.MM.yyyy HH:mm' }}</span>
+                      </div>
+                      <div class="returned-bubble">{{ saved.last_return.comment }}</div>
+                      <div><span class="returned-count">{{ t('panel.review.returnedCount', { count: saved.return_count ?? 1 }) }}</span></div>
+                    </div>
+                  </div>
+                }
+                @if (submitStatusId(); as reviewStatusId) {
+                  <div class="review submit">
+                    <span class="muted">{{ t('panel.review.submitHint') }}</span>
+                    <button class="btn btn-p" [disabled]="isReviewing()" (click)="submitForReview(reviewStatusId)">{{ t('panel.review.submit') }}</button>
+                  </div>
+                }
+              }
               <div class="fg">
                 <label class="fl">{{ t('panel.fields.name') }} <span class="req">*</span></label>
                 <input class="fi" [(ngModel)]="form.name" maxlength="300" [disabled]="!permissions().can_edit_content" [class.fi-err]="isSaveSubmitted && !form.name.trim()">
@@ -295,6 +342,9 @@ const CREATE_PERMISSIONS: ProjectTaskPermissions = {
                         <span class="muted">{{ entry.created_at | date:'dd.MM.yyyy HH:mm' }}</span>
                         <strong>{{ entry.user_name ?? t('panel.history.systemUser') }}</strong>
                         {{ describeHistoryEntry(entry) }}
+                        @if (entry.review_comment; as comment) {
+                          <div class="history-reason">{{ comment }}</div>
+                        }
                         @if (entry.end_date_change_reason; as reason) {
                           <div class="history-reason">{{ t('panel.history.endDateChangeReason', { reason }) }}</div>
                         }
@@ -333,6 +383,23 @@ const CREATE_PERMISSIONS: ProjectTaskPermissions = {
     .deadline { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:6px; }
     .deadline-label { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.4px; color:var(--gray-400); }
     .history-reason { color:var(--gray-500); font-style:italic; margin-top:1px; }
+    /* The template's whitespace is collapsed, so the gap after the time is set here. */
+    .history .muted { margin-right:6px; }
+    .review { display:flex; flex-direction:column; gap:8px; padding:12px 14px; border-radius:8px; background:var(--orange-pale); border:1px solid var(--orange-muted); }
+    /* A task the PM sent back reads like a message from them: who, when, and what to correct in a bubble. */
+    .returned { display:flex; gap:12px; padding:14px 16px; border-radius:12px; background:#FFFBEB; border:1px solid #FDE68A; }
+    .returned-avatar { flex:0 0 32px; width:32px; height:32px; border-radius:50%; background:#FEF3C7; color:#92400E; font-size:12px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; }
+    .returned-main { flex:1; min-width:0; display:flex; flex-direction:column; gap:8px; }
+    .returned-line { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 6px; font-size:14px; color:var(--gray-600); }
+    .returned-line strong { color:var(--gray-800); }
+    .returned-time { font-size:12px; color:var(--gray-500); white-space:nowrap; }
+    .returned-bubble { background:var(--surface); border:1px solid #FDE68A; border-radius:4px 12px 12px 12px; padding:10px 14px; font-size:14px; color:var(--gray-900); white-space:pre-wrap; overflow-wrap:anywhere; }
+    .returned-count { display:inline-block; font-size:12px; font-weight:600; color:#92400E; background:#FEF3C7; border:var(--pill-border); border-radius:10px; padding:2px 8px; }
+    .review.submit { flex-direction:row; align-items:center; justify-content:space-between; gap:12px; background:var(--gray-50); border-color:var(--gray-200); }
+    .review-title { font-size:14px; font-weight:700; color:var(--gray-800); }
+    .review-comment { font-size:14px; color:var(--gray-800); white-space:pre-wrap; }
+    .review-actions { display:flex; justify-content:flex-end; gap:8px; }
+    .review-error { font-size:12px; color:#B91C1C; }
     .panel-foot { padding:14px 24px; border-top:1px solid var(--gray-200); display:flex; align-items:center; gap:8px; }
     .foot-spacer { flex:1; }
     .assignee-list { display:flex; flex-wrap:wrap; gap:6px 16px; }
@@ -378,6 +445,13 @@ export class ProjectTaskPanelComponent implements OnInit {
   readonly isLoading = signal(true);
   readonly isSaving = signal(false);
   readonly isHistoryOpen = signal(false);
+  readonly isReviewing = signal(false);
+  readonly isReturning = signal(false);
+  private readonly returnBox = viewChild<ElementRef<HTMLTextAreaElement>>('returnBox');
+  returnComment = '';
+  /** The form as sent for the task just loaded; a different one now means unsaved edits. */
+  private loadedPayload = '';
+  isReturnSubmitted = false;
   readonly history = signal<ProjectTaskHistoryEntry[]>([]);
   private readonly loadedTask = signal<ProjectTaskDetail | null>(null);
   /** The task as stored — the header shows its deadline state, not what is being typed. */
@@ -400,6 +474,16 @@ export class ProjectTaskPanelComponent implements OnInit {
     if (!task) return this.config().statuses.filter(status => status.is_active);
     const allowed = new Set([task.status_id, ...task.permissions.allowed_status_ids]);
     return this.config().statuses.filter(status => allowed.has(status.id));
+  });
+  /**
+   * The review status the user may hand the task over to — set only when they can and it is not there yet.
+   * Not offered to whoever decides the review (the PM, the tenant admin): they would hand it over to themselves.
+   */
+  readonly submitStatusId = computed(() => {
+    const task = this.loadedTask();
+    if (!task || task.is_in_review || task.status_category === 'done' || task.permissions.can_edit_structure) return null;
+    const allowed = new Set(task.permissions.allowed_status_ids);
+    return this.config().statuses.find(status => status.is_review && status.is_active && allowed.has(status.id))?.id ?? null;
   });
   readonly parentCandidates = computed(() => {
     const excluded = this.descendantIdsOf(this.taskId());
@@ -505,8 +589,82 @@ export class ProjectTaskPanelComponent implements OnInit {
     if (willOpen) this.loadHistory();
   }
 
+  /** Up to two initials for the round badge next to a name; a dash for a deleted account. */
+  initialsOf(name: string | null): string {
+    const initials = (name ?? '').split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0].toUpperCase()).join('');
+    return initials || '–';
+  }
+
+  startReturn(): void {
+    this.isReturning.set(true);
+    // The box exists only after the next render.
+    setTimeout(() => this.returnBox()?.nativeElement.focus());
+  }
+
+  review(decision: 'accept' | 'return'): void {
+    const taskId = this.taskId();
+    if (taskId === null) return;
+    if (decision === 'return' && !this.returnComment.trim()) {
+      this.isReturnSubmitted = true;
+      return;
+    }
+    if (!this.hasUnsavedEdits()) {
+      this.finishReviewStep(this.sendDecision(taskId, decision), decision === 'accept' ? 'accepted' : 'returned');
+      return;
+    }
+    if (!this.isNameFilled()) return;
+    // What the reviewer changed in the form is saved first; the decision alone sets the status.
+    const { status_id: _status, ...edits } = this.buildPayload();
+    this.finishReviewStep(
+      this.api.updateTask(this.projectId(), taskId, edits).pipe(switchMap(() => this.sendDecision(taskId, decision))),
+      decision === 'accept' ? 'accepted' : 'returned',
+    );
+  }
+
+  private sendDecision(taskId: string, decision: 'accept' | 'return'): Observable<ProjectTaskDetail> {
+    return this.api.reviewTask(this.projectId(), taskId, decision, decision === 'return' ? this.returnComment.trim() : undefined);
+  }
+
+  /** True when the form differs from the task as it was loaded. */
+  private hasUnsavedEdits(): boolean {
+    return JSON.stringify(this.buildPayload()) !== this.loadedPayload;
+  }
+
+  private isNameFilled(): boolean {
+    this.isSaveSubmitted = !this.form.name.trim();
+    if (this.isSaveSubmitted) scrollToFirstError(this.host.nativeElement);
+    return !this.isSaveSubmitted;
+  }
+
+  submitForReview(reviewStatusId: string): void {
+    const taskId = this.taskId();
+    if (taskId === null) return;
+    // Edits made in the form go with the hand-over, so they are not lost when the panel closes.
+    const hasEdits = this.hasUnsavedEdits();
+    if (hasEdits && !this.isNameFilled()) return;
+    const payload = hasEdits ? { ...this.buildPayload(), status_id: reviewStatusId } : { status_id: reviewStatusId };
+    this.finishReviewStep(this.api.updateTask(this.projectId(), taskId, payload), 'submitted');
+  }
+
+  private finishReviewStep(request: Observable<ProjectTaskDetail>, doneKey: 'accepted' | 'returned' | 'submitted'): void {
+    this.isReviewing.set(true);
+    request.subscribe({
+      next: () => {
+        this.isReviewing.set(false);
+        this.toast.success(this.transloco.translate(`projects.panel.review.${doneKey}`));
+        this.saved.emit();
+      },
+      error: err => {
+        this.isReviewing.set(false);
+        this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('projects.panel.review.failed'));
+      },
+    });
+  }
+
   describeHistoryEntry(entry: ProjectTaskHistoryEntry): string {
     if (entry.action === 'project_task_created') return this.transloco.translate('projects.panel.history.created');
+    if (entry.review_decision === 'accepted') return this.transloco.translate('projects.panel.history.reviewAccepted');
+    if (entry.review_decision === 'returned') return this.transloco.translate('projects.panel.history.reviewReturned');
     const fields = Object.keys(entry.after_state ?? {})
       .map(field => {
         const labelKey = HISTORY_FIELD_LABEL_KEYS[field];
@@ -520,12 +678,7 @@ export class ProjectTaskPanelComponent implements OnInit {
   }
 
   save(): void {
-    if (!this.form.name.trim()) {
-      this.isSaveSubmitted = true;
-      scrollToFirstError(this.host.nativeElement);
-      return;
-    }
-    this.isSaveSubmitted = false;
+    if (!this.isNameFilled()) return;
     const taskId = this.taskId();
     const payload = this.buildPayload();
     const request = taskId === null
@@ -585,6 +738,7 @@ export class ProjectTaskPanelComponent implements OnInit {
       currencies,
     };
     this.loadedTask.set(task);
+    this.loadedPayload = JSON.stringify(this.buildPayload());
   }
 
   // Sends only the groups of fields this user may change; the backend rejects the rest.

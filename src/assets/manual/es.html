@@ -199,6 +199,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p1-proj-status">Estados y transiciones</a>
 <a class="sub" href="#p1-proj-deadlines">Plazos y retrasos</a>
 <a class="sub" href="#p1-proj-gantt">Cronología</a>
+<a class="sub" href="#p1-proj-ranking">Clasificación</a>
 <a class="sub" href="#p1-proj-card">Ficha del proyecto y vínculo con el CRM</a>
 <a class="sub" href="#p1-proj-external">Participantes externos</a>
 <a href="#p1-proj-finance">Finanzas del proyecto</a>
@@ -1156,6 +1157,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <div class="example"><span class="lbl">EJEMPLO · ACEPTAR UNA TAREA</span>
 <p>La tarea WCA-3 “Import danych” de Ewa Wiśniewska sigue por hacer. Su lista de estados ofrece solo “por hacer” y “en curso”. Cuando termina, la pasa a “en revisión” y, a partir de ahí, su lista de estados queda desactivada.</p>
 <p class="res">Karol Mazur, el revisor, acepta la tarea (hecha) o la devuelve (en curso). Anna Nowicka, como PM, puede establecer cualquier estado en cualquier momento, incluida la reapertura de una tarea terminada.</p></div>
+<p><b>Aprobación de la tarea por el PM.</b> La persona asignada termina el trabajo con el botón <b>«Entregar para revisión»</b>: la tarea pasa al estado «En revisión». El PM ve entonces dos botones en la tarea: <b>«Aceptar»</b> (la tarea queda finalizada) y <b>«Devolver para corregir»</b>. La devolución requiere un comentario: se añade a la conversación de la tarea, la persona asignada recibe una notificación y la tarea vuelve al trabajo. El comentario y el número de devoluciones se ven en la tarea y en el historial de cambios. Funciona igual en el navegador y en el teléfono. Qué estado significa esperar la aprobación lo indica el administrador en los ajustes de Proyectos (casilla «Espera la aprobación del PM»).</p>
 
 <h4 id="p1-proj-deadlines">Plazos: vencida, en riesgo, proyecto retrasado</h4>
 <p>CRMtree marca las tareas automáticamente a partir de su fecha límite y de la fecha de hoy:</p>
@@ -1181,9 +1183,20 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>La pestaña <b>“Cronología”</b> muestra las tareas como barras (un diagrama de Gantt) y usa los mismos filtros que la lista. Cambia la escala con <b>“Días”</b>, <b>“Semanas”</b> y <b>“Meses”</b>. Un contorno rojo significa vencida, uno ámbar en riesgo, y un rastro gris muestra la fecha límite original. La línea vertical roja es hoy, la línea morada discontinua es la fecha límite del proyecto, y el extremo rayado de una barra la sobrepasa. La cronología es de solo consulta; haz clic en una barra para abrir el panel de la tarea.</p>
 <figure class="webfig"><img loading="lazy" src="img/en_p05_gantt.jpg?v=20261113" width="1440" height="900" alt="Cronología del proyecto"><figcaption>“Cronología” en semanas: WCA-5 sobrepasa la fecha límite del proyecto (extremo rayado de la barra).</figcaption></figure>
 
+<h4 id="p1-proj-ranking"><span class="tag web">WEB</span>Clasificación</h4>
+<p>La vista <b>«Clasificación»</b> (selector en la parte superior del módulo Proyectos) muestra los resultados del equipo en el periodo elegido, por defecto el mes actual. La ven, con nombres, todos los empleados de la empresa que pertenecen a proyectos; las cuentas externas no. Cuentan los proyectos a los que perteneces (el administrador ve todos). Un clic en el encabezado de una columna ordena la tabla.</p>
+<ul>
+<li><b>Cerradas y aceptadas</b>: Tareas asignadas a la persona que se finalizaron en el periodo seleccionado (aceptadas por el jefe de proyecto).</li>
+<li><b>A tiempo</b>: Parte de ellas finalizada a más tardar en el plazo: cuentan la fecha y la hora de la tarea. Las tareas sin plazo no entran en esta cifra.</li>
+<li><b>Vencidas</b>: Tareas sin finalizar de la persona cuyo plazo ya venció (estado actual, plazo como máximo al final del periodo).</li>
+<li><b>Devoluciones para corregir</b>: Cuántas veces en el periodo seleccionado el jefe de proyecto devolvió una tarea de la persona para corregir.</li>
+</ul>
+<p data-ranking-dashboard>Sobre la tabla de personas están las tarjetas del periodo: tareas finalizadas a tiempo y con retraso (con el retraso medio), plazos movidos (con y sin motivo), tareas vencidas y abiertas ahora. Bajo las tres primeras ves el cambio respecto al periodo anterior de igual duración. Más abajo encontrarás la tendencia semanal (tareas finalizadas en cada una de las cinco últimas semanas), la tabla de proyectos (progreso, puntualidad, plazos movidos, tareas vencidas, retraso) y la lista de los últimos plazos movidos: quién lo movió, de cuándo a cuándo y por qué. Un clic en un proyecto o una tarea lo abre.</p>
+
 <h4 id="p1-proj-chat">Chat y adjuntos</h4>
 <p>La pestaña <b>“Chat”</b> es la conversación compartida del proyecto; cualquier miembro de un proyecto abierto puede escribir. Intro envía el mensaje, Mayús+Intro añade un salto de línea. Cada tarea tiene además su propia conversación en el panel de la tarea.</p>
 <p>Los mensajes no leídos se muestran con un número verde: en el menú junto al módulo Proyectos, en la tarjeta del proyecto en la lista, en la pestaña del chat y junto a la tarea en cuya conversación alguien ha escrito. El número desaparece cuando abres la conversación. Tu propio mensaje lleva una marca: una marca de verificación – enviado, dos – alguien lo ha leído, dos verdes – lo han leído todos. Pasa el cursor por encima para ver quién.</p>
+<p>Puedes corregir o eliminar tu propio mensaje: en el navegador con los enlaces <b>«Editar»</b> y <b>«Eliminar»</b> bajo el mensaje, en el teléfono manteniendo pulsado el mensaje. Un mensaje corregido lleva la marca «editado» y de uno eliminado queda la entrada «Mensaje eliminado», que deja de contar como no leído. El comentario de una tarea devuelta no se puede cambiar. Tienes 24 horas desde el envío; después los enlaces desaparecen. El PM y el administrador ven el texto anterior al pasar el ratón sobre «(editado)»; el texto de un mensaje eliminado no lo ve nadie.</p>
 <p>La pestaña <b>“Adjuntos”</b> reúne los archivos del proyecto: <b>“Añadir archivo”</b>, búsqueda por nombre de archivo, filtros por persona y fecha de alta, <b>“Descargar”</b> y <b>“Eliminar”</b>. Los PM y los participantes internos con acceso completo pueden añadir archivos. Los formatos admitidos incluyen PDF, documentos de Office, imágenes, CSV y ZIP.</p>
 <div class="twocol">
 <figure><img loading="lazy" src="img/en_p06_chat.jpg?v=20261113" width="1440" height="900" alt="Chat del proyecto"><figcaption>Chat del proyecto con Anna, Piotr y Marta Lis.</figcaption></figure>

@@ -56,6 +56,11 @@ const TENANT_DICTIONARY_OF: Record<ProjectDictionary, TenantDictionary> = {
             <label class="active-toggle">
               <input type="checkbox" [checked]="item.is_active" (change)="update(item, { is_active: !item.is_active })"> {{ t('settings.dictionary.active') }}
             </label>
+            @if (hasCategory()) {
+              <label class="active-toggle">
+                <input type="checkbox" [checked]="isReview(item)" (change)="update(item, { is_review: !isReview(item) })"> {{ t('settings.dictionary.review') }}
+              </label>
+            }
           </div>
         }
       </div>
@@ -143,7 +148,11 @@ export class ProjectDictionaryEditorComponent {
     if (name !== item.name) this.update(item, { name });
   }
 
-  update(item: ProjectDictionaryEntry, changes: { name?: string; color?: string; category?: TaskStatusCategory; is_active?: boolean }): void {
+  isReview(item: ProjectDictionaryEntry): boolean {
+    return (item as ProjectTaskStatus).is_review === true;
+  }
+
+  update(item: ProjectDictionaryEntry, changes: { name?: string; color?: string; category?: TaskStatusCategory; is_active?: boolean; is_review?: boolean }): void {
     this.save(this.api.updateDictionaryItem(this.dictionary(), item.id, changes));
   }
 

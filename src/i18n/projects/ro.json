@@ -68,12 +68,26 @@
       "empty": "Introduceți textul mesajului"
     },
     "hint": "Enter trimite mesajul, Shift+Enter adaugă o linie nouă.",
+    "own": {
+      "cancel": "Anulează",
+      "confirmDelete": "Ștergeți acest mesaj?",
+      "delete": "Șterge",
+      "deleteFailed": "Mesajul nu a putut fi șters",
+      "deleted": "Mesaj șters",
+      "edit": "Editează",
+      "editFailed": "Mesajul nu a putut fi salvat",
+      "edited": "editat",
+      "editedAt": "editat {time}",
+      "previousVersion": "Text anterior",
+      "save": "Salvează"
+    },
     "placeholder": "Scrieți un mesaj…",
     "read": {
       "readBy": "Citit de: {names}",
       "readByAll": "Citit de toți: {names}",
       "sent": "Trimis"
     },
+    "reviewReturn": "Returnare pentru corectare",
     "send": "Trimitere",
     "sendFailed": "Mesajul nu a putut fi trimis",
     "unreadCount": "Mesaje necitite: {count}"
@@ -696,7 +710,8 @@
     "views": {
       "myTasks": "Sarcinile mele",
       "portfolio": "Prezentare proiecte",
-      "projects": "Proiecte"
+      "projects": "Proiecte",
+      "ranking": "Clasament"
     }
   },
   "myTasks": {
@@ -770,6 +785,8 @@
         "type": "tip"
       },
       "loadFailed": "Istoricul nu a putut fi încărcat",
+      "reviewAccepted": "Managerul de proiect a aprobat sarcina",
+      "reviewReturned": "Managerul de proiect a returnat sarcina pentru corectare",
       "systemUser": "Sistem",
       "title": "Istoricul modificărilor"
     },
@@ -780,6 +797,25 @@
       "hint": "Mementoul va fi trimis tuturor persoanelor atribuite la 9:00 și necesită o dată de finalizare.",
       "label": "Memento prin e-mail",
       "none": "Niciunul"
+    },
+    "review": {
+      "accept": "Aprobă",
+      "accepted": "Sarcină aprobată",
+      "commentLabel": "Ce trebuie corectat",
+      "commentPlaceholder": "Descrieți ce trebuie corectat…",
+      "commentRequired": "Indicați ce trebuie corectat",
+      "confirmReturn": "Returnează sarcina",
+      "failed": "Decizia nu a putut fi salvată",
+      "return": "Returnează pentru corectare",
+      "returned": "Sarcină returnată pentru corectare",
+      "returnedBy": "a returnat sarcina pentru corectare",
+      "returnedCount": "Returnări: {count}",
+      "returnedTitle": "Returnată pentru corectare ({count}×)",
+      "submit": "Trimite la verificare",
+      "submitHint": "Managerul de proiect va aproba sarcina sau o va returna pentru corectare.",
+      "submitted": "Sarcină trimisă la verificare",
+      "waiting": "Sarcina așteaptă aprobarea dumneavoastră",
+      "waitingForPm": "Sarcina așteaptă aprobarea managerului de proiect"
     },
     "saveFailed": "Sarcina nu a putut fi salvată",
     "saved": "Sarcină salvată",
@@ -807,6 +843,72 @@
       "timeline": "Cronologie"
     }
   },
+  "ranking": {
+    "allProjects": "Toate proiectele",
+    "completed": "Închise și aprobate",
+    "customRange": "Interval personalizat",
+    "delay": "Întârziere",
+    "delayed": "Întârziat",
+    "deltaFewer": "▼ cu {count} mai puțin decât în perioada anterioară",
+    "deltaMore": "▲ cu {count} mai mult decât în perioada anterioară",
+    "deltaSame": "fără schimbări față de perioada anterioară",
+    "dueDate": "Termen",
+    "empty": "Nu există date în perioada selectată.",
+    "from": "De la",
+    "legendCompleted": "Sarcini atribuite persoanei, finalizate în perioada selectată (aprobate de managerul de proiect).",
+    "legendMoved": "Termenul sarcinii a fost modificat în perioada selectată. Prima stabilire a termenului nu este o mutare.",
+    "legendOnTime": "Ponderea celor finalizate cel târziu la termen – contează data și ora sarcinii. Sarcinile fără termen nu intră în acest rezultat. Un termen deja depășit la crearea sarcinii nu este luat în calcul – nici aici, nici la „Întârziate”.",
+    "legendOpen": "Sarcinile nefinalizate ale persoanei – starea de acum, indiferent de perioadă.",
+    "legendOverdue": "Sarcinile nefinalizate ale persoanei al căror termen a trecut (starea de acum, termen cel târziu la sfârșitul perioadei).",
+    "legendPrevious": "Același indicator calculat pentru perioada de aceeași lungime imediat anterioară.",
+    "legendProgress": "Câte sarcini ale proiectului sunt finalizate din total. Fiecare sarcină are aceeași pondere.",
+    "legendReturns": "De câte ori, în perioada selectată, managerul de proiect a returnat o sarcină a persoanei pentru corectare.",
+    "legendTitle": "Cum calculăm",
+    "loadFailed": "Clasamentul nu a putut fi încărcat",
+    "moved": "Mutate",
+    "movedBy": "Mutat de",
+    "movedDays": "Cu (zile)",
+    "movesHint": "ultimele din perioadă – cine, cu cât și de ce",
+    "movesTitle": "Termene mutate",
+    "noDeadline": "fără termene",
+    "noMoves": "În această perioadă nu a fost mutat niciun termen.",
+    "noReason": "fără motiv",
+    "onTime": "La termen",
+    "open": "Deschise",
+    "overdue": "Întârziate",
+    "peopleTitle": "Persoane",
+    "period": "Perioadă",
+    "person": "Persoană",
+    "pm": "PM",
+    "position": "Loc",
+    "previousMonth": "Luna precedentă",
+    "previousPeriod": "Schimbare față de perioada anterioară",
+    "progress": "Progres",
+    "project": "Proiect",
+    "projectsTitle": "Proiecte",
+    "reason": "Motiv",
+    "returns": "Returnări pentru corectare",
+    "smallSample": "eșantion mic",
+    "smallSampleHint": "Mai puțin de 5 sarcini finalizate cu termen – la un număr atât de mic procentul este întâmplător.",
+    "task": "Sarcină",
+    "thisMonth": "Luna curentă",
+    "tileLate": "Finalizate cu întârziere",
+    "tileLateAverage": "întârziere medie (zile): {days}",
+    "tileMoved": "Termen mutat",
+    "tileMovedReasons": "cu motiv: {withReason} · fără: {withoutReason}",
+    "tileOnTime": "Finalizate la termen",
+    "tileOnTimeNone": "nicio sarcină finalizată în perioadă",
+    "tileOnTimeShare": "{percent}% din cele finalizate în perioadă",
+    "tileOpen": "Deschise acum",
+    "tileOpenAtRisk": "în pericol: {count} · termen în zile: {days}",
+    "tileOverdue": "Întârziate acum",
+    "tileOverdueDays": "zile de întârziere în total: {days}",
+    "to": "Până la",
+    "trendHint": "sarcini finalizate în săptămână",
+    "trendLate": "cu întârziere",
+    "trendOnTime": "la termen",
+    "trendTitle": "Tendință săptămânală"
+  },
   "settings": {
     "costCategories": {
       "hint": "O categorie nu poate fi ștearsă — dezactivați-o pe cea nefolosită. O categorie dezactivată nu poate fi selectată într-un cost nou, iar pozițiile existente o păstrează.",
@@ -829,6 +931,7 @@
       "moveDown": "În jos",
       "moveUp": "În sus",
       "newItemPlaceholder": "Element nou…",
+      "review": "Așteaptă aprobarea PM-ului",
       "saveFailed": "Dicționarul nu a putut fi salvat"
     },
     "fields": {

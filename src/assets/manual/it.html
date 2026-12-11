@@ -199,6 +199,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p1-proj-status">Stati e transizioni</a>
 <a class="sub" href="#p1-proj-deadlines">Scadenze e ritardi</a>
 <a class="sub" href="#p1-proj-gantt">Timeline</a>
+<a class="sub" href="#p1-proj-ranking">Classifica</a>
 <a class="sub" href="#p1-proj-card">Scheda progetto e collegamento al CRM</a>
 <a class="sub" href="#p1-proj-external">Partecipanti esterni</a>
 <a href="#p1-proj-finance">Finanze del progetto</a>
@@ -1157,6 +1158,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <div class="example"><span class="lbl">ESEMPIO · ACCETTARE UN'ATTIVITÀ</span>
 <p>L'attività WCA-3 «Import danych» di Ewa Wiśniewska è ancora da fare. Il suo elenco degli stati propone solo «da fare» e «in corso». Quando ha finito, la sposta su «da approvare» e da quel momento il suo elenco degli stati è disattivato.</p>
 <p class="res">Karol Mazur, il revisore, accetta l'attività (completato) oppure la rimanda indietro (in corso). Anna Nowicka, come PM, può impostare qualsiasi stato in qualsiasi momento, anche riaprire un'attività conclusa.</p></div>
+<p><b>Approvazione dell’attività da parte del PM.</b> L’assegnatario conclude il lavoro con il pulsante <b>«Invia in revisione»</b>: l’attività passa allo stato «Da verificare». Il PM vede allora nell’attività due pulsanti: <b>«Approva»</b> (l’attività diventa conclusa) e <b>«Rimanda in revisione»</b>. Il rinvio richiede un commento: finisce nella conversazione dell’attività, l’assegnatario riceve una notifica e l’attività torna in lavorazione. Il commento e il numero di rinvii sono visibili nell’attività e nella cronologia delle modifiche. Funziona allo stesso modo nel browser e sul telefono. Quale stato indica l’attesa di approvazione lo stabilisce l’amministratore nelle impostazioni dei Progetti (casella «In attesa di approvazione del PM»).</p>
 
 <h4 id="p1-proj-deadlines">Scadenze: in ritardo, a rischio, progetto in ritardo</h4>
 <p>CRMtree contrassegna automaticamente le attività in base alla data di fine e alla data di oggi:</p>
@@ -1182,9 +1184,20 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>La scheda <b>«Timeline»</b> mostra le attività come barre (un diagramma di Gantt) e usa gli stessi filtri dell'elenco. Cambia la scala con <b>«Giorni»</b>, <b>«Settimane»</b> e <b>«Mesi»</b>. Un contorno rosso indica scaduta, uno ambra a rischio, e una scia grigia mostra la data di fine originale. La linea verticale rossa è oggi, la linea viola tratteggiata è la fine del progetto e l'estremità tratteggiata di una barra la supera. La timeline serve per la consultazione; fai clic su una barra per aprire il pannello dell'attività.</p>
 <figure class="webfig"><img loading="lazy" src="img/en_p05_gantt.jpg?v=20261113" width="1440" height="900" alt="Timeline del progetto"><figcaption>«Timeline» in settimane: WCA-5 supera la data di fine del progetto (estremità tratteggiata della barra).</figcaption></figure>
 
+<h4 id="p1-proj-ranking"><span class="tag web">WEB</span>Classifica</h4>
+<p>La vista <b>«Classifica»</b> (selettore in alto nel modulo Progetti) mostra i risultati del team nel periodo scelto, per impostazione predefinita il mese corrente. La vedono, con i nomi, tutti i dipendenti dell’azienda che fanno parte dei progetti; gli account esterni no. Contano i progetti di cui fai parte (l’amministratore li vede tutti). Un clic sull’intestazione di una colonna ordina la tabella.</p>
+<ul>
+<li><b>Chiuse e approvate</b>: Attività assegnate alla persona concluse nel periodo selezionato (approvate dal project manager).</li>
+<li><b>Nei tempi</b>: Quota di esse concluse entro la scadenza: contano data e ora dell’attività. Le attività senza scadenza non rientrano in questo valore.</li>
+<li><b>In ritardo</b>: Attività non concluse della persona con scadenza già passata (stato attuale, scadenza entro la fine del periodo).</li>
+<li><b>Rinvii in revisione</b>: Quante volte nel periodo selezionato il project manager ha rimandato in revisione un’attività della persona.</li>
+</ul>
+<p data-ranking-dashboard>Sopra la tabella delle persone ci sono i riquadri del periodo: attività concluse nei tempi e in ritardo (con il ritardo medio), scadenze spostate (con e senza motivazione), attività in ritardo e aperte ora. Sotto i primi tre vedi la variazione rispetto al periodo precedente di pari durata. Più in basso trovi l’andamento settimanale (attività concluse in ciascuna delle ultime cinque settimane), la tabella dei progetti (avanzamento, puntualità, scadenze spostate, attività in ritardo, ritardo) e l’elenco delle ultime scadenze spostate: chi l’ha spostata, da quando a quando e perché. Un clic su un progetto o un’attività lo apre.</p>
+
 <h4 id="p1-proj-chat">Chat e allegati</h4>
 <p>La scheda <b>«Chat»</b> è la conversazione condivisa del progetto; ogni membro di un progetto aperto può scrivere. Invio spedisce il messaggio, Maiusc+Invio va a capo. Ogni attività ha anche una propria discussione nel pannello dell'attività.</p>
 <p>I messaggi non letti sono indicati da un numero verde: nel menu accanto al modulo Progetti, sulla scheda del progetto nell’elenco, sulla scheda della chat e accanto all’attività nella cui conversazione qualcuno ha scritto. Il numero scompare quando apri la conversazione. Il tuo messaggio ha un segno: una spunta – inviato, due spunte – qualcuno l’ha letto, due spunte verdi – l’hanno letto tutti. Passa il cursore sul segno per vedere chi.</p>
+<p>Puoi correggere o eliminare un tuo messaggio: nel browser con i link <b>«Modifica»</b> ed <b>«Elimina»</b> sotto il messaggio, sul telefono tenendo premuto il messaggio. Un messaggio corretto riporta l’indicazione «modificato», mentre di uno eliminato resta la voce «Messaggio eliminato», che non conta più come non letto. Il commento di un’attività rimandata non può essere modificato. Hai 24 ore dall’invio: poi i link scompaiono. Il PM e l’amministratore vedono il testo precedente passando il mouse su «(modificato)»; il testo di un messaggio eliminato non lo vede nessuno.</p>
 <p>La scheda <b>«Allegati»</b> raccoglie i file del progetto: <b>«Aggiungi file»</b>, ricerca per nome del file, filtri per persona e data di aggiunta, <b>«Scarica»</b> ed <b>«Elimina»</b>. Le PM e i partecipanti interni con accesso completo possono aggiungere file. I formati accettati includono PDF, documenti Office, immagini, CSV e ZIP.</p>
 <div class="twocol">
 <figure><img loading="lazy" src="img/en_p06_chat.jpg?v=20261113" width="1440" height="900" alt="Chat del progetto"><figcaption>Chat del progetto con Anna, Piotr e Marta Lis.</figcaption></figure>

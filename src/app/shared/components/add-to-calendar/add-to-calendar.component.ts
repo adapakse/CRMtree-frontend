@@ -44,7 +44,8 @@ const MENU_GAP_PX = 4;
     :host { position:relative; display:inline-flex; }
     .trigger { display:inline-flex; align-items:center; gap:6px; border:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface)); background:var(--surface); border-radius:7px; padding:4px 6px; cursor:pointer; color:var(--gray-500); font-family:inherit; font-size:12px; }
     .trigger:hover { color:oklch(from #2f8f4d max(l, var(--text-min-l)) c h); border-color:#A8D9B6; }
-    .trigger.labelled { padding:6px 10px; }
+    /* With its label it stands among ordinary buttons (a panel's footer) and looks like one. */
+    .trigger.labelled { padding:8px 14px; font-size:14px; font-weight:500; color:var(--gray-600); border-radius:10px; border:1px solid var(--control-border); background:var(--control-bg); box-shadow:0 5px 14px rgba(0,0,0,.081); }
     .trigger svg { width:15px; height:15px; }
     .menu { position:fixed; z-index:1000; width:200px; }
   `],

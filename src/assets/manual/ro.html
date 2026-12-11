@@ -199,6 +199,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p1-proj-status">Statusuri și tranziții</a>
 <a class="sub" href="#p1-proj-deadlines">Termene și întârzieri</a>
 <a class="sub" href="#p1-proj-gantt">Cronologie</a>
+<a class="sub" href="#p1-proj-ranking">Clasament</a>
 <a class="sub" href="#p1-proj-card">Fișa proiectului și asocierea cu CRM</a>
 <a class="sub" href="#p1-proj-external">Participanți externi</a>
 <a href="#p1-proj-finance">Finanțele proiectului</a>
@@ -1157,6 +1158,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <div class="example"><span class="lbl">EXEMPLU · ACCEPTAREA UNEI SARCINI</span>
 <p>Sarcina WCA-3 „Import danych” a Ewei Wiśniewska este încă de făcut. Lista ei de statusuri oferă doar „de făcut” și „în curs”. Când a terminat, o mută la „de aprobat”, iar de atunci lista ei de statusuri este dezactivată.</p>
 <p class="res">Karol Mazur, verificatorul, fie acceptă sarcina (efectuat), fie o returnează (în curs). Anna Nowicka, ca PM, poate seta orice status în orice moment, inclusiv redeschiderea unei sarcini finalizate.</p></div>
+<p><b>Aprobarea sarcinii de către PM.</b> Persoana desemnată încheie lucrul cu butonul <b>„Trimite la verificare”</b> – sarcina trece în starea „De verificat”. PM-ul vede atunci în sarcină două butoane: <b>„Aprobă”</b> (sarcina devine finalizată) și <b>„Returnează pentru corectare”</b>. Returnarea necesită un comentariu: acesta ajunge în conversația sarcinii, persoana desemnată primește o notificare, iar sarcina revine în lucru. Comentariul și numărul de returnări sunt vizibile în sarcină și în istoricul modificărilor. Funcționează la fel în browser și pe telefon. Ce stare înseamnă așteptarea aprobării stabilește administratorul în setările Proiectelor (caseta „Așteaptă aprobarea PM-ului”).</p>
 
 <h4 id="p1-proj-deadlines">Termene: restante, la risc, proiect întârziat</h4>
 <p>CRMtree marchează automat sarcinile pe baza termenului lor și a datei de azi:</p>
@@ -1182,9 +1184,20 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>Fila <b>„Cronologie”</b> afișează sarcinile ca bare (o diagramă Gantt) și folosește aceleași filtre ca lista. Schimbați scara cu <b>„Zile”</b>, <b>„Săptămâni”</b> și <b>„Luni”</b>. Un contur roșu înseamnă restantă, unul chihlimbar la risc, iar o urmă gri arată termenul inițial. Linia verticală roșie este ziua de azi, linia violetă întreruptă este termenul proiectului, iar capătul hașurat al unei bare trece peste ea. Cronologia este pentru vizualizare; faceți clic pe o bară pentru a deschide panoul sarcinii.</p>
 <figure class="webfig"><img loading="lazy" src="img/en_p05_gantt.jpg?v=20261113" width="1440" height="900" alt="Cronologia proiectului"><figcaption>„Cronologie” pe săptămâni: WCA-5 depășește termenul proiectului (capătul hașurat al barei).</figcaption></figure>
 
+<h4 id="p1-proj-ranking"><span class="tag web">WEB</span>Clasament</h4>
+<p>Vizualizarea <b>„Clasament”</b> (comutatorul din partea de sus a modulului Proiecte) arată rezultatele echipei în perioada aleasă – implicit luna curentă. O văd, cu nume, toți angajații companiei care fac parte din proiecte; conturile externe nu. Se iau în calcul proiectele din care faceți parte (administratorul le vede pe toate). Un clic pe antetul unei coloane sortează tabelul.</p>
+<ul>
+<li><b>Închise și aprobate</b>: Sarcini atribuite persoanei, finalizate în perioada selectată (aprobate de managerul de proiect).</li>
+<li><b>La termen</b>: Ponderea celor finalizate cel târziu la termen – contează data și ora sarcinii. Sarcinile fără termen nu intră în acest rezultat.</li>
+<li><b>Întârziate</b>: Sarcinile nefinalizate ale persoanei al căror termen a trecut (starea de acum, termen cel târziu la sfârșitul perioadei).</li>
+<li><b>Returnări pentru corectare</b>: De câte ori, în perioada selectată, managerul de proiect a returnat o sarcină a persoanei pentru corectare.</li>
+</ul>
+<p data-ranking-dashboard>Deasupra tabelului cu persoane se află casetele perioadei: sarcini finalizate la termen și cu întârziere (cu întârzierea medie), termene mutate (cu și fără motiv), sarcini întârziate și deschise acum. Sub primele trei vedeți schimbarea față de perioada anterioară de aceeași lungime. Mai jos găsiți tendința săptămânală (sarcini finalizate în fiecare dintre ultimele cinci săptămâni), tabelul proiectelor (progres, punctualitate, termene mutate, sarcini întârziate, întârziere) și lista ultimelor termene mutate: cine l-a mutat, de când până când și de ce. Un clic pe un proiect sau pe o sarcină îl deschide.</p>
+
 <h4 id="p1-proj-chat">Chat și atașamente</h4>
 <p>Fila <b>„Chat”</b> este conversația comună a proiectului; orice membru al unui proiect deschis poate scrie. Enter trimite mesajul, Shift+Enter adaugă un rând nou. Fiecare sarcină are și propria discuție în panoul sarcinii.</p>
 <p>Mesajele necitite sunt indicate de un număr verde: în meniu lângă modulul Proiecte, pe cardul proiectului din listă, pe fila de chat și lângă sarcina în a cărei conversație a scris cineva. Numărul dispare când deschideți conversația. Mesajul dumneavoastră are un marcaj: o bifă – trimis, două bife – cineva l-a citit, două bife verzi – l-au citit toți. Treceți cu cursorul peste marcaj pentru a vedea cine.</p>
+<p>Puteți corecta sau șterge propriul mesaj: în browser cu linkurile <b>„Editează”</b> și <b>„Șterge”</b> de sub mesaj, pe telefon prin apăsare lungă pe mesaj. Un mesaj corectat are mențiunea „editat”, iar după unul șters rămâne intrarea „Mesaj șters” – acesta nu mai contează ca necitit. Comentariul unei sarcini returnate nu poate fi modificat. Aveți la dispoziție 24 de ore de la trimitere – apoi linkurile dispar. PM-ul și administratorul văd textul anterior când trec cu mouse-ul peste „(editat)”; textul unui mesaj șters nu îl vede nimeni.</p>
 <p>Fila <b>„Atașamente”</b> adună fișierele proiectului: <b>„Adăugați fișier”</b>, căutare după numele fișierului, filtre după persoană și data adăugării, <b>„Descărcare”</b> și <b>„Ștergere”</b>. PM-ii și participanții interni cu acces complet pot adăuga fișiere. Formatele acceptate includ PDF, documente Office, imagini, CSV și ZIP.</p>
 <div class="twocol">
 <figure><img loading="lazy" src="img/en_p06_chat.jpg?v=20261113" width="1440" height="900" alt="Chatul proiectului"><figcaption>Chatul proiectului cu Anna, Piotr și Marta Lis.</figcaption></figure>

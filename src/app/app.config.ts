@@ -5,6 +5,7 @@ import { provideAnimations } from '@angular/platform-browser/animations';
 import { routes } from './app.routes';
 import { jwtInterceptor } from './core/auth/jwt.interceptor';
 import { saveErrorInterceptor } from './core/services/save-error.interceptor';
+import { apiErrorLocalizeInterceptor } from './core/services/api-error-localize.interceptor';
 import { ssrApiBaseUrlInterceptor } from './core/services/ssr-api-base-url.interceptor';
 import { AuthService } from './core/auth/auth.service';
 import { AppSettingsService } from './core/services/app-settings.service';
@@ -31,7 +32,7 @@ function initApp(auth: AuthService, settings: AppSettingsService, locale: Locale
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes, withComponentInputBinding()),
-    provideHttpClient(withFetch(), withInterceptors([ssrApiBaseUrlInterceptor, jwtInterceptor, saveErrorInterceptor])),
+    provideHttpClient(withFetch(), withInterceptors([ssrApiBaseUrlInterceptor, jwtInterceptor, saveErrorInterceptor, apiErrorLocalizeInterceptor])),
     provideAnimations(),
     ...provideI18n(),
     {

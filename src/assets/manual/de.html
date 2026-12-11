@@ -199,6 +199,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p1-proj-status">Status und Übergänge</a>
 <a class="sub" href="#p1-proj-deadlines">Fristen und Verzögerungen</a>
 <a class="sub" href="#p1-proj-gantt">Zeitachse</a>
+<a class="sub" href="#p1-proj-ranking">Rangliste</a>
 <a class="sub" href="#p1-proj-card">Projektkarte und CRM-Verknüpfung</a>
 <a class="sub" href="#p1-proj-external">Externe Teilnehmer</a>
 <a href="#p1-proj-finance">Projektfinanzen</a>
@@ -1157,6 +1158,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <div class="example"><span class="lbl">BEISPIEL · EINE AUFGABE ABNEHMEN</span>
 <p>Ewa Wiśniewskas Aufgabe WCA-3 „Import danych“ ist noch zu erledigen. Ihre Statusliste bietet nur „zu erledigen“ und „in Arbeit“ an. Ist sie fertig, setzt sie sie auf „zur Prüfung“, und von da an ist ihre Statusliste deaktiviert.</p>
 <p class="res">Karol Mazur, der Prüfer, nimmt die Aufgabe entweder ab (erledigt) oder gibt sie zurück (in Arbeit). Anna Nowicka kann als PM jederzeit jeden Status setzen, auch eine erledigte Aufgabe wieder öffnen.</p></div>
+<p><b>Freigabe einer Aufgabe durch den Projektleiter.</b> Die zugewiesene Person schließt die Arbeit mit der Schaltfläche <b>„Zur Prüfung übergeben“</b> ab – die Aufgabe wechselt in den Status „Zur Prüfung“. Der Projektleiter sieht dann in der Aufgabe zwei Schaltflächen: <b>„Freigeben“</b> (die Aufgabe wird abgeschlossen) und <b>„Zur Überarbeitung zurückgeben“</b>. Die Rückgabe erfordert einen Kommentar: Er erscheint in der Unterhaltung zur Aufgabe, die zugewiesene Person wird benachrichtigt, und die Aufgabe geht zurück in die Bearbeitung. Kommentar und Anzahl der Rückgaben sind in der Aufgabe und im Änderungsverlauf sichtbar. Das funktioniert im Browser und auf dem Telefon gleich. Welcher Status das Warten auf Freigabe bedeutet, legt der Administrator in den Projekteinstellungen fest (Feld „Wartet auf Freigabe durch den PL“).</p>
 
 <h4 id="p1-proj-deadlines">Fristen: überfällig, gefährdet, verzögertes Projekt</h4>
 <p>CRMtree markiert Aufgaben automatisch anhand ihres Enddatums und des heutigen Datums:</p>
@@ -1182,9 +1184,20 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>Die Registerkarte <b>„Zeitachse“</b> zeigt Aufgaben als Balken (ein Gantt-Diagramm) und nutzt dieselben Filter wie die Liste. Den Maßstab stellen Sie mit <b>„Tage“</b>, <b>„Wochen“</b> und <b>„Monate“</b> um. Ein roter Rand bedeutet überfällig, ein bernsteinfarbener gefährdet, und eine graue Spur zeigt das ursprüngliche Enddatum. Die rote senkrechte Linie ist heute, die gestrichelte violette Linie ist das Projektende, und das schraffierte Ende eines Balkens reicht darüber hinaus. Die Zeitachse dient der Ansicht; klicken Sie auf einen Balken, um das Aufgabenpanel zu öffnen.</p>
 <figure class="webfig"><img loading="lazy" src="img/en_p05_gantt.jpg?v=20261113" width="1440" height="900" alt="Projekt-Zeitachse"><figcaption>„Zeitachse“ in Wochen: WCA-5 reicht über das Projektende hinaus (schraffiertes Ende des Balkens).</figcaption></figure>
 
+<h4 id="p1-proj-ranking"><span class="tag web">WEB</span>Rangliste</h4>
+<p>Die Ansicht <b>„Rangliste“</b> (Umschalter oben im Modul Projekte) zeigt die Ergebnisse des Teams im gewählten Zeitraum – standardmäßig im aktuellen Monat. Alle Mitarbeiter des Unternehmens, die Projekten angehören, sehen sie mit Namen; externe Konten nicht. Gezählt werden die Projekte, denen Sie angehören (der Administrator sieht alle). Ein Klick auf eine Spaltenüberschrift sortiert die Tabelle.</p>
+<ul>
+<li><b>Abgeschlossen und freigegeben</b>: Der Person zugewiesene Aufgaben, die im gewählten Zeitraum abgeschlossen (vom Projektleiter freigegeben) wurden.</li>
+<li><b>Termingerecht</b>: Anteil davon, der spätestens zum Termin abgeschlossen wurde – es zählen Datum und Uhrzeit der Aufgabe. Aufgaben ohne Termin bleiben unberücksichtigt.</li>
+<li><b>Überfällig</b>: Nicht abgeschlossene Aufgaben der Person, deren Termin verstrichen ist (Stand jetzt, Termin spätestens am Ende des Zeitraums).</li>
+<li><b>Rückgaben zur Überarbeitung</b>: Wie oft der Projektleiter im gewählten Zeitraum eine Aufgabe der Person zur Überarbeitung zurückgegeben hat.</li>
+</ul>
+<p data-ranking-dashboard>Über der Personentabelle stehen die Kacheln des Zeitraums: termingerecht und verspätet abgeschlossene Aufgaben (mit der durchschnittlichen Verspätung), verschobene Termine (mit und ohne Begründung), jetzt überfällige und offene Aufgaben. Unter den ersten drei sehen Sie die Veränderung zum vorherigen, gleich langen Zeitraum. Darunter finden Sie den Wochentrend (abgeschlossene Aufgaben in jeder der letzten fünf Wochen), die Projekttabelle (Fortschritt, Termintreue, Verschiebungen, überfällige Aufgaben, Verzug) und die Liste der letzten Terminverschiebungen: wer verschoben hat, von wann auf wann und warum. Ein Klick auf ein Projekt oder eine Aufgabe öffnet es.</p>
+
 <h4 id="p1-proj-chat">Chat und Anhänge</h4>
 <p>Die Registerkarte <b>„Chat“</b> ist die gemeinsame Unterhaltung des Projekts; jedes Mitglied eines offenen Projekts kann schreiben. Enter sendet die Nachricht, Umschalt+Enter fügt einen Zeilenumbruch ein. Jede Aufgabe hat zudem eine eigene Unterhaltung im Aufgabenpanel.</p>
 <p>Ungelesene Nachrichten zeigt eine grüne Zahl: im Menü beim Modul Projekte, auf der Projektkarte in der Liste, auf dem Chat-Reiter und bei der Aufgabe, in deren Unterhaltung jemand geschrieben hat. Die Zahl verschwindet, sobald Sie die Unterhaltung öffnen. Ihre eigene Nachricht trägt ein Zeichen: ein Häkchen – gesendet, zwei Häkchen – jemand hat sie gelesen, zwei grüne Häkchen – alle haben sie gelesen. Wenn Sie mit der Maus darauf zeigen, sehen Sie, wer.</p>
+<p>Ihre eigene Nachricht können Sie korrigieren oder löschen: im Browser über die Links <b>„Bearbeiten“</b> und <b>„Löschen“</b> unter der Nachricht, auf dem Telefon durch langes Drücken auf die Nachricht. Eine korrigierte Nachricht trägt den Hinweis „bearbeitet“, von einer gelöschten bleibt der Eintrag „Nachricht gelöscht“ – sie zählt dann auch nicht mehr als ungelesen. Der Kommentar zu einer zurückgegebenen Aufgabe lässt sich nicht ändern. Dafür haben Sie 24 Stunden ab dem Senden – danach verschwinden die Links. Projektleiter und Administrator sehen beim Überfahren von „(bearbeitet)“ den vorherigen Wortlaut; den Text einer gelöschten Nachricht sieht niemand.</p>
 <p>Die Registerkarte <b>„Anhänge“</b> sammelt die Projektdateien: <b>„Datei hinzufügen“</b>, Suche nach Dateinamen, Filter nach Person und Hinzufügedatum, <b>„Herunterladen“</b> und <b>„Löschen“</b>. PMs und interne Teilnehmer mit Vollzugriff können Dateien hinzufügen. Akzeptierte Formate sind unter anderem PDF, Office-Dokumente, Bilder, CSV und ZIP.</p>
 <div class="twocol">
 <figure><img loading="lazy" src="img/en_p06_chat.jpg?v=20261113" width="1440" height="900" alt="Projekt-Chat"><figcaption>Projekt-Chat mit Anna, Piotr und Marta Lis.</figcaption></figure>

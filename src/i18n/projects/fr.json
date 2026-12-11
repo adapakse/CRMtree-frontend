@@ -68,12 +68,26 @@
       "empty": "Saisissez le texte du message"
     },
     "hint": "Entrée envoie le message, Maj+Entrée ajoute une nouvelle ligne.",
+    "own": {
+      "cancel": "Annuler",
+      "confirmDelete": "Supprimer ce message ?",
+      "delete": "Supprimer",
+      "deleteFailed": "Impossible de supprimer le message",
+      "deleted": "Message supprimé",
+      "edit": "Modifier",
+      "editFailed": "Impossible d’enregistrer le message",
+      "edited": "modifié",
+      "editedAt": "modifié {time}",
+      "previousVersion": "Texte précédent",
+      "save": "Enregistrer"
+    },
     "placeholder": "Écrivez un message…",
     "read": {
       "readBy": "Lu par : {names}",
       "readByAll": "Lu par tous : {names}",
       "sent": "Envoyé"
     },
+    "reviewReturn": "Renvoi pour correction",
     "send": "Envoyer",
     "sendFailed": "Impossible d’envoyer le message",
     "unreadCount": "Messages non lus : {count}"
@@ -696,7 +710,8 @@
     "views": {
       "myTasks": "Mes tâches",
       "portfolio": "Vue des projets",
-      "projects": "Projets"
+      "projects": "Projets",
+      "ranking": "Classement"
     }
   },
   "myTasks": {
@@ -770,6 +785,8 @@
         "type": "type"
       },
       "loadFailed": "Impossible de charger l’historique",
+      "reviewAccepted": "Le chef de projet a validé la tâche",
+      "reviewReturned": "Le chef de projet a renvoyé la tâche pour correction",
       "systemUser": "Système",
       "title": "Historique des modifications"
     },
@@ -780,6 +797,25 @@
       "hint": "Le rappel sera envoyé à toutes les personnes assignées à 9:00 et nécessite une date de fin.",
       "label": "Rappel par e-mail",
       "none": "Aucun"
+    },
+    "review": {
+      "accept": "Valider",
+      "accepted": "Tâche validée",
+      "commentLabel": "Ce qu’il faut corriger",
+      "commentPlaceholder": "Décrivez ce qu’il faut corriger…",
+      "commentRequired": "Indiquez ce qu’il faut corriger",
+      "confirmReturn": "Renvoyer la tâche",
+      "failed": "Impossible d’enregistrer la décision",
+      "return": "Renvoyer pour correction",
+      "returned": "Tâche renvoyée pour correction",
+      "returnedBy": "a renvoyé la tâche pour correction",
+      "returnedCount": "Renvois : {count}",
+      "returnedTitle": "Renvoyée pour correction ({count}×)",
+      "submit": "Soumettre pour vérification",
+      "submitHint": "Le chef de projet validera la tâche ou la renverra pour correction.",
+      "submitted": "Tâche soumise pour vérification",
+      "waiting": "La tâche attend votre validation",
+      "waitingForPm": "La tâche attend la validation du chef de projet"
     },
     "saveFailed": "Impossible d’enregistrer la tâche",
     "saved": "Tâche enregistrée",
@@ -807,6 +843,72 @@
       "timeline": "Chronologie"
     }
   },
+  "ranking": {
+    "allProjects": "Tous les projets",
+    "completed": "Clôturées et validées",
+    "customRange": "Plage personnalisée",
+    "delay": "Retard",
+    "delayed": "En retard",
+    "deltaFewer": "▼ {count} de moins que sur la période précédente",
+    "deltaMore": "▲ {count} de plus que sur la période précédente",
+    "deltaSame": "inchangé par rapport à la période précédente",
+    "dueDate": "Échéance",
+    "empty": "Aucune donnée pour la période choisie.",
+    "from": "Du",
+    "legendCompleted": "Tâches assignées à la personne et terminées pendant la période choisie (validées par le chef de projet).",
+    "legendMoved": "L’échéance de la tâche a été modifiée pendant la période choisie. La première définition d’une échéance n’est pas un déplacement.",
+    "legendOnTime": "Part d’entre elles terminée au plus tard à l’échéance – la date et l’heure de la tâche comptent. Les tâches sans échéance n’entrent pas dans ce chiffre. Une échéance déjà dépassée à la création de la tâche n’est pas prise en compte – ni ici ni dans « En retard ».",
+    "legendOpen": "Tâches non terminées de la personne – état actuel, quelle que soit la période.",
+    "legendOverdue": "Tâches non terminées de la personne dont l’échéance est dépassée (état actuel, échéance au plus tard à la fin de la période).",
+    "legendPrevious": "Le même chiffre calculé pour la période de même durée juste avant celle choisie.",
+    "legendProgress": "Nombre de tâches du projet terminées sur l’ensemble. Chaque tâche pèse autant.",
+    "legendReturns": "Nombre de fois où, pendant la période choisie, le chef de projet a renvoyé une tâche de la personne pour correction.",
+    "legendTitle": "Comment nous comptons",
+    "loadFailed": "Impossible de charger le classement",
+    "moved": "Déplacées",
+    "movedBy": "Déplacée par",
+    "movedDays": "De (jours)",
+    "movesHint": "les dernières de la période – qui, de combien et pourquoi",
+    "movesTitle": "Échéances déplacées",
+    "noDeadline": "aucune échéance",
+    "noMoves": "Aucune échéance n’a été déplacée sur cette période.",
+    "noReason": "sans motif",
+    "onTime": "Dans les délais",
+    "open": "Ouvertes",
+    "overdue": "En retard",
+    "peopleTitle": "Personnes",
+    "period": "Période",
+    "person": "Personne",
+    "pm": "Chef de projet",
+    "position": "Rang",
+    "previousMonth": "Mois précédent",
+    "previousPeriod": "Évolution par rapport à la période précédente",
+    "progress": "Avancement",
+    "project": "Projet",
+    "projectsTitle": "Projets",
+    "reason": "Motif",
+    "returns": "Renvois pour correction",
+    "smallSample": "petit échantillon",
+    "smallSampleHint": "Moins de 5 tâches terminées avec échéance – avec si peu, le pourcentage relève du hasard.",
+    "task": "Tâche",
+    "thisMonth": "Mois en cours",
+    "tileLate": "Terminées en retard",
+    "tileLateAverage": "retard moyen (jours) : {days}",
+    "tileMoved": "Échéance déplacée",
+    "tileMovedReasons": "avec motif : {withReason} · sans : {withoutReason}",
+    "tileOnTime": "Terminées dans les délais",
+    "tileOnTimeNone": "aucune tâche terminée sur la période",
+    "tileOnTimeShare": "{percent}% des tâches terminées sur la période",
+    "tileOpen": "Ouvertes actuellement",
+    "tileOpenAtRisk": "à risque : {count} · échéance sous jours : {days}",
+    "tileOverdue": "En retard actuellement",
+    "tileOverdueDays": "jours de retard au total : {days}",
+    "to": "Au",
+    "trendHint": "tâches terminées dans la semaine",
+    "trendLate": "en retard",
+    "trendOnTime": "dans les délais",
+    "trendTitle": "Tendance hebdomadaire"
+  },
   "settings": {
     "costCategories": {
       "hint": "Une catégorie ne peut pas être supprimée — désactivez celle que vous n’utilisez plus. Une catégorie désactivée ne peut pas être choisie pour un nouveau coût, mais les lignes existantes la conservent.",
@@ -829,6 +931,7 @@
       "moveDown": "Descendre",
       "moveUp": "Monter",
       "newItemPlaceholder": "Nouvel élément…",
+      "review": "En attente de validation du chef de projet",
       "saveFailed": "Impossible d’enregistrer le dictionnaire"
     },
     "fields": {

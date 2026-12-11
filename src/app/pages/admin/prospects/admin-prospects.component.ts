@@ -3005,7 +3005,7 @@ export class AdminProspectsComponent implements OnInit, OnDestroy {
       },
       error: err => {
         this.toLeadLoading.set(null);
-        if (err.status === 409 && err.error?.error === 'duplicate_company') {
+        if (err.status === 409 && (err.error?.code === 'PROSPECT_DUPLICATE_COMPANY' || err.error?.error === 'duplicate_company')) {
           this.toLeadDuplicateError.set(err.error.existing);
         } else if (err.status === 409 && err.error?.nip_conflict) {
           this.toast.error(err.error.error);

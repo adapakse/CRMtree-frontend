@@ -68,12 +68,26 @@
       "empty": "Upišite tekst poruke"
     },
     "hint": "Enter šalje poruku, Shift+Enter dodaje novi redak.",
+    "own": {
+      "cancel": "Odustani",
+      "confirmDelete": "Izbrisati ovu poruku?",
+      "delete": "Izbriši",
+      "deleteFailed": "Poruku nije moguće izbrisati",
+      "deleted": "Poruka izbrisana",
+      "edit": "Uredi",
+      "editFailed": "Poruku nije moguće spremiti",
+      "edited": "uređeno",
+      "editedAt": "uređeno {time}",
+      "previousVersion": "Prethodni tekst",
+      "save": "Spremi"
+    },
     "placeholder": "Napišite poruku…",
     "read": {
       "readBy": "Pročitali: {names}",
       "readByAll": "Pročitali svi: {names}",
       "sent": "Poslano"
     },
+    "reviewReturn": "Povrat na doradu",
     "send": "Pošalji",
     "sendFailed": "Slanje poruke nije uspjelo",
     "unreadCount": "Nepročitane poruke: {count}"
@@ -696,7 +710,8 @@
     "views": {
       "myTasks": "Moji zadaci",
       "portfolio": "Pregled projekata",
-      "projects": "Projekti"
+      "projects": "Projekti",
+      "ranking": "Poredak"
     }
   },
   "myTasks": {
@@ -770,6 +785,8 @@
         "type": "vrsta"
       },
       "loadFailed": "Dohvaćanje povijesti nije uspjelo",
+      "reviewAccepted": "Voditelj projekta prihvatio je zadatak",
+      "reviewReturned": "Voditelj projekta vratio je zadatak na doradu",
       "systemUser": "Sustav",
       "title": "Povijest promjena"
     },
@@ -780,6 +797,25 @@
       "hint": "Podsjetnik će u 9:00 stići svim dodijeljenim osobama i zahtijeva datum završetka.",
       "label": "Podsjetnik e-poštom",
       "none": "Nema"
+    },
+    "review": {
+      "accept": "Prihvati",
+      "accepted": "Zadatak prihvaćen",
+      "commentLabel": "Što treba ispraviti",
+      "commentPlaceholder": "Opišite što treba ispraviti…",
+      "commentRequired": "Upišite što treba ispraviti",
+      "confirmReturn": "Vrati zadatak",
+      "failed": "Odluku nije moguće spremiti",
+      "return": "Vrati na doradu",
+      "returned": "Zadatak vraćen na doradu",
+      "returnedBy": "vratio/la je zadatak na doradu",
+      "returnedCount": "Povrati: {count}",
+      "returnedTitle": "Vraćeno na doradu ({count}×)",
+      "submit": "Predaj na provjeru",
+      "submitHint": "Voditelj projekta prihvatit će zadatak ili ga vratiti na doradu.",
+      "submitted": "Zadatak predan na provjeru",
+      "waiting": "Zadatak čeka vaše odobrenje",
+      "waitingForPm": "Zadatak čeka odobrenje voditelja projekta"
     },
     "saveFailed": "Spremanje zadatka nije uspjelo",
     "saved": "Zadatak je spremljen",
@@ -807,6 +843,72 @@
       "timeline": "Vremenska crta"
     }
   },
+  "ranking": {
+    "allProjects": "Svi projekti",
+    "completed": "Zatvoreno i prihvaćeno",
+    "customRange": "Vlastiti raspon",
+    "delay": "Kašnjenje",
+    "delayed": "Kasni",
+    "deltaFewer": "▼ {count} manje nego u prethodnom razdoblju",
+    "deltaMore": "▲ {count} više nego u prethodnom razdoblju",
+    "deltaSame": "bez promjene u odnosu na prethodno razdoblje",
+    "dueDate": "Rok",
+    "empty": "Nema podataka za odabrano razdoblje.",
+    "from": "Od",
+    "legendCompleted": "Zadaci dodijeljeni osobi koji su u odabranom razdoblju završeni (prihvatio ih je voditelj projekta).",
+    "legendMoved": "Rok zadatka promijenjen je u odabranom razdoblju. Prvo postavljanje roka nije pomicanje.",
+    "legendOnTime": "Udio onih koji su završeni najkasnije do roka – računaju se datum i sat zadatka. Zadaci bez roka ne ulaze u ovaj rezultat. Rok koji je već prošao u trenutku izrade zadatka ne uzima se u obzir – ni ovdje ni u „Zakašnjelo”.",
+    "legendOpen": "Nezavršeni zadaci osobe – trenutačno stanje, bez obzira na razdoblje.",
+    "legendOverdue": "Nezavršeni zadaci osobe kojima je rok već prošao (trenutačno stanje, rok najkasnije do kraja razdoblja).",
+    "legendPrevious": "Isti pokazatelj izračunat za razdoblje iste duljine neposredno prije odabranog.",
+    "legendProgress": "Koliko je zadataka projekta završeno od ukupnog broja. Svaki zadatak vrijedi jednako.",
+    "legendReturns": "Koliko je puta u odabranom razdoblju voditelj projekta vratio zadatak osobe na doradu.",
+    "legendTitle": "Kako računamo",
+    "loadFailed": "Poredak nije moguće učitati",
+    "moved": "Pomaknuto",
+    "movedBy": "Pomaknuo",
+    "movedDays": "Za (dana)",
+    "movesHint": "posljednji u razdoblju – tko, za koliko i zašto",
+    "movesTitle": "Pomaknuti rokovi",
+    "noDeadline": "nema rokova",
+    "noMoves": "U ovom razdoblju nije pomaknut nijedan rok.",
+    "noReason": "bez obrazloženja",
+    "onTime": "Na vrijeme",
+    "open": "Otvoreno",
+    "overdue": "Zakašnjelo",
+    "peopleTitle": "Osobe",
+    "period": "Razdoblje",
+    "person": "Osoba",
+    "pm": "Voditelj",
+    "position": "Mjesto",
+    "previousMonth": "Prethodni mjesec",
+    "previousPeriod": "Promjena u odnosu na prethodno razdoblje",
+    "progress": "Napredak",
+    "project": "Projekt",
+    "projectsTitle": "Projekti",
+    "reason": "Obrazloženje",
+    "returns": "Povrati na doradu",
+    "smallSample": "mali uzorak",
+    "smallSampleHint": "Manje od 5 završenih zadataka s rokom – uz tako mali broj postotak je slučajan.",
+    "task": "Zadatak",
+    "thisMonth": "Tekući mjesec",
+    "tileLate": "Završeno sa zakašnjenjem",
+    "tileLateAverage": "prosječno kašnjenje (dana): {days}",
+    "tileMoved": "Rok pomaknut",
+    "tileMovedReasons": "s obrazloženjem: {withReason} · bez: {withoutReason}",
+    "tileOnTime": "Završeno na vrijeme",
+    "tileOnTimeNone": "nema zadataka završenih u razdoblju",
+    "tileOnTimeShare": "{percent}% završenih u razdoblju",
+    "tileOpen": "Trenutačno otvoreno",
+    "tileOpenAtRisk": "ugroženo: {count} · rok unutar dana: {days}",
+    "tileOverdue": "Trenutačno zakašnjelo",
+    "tileOverdueDays": "ukupno dana kašnjenja: {days}",
+    "to": "Do",
+    "trendHint": "zadaci završeni u tjednu",
+    "trendLate": "sa zakašnjenjem",
+    "trendOnTime": "na vrijeme",
+    "trendTitle": "Tjedni trend"
+  },
   "settings": {
     "costCategories": {
       "hint": "Kategoriju nije moguće izbrisati — onu koju ne koristite isključite. Isključenu kategoriju nije moguće odabrati u novom trošku, a postojeće stavke je zadržavaju.",
@@ -829,6 +931,7 @@
       "moveDown": "Dolje",
       "moveUp": "Gore",
       "newItemPlaceholder": "Nova stavka…",
+      "review": "Čeka odobrenje voditelja",
       "saveFailed": "Spremanje šifrarnika nije uspjelo"
     },
     "fields": {

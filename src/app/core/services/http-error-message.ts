@@ -1,6 +1,6 @@
 import { HttpContextToken, HttpErrorResponse } from '@angular/common/http';
 import { TranslocoService } from '@jsverse/transloco';
-import { apiErrorMessage, localizedApiErrorMessage } from './api-error.util';
+import { apiErrorMessage, isLocalizedApiMessage, localizedApiErrorMessage } from './api-error.util';
 
 /**
  * Set on a request whose screen shows the failure itself (e.g. under a form),
@@ -22,6 +22,8 @@ export function describeHttpError(error: unknown, transloco: TranslocoService): 
   const details = (err?.error as { details?: { message?: string }[] } | null)?.details;
 
   if (status === 0) return t('offline');
+  // A text the app translated from the API's error code says more than the status alone.
+  if (apiMessage && isLocalizedApiMessage(apiMessage)) return apiMessage;
   if (status === 400) {
     const detailText = transloco.getActiveLang() === 'pl'
       ? (details ?? []).map(d => d.message).filter(Boolean).join('; ')

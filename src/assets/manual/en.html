@@ -199,6 +199,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p1-proj-status">Statuses and transitions</a>
 <a class="sub" href="#p1-proj-deadlines">Deadlines and delays</a>
 <a class="sub" href="#p1-proj-gantt">Timeline</a>
+<a class="sub" href="#p1-proj-ranking">Ranking</a>
 <a class="sub" href="#p1-proj-card">Project card and CRM link</a>
 <a class="sub" href="#p1-proj-external">External participants</a>
 <a href="#p1-proj-finance">Project finance</a>
@@ -1157,6 +1158,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <div class="example"><span class="lbl">EXAMPLE · ACCEPTING A TASK</span>
 <p>Ewa Wiśniewska’s task WCA-3 “Import danych” is still to do. Her status list offers only “to do” and “in progress”. When she has finished she moves it on to “for review”, and from then on her status list is disabled.</p>
 <p class="res">Karol Mazur, the controller, either accepts the task (done) or sends it back (in progress). Anna Nowicka, as PM, can set any status at any time, including reopening a finished task.</p></div>
+<p><b>Approval of a task by the PM.</b> The assignee finishes the work with the <b>“Hand over for review”</b> button – the task moves to the “In review” status. The PM then sees two buttons in the task: <b>“Accept”</b> (the task becomes done) and <b>“Return for revision”</b>. A return requires a comment: it goes into the task’s conversation, the assignee is notified, and the task goes back to work. The comment and the number of returns are visible in the task and in its change history. It works the same in the browser and on the phone. Which status means waiting for approval is set by the administrator in the Projects settings (the “Waits for the PM’s approval” box).</p>
 
 <h4 id="p1-proj-deadlines">Deadlines: overdue, at risk, delayed project</h4>
 <p>CRMtree marks tasks automatically from their end date and today’s date:</p>
@@ -1182,9 +1184,20 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>The <b>“Timeline”</b> tab shows tasks as bars (a Gantt chart) and uses the same filters as the list. Switch the scale with <b>“Days”</b>, <b>“Weeks”</b> and <b>“Months”</b>. A red outline means overdue, an amber one at risk, and a grey trail shows the original end date. The red vertical line is today, the dashed purple line is the project end date, and the hatched end of a bar runs past it. The timeline is for viewing; click a bar to open the task panel.</p>
 <figure class="webfig"><img loading="lazy" src="img/en_p05_gantt.jpg?v=20261113" width="1440" height="900" alt="Project timeline"><figcaption>“Timeline” in weeks: WCA-5 runs past the project end date (hatched end of the bar).</figcaption></figure>
 
+<h4 id="p1-proj-ranking"><span class="tag web">WEB</span>Ranking</h4>
+<p>The <b>“Ranking”</b> view (the switch at the top of the Projects module) shows the team’s results for a chosen period – the current month by default. Every employee of the company who belongs to projects sees it, with names; external accounts do not. The projects you belong to are counted (an administrator sees all). Clicking a column header sorts the table.</p>
+<ul>
+<li><b>Closed and accepted</b>: Tasks assigned to the person that were finished in the selected period (accepted by the project manager).</li>
+<li><b>On time</b>: The share of them finished no later than the deadline – the task’s date and hour count. Tasks without a deadline are left out of this figure.</li>
+<li><b>Overdue</b>: The person’s unfinished tasks whose deadline has passed (as of now, deadline no later than the end of the period).</li>
+<li><b>Returns for revision</b>: How many times in the selected period the project manager returned the person’s task for revision.</li>
+</ul>
+<p data-ranking-dashboard>Above the people table are the tiles of the period: tasks finished on time and late (with the average delay), moved due dates (with and without a reason), tasks overdue and open now. Under the first three you see the change from the previous period of the same length. Below you will find the weekly trend (tasks finished in each of the last five weeks), the projects table (progress, punctuality, moved due dates, overdue tasks, delay) and the list of the latest moved due dates: who moved it, from when to when and why. Clicking a project or a task opens it.</p>
+
 <h4 id="p1-proj-chat">Chat and attachments</h4>
 <p>The <b>“Chat”</b> tab is the project’s shared conversation; every member of an open project can post. Enter sends the message, Shift+Enter adds a new line. Each task also has its own discussion in the task panel.</p>
 <p>Unread messages are shown as a green number: in the menu next to the Projects module, on the project card in the list, on the chat tab and next to the task whose discussion has a new message. The number disappears when you open the conversation. Your own message carries a mark: one tick – sent, two ticks – someone has read it, two green ticks – everyone has read it. Hover over the mark to see who.</p>
+<p>You can correct or delete your own message: in the browser with the <b>“Edit”</b> and <b>“Delete”</b> links under the message, on the phone by pressing and holding the message. A corrected message is marked “edited”, and a deleted one leaves the entry “Message deleted” – it also stops counting as unread. The comment of a returned task cannot be changed. You have 24 hours from sending – after that the links disappear. The PM and the administrator see the previous wording when hovering over “(edited)”; nobody sees the text of a deleted message.</p>
 <p>The <b>“Attachments”</b> tab collects project files: <b>“Add file”</b>, search by file name, filters by person and date added, <b>“Download”</b> and <b>“Delete”</b>. PMs and internal participants with full access can add files. Accepted formats include PDF, Office documents, images, CSV and ZIP.</p>
 <div class="twocol">
 <figure><img loading="lazy" src="img/en_p06_chat.jpg?v=20261113" width="1440" height="900" alt="Project chat"><figcaption>Project chat with Anna, Piotr and Marta Lis.</figcaption></figure>

@@ -199,6 +199,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p1-proj-status">Statusi i prijelazi</a>
 <a class="sub" href="#p1-proj-deadlines">Rokovi i kašnjenja</a>
 <a class="sub" href="#p1-proj-gantt">Vremenska crta</a>
+<a class="sub" href="#p1-proj-ranking">Poredak</a>
 <a class="sub" href="#p1-proj-card">Kartica projekta i veza s CRM-om</a>
 <a class="sub" href="#p1-proj-external">Vanjski sudionici</a>
 <a href="#p1-proj-finance">Financije projekta</a>
@@ -1157,6 +1158,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <div class="example"><span class="lbl">PRIMJER · PRIHVAĆANJE ZADATKA</span>
 <p>Zadatak WCA-3 „Import danych” Ewe Wiśniewske još je za obaviti. Njezin popis statusa nudi samo „za obaviti” i „u tijeku”. Kad završi, prebacuje ga na „na pregledu”, a od tada joj je popis statusa onemogućen.</p>
 <p class="res">Karol Mazur, kontrolor, ili prihvaća zadatak (završeno) ili ga vraća (u tijeku). Anna Nowicka, kao PM, može u bilo kojem trenutku postaviti bilo koji status, uključujući ponovno otvaranje završenog zadatka.</p></div>
+<p><b>Odobrenje zadatka od strane voditelja projekta.</b> Dodijeljena osoba završava posao gumbom <b>„Predaj na provjeru”</b> – zadatak prelazi u status „Na provjeri”. Voditelj projekta tada u zadatku vidi dva gumba: <b>„Prihvati”</b> (zadatak postaje završen) i <b>„Vrati na doradu”</b>. Povrat zahtijeva komentar: on se upisuje u razgovor o zadatku, dodijeljena osoba dobiva obavijest, a zadatak se vraća u rad. Komentar i broj povrata vidljivi su u zadatku i u povijesti promjena. Radi jednako u pregledniku i na telefonu. Koji status znači čekanje odobrenja određuje administrator u postavkama Projekata (polje „Čeka odobrenje voditelja”).</p>
 
 <h4 id="p1-proj-deadlines">Rokovi: izvan roka, u riziku, projekt kasni</h4>
 <p>CRMtree automatski označava zadatke prema njihovu datumu završetka i današnjem datumu:</p>
@@ -1182,9 +1184,20 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>Kartica <b>„Vremenska crta”</b> prikazuje zadatke kao trake (Ganttov dijagram) i koristi iste filtre kao popis. Mjerilo mijenjate s <b>„Dani”</b>, <b>„Tjedni”</b> i <b>„Mjeseci”</b>. Crveni obrub znači izvan roka, jantarni u riziku, a siva sjena prikazuje izvorni datum završetka. Crvena okomita crta je danas, isprekidana ljubičasta crta je datum završetka projekta, a šrafirani kraj trake prelazi preko nje. Vremenska crta služi za pregled; kliknite traku da otvorite ploču zadatka.</p>
 <figure class="webfig"><img loading="lazy" src="img/en_p05_gantt.jpg?v=20261113" width="1440" height="900" alt="Vremenska crta projekta"><figcaption>„Vremenska crta” po tjednima: WCA-5 prelazi datum završetka projekta (šrafirani kraj trake).</figcaption></figure>
 
+<h4 id="p1-proj-ranking"><span class="tag web">WEB</span>Poredak</h4>
+<p>Prikaz <b>„Poredak”</b> (preklopnik na vrhu modula Projekti) pokazuje rezultate tima u odabranom razdoblju – zadano u tekućem mjesecu. Vide ga svi zaposlenici tvrtke koji su članovi projekata, s imenima; vanjski računi ne. Računaju se projekti kojih ste član (administrator vidi sve). Klik na zaglavlje stupca sortira tablicu.</p>
+<ul>
+<li><b>Zatvoreno i prihvaćeno</b>: Zadaci dodijeljeni osobi koji su u odabranom razdoblju završeni (prihvatio ih je voditelj projekta).</li>
+<li><b>Na vrijeme</b>: Udio onih koji su završeni najkasnije do roka – računaju se datum i sat zadatka. Zadaci bez roka ne ulaze u ovaj rezultat.</li>
+<li><b>Zakašnjelo</b>: Nezavršeni zadaci osobe kojima je rok već prošao (trenutačno stanje, rok najkasnije do kraja razdoblja).</li>
+<li><b>Povrati na doradu</b>: Koliko je puta u odabranom razdoblju voditelj projekta vratio zadatak osobe na doradu.</li>
+</ul>
+<p data-ranking-dashboard>Iznad tablice osoba nalaze se pločice razdoblja: zadaci završeni na vrijeme i sa zakašnjenjem (s prosječnim kašnjenjem), pomaknuti rokovi (s obrazloženjem i bez), trenutačno zakašnjeli i otvoreni zadaci. Ispod prve tri vidite promjenu u odnosu na prethodno razdoblje iste duljine. Niže su tjedni trend (zadaci završeni u svakom od posljednjih pet tjedana), tablica projekata (napredak, točnost, pomaknuti rokovi, zakašnjeli zadaci, kašnjenje) i popis posljednjih pomaknutih rokova: tko ga je pomaknuo, s kojeg na koji datum i zašto. Klik na projekt ili zadatak otvara ga.</p>
+
 <h4 id="p1-proj-chat">Chat i privici</h4>
 <p>Kartica <b>„Chat”</b> zajednički je razgovor projekta; svaki član otvorenog projekta može objavljivati. Enter šalje poruku, Shift+Enter dodaje novi redak. Svaki zadatak ima i vlastitu raspravu u ploči zadatka.</p>
 <p>Nepročitane poruke prikazuje zeleni broj: u izborniku uz modul Projekti, na kartici projekta na popisu, na kartici chata i uz zadatak u čijem je razgovoru netko pisao. Broj nestaje kada otvorite razgovor. Vaša poruka ima oznaku: jedna kvačica – poslano, dvije kvačice – netko ju je pročitao, dvije zelene kvačice – pročitali su je svi. Prijeđite pokazivačem preko oznake da vidite tko.</p>
+<p>Vlastitu poruku možete ispraviti ili izbrisati: u pregledniku poveznicama <b>„Uredi”</b> i <b>„Izbriši”</b> ispod poruke, na telefonu dugim pritiskom na poruku. Ispravljena poruka ima oznaku „uređeno”, a nakon izbrisane ostaje zapis „Poruka izbrisana” – više se ne broji kao nepročitana. Komentar vraćenog zadatka ne može se promijeniti. Za to imate 24 sata od slanja – nakon toga poveznice nestaju. Voditelj projekta i administrator prelaskom miša preko „(uređeno)” vide prethodni tekst poruke; tekst izbrisane poruke ne vidi nitko.</p>
 <p>Kartica <b>„Privici”</b> skuplja datoteke projekta: <b>„Dodaj datoteku”</b>, pretraživanje po nazivu datoteke, filtri po osobi i datumu dodavanja, <b>„Preuzmi”</b> i <b>„Izbriši”</b>. Datoteke mogu dodavati PM-ovi i interni sudionici s punim pristupom. Prihvaćeni formati uključuju PDF, Office dokumente, slike, CSV i ZIP.</p>
 <div class="twocol">
 <figure><img loading="lazy" src="img/en_p06_chat.jpg?v=20261113" width="1440" height="900" alt="Chat projekta"><figcaption>Chat projekta s Annom, Piotrom i Martom Lis.</figcaption></figure>

@@ -199,6 +199,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p1-proj-status">Statuts et transitions</a>
 <a class="sub" href="#p1-proj-deadlines">Échéances et retards</a>
 <a class="sub" href="#p1-proj-gantt">Chronologie</a>
+<a class="sub" href="#p1-proj-ranking">Classement</a>
 <a class="sub" href="#p1-proj-card">Fiche projet et association avec le CRM</a>
 <a class="sub" href="#p1-proj-external">Participants externes</a>
 <a href="#p1-proj-finance">Finances du projet</a>
@@ -1157,6 +1158,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <div class="example"><span class="lbl">EXEMPLE · ACCEPTER UNE TÂCHE</span>
 <p>La tâche WCA-3 « Import danych » d’Ewa Wiśniewska est encore à faire. Sa liste de statuts ne propose que « à faire » et « en cours ». Quand elle a fini, elle la passe à « à valider », et dès lors sa liste de statuts est désactivée.</p>
 <p class="res">Karol Mazur, le validateur, accepte la tâche (terminé) ou la renvoie (en cours). Anna Nowicka, en tant que PM, peut définir n’importe quel statut à tout moment, y compris rouvrir une tâche terminée.</p></div>
+<p><b>Validation d’une tâche par le chef de projet.</b> La personne assignée termine le travail avec le bouton <b>« Soumettre pour vérification »</b> : la tâche passe au statut « À vérifier ». Le chef de projet voit alors deux boutons dans la tâche : <b>« Valider »</b> (la tâche est terminée) et <b>« Renvoyer pour correction »</b>. Le renvoi nécessite un commentaire : il est ajouté à la conversation de la tâche, la personne assignée est notifiée et la tâche repart en cours de réalisation. Le commentaire et le nombre de renvois sont visibles dans la tâche et dans l’historique des modifications. Cela fonctionne de la même façon dans le navigateur et sur le téléphone. L’administrateur indique dans les paramètres des Projets quel statut signifie l’attente de validation (case « En attente de validation du chef de projet »).</p>
 
 <h4 id="p1-proj-deadlines">Échéances : retard, risque, projet retardé</h4>
 <p>CRMtree marque automatiquement les tâches d’après leur date de fin et la date du jour :</p>
@@ -1182,9 +1184,20 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>L’onglet <b>« Chronologie »</b> affiche les tâches sous forme de barres (un diagramme de Gantt) et utilise les mêmes filtres que la liste. Changez l’échelle avec <b>« Jours »</b>, <b>« Semaines »</b> et <b>« Mois »</b>. Un contour rouge signifie en retard, un contour ambre à risque, et une traînée grise indique la date de fin d’origine. La ligne verticale rouge est aujourd’hui, la ligne violette en pointillés est la date de fin du projet, et l’extrémité hachurée d’une barre la dépasse. La chronologie sert à consulter ; cliquez sur une barre pour ouvrir le panneau de la tâche.</p>
 <figure class="webfig"><img loading="lazy" src="img/en_p05_gantt.jpg?v=20261113" width="1440" height="900" alt="Chronologie du projet"><figcaption>« Chronologie » en semaines : WCA-5 dépasse la date de fin du projet (extrémité hachurée de la barre).</figcaption></figure>
 
+<h4 id="p1-proj-ranking"><span class="tag web">WEB</span>Classement</h4>
+<p>La vue <b>« Classement »</b> (sélecteur en haut du module Projets) présente les résultats de l’équipe sur la période choisie – par défaut le mois en cours. Tous les employés de l’entreprise membres de projets la voient, avec les noms ; les comptes externes non. Sont pris en compte les projets dont vous êtes membre (l’administrateur les voit tous). Un clic sur l’en-tête d’une colonne trie le tableau.</p>
+<ul>
+<li><b>Clôturées et validées</b>: Tâches assignées à la personne et terminées pendant la période choisie (validées par le chef de projet).</li>
+<li><b>Dans les délais</b>: Part d’entre elles terminée au plus tard à l’échéance – la date et l’heure de la tâche comptent. Les tâches sans échéance n’entrent pas dans ce chiffre.</li>
+<li><b>En retard</b>: Tâches non terminées de la personne dont l’échéance est dépassée (état actuel, échéance au plus tard à la fin de la période).</li>
+<li><b>Renvois pour correction</b>: Nombre de fois où, pendant la période choisie, le chef de projet a renvoyé une tâche de la personne pour correction.</li>
+</ul>
+<p data-ranking-dashboard>Au-dessus du tableau des personnes se trouvent les tuiles de la période : tâches terminées dans les délais et en retard (avec le retard moyen), échéances déplacées (avec et sans motif), tâches en retard et ouvertes actuellement. Sous les trois premières, vous voyez l’évolution par rapport à la période précédente de même durée. Plus bas, vous trouverez la tendance hebdomadaire (tâches terminées au cours de chacune des cinq dernières semaines), le tableau des projets (avancement, ponctualité, échéances déplacées, tâches en retard, retard) et la liste des dernières échéances déplacées : qui l’a déplacée, de quand à quand et pourquoi. Un clic sur un projet ou une tâche l’ouvre.</p>
+
 <h4 id="p1-proj-chat">Discussion et pièces jointes</h4>
 <p>L’onglet <b>« Discussion »</b> est la conversation commune du projet ; chaque membre d’un projet ouvert peut y publier. Entrée envoie le message, Maj+Entrée ajoute un saut de ligne. Chaque tâche a aussi sa propre discussion dans le panneau de la tâche.</p>
 <p>Les messages non lus sont signalés par un nombre vert : dans le menu à côté du module Projets, sur la carte du projet dans la liste, sur l’onglet du chat et à côté de la tâche dans la discussion de laquelle quelqu’un a écrit. Le nombre disparaît lorsque vous ouvrez la conversation. Votre propre message porte une marque : une coche – envoyé, deux coches – quelqu’un l’a lu, deux coches vertes – tout le monde l’a lu. Survolez la marque pour voir qui.</p>
+<p>Vous pouvez corriger ou supprimer votre propre message : dans le navigateur avec les liens <b>« Modifier »</b> et <b>« Supprimer »</b> sous le message, sur le téléphone par un appui long sur le message. Un message corrigé porte la mention « modifié », et un message supprimé laisse l’entrée « Message supprimé » – il ne compte plus comme non lu. Le commentaire d’une tâche renvoyée ne peut pas être modifié. Vous disposez de 24 heures après l’envoi – ensuite les liens disparaissent. Le chef de projet et l’administrateur voient le texte précédent en survolant « (modifié) » ; personne ne voit le texte d’un message supprimé.</p>
 <p>L’onglet <b>« Pièces jointes »</b> rassemble les fichiers du projet : <b>« Ajouter un fichier »</b>, recherche par nom de fichier, filtres par personne et par date d’ajout, <b>« Télécharger »</b> et <b>« Supprimer »</b>. Les PM et les participants internes avec accès complet peuvent ajouter des fichiers. Les formats acceptés comprennent PDF, documents Office, images, CSV et ZIP.</p>
 <div class="twocol">
 <figure><img loading="lazy" src="img/en_p06_chat.jpg?v=20261113" width="1440" height="900" alt="Discussion du projet"><figcaption>Discussion du projet avec Anna, Piotr et Marta Lis.</figcaption></figure>
