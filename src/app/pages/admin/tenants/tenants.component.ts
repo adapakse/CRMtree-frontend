@@ -32,11 +32,12 @@ const FEATURE_LABELS: Record<CrmFeature, string> = {
   email_campaigns:  'Kampanie e-mail (SendGrid)',
   google_ads_leads: 'Leady z Google Ads (formularze)',
   mcp:              'Asystenci AI (Claude, ChatGPT)',
+  email_inbox:      'Skrzynka (maile od nieznanych nadawców)',
 };
 
 const ALL_FEATURES: CrmFeature[] = [
   'documents', 'leads', 'sales_reports', 'onboarding',
-  'partner_registry', 'dwh_integration', 'performance', 'seo_bot', 'whatsapp', 'prospects', 'pbx', 'call_analysis', 'projects', 'email_campaigns', 'google_ads_leads', 'mcp',
+  'partner_registry', 'dwh_integration', 'performance', 'seo_bot', 'whatsapp', 'prospects', 'pbx', 'call_analysis', 'projects', 'email_campaigns', 'google_ads_leads', 'mcp', 'email_inbox',
 ];
 
 interface TenantUser {

@@ -236,6 +236,9 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a href="#p1-campaigns">Email campaigns</a>
 <a class="sub" href="#p1-campaigns-new">New campaign</a>
 <a class="sub" href="#p1-campaigns-results">Campaign results</a>
+<a href="#p1-inbox">Inbox</a>
+<a class="sub" href="#p1-inbox-lead">A lead from a message</a>
+<a class="sub" href="#p1-inbox-ignore">Ignoring and blocked senders</a>
 <a href="#p1-ai-assistants">AI assistants: Claude and ChatGPT</a>
 <a class="sub" href="#p1-campaigns-consents">Per-person consents on the card</a>
 <div class="part">Part 2 · Administrator</div>
@@ -272,6 +275,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p2-ksef">KSeF – cost invoices</a>
 <a href="#p2-pbx">Telephony and call analyser</a>
 <a href="#p2-sendgrid">Email campaigns: SendGrid account</a>
+<a href="#p2-inbox">Inbox: keeping period and initial import</a>
 <a href="#p2-google-ads">Leads from Google Ads lead forms</a>
 <a href="#p2-import">CSV import and export</a>
 <a href="#p2-data">Data management</a>
@@ -1668,6 +1672,24 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>In the <b>“Marketing consents”</b> section of the lead and partner card, every contact person with an email address has their own consent: <b>“Agrees”</b>, <b>“Does not agree”</b> or <b>“Unknown”</b>. “Agrees” requires a note on how the consent was obtained. Campaigns use only these consents. Unsubscribing from an email or a spam report in SendGrid withdraws the consent automatically. Below stays <b>“Company consent (old)”</b> — campaigns do not use it.</p>
 </section>
 
+<section class="ch" id="p1-inbox">
+<h3>Inbox</h3>
+<p>The Inbox shows, inside CRM, the incoming mail of your connected mailbox, also from people who are not among your leads and partners yet. Only you can see your mailbox; the administrator has no access to it. CRM stores the sender, the subject and the beginning of a message, and fetches the content from the mail provider only when you open it. You see CRM → <b>“Inbox”</b> in the menu when the module is enabled for your company. If your mailbox is not connected yet, click <b>“Connect mailbox”</b>.</p>
+<p>The tabs <b>“All”</b>, <b>“From unknown senders”</b> and <b>“Linked”</b> narrow the list, and the search field looks through senders and subjects. The number next to the menu item is the unread mail from unknown senders. Newsletters, auto-replies and no-reply addresses are skipped by CRM on its own (marked <b>“Skipped automatically”</b>).</p>
+
+<h4 id="p1-inbox-lead">A lead from a message</h4>
+<ol class="steps">
+<li>Open a message from an unknown sender and click <b>“Create lead”</b>.</li>
+<li>Check the fields filled in from the message: company, contact person, e-mail and source.</li>
+<li>Click <b>“Create lead”</b> in the panel. The card of the new lead opens.</li>
+<li>From now on, all messages from this sender in your mailbox are on the lead card, in the e-mail tab.</li>
+</ol>
+<p>When the sender's company is already in CRM, a second lead is not created — you see who owns the existing record. If you have access to it, use <b>“Link to…”</b>: pick the lead or partner and leave <b>“Add the sender as a contact person”</b> ticked.</p>
+
+<h4 id="p1-inbox-ignore">Ignoring and blocked senders</h4>
+<p>The <b>“Ignore”</b> button hides a single message or blocks the sender's address or whole domain. You can see and remove blocked senders under <b>“Blocked senders”</b>. The list is yours only.</p>
+</section>
+
 <section class="ch" id="p1-ai-assistants">
 <h3>AI assistants: Claude and ChatGPT</h3>
 <p>Claude and ChatGPT can read your CRM and answer questions such as “what is on my plan today?” or “show my hot leads”. The assistant sees only what you see in the app. By default it only reads; if your company allows it, it can also add and change data. It never deletes or sends anything. It works once CRMtree has enabled the “AI assistants” module for your company.</p>
@@ -2061,6 +2083,11 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 </ol>
 </section>
 
+<section class="ch" id="p2-inbox">
+<h3>Inbox: keeping period and initial import</h3>
+<p>The Inbox module is enabled for your company by CRMtree. In <b>“App settings”</b> → <b>“CRM parameters”</b> you set <b>“Keeping unlinked mail (days)”</b> and <b>“Initial import (days back)”</b>. After the keeping period, mail from unknown senders disappears from the Inbox; mail linked to a lead or partner stays. The initial import cannot be longer than the keeping period. Salespeople's mailboxes stay private from the administrator as well.</p>
+</section>
+
 <section class="ch" id="p2-google-ads">
 <h3>Leads from Google Ads lead forms</h3>
 <p>Every submission of a lead form in a Google Ads ad (lead form asset) can create a lead in the CRM at once. CRMtree switches the module on for your company and an administrator sets it up: <b>“Settings”</b> → <b>“Google Ads”</b>.</p>
@@ -2150,6 +2177,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td>WhatsApp</td><td>A WhatsApp tab on lead and partner cards. CRMtree sets up the company number.</td></tr>
 <tr><td>SEObot</td><td>The “SEObot” menu item: AI-written content.</td></tr>
 <tr><td>AI assistants (Claude, ChatGPT)</td><td>Claude and ChatGPT work with CRM data; the company admin decides in Settings what they may read and change. The data goes to the AI provider, so the module is off by default.</td></tr>
+<tr><td>Inbox</td><td>The “Inbox” menu – the salesperson's mail inside CRM and leads created from messages of unknown senders. An additionally paid module.</td></tr>
 </table></div>
 <p>The CRMtree mobile app is available on Google Play. People with a CRM role (salespeople and sales managers) can sign in to it.</p>
 </section>

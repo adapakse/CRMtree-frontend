@@ -12,6 +12,7 @@ const SCOPES_BY_PATH_PREFIX: Record<string, string[]> = {
   'admin/prospects': ['admin', 'crm', 'prospects'],
   'crm/prospects-dashboard': ['crm', 'prospects'],
   // E-mail campaigns have their own texts and reuse the CRM labels (partner statuses, lead stages).
+  'crm/inbox': ['crm', 'inbox'],
   'crm/email-campaigns': ['crm', 'campaigns'],
   'crm/email-campaigns/:id': ['crm', 'campaigns'],
   crm: ['crm'],

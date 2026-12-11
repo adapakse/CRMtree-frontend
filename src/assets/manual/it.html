@@ -236,6 +236,9 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a href="#p1-campaigns">Campagne e-mail</a>
 <a class="sub" href="#p1-campaigns-new">Nuova campagna</a>
 <a class="sub" href="#p1-campaigns-results">Risultati delle campagne</a>
+<a href="#p1-inbox">Posta in arrivo</a>
+<a class="sub" href="#p1-inbox-lead">Un lead da un messaggio</a>
+<a class="sub" href="#p1-inbox-ignore">Ignorare e mittenti bloccati</a>
 <a href="#p1-ai-assistants">Assistenti IA: Claude e ChatGPT</a>
 <a class="sub" href="#p1-campaigns-consents">Consensi per persona sulla scheda</a>
 <div class="part">Parte 2 · Amministratore</div>
@@ -272,6 +275,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p2-ksef">KSeF – fatture di costo</a>
 <a href="#p2-pbx">Telefonia e analizzatore chiamate</a>
 <a href="#p2-sendgrid">Campagne e-mail: account SendGrid</a>
+<a href="#p2-inbox">Posta in arrivo: conservazione e importazione iniziale</a>
 <a href="#p2-google-ads">Lead dai moduli per i lead di Google Ads</a>
 <a href="#p2-import">Importazione ed esportazione CSV</a>
 <a href="#p2-data">Gestione dati</a>
@@ -1668,6 +1672,24 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>Nella sezione <b>«Consensi marketing»</b> della scheda del lead e del partner ogni referente con indirizzo e-mail ha il proprio consenso: <b>«Acconsente»</b>, <b>«Non acconsente»</b> o <b>«Non noto»</b>. Con «Acconsente» bisogna scrivere come è stato ottenuto. Le campagne usano solo questi consensi. La disiscrizione o la segnalazione di spam in SendGrid revoca il consenso automaticamente. Sotto resta <b>«Consenso aziendale (vecchio)»</b>: le campagne non lo usano.</p>
 </section>
 
+<section class="ch" id="p1-inbox">
+<h3>Posta in arrivo</h3>
+<p>La Posta in arrivo mostra nel CRM i messaggi ricevuti dalla tua casella collegata, anche da persone che non sono ancora tra i lead e i partner. Solo tu vedi la tua casella; l’amministratore non vi ha accesso. Il CRM salva mittente, oggetto e inizio del messaggio e legge il contenuto dal provider di posta solo quando lo apri. Vedi CRM → <b>«Posta in arrivo»</b> nel menu quando il modulo è attivo per la tua azienda. Se la casella non è ancora collegata, fai clic su <b>«Collega casella»</b>.</p>
+<p>Le schede <b>«Tutti»</b>, <b>«Da sconosciuti»</b> e <b>«Collegati»</b> restringono l’elenco, e il campo di ricerca cerca per mittente e oggetto. Il numero accanto alla voce di menu indica i messaggi non letti di mittenti sconosciuti. Newsletter, risposte automatiche e indirizzi no-reply vengono ignorati dal CRM (contrassegno <b>«Ignorato automaticamente»</b>).</p>
+
+<h4 id="p1-inbox-lead">Un lead da un messaggio</h4>
+<ol class="steps">
+<li>Apri il messaggio di un mittente sconosciuto e fai clic su <b>«Crea lead»</b>.</li>
+<li>Controlla i campi compilati dal messaggio: azienda, persona di contatto, e-mail e origine.</li>
+<li>Fai clic su <b>«Crea lead»</b> nel pannello. Si apre la scheda del nuovo lead.</li>
+<li>Da ora tutti i messaggi di questo mittente nella tua casella sono nella scheda del lead, nella scheda e-mail.</li>
+</ol>
+<p>Se l’azienda del mittente è già nel CRM, non viene creato un secondo lead — vedi chi segue il record esistente. Se hai accesso, usa <b>«Collega a…»</b>: scegli il lead o il partner e lascia selezionato <b>«Aggiungi il mittente come persona di contatto»</b>.</p>
+
+<h4 id="p1-inbox-ignore">Ignorare e mittenti bloccati</h4>
+<p>Il pulsante <b>«Ignora»</b> nasconde un singolo messaggio oppure blocca l’indirizzo o l’intero dominio del mittente. I mittenti bloccati si vedono e si rimuovono con <b>«Mittenti bloccati»</b>. L’elenco è solo tuo.</p>
+</section>
+
 <section class="ch" id="p1-ai-assistants">
 <h3>Assistenti IA: Claude e ChatGPT</h3>
 <p>Claude e ChatGPT possono leggere il tuo CRM e rispondere a domande come «cosa ho in programma oggi?» o «mostra i miei lead caldi». L’assistente vede solo ciò che vedi tu nell’app. Di default legge soltanto; se la tua azienda lo consente, può anche aggiungere e modificare dati. Non elimina e non invia nulla. Funziona quando CRMtree ha attivato per la tua azienda il modulo «Assistenti IA».</p>
@@ -2061,6 +2083,11 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 </ol>
 </section>
 
+<section class="ch" id="p2-inbox">
+<h3>Posta in arrivo: conservazione e importazione iniziale</h3>
+<p>Il modulo Posta in arrivo viene attivato da CRMtree per la tua azienda. In <b>«Impostazioni dell'applicazione»</b> → <b>«Parametri CRM»</b> imposti <b>«Conservazione della posta non collegata (giorni)»</b> e <b>«Importazione iniziale (giorni indietro)»</b>. Trascorso il periodo di conservazione, la posta di mittenti sconosciuti scompare; quella collegata a un lead o partner resta. L’importazione iniziale non può superare il periodo di conservazione. Le caselle dei commerciali restano private anche per l’amministratore.</p>
+</section>
+
 <section class="ch" id="p2-google-ads">
 <h3>Lead dai moduli per i lead di Google Ads</h3>
 <p>Ogni invio di un modulo per i lead in un annuncio Google Ads (asset modulo per i lead) può creare subito un lead nel CRM. CRMtree attiva il modulo per la tua azienda e un amministratore lo configura: <b>«Impostazioni»</b> → <b>«Google Ads»</b>.</p>
@@ -2150,6 +2177,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td>WhatsApp</td><td>Una scheda WhatsApp nelle schede di lead e partner. CRMtree configura il numero dell'azienda.</td></tr>
 <tr><td>SEObot</td><td>La voce di menu «SEObot»: contenuti scritti dall'AI.</td></tr>
 <tr><td>Assistenti IA (Claude, ChatGPT)</td><td>Claude e ChatGPT lavorano con i dati del CRM; l’amministratore dell’azienda decide nelle Impostazioni cosa possono leggere e modificare. I dati vanno al fornitore IA, quindi il modulo è disattivato di default.</td></tr>
+<tr><td>Posta in arrivo</td><td>Menu «Posta in arrivo» – la posta del commerciale nel CRM e lead creati dai messaggi di mittenti sconosciuti. Modulo a pagamento aggiuntivo.</td></tr>
 </table></div>
 <p>L'app mobile CRMtree è disponibile su Google Play. Possono accedervi le persone con un ruolo CRM (commerciali e responsabili vendite).</p>
 </section>

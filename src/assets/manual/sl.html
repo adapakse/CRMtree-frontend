@@ -236,6 +236,9 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a href="#p1-campaigns">E-poštne kampanje</a>
 <a class="sub" href="#p1-campaigns-new">Nova kampanja</a>
 <a class="sub" href="#p1-campaigns-results">Rezultati kampanj</a>
+<a href="#p1-inbox">Prejeta pošta</a>
+<a class="sub" href="#p1-inbox-lead">Lead iz sporočila</a>
+<a class="sub" href="#p1-inbox-ignore">Prezrtje in blokirani pošiljatelji</a>
 <a href="#p1-ai-assistants">Pomočniki UI: Claude in ChatGPT</a>
 <a class="sub" href="#p1-campaigns-consents">Soglasja po osebah na kartici</a>
 <div class="part">2. del · Administrator</div>
@@ -272,6 +275,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p2-ksef">KSeF – stroškovni računi</a>
 <a href="#p2-pbx">Telefonija in analizator klicev</a>
 <a href="#p2-sendgrid">E-poštne kampanje: račun SendGrid</a>
+<a href="#p2-inbox">Prejeta pošta: hramba in začetni uvoz</a>
 <a href="#p2-google-ads">Leadi iz obrazcev Google Ads</a>
 <a href="#p2-import">Uvoz in izvoz CSV</a>
 <a href="#p2-data">Upravljanje podatkov</a>
@@ -1668,6 +1672,24 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>V razdelku <b>»Trženjska soglasja«</b> na kartici leada in partnerja ima vsaka kontaktna oseba z e-poštnim naslovom svoje soglasje: <b>»Soglaša«</b>, <b>»Ne soglaša«</b> ali <b>»Ni znano«</b>. Pri »Soglaša« je treba vpisati, kako je bilo pridobljeno. Kampanje uporabljajo samo ta soglasja. Odjava iz e-pošte ali prijava vsiljene pošte v SendGrid samodejno odvzame soglasje. Spodaj ostane <b>»Soglasje podjetja (staro)«</b> — kampanje ga ne uporabljajo.</p>
 </section>
 
+<section class="ch" id="p1-inbox">
+<h3>Prejeta pošta</h3>
+<p>Prejeta pošta v CRM prikazuje dohodno pošto vašega povezanega nabiralnika, tudi od oseb, ki jih še ni med leadi in partnerji. Svoj nabiralnik vidite samo vi; skrbnik do njega nima dostopa. CRM shrani pošiljatelja, zadevo in začetek sporočila, vsebino pa pri ponudniku e-pošte pridobi šele ob odprtju. Meni CRM → <b>»Prejeta pošta«</b> vidite, ko je modul vklopljen za vaše podjetje. Če nabiralnik še ni povezan, kliknite <b>»Poveži nabiralnik«</b>.</p>
+<p>Zavihki <b>»Vsa«</b>, <b>»Od neznanih«</b> in <b>»Povezana«</b> zožijo seznam, iskalno polje pa išče po pošiljatelju in zadevi. Število ob elementu menija so neprebrana sporočila neznanih pošiljateljev. Novice, samodejne odgovore in naslove no-reply CRM preskoči sam (oznaka <b>»Samodejno preskočeno«</b>).</p>
+
+<h4 id="p1-inbox-lead">Lead iz sporočila</h4>
+<ol class="steps">
+<li>Odprite sporočilo neznanega pošiljatelja in kliknite <b>»Ustvari lead«</b>.</li>
+<li>Preverite polja, izpolnjena iz sporočila: podjetje, kontaktno osebo, e-pošto in vir.</li>
+<li>V podoknu kliknite <b>»Ustvari lead«</b>. Odpre se kartica novega leada.</li>
+<li>Od zdaj so vsa sporočila tega pošiljatelja iz vašega nabiralnika na kartici leada, v zavihku e-pošte.</li>
+</ol>
+<p>Če je podjetje pošiljatelja že v CRM, se drugi lead ne ustvari — vidite, kdo skrbi za obstoječi zapis. Če imate do njega dostop, uporabite <b>»Poveži z…«</b>: izberite lead ali partnerja in pustite označeno <b>»Dodaj pošiljatelja kot kontaktno osebo«</b>.</p>
+
+<h4 id="p1-inbox-ignore">Prezrtje in blokirani pošiljatelji</h4>
+<p>Gumb <b>»Prezri«</b> skrije posamezno sporočilo ali blokira naslov oziroma celotno domeno pošiljatelja. Blokirane pošiljatelje vidite in odstranite pod <b>»Blokirani pošiljatelji«</b>. Seznam je samo vaš.</p>
+</section>
+
 <section class="ch" id="p1-ai-assistants">
 <h3>Pomočniki UI: Claude in ChatGPT</h3>
 <p>Claude in ChatGPT lahko bereta vaš CRM in odgovarjata na vprašanja, kot sta »kaj imam danes v načrtu?« ali »pokaži moje vroče leade«. Pomočnik vidi samo to, kar vidite vi v aplikaciji. Privzeto samo bere; če vaše podjetje to dovoli, lahko tudi dodaja in spreminja podatke. Ničesar ne briše in ne pošilja. Deluje, ko CRMtree vašemu podjetju vklopi modul »Pomočniki UI«.</p>
@@ -2061,6 +2083,11 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 </ol>
 </section>
 
+<section class="ch" id="p2-inbox">
+<h3>Prejeta pošta: hramba in začetni uvoz</h3>
+<p>Modul Prejeta pošta za vaše podjetje vklopi CRMtree. V <b>»Nastavitve aplikacije«</b> → <b>»Poslovni parametri CRM«</b> nastavite <b>»Hramba nepovezane pošte (dni)«</b> in <b>»Začetni uvoz (dni nazaj)«</b>. Po izteku hrambe pošta neznanih pošiljateljev izgine; pošta, povezana z leadom ali partnerjem, ostane. Začetni uvoz ne sme biti daljši od hrambe. Nabiralniki prodajalcev ostanejo zasebni tudi za skrbnika.</p>
+</section>
+
 <section class="ch" id="p2-google-ads">
 <h3>Leadi iz obrazcev Google Ads</h3>
 <p>Vsaka oddaja obrazca za potencialne stranke v oglasu Google Ads (sredstvo obrazca) lahko takoj ustvari lead v CRM. CRMtree vklopi modul za vaše podjetje, skrbnik pa ga nastavi: <b>»Nastavitve«</b> → <b>»Google Ads«</b>.</p>
@@ -2150,6 +2177,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td>WhatsApp</td><td>Zavihek WhatsApp na karticah leadov in partnerjev. CRMtree nastavi številko podjetja.</td></tr>
 <tr><td>SEObot</td><td>Postavka menija »SEObot«: vsebina, ki jo piše umetna inteligenca.</td></tr>
 <tr><td>Pomočniki UI (Claude, ChatGPT)</td><td>Claude in ChatGPT delata s podatki CRM; skrbnik podjetja v Nastavitvah določi, kaj smeta brati in spreminjati. Podatki gredo ponudniku UI, zato je modul privzeto izklopljen.</td></tr>
+<tr><td>Prejeta pošta</td><td>Meni »Prejeta pošta« – pošta prodajalca v CRM in leadi, ustvarjeni iz sporočil neznanih pošiljateljev. Dodatno plačljiv modul.</td></tr>
 </table></div>
 <p>Mobilna aplikacija CRMtree je na voljo v trgovini Google Play. Prijavijo se lahko osebe z vlogo v CRM (prodajalci in vodje prodaje).</p>
 </section>

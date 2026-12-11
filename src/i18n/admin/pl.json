@@ -1543,6 +1543,19 @@
       "systemUpdate": "aktualizacja systemowa (wbudowane domyślne sygnały CRM Tree)",
       "tenantConfig": "Konfiguracja tenanta"
     },
+    "inbox": {
+      "backfill": "Pierwsze pobranie poczty (dni wstecz)",
+      "backfillHint": "Dotyczy skrzynek podłączanych od teraz. Nie może być dłuższe niż przechowywanie.",
+      "backfillTooLong": "Pierwsze pobranie nie może być dłuższe niż przechowywanie.",
+      "lead": "Jak długo CRM trzyma maile niepowiązane z leadem ani partnerem i ile dni wstecz pobiera pocztę z nowo podłączonej skrzynki.",
+      "loading": "Wczytywanie…",
+      "range": "Podaj liczbę dni od {min} do {max}.",
+      "retention": "Przechowywanie niepowiązanych maili (dni)",
+      "retentionHint": "Po tym czasie maile od nieznanych nadawców znikają ze Skrzynki. Powiązane zostają.",
+      "save": "Zapisz",
+      "saved": "Zapisano ustawienia Skrzynki",
+      "title": "Skrzynka"
+    },
     "itemLabels": {
       "commissionBasis": {
         "nie_dotyczy": "Nie dotyczy",

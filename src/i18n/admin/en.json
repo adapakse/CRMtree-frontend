@@ -1543,6 +1543,19 @@
       "systemUpdate": "system update (built-in default CRM Tree signals)",
       "tenantConfig": "Organization configuration"
     },
+    "inbox": {
+      "backfill": "Initial import (days back)",
+      "backfillHint": "Applies to mailboxes connected from now on. It cannot be longer than the keeping period.",
+      "backfillTooLong": "The initial import cannot be longer than the keeping period.",
+      "lead": "How long CRM keeps mail that is not linked to a lead or partner, and how many days back it imports mail from a newly connected mailbox.",
+      "loading": "Loading…",
+      "range": "Enter a number of days from {min} to {max}.",
+      "retention": "Keeping unlinked mail (days)",
+      "retentionHint": "After this time, mail from unknown senders disappears from the Inbox. Linked mail stays.",
+      "save": "Save",
+      "saved": "Inbox settings saved",
+      "title": "Inbox"
+    },
     "itemLabels": {
       "commissionBasis": {
         "nie_dotyczy": "Not applicable",

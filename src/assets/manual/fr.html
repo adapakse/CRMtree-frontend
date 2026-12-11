@@ -236,6 +236,9 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a href="#p1-campaigns">Campagnes e-mail</a>
 <a class="sub" href="#p1-campaigns-new">Nouvelle campagne</a>
 <a class="sub" href="#p1-campaigns-results">Résultats des campagnes</a>
+<a href="#p1-inbox">Boîte de réception</a>
+<a class="sub" href="#p1-inbox-lead">Un lead à partir d’un message</a>
+<a class="sub" href="#p1-inbox-ignore">Ignorer et expéditeurs bloqués</a>
 <a href="#p1-ai-assistants">Assistants IA : Claude et ChatGPT</a>
 <a class="sub" href="#p1-campaigns-consents">Consentements par personne sur la fiche</a>
 <div class="part">Partie 2 · Administrateur</div>
@@ -272,6 +275,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <a class="sub" href="#p2-ksef">KSeF – factures de coûts</a>
 <a href="#p2-pbx">Téléphonie et analyseur d’appels</a>
 <a href="#p2-sendgrid">Campagnes e-mail : compte SendGrid</a>
+<a href="#p2-inbox">Boîte de réception : conservation et import initial</a>
 <a href="#p2-google-ads">Leads des formulaires Google Ads</a>
 <a href="#p2-import">Import et export CSV</a>
 <a href="#p2-data">Gestion des données</a>
@@ -1668,6 +1672,24 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>Dans la section <b>« Consentements marketing »</b> de la fiche du lead et du partenaire, chaque contact ayant une adresse e-mail a son propre consentement : <b>« Accepte »</b>, <b>« Refuse »</b> ou <b>« Inconnu »</b>. Avec « Accepte », il faut noter comment il a été obtenu. Les campagnes n’utilisent que ces consentements. Une désinscription ou un signalement de spam dans SendGrid retire le consentement automatiquement. En dessous reste <b>« Consentement de l’entreprise (ancien) »</b> — les campagnes ne l’utilisent pas.</p>
 </section>
 
+<section class="ch" id="p1-inbox">
+<h3>Boîte de réception</h3>
+<p>La Boîte de réception affiche dans le CRM les messages entrants de votre boîte connectée, y compris de personnes qui ne figurent pas encore parmi vos leads et partenaires. Vous seul voyez votre boîte ; l’administrateur n’y a pas accès. Le CRM enregistre l’expéditeur, l’objet et le début du message, et ne récupère le contenu chez le fournisseur qu’à l’ouverture. Vous voyez CRM → <b>« Boîte de réception »</b> dans le menu lorsque le module est activé pour votre entreprise. Si votre boîte n’est pas encore connectée, cliquez sur <b>« Connecter la boîte »</b>.</p>
+<p>Les onglets <b>« Tous »</b>, <b>« D’inconnus »</b> et <b>« Liés »</b> restreignent la liste, et le champ de recherche porte sur l’expéditeur et l’objet. Le nombre à côté de l’entrée de menu indique les messages non lus d’expéditeurs inconnus. Le CRM ignore de lui-même les newsletters, les réponses automatiques et les adresses no-reply (mention <b>« Ignoré automatiquement »</b>).</p>
+
+<h4 id="p1-inbox-lead">Un lead à partir d’un message</h4>
+<ol class="steps">
+<li>Ouvrez le message d’un expéditeur inconnu et cliquez sur <b>« Créer un lead »</b>.</li>
+<li>Vérifiez les champs remplis à partir du message : entreprise, personne de contact, e-mail et source.</li>
+<li>Cliquez sur <b>« Créer un lead »</b> dans le panneau. La fiche du nouveau lead s’ouvre.</li>
+<li>Désormais, tous les messages de cet expéditeur dans votre boîte se trouvent sur la fiche du lead, dans l’onglet e-mail.</li>
+</ol>
+<p>Si l’entreprise de l’expéditeur est déjà dans le CRM, aucun second lead n’est créé — vous voyez qui suit la fiche existante. Si vous y avez accès, utilisez <b>« Lier à… »</b> : choisissez le lead ou le partenaire et laissez coché <b>« Ajouter l’expéditeur comme personne de contact »</b>.</p>
+
+<h4 id="p1-inbox-ignore">Ignorer et expéditeurs bloqués</h4>
+<p>Le bouton <b>« Ignorer »</b> masque un message ou bloque l’adresse ou tout le domaine de l’expéditeur. Les expéditeurs bloqués se consultent et se retirent sous <b>« Expéditeurs bloqués »</b>. La liste n’appartient qu’à vous.</p>
+</section>
+
 <section class="ch" id="p1-ai-assistants">
 <h3>Assistants IA : Claude et ChatGPT</h3>
 <p>Claude et ChatGPT peuvent lire votre CRM et répondre à des questions comme « qu’est-ce que j’ai de prévu aujourd’hui ? » ou « montre mes leads chauds ». L’assistant ne voit que ce que vous voyez dans l’application. Par défaut, il ne fait que lire ; si votre entreprise l’autorise, il peut aussi ajouter et modifier des données. Il ne supprime et n’envoie rien. Il fonctionne dès que CRMtree a activé le module « Assistants IA » pour votre entreprise.</p>
@@ -2061,6 +2083,11 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 </ol>
 </section>
 
+<section class="ch" id="p2-inbox">
+<h3>Boîte de réception : conservation et import initial</h3>
+<p>Le module Boîte de réception est activé pour votre entreprise par CRMtree. Dans <b>« Paramètres de l’application »</b> → <b>« Paramètres métier CRM »</b>, vous définissez <b>« Conservation des messages non liés (jours) »</b> et <b>« Import initial (jours en arrière) »</b>. Passé la durée de conservation, les messages d’expéditeurs inconnus disparaissent ; ceux liés à un lead ou partenaire restent. L’import initial ne peut pas dépasser la durée de conservation. Les boîtes des commerciaux restent privées, y compris pour l’administrateur.</p>
+</section>
+
 <section class="ch" id="p2-google-ads">
 <h3>Leads des formulaires Google Ads</h3>
 <p>Chaque envoi d’un formulaire de prospects dans une annonce Google Ads (élément formulaire) peut créer immédiatement un lead dans le CRM. CRMtree active le module pour votre entreprise et un administrateur le configure : <b>« Paramètres »</b> → <b>« Google Ads »</b>.</p>
@@ -2150,6 +2177,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td>WhatsApp</td><td>Un onglet WhatsApp sur les fiches de leads et de partenaires. CRMtree configure le numéro de l’entreprise.</td></tr>
 <tr><td>SEObot</td><td>L’élément de menu « SEObot » : contenu rédigé par l’IA.</td></tr>
 <tr><td>Assistants IA (Claude, ChatGPT)</td><td>Claude et ChatGPT travaillent avec les données du CRM ; l’administrateur de l’entreprise décide dans les Paramètres ce qu’ils peuvent lire et modifier. Les données vont au fournisseur d’IA, le module est donc désactivé par défaut.</td></tr>
+<tr><td>Boîte de réception</td><td>Menu « Boîte de réception » – la messagerie du commercial dans le CRM et des leads créés à partir de messages d’expéditeurs inconnus. Module payant supplémentaire.</td></tr>
 </table></div>
 <p>L’application mobile CRMtree est disponible sur Google Play. Les personnes ayant un rôle CRM (commerciaux et responsables commerciaux) peuvent s’y connecter.</p>
 </section>

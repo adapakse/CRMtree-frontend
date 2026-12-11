@@ -1,0 +1,121 @@
+{
+  "actions": {
+    "blockAddress": "Bloquear la dirección {address}",
+    "blockDomain": "Bloquear todo el dominio {domain}",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "createLead": "Crear lead",
+    "ignore": "Ignorar",
+    "ignoreMessage": "Ignorar este mensaje",
+    "link": "Vincular a…"
+  },
+  "blocklist": {
+    "add": "Dirección o dominio",
+    "addButton": "Añadir",
+    "empty": "La lista está vacía.",
+    "hint": "El correo de estas direcciones y dominios no aparece entre los remitentes desconocidos. La lista es solo tuya.",
+    "invalid": "Introduce una dirección de correo o un dominio.",
+    "placeholder": "p. ej. newsletter@empresa.es o empresa.es",
+    "remove": "Quitar",
+    "removeHint": "Quitar una entrada se aplica al correo nuevo. Los mensajes omitidos antes siguen omitidos.",
+    "title": "Remitentes bloqueados"
+  },
+  "connect": {
+    "body": "Al conectarlo verás aquí el correo entrante, también de personas que aún no están en el CRM.",
+    "button": "Conectar buzón",
+    "notConfiguredBody": "El administrador de tu organización debe elegir primero un proveedor de correo en la configuración.",
+    "notConfiguredTitle": "El correo no está configurado",
+    "privacy": "El CRM guarda solo el remitente, el asunto y el inicio del mensaje. El contenido se obtiene del proveedor al abrirlo.",
+    "title": "Conecta tu buzón"
+  },
+  "createLead": {
+    "company": "Empresa",
+    "companyRequired": "Introduce el nombre de la empresa.",
+    "contact": "Persona de contacto",
+    "email": "Correo electrónico",
+    "exists": {
+      "canLink": "No se crea un segundo lead. Puedes vincular el remitente a ese registro.",
+      "cannotLink": "No se crea un segundo lead. Ponte en contacto con el responsable de ese registro.",
+      "leadNoOwner": "Es un lead sin comercial asignado.",
+      "leadOwner": "Es un lead gestionado por {owner}.",
+      "partnerNoOwner": "Es un partner sin responsable asignado.",
+      "partnerOwner": "Es un partner gestionado por {owner}.",
+      "title": "La empresa {company} ya está en el CRM"
+    },
+    "hint": "Los campos se han rellenado con el mensaje. Corrígelos antes de guardar.",
+    "moveHint": "Al crearlo, todos los mensajes de este remitente en tu buzón pasan a la ficha del lead.",
+    "notes": "Nota",
+    "phone": "Teléfono",
+    "source": "Origen",
+    "title": "Nuevo lead desde un mensaje",
+    "website": "Sitio web"
+  },
+  "link": {
+    "addAsContact": "Añadir el remitente como persona de contacto",
+    "forbidden": "No tienes acceso a este registro.",
+    "hint": "Elige el lead o partner al que pertenece {sender}.",
+    "lead": "Lead",
+    "moveHint": "Todos los mensajes de este remitente en tu buzón pasan a la ficha del registro elegido.",
+    "noResults": "No se encontró nada.",
+    "partner": "Partner",
+    "pickRequired": "Busca y elige un registro de la lista.",
+    "recordType": "Tipo de registro",
+    "search": "Buscar",
+    "searchPlaceholder": "Nombre de la empresa",
+    "title": "Vincular el remitente a un registro"
+  },
+  "list": {
+    "clearSearch": "Borrar búsqueda",
+    "empty": {
+      "all": "La bandeja está vacía",
+      "linked": "No hay mensajes vinculados",
+      "unknown": "No hay correos de remitentes desconocidos"
+    },
+    "emptyHint": "Los correos nuevos aparecerán aquí solos.",
+    "hasAttachments": "Con adjuntos",
+    "noMatch": "Ningún mensaje coincide con la búsqueda",
+    "noSubject": "(sin asunto)"
+  },
+  "page": {
+    "blocklist": "Remitentes bloqueados",
+    "loading": "Cargando…",
+    "search": "Buscar por remitente o asunto",
+    "subtitle": "Tu correo en el CRM. Convierte el mensaje de un remitente desconocido en un lead con un clic. Solo tú ves este buzón.",
+    "title": "Bandeja de entrada",
+    "views": "Vistas de la bandeja"
+  },
+  "preview": {
+    "back": "Volver a la lista",
+    "linkedHidden": "El remitente está vinculado a un registro al que no tienes acceso.",
+    "linkedLead": "Vinculado al lead:",
+    "linkedPartner": "Vinculado al partner:",
+    "loadFailed": "No se pudo obtener el contenido del proveedor de correo. Inténtalo de nuevo en un momento.",
+    "notFound": "Este mensaje ya no está en la bandeja.",
+    "notInCrm": {
+      "dismissed": "Este mensaje está ignorado.",
+      "ignored": "Omitido automáticamente (boletín, respuesta automática o remitente bloqueado).",
+      "internal": "Mensaje de tu propia empresa.",
+      "unknown": "Este remitente aún no está en el CRM."
+    },
+    "pick": "Elige un mensaje de la lista",
+    "showQuoted": "Mostrar texto citado"
+  },
+  "status": {
+    "dismissed": "Ignorado",
+    "ignored": "Omitido automáticamente",
+    "internal": "Interno",
+    "matched": "Vinculado",
+    "unknown": "Remitente desconocido"
+  },
+  "toast": {
+    "blocked": "Bloqueado: {pattern}",
+    "dismissed": "Mensaje ignorado",
+    "leadCreated": "Lead {company} creado. Mensajes movidos: {count}",
+    "linked": "Vinculado a: {company}. Mensajes movidos: {count}"
+  },
+  "views": {
+    "all": "Todos",
+    "linked": "Vinculados",
+    "unknown": "De desconocidos"
+  }
+}

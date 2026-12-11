@@ -1543,6 +1543,19 @@
       "systemUpdate": "sustavsko ažuriranje (ugrađeni zadani signali CRM Tree)",
       "tenantConfig": "Konfiguracija organizacije"
     },
+    "inbox": {
+      "backfill": "Početni uvoz (dana unatrag)",
+      "backfillHint": "Vrijedi za sandučiće povezane od sada. Ne može biti dulji od čuvanja.",
+      "backfillTooLong": "Početni uvoz ne može biti dulji od čuvanja.",
+      "lead": "Koliko dugo CRM čuva poštu koja nije povezana s leadom ili partnerom i koliko dana unatrag uvozi poštu iz novo povezanog sandučića.",
+      "loading": "Učitavanje…",
+      "range": "Unesite broj dana od {min} do {max}.",
+      "retention": "Čuvanje nepovezane pošte (dani)",
+      "retentionHint": "Nakon tog vremena pošta nepoznatih pošiljatelja nestaje. Povezana ostaje.",
+      "save": "Spremi",
+      "saved": "Postavke pristigle pošte spremljene",
+      "title": "Pristigla pošta"
+    },
     "itemLabels": {
       "commissionBasis": {
         "nie_dotyczy": "Nije primjenjivo",

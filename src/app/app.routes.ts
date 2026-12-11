@@ -224,6 +224,11 @@ export const routes: Routes = withI18nScopes([
         loadComponent: () => import('./pages/crm/dashboard/crm-prospects-dashboard.component').then(m => m.CrmProspectsDashboardComponent),
       },
       {
+        path: 'crm/inbox',
+        canActivate: [crmFeatureGuard('email_inbox')],
+        loadComponent: () => import('./pages/crm/inbox/crm-inbox.component').then(m => m.CrmInboxComponent),
+      },
+      {
         path: 'crm/email-campaigns',
         canActivate: [crmFeatureGuard('email_campaigns')],
         loadComponent: () => import('./pages/crm/email-campaigns/crm-email-campaigns.component').then(m => m.CrmEmailCampaignsComponent),

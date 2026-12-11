@@ -1,0 +1,121 @@
+{
+  "actions": {
+    "blockAddress": "Blokuj adres {address}",
+    "blockDomain": "Blokuj całą domenę {domain}",
+    "cancel": "Anuluj",
+    "close": "Zamknij",
+    "createLead": "Utwórz leada",
+    "ignore": "Ignoruj",
+    "ignoreMessage": "Ignoruj tę wiadomość",
+    "link": "Podepnij do…"
+  },
+  "blocklist": {
+    "add": "Adres lub domena",
+    "addButton": "Dodaj",
+    "empty": "Lista jest pusta.",
+    "hint": "Maile z tych adresów i domen nie pojawiają się wśród nieznanych nadawców. Lista jest tylko Twoja.",
+    "invalid": "Podaj adres e-mail albo domenę.",
+    "placeholder": "np. newsletter@firma.pl albo firma.pl",
+    "remove": "Usuń",
+    "removeHint": "Usunięcie z listy działa na nowe maile. Wcześniej pominięte pozostają pominięte.",
+    "title": "Lista blokowanych"
+  },
+  "connect": {
+    "body": "Po podłączeniu zobaczysz tu przychodzące maile, także od osób, których nie ma jeszcze w CRM.",
+    "button": "Podłącz skrzynkę",
+    "notConfiguredBody": "Administrator Twojej organizacji musi najpierw wybrać dostawcę poczty w ustawieniach.",
+    "notConfiguredTitle": "Poczta nie jest skonfigurowana",
+    "privacy": "CRM zapisuje tylko nadawcę, temat i początek wiadomości. Treść pobiera od dostawcy dopiero, gdy otworzysz maila.",
+    "title": "Podłącz swoją skrzynkę"
+  },
+  "createLead": {
+    "company": "Firma",
+    "companyRequired": "Podaj nazwę firmy.",
+    "contact": "Osoba kontaktowa",
+    "email": "E-mail",
+    "exists": {
+      "canLink": "Nie tworzymy drugiego leada. Możesz podpiąć nadawcę do tego rekordu.",
+      "cannotLink": "Nie tworzymy drugiego leada. Skontaktuj się z opiekunem tego rekordu.",
+      "leadNoOwner": "To lead bez przypisanego handlowca.",
+      "leadOwner": "To lead, którym opiekuje się {owner}.",
+      "partnerNoOwner": "To partner bez przypisanego opiekuna.",
+      "partnerOwner": "To partner, którym opiekuje się {owner}.",
+      "title": "Firma {company} jest już w CRM"
+    },
+    "hint": "Pola wypełniliśmy z wiadomości. Popraw je przed zapisaniem.",
+    "moveHint": "Po utworzeniu wszystkie maile tego nadawcy z Twojej skrzynki trafią na kartę leada.",
+    "notes": "Notatka",
+    "phone": "Telefon",
+    "source": "Źródło",
+    "title": "Nowy lead z wiadomości",
+    "website": "Strona WWW"
+  },
+  "link": {
+    "addAsContact": "Dodaj nadawcę jako osobę kontaktową",
+    "forbidden": "Nie masz dostępu do tego rekordu.",
+    "hint": "Wybierz leada lub partnera, do którego należy {sender}.",
+    "lead": "Lead",
+    "moveHint": "Wszystkie maile tego nadawcy z Twojej skrzynki trafią na kartę wybranego rekordu.",
+    "noResults": "Nic nie znaleziono.",
+    "partner": "Partner",
+    "pickRequired": "Wyszukaj i wybierz rekord z listy.",
+    "recordType": "Rodzaj rekordu",
+    "search": "Szukaj",
+    "searchPlaceholder": "Nazwa firmy",
+    "title": "Podepnij nadawcę do rekordu"
+  },
+  "list": {
+    "clearSearch": "Wyczyść wyszukiwanie",
+    "empty": {
+      "all": "Skrzynka jest pusta",
+      "linked": "Brak powiązanych maili",
+      "unknown": "Brak maili od nieznanych nadawców"
+    },
+    "emptyHint": "Nowe maile pojawią się tu same.",
+    "hasAttachments": "Ma załączniki",
+    "noMatch": "Brak wiadomości pasujących do wyszukiwania",
+    "noSubject": "(bez tematu)"
+  },
+  "page": {
+    "blocklist": "Lista blokowanych",
+    "loading": "Wczytywanie…",
+    "search": "Szukaj po nadawcy lub temacie",
+    "subtitle": "Twoja poczta w CRM. Z maila od nieznanego nadawcy utworzysz leada jednym kliknięciem. Skrzynkę widzisz tylko Ty.",
+    "title": "Skrzynka",
+    "views": "Widoki skrzynki"
+  },
+  "preview": {
+    "back": "Wróć do listy",
+    "linkedHidden": "Nadawca jest powiązany z rekordem, do którego nie masz dostępu.",
+    "linkedLead": "Powiązany z leadem:",
+    "linkedPartner": "Powiązany z partnerem:",
+    "loadFailed": "Nie udało się pobrać treści od dostawcy poczty. Spróbuj ponownie za chwilę.",
+    "notFound": "Tej wiadomości nie ma już w skrzynce.",
+    "notInCrm": {
+      "dismissed": "Ta wiadomość jest zignorowana.",
+      "ignored": "Pominięty automatycznie (newsletter, autoodpowiedź albo zablokowany nadawca).",
+      "internal": "Mail z Twojej firmy.",
+      "unknown": "Tego nadawcy nie ma jeszcze w CRM."
+    },
+    "pick": "Wybierz wiadomość z listy",
+    "showQuoted": "Pokaż cytowaną treść"
+  },
+  "status": {
+    "dismissed": "Zignorowany",
+    "ignored": "Pominięty automatycznie",
+    "internal": "Wewnętrzny",
+    "matched": "Powiązany",
+    "unknown": "Nieznany nadawca"
+  },
+  "toast": {
+    "blocked": "Zablokowano: {pattern}",
+    "dismissed": "Wiadomość zignorowana",
+    "leadCreated": "Utworzono leada {company}. Przeniesione wiadomości: {count}",
+    "linked": "Podpięto do: {company}. Przeniesione wiadomości: {count}"
+  },
+  "views": {
+    "all": "Wszystkie",
+    "linked": "Powiązane",
+    "unknown": "Od nieznanych"
+  }
+}

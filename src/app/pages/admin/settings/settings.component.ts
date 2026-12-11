@@ -13,6 +13,7 @@ import { AiConfigService, AiConfig, AiProviderOption, AiPurpose } from '../../..
 import { AuthService } from '../../../core/auth/auth.service';
 import { ProjectSettingsComponent } from '../project-settings/project-settings.component';
 import { GoogleAdsSettingsComponent } from './google-ads-settings.component';
+import { InboxSettingsComponent } from './inbox-settings.component';
 import { AiAssistantsSettingsComponent } from './ai-assistants-settings.component';
 import { TenantFieldsEditorComponent } from './tenant-fields-editor.component';
 import { AiPurposeRowComponent, SavedProvider } from './ai-purpose-row.component';
@@ -249,7 +250,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
 @Component({
   selector: 'wt-settings',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, ProjectSettingsComponent, GoogleAdsSettingsComponent, AiAssistantsSettingsComponent, TenantFieldsEditorComponent, AiPurposeRowComponent, LanguagePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
+  imports: [CommonModule, FormsModule, RouterLink, ProjectSettingsComponent, GoogleAdsSettingsComponent, AiAssistantsSettingsComponent, InboxSettingsComponent, TenantFieldsEditorComponent, AiPurposeRowComponent, LanguagePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
   // Zakres `crm` obok `admin`: zakładka „Etapy leada" pokazuje wbudowane nazwy
   // etapów (crm.labels.stages.*) jako podpowiedź w polu nazwy — bez tego
   // placeholder pokazywałby surowy kod etapu.
@@ -796,6 +797,15 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                 (definitionsChanged)="fieldDefinitions.set($event)" />
             </div>
           </div>
+          @if (auth.hasFeature('email_inbox')) {
+            <div class="card" style="margin-top:16px;overflow:hidden">
+              <div class="cat-header">
+                <span style="font-size:18px;flex-shrink:0">✉️</span>
+                <span class="cat-title">{{ t('settings.inbox.title') }}</span>
+              </div>
+              <div style="padding:16px 20px"><wt-inbox-settings /></div>
+            </div>
+          }
         }
 
         <!-- TAB: Słowniki dokumentów -->
