@@ -50,6 +50,11 @@
     "title": "New lead from a message",
     "website": "Website"
   },
+  "disconnect": {
+    "body": "CRM will stop fetching your mail and will remove the list of emails from the Inbox. You will not be able to send email from CRM until you connect the mailbox again. Emails linked to leads and partners and your block list stay.",
+    "confirm": "Disconnect",
+    "title": "Disconnect the mailbox?"
+  },
   "link": {
     "addAsContact": "Add the sender as a contact person",
     "forbidden": "You do not have access to this record.",
@@ -78,6 +83,7 @@
   },
   "page": {
     "blocklist": "Blocked senders",
+    "disconnect": "Disconnect mailbox",
     "loading": "Loading…",
     "search": "Search by sender or subject",
     "subtitle": "Your mail inside CRM. Turn a message from an unknown sender into a lead in one click. Only you can see this mailbox.",
@@ -109,6 +115,7 @@
   },
   "toast": {
     "blocked": "Blocked: {pattern}",
+    "disconnected": "Mailbox disconnected",
     "dismissed": "Message ignored",
     "leadCreated": "Lead {company} created. Messages moved: {count}",
     "linked": "Linked to: {company}. Messages moved: {count}"

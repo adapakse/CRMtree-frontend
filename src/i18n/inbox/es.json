@@ -50,6 +50,11 @@
     "title": "Nuevo lead desde un mensaje",
     "website": "Sitio web"
   },
+  "disconnect": {
+    "body": "El CRM dejará de descargar tu correo y eliminará la lista de correos de la Bandeja de entrada. No podrás enviar correos desde el CRM hasta que vuelvas a conectar el buzón. Los correos vinculados a leads y socios y la lista de bloqueados se conservan.",
+    "confirm": "Desconectar",
+    "title": "¿Desconectar el buzón?"
+  },
   "link": {
     "addAsContact": "Añadir el remitente como persona de contacto",
     "forbidden": "No tienes acceso a este registro.",
@@ -78,6 +83,7 @@
   },
   "page": {
     "blocklist": "Remitentes bloqueados",
+    "disconnect": "Desconectar buzón",
     "loading": "Cargando…",
     "search": "Buscar por remitente o asunto",
     "subtitle": "Tu correo en el CRM. Convierte el mensaje de un remitente desconocido en un lead con un clic. Solo tú ves este buzón.",
@@ -109,6 +115,7 @@
   },
   "toast": {
     "blocked": "Bloqueado: {pattern}",
+    "disconnected": "Buzón desconectado",
     "dismissed": "Mensaje ignorado",
     "leadCreated": "Lead {company} creado. Mensajes movidos: {count}",
     "linked": "Vinculado a: {company}. Mensajes movidos: {count}"

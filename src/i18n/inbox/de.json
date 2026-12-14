@@ -50,6 +50,11 @@
     "title": "Neuer Lead aus einer Nachricht",
     "website": "Website"
   },
+  "disconnect": {
+    "body": "CRM ruft Ihre E-Mails nicht mehr ab und entfernt die E-Mail-Liste aus dem Posteingang. Sie können keine E-Mails aus dem CRM senden, bis Sie das Postfach wieder verbinden. Mit Leads und Partnern verknüpfte E-Mails und die Sperrliste bleiben erhalten.",
+    "confirm": "Trennen",
+    "title": "Postfach trennen?"
+  },
   "link": {
     "addAsContact": "Absender als Ansprechpartner hinzufügen",
     "forbidden": "Sie haben keinen Zugriff auf diesen Datensatz.",
@@ -78,6 +83,7 @@
   },
   "page": {
     "blocklist": "Blockierte Absender",
+    "disconnect": "Postfach trennen",
     "loading": "Wird geladen…",
     "search": "Nach Absender oder Betreff suchen",
     "subtitle": "Ihre E-Mails im CRM. Aus der Nachricht eines unbekannten Absenders erstellen Sie mit einem Klick einen Lead. Nur Sie sehen dieses Postfach.",
@@ -109,6 +115,7 @@
   },
   "toast": {
     "blocked": "Blockiert: {pattern}",
+    "disconnected": "Postfach getrennt",
     "dismissed": "Nachricht ignoriert",
     "leadCreated": "Lead {company} erstellt. Verschobene Nachrichten: {count}",
     "linked": "Verknüpft mit: {company}. Verschobene Nachrichten: {count}"
