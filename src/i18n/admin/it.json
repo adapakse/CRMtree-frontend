@@ -1543,6 +1543,19 @@
       "systemUpdate": "aggiornamento di sistema (segnali predefiniti integrati di CRM Tree)",
       "tenantConfig": "Configurazione del tenant"
     },
+    "inbox": {
+      "backfill": "Importazione iniziale (giorni indietro)",
+      "backfillHint": "Vale per le caselle collegate da ora. Non può superare il periodo di conservazione.",
+      "backfillTooLong": "L’importazione iniziale non può superare il periodo di conservazione.",
+      "lead": "Per quanto tempo il CRM conserva la posta non collegata a un lead o partner e di quanti giorni indietro importa la posta di una casella appena collegata.",
+      "loading": "Caricamento…",
+      "range": "Inserisci un numero di giorni da {min} a {max}.",
+      "retention": "Conservazione della posta non collegata (giorni)",
+      "retentionHint": "Dopo questo periodo la posta di mittenti sconosciuti scompare. Quella collegata resta.",
+      "save": "Salva",
+      "saved": "Impostazioni della posta salvate",
+      "title": "Posta in arrivo"
+    },
     "itemLabels": {
       "commissionBasis": {
         "nie_dotyczy": "Non applicabile",

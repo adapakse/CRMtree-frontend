@@ -1,0 +1,121 @@
+{
+  "actions": {
+    "blockAddress": "Bloquer l’adresse {address}",
+    "blockDomain": "Bloquer tout le domaine {domain}",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "createLead": "Créer un lead",
+    "ignore": "Ignorer",
+    "ignoreMessage": "Ignorer ce message",
+    "link": "Lier à…"
+  },
+  "blocklist": {
+    "add": "Adresse ou domaine",
+    "addButton": "Ajouter",
+    "empty": "La liste est vide.",
+    "hint": "Les messages de ces adresses et domaines n’apparaissent pas parmi les expéditeurs inconnus. La liste n’appartient qu’à vous.",
+    "invalid": "Saisissez une adresse e-mail ou un domaine.",
+    "placeholder": "p. ex. newsletter@societe.fr ou societe.fr",
+    "remove": "Retirer",
+    "removeHint": "Le retrait s’applique aux nouveaux messages. Les messages déjà ignorés le restent.",
+    "title": "Expéditeurs bloqués"
+  },
+  "connect": {
+    "body": "Une fois connectée, vous verrez ici les messages entrants, y compris de personnes absentes du CRM.",
+    "button": "Connecter la boîte",
+    "notConfiguredBody": "L’administrateur de votre organisation doit d’abord choisir un fournisseur de messagerie dans les paramètres.",
+    "notConfiguredTitle": "La messagerie n’est pas configurée",
+    "privacy": "Le CRM n’enregistre que l’expéditeur, l’objet et le début du message. Le contenu est récupéré chez le fournisseur à l’ouverture.",
+    "title": "Connectez votre boîte"
+  },
+  "createLead": {
+    "company": "Entreprise",
+    "companyRequired": "Saisissez le nom de l’entreprise.",
+    "contact": "Personne de contact",
+    "email": "E-mail",
+    "exists": {
+      "canLink": "Aucun second lead n’est créé. Vous pouvez lier l’expéditeur à cette fiche.",
+      "cannotLink": "Aucun second lead n’est créé. Contactez le responsable de cette fiche.",
+      "leadNoOwner": "C’est un lead sans commercial attribué.",
+      "leadOwner": "C’est un lead suivi par {owner}.",
+      "partnerNoOwner": "C’est un partenaire sans responsable attribué.",
+      "partnerOwner": "C’est un partenaire suivi par {owner}.",
+      "title": "L’entreprise {company} est déjà dans le CRM"
+    },
+    "hint": "Les champs sont remplis à partir du message. Corrigez-les avant d’enregistrer.",
+    "moveHint": "Après la création, tous les messages de cet expéditeur dans votre boîte passent sur la fiche du lead.",
+    "notes": "Note",
+    "phone": "Téléphone",
+    "source": "Source",
+    "title": "Nouveau lead à partir d’un message",
+    "website": "Site web"
+  },
+  "link": {
+    "addAsContact": "Ajouter l’expéditeur comme personne de contact",
+    "forbidden": "Vous n’avez pas accès à cette fiche.",
+    "hint": "Choisissez le lead ou le partenaire auquel appartient {sender}.",
+    "lead": "Lead",
+    "moveHint": "Tous les messages de cet expéditeur dans votre boîte passent sur la fiche choisie.",
+    "noResults": "Aucun résultat.",
+    "partner": "Partenaire",
+    "pickRequired": "Recherchez et choisissez une fiche dans la liste.",
+    "recordType": "Type de fiche",
+    "search": "Rechercher",
+    "searchPlaceholder": "Nom de l’entreprise",
+    "title": "Lier l’expéditeur à une fiche"
+  },
+  "list": {
+    "clearSearch": "Effacer la recherche",
+    "empty": {
+      "all": "La boîte est vide",
+      "linked": "Aucun message lié",
+      "unknown": "Aucun message d’expéditeurs inconnus"
+    },
+    "emptyHint": "Les nouveaux messages apparaîtront ici automatiquement.",
+    "hasAttachments": "Avec pièces jointes",
+    "noMatch": "Aucun message ne correspond à la recherche",
+    "noSubject": "(sans objet)"
+  },
+  "page": {
+    "blocklist": "Expéditeurs bloqués",
+    "loading": "Chargement…",
+    "search": "Rechercher par expéditeur ou objet",
+    "subtitle": "Votre messagerie dans le CRM. Transformez le message d’un expéditeur inconnu en lead en un clic. Vous seul voyez cette boîte.",
+    "title": "Boîte de réception",
+    "views": "Vues de la boîte"
+  },
+  "preview": {
+    "back": "Retour à la liste",
+    "linkedHidden": "L’expéditeur est lié à une fiche à laquelle vous n’avez pas accès.",
+    "linkedLead": "Lié au lead :",
+    "linkedPartner": "Lié au partenaire :",
+    "loadFailed": "Le contenu n’a pas pu être récupéré auprès du fournisseur. Réessayez dans un instant.",
+    "notFound": "Ce message n’est plus dans la boîte.",
+    "notInCrm": {
+      "dismissed": "Ce message est ignoré.",
+      "ignored": "Ignoré automatiquement (newsletter, réponse automatique ou expéditeur bloqué).",
+      "internal": "Message provenant de votre entreprise.",
+      "unknown": "Cet expéditeur n’est pas encore dans le CRM."
+    },
+    "pick": "Choisissez un message dans la liste",
+    "showQuoted": "Afficher le texte cité"
+  },
+  "status": {
+    "dismissed": "Ignoré",
+    "ignored": "Ignoré automatiquement",
+    "internal": "Interne",
+    "matched": "Lié",
+    "unknown": "Expéditeur inconnu"
+  },
+  "toast": {
+    "blocked": "Bloqué : {pattern}",
+    "dismissed": "Message ignoré",
+    "leadCreated": "Lead {company} créé. Messages déplacés : {count}",
+    "linked": "Lié à : {company}. Messages déplacés : {count}"
+  },
+  "views": {
+    "all": "Tous",
+    "linked": "Liés",
+    "unknown": "D’inconnus"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "actions": {
+    "blockAddress": "Blocca l’indirizzo {address}",
+    "blockDomain": "Blocca l’intero dominio {domain}",
+    "cancel": "Annulla",
+    "close": "Chiudi",
+    "createLead": "Crea lead",
+    "ignore": "Ignora",
+    "ignoreMessage": "Ignora questo messaggio",
+    "link": "Collega a…"
+  },
+  "blocklist": {
+    "add": "Indirizzo o dominio",
+    "addButton": "Aggiungi",
+    "empty": "L’elenco è vuoto.",
+    "hint": "La posta da questi indirizzi e domini non appare tra i mittenti sconosciuti. L’elenco è solo tuo.",
+    "invalid": "Inserisci un indirizzo e-mail o un dominio.",
+    "placeholder": "es. newsletter@azienda.it o azienda.it",
+    "remove": "Rimuovi",
+    "removeHint": "La rimozione vale per i nuovi messaggi. Quelli già ignorati restano ignorati.",
+    "title": "Mittenti bloccati"
+  },
+  "connect": {
+    "body": "Dopo il collegamento vedrai qui la posta in arrivo, anche da persone non ancora presenti nel CRM.",
+    "button": "Collega casella",
+    "notConfiguredBody": "L’amministratore della tua organizzazione deve prima scegliere un provider di posta nelle impostazioni.",
+    "notConfiguredTitle": "La posta non è configurata",
+    "privacy": "Il CRM salva solo mittente, oggetto e inizio del messaggio. Il contenuto viene letto dal provider solo all’apertura.",
+    "title": "Collega la tua casella"
+  },
+  "createLead": {
+    "company": "Azienda",
+    "companyRequired": "Inserisci il nome dell’azienda.",
+    "contact": "Persona di contatto",
+    "email": "E-mail",
+    "exists": {
+      "canLink": "Non viene creato un secondo lead. Puoi collegare il mittente a quel record.",
+      "cannotLink": "Non viene creato un secondo lead. Contatta il responsabile di quel record.",
+      "leadNoOwner": "È un lead senza commerciale assegnato.",
+      "leadOwner": "È un lead seguito da {owner}.",
+      "partnerNoOwner": "È un partner senza responsabile assegnato.",
+      "partnerOwner": "È un partner seguito da {owner}.",
+      "title": "L’azienda {company} è già nel CRM"
+    },
+    "hint": "I campi sono compilati dal messaggio. Correggili prima di salvare.",
+    "moveHint": "Dopo la creazione, tutti i messaggi di questo mittente nella tua casella passano alla scheda del lead.",
+    "notes": "Nota",
+    "phone": "Telefono",
+    "source": "Origine",
+    "title": "Nuovo lead da un messaggio",
+    "website": "Sito web"
+  },
+  "link": {
+    "addAsContact": "Aggiungi il mittente come persona di contatto",
+    "forbidden": "Non hai accesso a questo record.",
+    "hint": "Scegli il lead o il partner a cui appartiene {sender}.",
+    "lead": "Lead",
+    "moveHint": "Tutti i messaggi di questo mittente nella tua casella passano alla scheda del record scelto.",
+    "noResults": "Nessun risultato.",
+    "partner": "Partner",
+    "pickRequired": "Cerca e scegli un record dall’elenco.",
+    "recordType": "Tipo di record",
+    "search": "Cerca",
+    "searchPlaceholder": "Nome dell’azienda",
+    "title": "Collega il mittente a un record"
+  },
+  "list": {
+    "clearSearch": "Cancella ricerca",
+    "empty": {
+      "all": "La casella è vuota",
+      "linked": "Nessun messaggio collegato",
+      "unknown": "Nessun messaggio da mittenti sconosciuti"
+    },
+    "emptyHint": "I nuovi messaggi appariranno qui automaticamente.",
+    "hasAttachments": "Con allegati",
+    "noMatch": "Nessun messaggio corrisponde alla ricerca",
+    "noSubject": "(senza oggetto)"
+  },
+  "page": {
+    "blocklist": "Mittenti bloccati",
+    "loading": "Caricamento…",
+    "search": "Cerca per mittente o oggetto",
+    "subtitle": "La tua posta nel CRM. Da un messaggio di un mittente sconosciuto crei un lead con un clic. Solo tu vedi questa casella.",
+    "title": "Posta in arrivo",
+    "views": "Viste della posta"
+  },
+  "preview": {
+    "back": "Torna all’elenco",
+    "linkedHidden": "Il mittente è collegato a un record a cui non hai accesso.",
+    "linkedLead": "Collegato al lead:",
+    "linkedPartner": "Collegato al partner:",
+    "loadFailed": "Impossibile leggere il contenuto dal provider di posta. Riprova tra poco.",
+    "notFound": "Questo messaggio non è più nella casella.",
+    "notInCrm": {
+      "dismissed": "Questo messaggio è ignorato.",
+      "ignored": "Ignorato automaticamente (newsletter, risposta automatica o mittente bloccato).",
+      "internal": "Messaggio dalla tua azienda.",
+      "unknown": "Questo mittente non è ancora nel CRM."
+    },
+    "pick": "Scegli un messaggio dall’elenco",
+    "showQuoted": "Mostra testo citato"
+  },
+  "status": {
+    "dismissed": "Ignorato",
+    "ignored": "Ignorato automaticamente",
+    "internal": "Interno",
+    "matched": "Collegato",
+    "unknown": "Mittente sconosciuto"
+  },
+  "toast": {
+    "blocked": "Bloccato: {pattern}",
+    "dismissed": "Messaggio ignorato",
+    "leadCreated": "Lead {company} creato. Messaggi spostati: {count}",
+    "linked": "Collegato a: {company}. Messaggi spostati: {count}"
+  },
+  "views": {
+    "all": "Tutti",
+    "linked": "Collegati",
+    "unknown": "Da sconosciuti"
+  }
+}

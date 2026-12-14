@@ -1,0 +1,121 @@
+{
+  "actions": {
+    "blockAddress": "Blokiraj adresu {address}",
+    "blockDomain": "Blokiraj cijelu domenu {domain}",
+    "cancel": "Odustani",
+    "close": "Zatvori",
+    "createLead": "Stvori lead",
+    "ignore": "Zanemari",
+    "ignoreMessage": "Zanemari ovu poruku",
+    "link": "Poveži s…"
+  },
+  "blocklist": {
+    "add": "Adresa ili domena",
+    "addButton": "Dodaj",
+    "empty": "Popis je prazan.",
+    "hint": "Pošta s ovih adresa i domena ne prikazuje se među nepoznatim pošiljateljima. Popis je samo vaš.",
+    "invalid": "Unesite adresu e-pošte ili domenu.",
+    "placeholder": "npr. newsletter@tvrtka.hr ili tvrtka.hr",
+    "remove": "Ukloni",
+    "removeHint": "Uklanjanje vrijedi za novu poštu. Ranije preskočene poruke ostaju preskočene.",
+    "title": "Blokirani pošiljatelji"
+  },
+  "connect": {
+    "body": "Nakon povezivanja ovdje ćete vidjeti dolaznu poštu, i od osoba kojih još nema u CRM-u.",
+    "button": "Poveži sandučić",
+    "notConfiguredBody": "Administrator vaše organizacije prvo mora u postavkama odabrati pružatelja e-pošte.",
+    "notConfiguredTitle": "E-pošta nije postavljena",
+    "privacy": "CRM sprema samo pošiljatelja, predmet i početak poruke. Sadržaj se dohvaća od pružatelja tek pri otvaranju.",
+    "title": "Povežite svoj sandučić"
+  },
+  "createLead": {
+    "company": "Tvrtka",
+    "companyRequired": "Unesite naziv tvrtke.",
+    "contact": "Kontakt osoba",
+    "email": "E-pošta",
+    "exists": {
+      "canLink": "Drugi lead se ne stvara. Pošiljatelja možete povezati s tim zapisom.",
+      "cannotLink": "Drugi lead se ne stvara. Obratite se voditelju tog zapisa.",
+      "leadNoOwner": "To je lead bez dodijeljenog prodavača.",
+      "leadOwner": "To je lead koji vodi {owner}.",
+      "partnerNoOwner": "To je partner bez dodijeljenog voditelja.",
+      "partnerOwner": "To je partner kojeg vodi {owner}.",
+      "title": "Tvrtka {company} već je u CRM-u"
+    },
+    "hint": "Polja su popunjena iz poruke. Ispravite ih prije spremanja.",
+    "moveHint": "Nakon stvaranja sve poruke ovog pošiljatelja iz vašeg sandučića prelaze na karticu leada.",
+    "notes": "Bilješka",
+    "phone": "Telefon",
+    "source": "Izvor",
+    "title": "Novi lead iz poruke",
+    "website": "Web-stranica"
+  },
+  "link": {
+    "addAsContact": "Dodaj pošiljatelja kao kontakt osobu",
+    "forbidden": "Nemate pristup ovom zapisu.",
+    "hint": "Odaberite lead ili partnera kojem pripada {sender}.",
+    "lead": "Lead",
+    "moveHint": "Sve poruke ovog pošiljatelja iz vašeg sandučića prelaze na karticu odabranog zapisa.",
+    "noResults": "Ništa nije pronađeno.",
+    "partner": "Partner",
+    "pickRequired": "Pronađite i odaberite zapis s popisa.",
+    "recordType": "Vrsta zapisa",
+    "search": "Traži",
+    "searchPlaceholder": "Naziv tvrtke",
+    "title": "Poveži pošiljatelja sa zapisom"
+  },
+  "list": {
+    "clearSearch": "Očisti pretragu",
+    "empty": {
+      "all": "Sandučić je prazan",
+      "linked": "Nema povezanih poruka",
+      "unknown": "Nema poruka nepoznatih pošiljatelja"
+    },
+    "emptyHint": "Nove poruke pojavit će se ovdje same.",
+    "hasAttachments": "Ima privitke",
+    "noMatch": "Nijedna poruka ne odgovara pretrazi",
+    "noSubject": "(bez predmeta)"
+  },
+  "page": {
+    "blocklist": "Blokirani pošiljatelji",
+    "loading": "Učitavanje…",
+    "search": "Traži po pošiljatelju ili predmetu",
+    "subtitle": "Vaša pošta u CRM-u. Iz poruke nepoznatog pošiljatelja jednim klikom stvarate lead. Ovaj sandučić vidite samo vi.",
+    "title": "Pristigla pošta",
+    "views": "Prikazi sandučića"
+  },
+  "preview": {
+    "back": "Natrag na popis",
+    "linkedHidden": "Pošiljatelj je povezan sa zapisom kojem nemate pristup.",
+    "linkedLead": "Povezano s leadom:",
+    "linkedPartner": "Povezano s partnerom:",
+    "loadFailed": "Sadržaj nije bilo moguće dohvatiti od pružatelja e-pošte. Pokušajte ponovno za trenutak.",
+    "notFound": "Ove poruke više nema u sandučiću.",
+    "notInCrm": {
+      "dismissed": "Ova je poruka zanemarena.",
+      "ignored": "Automatski preskočeno (bilten, automatski odgovor ili blokirani pošiljatelj).",
+      "internal": "Poruka iz vaše tvrtke.",
+      "unknown": "Ovog pošiljatelja još nema u CRM-u."
+    },
+    "pick": "Odaberite poruku s popisa",
+    "showQuoted": "Prikaži citirani tekst"
+  },
+  "status": {
+    "dismissed": "Zanemareno",
+    "ignored": "Automatski preskočeno",
+    "internal": "Interno",
+    "matched": "Povezano",
+    "unknown": "Nepoznat pošiljatelj"
+  },
+  "toast": {
+    "blocked": "Blokirano: {pattern}",
+    "dismissed": "Poruka zanemarena",
+    "leadCreated": "Lead {company} stvoren. Premještene poruke: {count}",
+    "linked": "Povezano s: {company}. Premještene poruke: {count}"
+  },
+  "views": {
+    "all": "Sve",
+    "linked": "Povezane",
+    "unknown": "Od nepoznatih"
+  }
+}

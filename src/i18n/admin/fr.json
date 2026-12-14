@@ -1543,6 +1543,19 @@
       "systemUpdate": "mise à jour système (signaux par défaut intégrés de CRM Tree)",
       "tenantConfig": "Configuration de l’organisation"
     },
+    "inbox": {
+      "backfill": "Import initial (jours en arrière)",
+      "backfillHint": "S’applique aux boîtes connectées désormais. Ne peut pas dépasser la durée de conservation.",
+      "backfillTooLong": "L’import initial ne peut pas dépasser la durée de conservation.",
+      "lead": "Combien de temps le CRM conserve les messages non liés à un lead ou partenaire, et sur combien de jours il importe le courrier d’une boîte nouvellement connectée.",
+      "loading": "Chargement…",
+      "range": "Saisissez un nombre de jours entre {min} et {max}.",
+      "retention": "Conservation des messages non liés (jours)",
+      "retentionHint": "Passé ce délai, les messages d’expéditeurs inconnus disparaissent. Les messages liés restent.",
+      "save": "Enregistrer",
+      "saved": "Paramètres de la boîte enregistrés",
+      "title": "Boîte de réception"
+    },
     "itemLabels": {
       "commissionBasis": {
         "nie_dotyczy": "Sans objet",

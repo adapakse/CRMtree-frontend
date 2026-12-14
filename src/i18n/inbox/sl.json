@@ -1,0 +1,121 @@
+{
+  "actions": {
+    "blockAddress": "Blokiraj naslov {address}",
+    "blockDomain": "Blokiraj celotno domeno {domain}",
+    "cancel": "Prekliči",
+    "close": "Zapri",
+    "createLead": "Ustvari lead",
+    "ignore": "Prezri",
+    "ignoreMessage": "Prezri to sporočilo",
+    "link": "Poveži z…"
+  },
+  "blocklist": {
+    "add": "Naslov ali domena",
+    "addButton": "Dodaj",
+    "empty": "Seznam je prazen.",
+    "hint": "Pošta s teh naslovov in domen se ne prikazuje med neznanimi pošiljatelji. Seznam je samo vaš.",
+    "invalid": "Vnesite e-poštni naslov ali domeno.",
+    "placeholder": "npr. newsletter@podjetje.si ali podjetje.si",
+    "remove": "Odstrani",
+    "removeHint": "Odstranitev velja za novo pošto. Prej preskočena sporočila ostanejo preskočena.",
+    "title": "Blokirani pošiljatelji"
+  },
+  "connect": {
+    "body": "Po povezavi boste tukaj videli prejeto pošto, tudi od oseb, ki jih še ni v CRM.",
+    "button": "Poveži nabiralnik",
+    "notConfiguredBody": "Skrbnik vaše organizacije mora najprej v nastavitvah izbrati ponudnika e-pošte.",
+    "notConfiguredTitle": "E-pošta ni nastavljena",
+    "privacy": "CRM shrani samo pošiljatelja, zadevo in začetek sporočila. Vsebino pridobi pri ponudniku šele ob odprtju.",
+    "title": "Povežite svoj nabiralnik"
+  },
+  "createLead": {
+    "company": "Podjetje",
+    "companyRequired": "Vnesite ime podjetja.",
+    "contact": "Kontaktna oseba",
+    "email": "E-pošta",
+    "exists": {
+      "canLink": "Drugi lead se ne ustvari. Pošiljatelja lahko povežete s tem zapisom.",
+      "cannotLink": "Drugi lead se ne ustvari. Obrnite se na skrbnika tega zapisa.",
+      "leadNoOwner": "To je lead brez dodeljenega prodajalca.",
+      "leadOwner": "To je lead, za katerega skrbi {owner}.",
+      "partnerNoOwner": "To je partner brez dodeljenega skrbnika.",
+      "partnerOwner": "To je partner, za katerega skrbi {owner}.",
+      "title": "Podjetje {company} je že v CRM"
+    },
+    "hint": "Polja so izpolnjena iz sporočila. Pred shranjevanjem jih popravite.",
+    "moveHint": "Po ustvarjanju se vsa sporočila tega pošiljatelja iz vašega nabiralnika prenesejo na kartico leada.",
+    "notes": "Opomba",
+    "phone": "Telefon",
+    "source": "Vir",
+    "title": "Nov lead iz sporočila",
+    "website": "Spletna stran"
+  },
+  "link": {
+    "addAsContact": "Dodaj pošiljatelja kot kontaktno osebo",
+    "forbidden": "Nimate dostopa do tega zapisa.",
+    "hint": "Izberite lead ali partnerja, ki mu pripada {sender}.",
+    "lead": "Lead",
+    "moveHint": "Vsa sporočila tega pošiljatelja iz vašega nabiralnika se prenesejo na kartico izbranega zapisa.",
+    "noResults": "Ni zadetkov.",
+    "partner": "Partner",
+    "pickRequired": "Poiščite in izberite zapis s seznama.",
+    "recordType": "Vrsta zapisa",
+    "search": "Iskanje",
+    "searchPlaceholder": "Ime podjetja",
+    "title": "Poveži pošiljatelja z zapisom"
+  },
+  "list": {
+    "clearSearch": "Počisti iskanje",
+    "empty": {
+      "all": "Nabiralnik je prazen",
+      "linked": "Ni povezanih sporočil",
+      "unknown": "Ni sporočil neznanih pošiljateljev"
+    },
+    "emptyHint": "Nova sporočila se bodo tukaj prikazala sama.",
+    "hasAttachments": "Ima priloge",
+    "noMatch": "Nobeno sporočilo ne ustreza iskanju",
+    "noSubject": "(brez zadeve)"
+  },
+  "page": {
+    "blocklist": "Blokirani pošiljatelji",
+    "loading": "Nalaganje…",
+    "search": "Iskanje po pošiljatelju ali zadevi",
+    "subtitle": "Vaša pošta v CRM. Iz sporočila neznanega pošiljatelja z enim klikom ustvarite lead. Ta nabiralnik vidite samo vi.",
+    "title": "Prejeta pošta",
+    "views": "Pogledi nabiralnika"
+  },
+  "preview": {
+    "back": "Nazaj na seznam",
+    "linkedHidden": "Pošiljatelj je povezan z zapisom, do katerega nimate dostopa.",
+    "linkedLead": "Povezano z leadom:",
+    "linkedPartner": "Povezano s partnerjem:",
+    "loadFailed": "Vsebine ni bilo mogoče pridobiti pri ponudniku e-pošte. Poskusite znova čez trenutek.",
+    "notFound": "Tega sporočila ni več v nabiralniku.",
+    "notInCrm": {
+      "dismissed": "To sporočilo je prezrto.",
+      "ignored": "Samodejno preskočeno (novice, samodejni odgovor ali blokiran pošiljatelj).",
+      "internal": "Sporočilo iz vašega podjetja.",
+      "unknown": "Tega pošiljatelja še ni v CRM."
+    },
+    "pick": "Izberite sporočilo s seznama",
+    "showQuoted": "Pokaži citirano besedilo"
+  },
+  "status": {
+    "dismissed": "Prezrto",
+    "ignored": "Samodejno preskočeno",
+    "internal": "Interno",
+    "matched": "Povezano",
+    "unknown": "Neznan pošiljatelj"
+  },
+  "toast": {
+    "blocked": "Blokirano: {pattern}",
+    "dismissed": "Sporočilo prezrto",
+    "leadCreated": "Lead {company} ustvarjen. Prenesena sporočila: {count}",
+    "linked": "Povezano z: {company}. Prenesena sporočila: {count}"
+  },
+  "views": {
+    "all": "Vsa",
+    "linked": "Povezana",
+    "unknown": "Od neznanih"
+  }
+}
