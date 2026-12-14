@@ -50,6 +50,11 @@
     "title": "Nuovo lead da un messaggio",
     "website": "Sito web"
   },
+  "disconnect": {
+    "body": "Il CRM smetterà di scaricare la tua posta e rimuoverà l’elenco delle email dalla Posta in arrivo. Non potrai inviare email dal CRM finché non ricollegherai la casella. Le email collegate a lead e partner e l’elenco dei bloccati restano.",
+    "confirm": "Scollega",
+    "title": "Scollegare la casella?"
+  },
   "link": {
     "addAsContact": "Aggiungi il mittente come persona di contatto",
     "forbidden": "Non hai accesso a questo record.",
@@ -78,6 +83,7 @@
   },
   "page": {
     "blocklist": "Mittenti bloccati",
+    "disconnect": "Scollega casella",
     "loading": "Caricamento…",
     "search": "Cerca per mittente o oggetto",
     "subtitle": "La tua posta nel CRM. Da un messaggio di un mittente sconosciuto crei un lead con un clic. Solo tu vedi questa casella.",
@@ -109,6 +115,7 @@
   },
   "toast": {
     "blocked": "Bloccato: {pattern}",
+    "disconnected": "Casella scollegata",
     "dismissed": "Messaggio ignorato",
     "leadCreated": "Lead {company} creato. Messaggi spostati: {count}",
     "linked": "Collegato a: {company}. Messaggi spostati: {count}"

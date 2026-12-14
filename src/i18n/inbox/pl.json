@@ -50,6 +50,11 @@
     "title": "Nowy lead z wiadomości",
     "website": "Strona WWW"
   },
+  "disconnect": {
+    "body": "CRM przestanie pobierać Twoją pocztę i usunie listę maili ze Skrzynki. Nie wyślesz też maila z CRM, dopóki nie podłączysz skrzynki ponownie. Maile przypięte do leadów i partnerów oraz lista blokowanych zostają.",
+    "confirm": "Odłącz",
+    "title": "Odłączyć skrzynkę?"
+  },
   "link": {
     "addAsContact": "Dodaj nadawcę jako osobę kontaktową",
     "forbidden": "Nie masz dostępu do tego rekordu.",
@@ -78,6 +83,7 @@
   },
   "page": {
     "blocklist": "Lista blokowanych",
+    "disconnect": "Odłącz skrzynkę",
     "loading": "Wczytywanie…",
     "search": "Szukaj po nadawcy lub temacie",
     "subtitle": "Twoja poczta w CRM. Z maila od nieznanego nadawcy utworzysz leada jednym kliknięciem. Skrzynkę widzisz tylko Ty.",
@@ -109,6 +115,7 @@
   },
   "toast": {
     "blocked": "Zablokowano: {pattern}",
+    "disconnected": "Skrzynka odłączona",
     "dismissed": "Wiadomość zignorowana",
     "leadCreated": "Utworzono leada {company}. Przeniesione wiadomości: {count}",
     "linked": "Podpięto do: {company}. Przeniesione wiadomości: {count}"

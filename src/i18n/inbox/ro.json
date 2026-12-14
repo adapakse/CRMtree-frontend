@@ -50,6 +50,11 @@
     "title": "Lead nou dintr-un mesaj",
     "website": "Site web"
   },
+  "disconnect": {
+    "body": "CRM nu va mai prelua e-mailurile tale și va șterge lista de e-mailuri din Mesaje primite. Nu vei putea trimite e-mailuri din CRM până când nu reconectezi căsuța. E-mailurile legate de leaduri și parteneri și lista de blocați rămân.",
+    "confirm": "Deconectează",
+    "title": "Deconectezi căsuța?"
+  },
   "link": {
     "addAsContact": "Adăugare expeditor ca persoană de contact",
     "forbidden": "Nu aveți acces la această înregistrare.",
@@ -78,6 +83,7 @@
   },
   "page": {
     "blocklist": "Expeditori blocați",
+    "disconnect": "Deconectează căsuța",
     "loading": "Se încarcă…",
     "search": "Căutare după expeditor sau subiect",
     "subtitle": "E-mailurile dvs. în CRM. Dintr-un mesaj de la un expeditor necunoscut se creează un lead cu un clic. Căsuța este vizibilă doar pentru dvs.",
@@ -109,6 +115,7 @@
   },
   "toast": {
     "blocked": "Blocat: {pattern}",
+    "disconnected": "Căsuță deconectată",
     "dismissed": "Mesaj ignorat",
     "leadCreated": "Lead {company} creat. Mesaje mutate: {count}",
     "linked": "Asociat cu: {company}. Mesaje mutate: {count}"

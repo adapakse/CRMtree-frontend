@@ -50,6 +50,11 @@
     "title": "Nouveau lead à partir d’un message",
     "website": "Site web"
   },
+  "disconnect": {
+    "body": "Le CRM cessera de récupérer vos e-mails et supprimera la liste des e-mails de la Boîte de réception. Vous ne pourrez plus envoyer d’e-mails depuis le CRM tant que la boîte ne sera pas reconnectée. Les e-mails liés aux leads et aux partenaires ainsi que la liste des bloqués sont conservés.",
+    "confirm": "Déconnecter",
+    "title": "Déconnecter la boîte mail ?"
+  },
   "link": {
     "addAsContact": "Ajouter l’expéditeur comme personne de contact",
     "forbidden": "Vous n’avez pas accès à cette fiche.",
@@ -78,6 +83,7 @@
   },
   "page": {
     "blocklist": "Expéditeurs bloqués",
+    "disconnect": "Déconnecter la boîte",
     "loading": "Chargement…",
     "search": "Rechercher par expéditeur ou objet",
     "subtitle": "Votre messagerie dans le CRM. Transformez le message d’un expéditeur inconnu en lead en un clic. Vous seul voyez cette boîte.",
@@ -109,6 +115,7 @@
   },
   "toast": {
     "blocked": "Bloqué : {pattern}",
+    "disconnected": "Boîte mail déconnectée",
     "dismissed": "Message ignoré",
     "leadCreated": "Lead {company} créé. Messages déplacés : {count}",
     "linked": "Lié à : {company}. Messages déplacés : {count}"

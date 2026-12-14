@@ -50,6 +50,11 @@
     "title": "Nov lead iz sporočila",
     "website": "Spletna stran"
   },
+  "disconnect": {
+    "body": "CRM bo prenehal prenašati vašo pošto in odstranil seznam sporočil iz Prejete pošte. Iz CRM ne boste mogli pošiljati e-pošte, dokler nabiralnika znova ne povežete. Sporočila, povezana z leadi in partnerji, ter seznam blokiranih ostanejo.",
+    "confirm": "Odklopi",
+    "title": "Odklopim nabiralnik?"
+  },
   "link": {
     "addAsContact": "Dodaj pošiljatelja kot kontaktno osebo",
     "forbidden": "Nimate dostopa do tega zapisa.",
@@ -78,6 +83,7 @@
   },
   "page": {
     "blocklist": "Blokirani pošiljatelji",
+    "disconnect": "Odklopi nabiralnik",
     "loading": "Nalaganje…",
     "search": "Iskanje po pošiljatelju ali zadevi",
     "subtitle": "Vaša pošta v CRM. Iz sporočila neznanega pošiljatelja z enim klikom ustvarite lead. Ta nabiralnik vidite samo vi.",
@@ -109,6 +115,7 @@
   },
   "toast": {
     "blocked": "Blokirano: {pattern}",
+    "disconnected": "Nabiralnik odklopljen",
     "dismissed": "Sporočilo prezrto",
     "leadCreated": "Lead {company} ustvarjen. Prenesena sporočila: {count}",
     "linked": "Povezano z: {company}. Prenesena sporočila: {count}"

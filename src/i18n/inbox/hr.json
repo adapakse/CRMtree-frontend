@@ -50,6 +50,11 @@
     "title": "Novi lead iz poruke",
     "website": "Web-stranica"
   },
+  "disconnect": {
+    "body": "CRM će prestati preuzimati vašu poštu i uklonit će popis poruka iz Pristigle pošte. Nećete moći slati e-poštu iz CRM-a dok ponovno ne povežete sandučić. Poruke povezane s leadovima i partnerima te popis blokiranih ostaju.",
+    "confirm": "Odspoji",
+    "title": "Odspojiti sandučić?"
+  },
   "link": {
     "addAsContact": "Dodaj pošiljatelja kao kontakt osobu",
     "forbidden": "Nemate pristup ovom zapisu.",
@@ -78,6 +83,7 @@
   },
   "page": {
     "blocklist": "Blokirani pošiljatelji",
+    "disconnect": "Odspoji sandučić",
     "loading": "Učitavanje…",
     "search": "Traži po pošiljatelju ili predmetu",
     "subtitle": "Vaša pošta u CRM-u. Iz poruke nepoznatog pošiljatelja jednim klikom stvarate lead. Ovaj sandučić vidite samo vi.",
@@ -109,6 +115,7 @@
   },
   "toast": {
     "blocked": "Blokirano: {pattern}",
+    "disconnected": "Sandučić odspojen",
     "dismissed": "Poruka zanemarena",
     "leadCreated": "Lead {company} stvoren. Premještene poruke: {count}",
     "linked": "Povezano s: {company}. Premještene poruke: {count}"

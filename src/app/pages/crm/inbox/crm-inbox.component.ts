@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, effect, inject, signal, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, OnInit, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -18,7 +18,7 @@ import { CrmInboxBlocklistComponent } from './crm-inbox-blocklist.component';
 import { INBOX_SHARED_STYLES } from './inbox.styles';
 
 type MailboxState = 'loading' | 'notConfigured' | 'notConnected' | 'ready';
-type Dialog = 'createLead' | 'link' | 'blocklist' | null;
+type Dialog = 'createLead' | 'link' | 'blocklist' | 'disconnect' | null;
 
 const VIEWS: MailboxView[] = ['all', 'unknown', 'linked'];
 const SEARCH_DEBOUNCE_MS = 300;
@@ -45,7 +45,12 @@ const SCREEN_PARAMS = ['message'];
       <p class="ib-sub">{{ t('page.subtitle') }}</p>
     </div>
     @if (state() === 'ready') {
-      <button class="btn btn-g" (click)="dialog.set('blocklist')"><i class="ei ei-ban"></i> {{ t('page.blocklist') }}</button>
+      <div class="ib-top-actions">
+        @if (isConnected()) {
+          <button class="btn btn-g ib-disconnect" (click)="dialog.set('disconnect')"><i class="ei ei-x-circle"></i> {{ t('page.disconnect') }}</button>
+        }
+        <button class="btn btn-g" (click)="dialog.set('blocklist')"><i class="ei ei-ban"></i> {{ t('page.blocklist') }}</button>
+      </div>
     }
   </div>
 
@@ -98,7 +103,7 @@ const SCREEN_PARAMS = ['message'];
               }
             </div>
           } @else {
-            <div class="card ib-list" [class.is-loading]="loader.isLoading()">
+            <div class="card ib-list" #list [class.is-loading]="loader.isLoading()">
               @for (message of messages(); track message.id) {
                 <button class="ib-row" [class.is-open]="openId() === message.id" [class.is-unread]="!message.is_read"
                         (click)="open(message.id)">
@@ -209,6 +214,21 @@ const SCREEN_PARAMS = ['message'];
   @if (dialog() === 'blocklist') {
     <wt-crm-inbox-blocklist (closed)="dialog.set(null)" (changed)="loader.reload()" />
   }
+  @if (dialog() === 'disconnect') {
+    <div class="ib-overlay is-centered" (click)="dialog.set(null)">
+      <div class="ib-dialog" role="dialog" aria-modal="true" aria-labelledby="ib-disconnect-title" (click)="$event.stopPropagation()">
+        <div class="ib-panel-hdr">
+          <h2 id="ib-disconnect-title">{{ t('disconnect.title') }}</h2>
+          <button class="ib-close" [attr.aria-label]="t('actions.close')" (click)="dialog.set(null)">✕</button>
+        </div>
+        <div class="ib-panel-body"><p class="ib-disconnect-text">{{ t('disconnect.body') }}</p></div>
+        <div class="ib-panel-ftr">
+          <button class="btn btn-g" (click)="dialog.set(null)">{{ t('actions.cancel') }}</button>
+          <button class="btn btn-d" (click)="disconnectMailbox()">{{ t('disconnect.confirm') }}</button>
+        </div>
+      </div>
+    </div>
+  }
 </div>
   `,
   styles: [INBOX_SHARED_STYLES, `
@@ -226,6 +246,8 @@ const SCREEN_PARAMS = ['message'];
     .ib-preview-col { min-width: 0; }
     .ib-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
     .ib-empty .empty-tile, .ib-empty .empty-title { margin-bottom: 0; }
+    .ib-top-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ib-disconnect-text { margin: 0; font-size: 14px; line-height: 1.5; color: var(--gray-700); }
     .ib-list { padding: 0; overflow: hidden; }
     .ib-list.is-loading { opacity: .6; }
     .ib-row { display: grid; gap: 2px; width: 100%; text-align: left; padding: 12px 16px; border: 0; border-bottom: 1px solid var(--gray-100);
@@ -260,7 +282,19 @@ const SCREEN_PARAMS = ['message'];
                       color: var(--gray-800); cursor: pointer; overflow-wrap: anywhere; }
     .ib-menu button:hover { background: var(--gray-50); }
     .ib-attachments { display: flex; flex-wrap: wrap; gap: 6px; }
-    .ib-body { font-size: 14px; line-height: 1.5; color: var(--gray-800); overflow-x: auto; overflow-wrap: anywhere; }
+    .ib-body { max-width: 720px; font-size: 14px; line-height: 1.6; color: var(--gray-800); overflow-x: auto; overflow-wrap: anywhere; }
+    /* Mail markup arrives without the sender's styles; these rules keep what is left readable. */
+    :host ::ng-deep .ib-body :is(table, tbody, tr, td, th, center, div, p, h1, h2, h3, h4) { text-align: left; }
+    :host ::ng-deep .ib-body table { width: auto; max-width: 100%; margin-left: 0; margin-right: 0; border-collapse: collapse; }
+    :host ::ng-deep .ib-body td, :host ::ng-deep .ib-body th { padding: 0; vertical-align: top; }
+    :host ::ng-deep .ib-body p { margin: 0 0 12px; }
+    :host ::ng-deep .ib-body div + div { margin-top: 4px; }
+    :host ::ng-deep .ib-body a { color: var(--orange); }
+    :host ::ng-deep .ib-body img { max-width: 100%; height: auto; }
+    @media (min-width: 1280px) {
+      .ib-list { max-height: calc(100dvh - 296px); min-height: 240px; overflow-y: auto; }
+      .ib-preview { max-height: calc(100dvh - 236px); overflow-y: auto; align-content: start; }
+    }
     .ib-quoted summary { cursor: pointer; font-size: 12px; color: var(--gray-500); }
     @media (max-width: 1279px) {
       .ib-grid { grid-template-columns: minmax(0, 1fr); }
@@ -271,6 +305,8 @@ const SCREEN_PARAMS = ['message'];
     @media (max-width: 767px) {
       .ib-page { padding: 16px; }
       .ib-bar .srch { width: 100%; }
+      .ib-top-actions, .ib-top-actions .btn { width: 100%; }
+      .ib-top-actions .btn { justify-content: center; }
       .ib-actions, .ib-actions .btn, .ib-menu-wrap { width: 100%; }
       .ib-actions .btn { justify-content: center; }
       .ib-menu { left: 0; right: 0; }
@@ -306,6 +342,9 @@ export class CrmInboxComponent implements OnInit {
   readonly contentError = signal<string | null>(null);
   readonly dialog = signal<Dialog>(null);
   readonly isIgnoreMenuOpen = signal(false);
+  /** False in training mode, where the Inbox works without a connected mailbox. */
+  readonly isConnected = signal(false);
+  private readonly listElement = viewChild<ElementRef<HTMLElement>>('list');
 
   private searchTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -317,6 +356,10 @@ export class CrmInboxComponent implements OnInit {
       const openId = this.openId();
       if (openId) queryParams['message'] = openId;
       untracked(() => this.router.navigate([], { relativeTo: this.route, queryParams, replaceUrl: true }));
+    });
+    effect(() => {
+      this.query.page();
+      untracked(() => this.listElement()?.nativeElement.scrollTo({ top: 0 }));
     });
     this.destroyRef.onDestroy(() => { if (this.searchTimer) clearTimeout(this.searchTimer); });
   }
@@ -352,6 +395,19 @@ export class CrmInboxComponent implements OnInit {
   connectMailbox(): void {
     this.crmApi.getMyEmailOauthUrl().subscribe({
       next: ({ url }) => window.open(url, 'mailbox-oauth', 'width=520,height=650'),
+      error: error => this.toast.error(describeHttpError(error, this.transloco)),
+    });
+  }
+
+  disconnectMailbox(): void {
+    this.dialog.set(null);
+    this.crmApi.disconnectMyEmail().subscribe({
+      next: () => {
+        this.toast.success(this.transloco.translate('inbox.toast.disconnected'));
+        this.close();
+        this.loadStatus();
+        this.api.refreshCounts();
+      },
       error: error => this.toast.error(describeHttpError(error, this.transloco)),
     });
   }
@@ -397,6 +453,7 @@ export class CrmInboxComponent implements OnInit {
   private loadStatus(): void {
     this.crmApi.getEmailStatus().subscribe({
       next: status => {
+        this.isConnected.set(!!status.connected);
         this.state.set(this.stateOf(status));
         if (this.state() !== 'ready') return;
         this.api.refreshCounts();
