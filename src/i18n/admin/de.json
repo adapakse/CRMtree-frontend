@@ -1543,6 +1543,19 @@
       "systemUpdate": "Systemaktualisierung (integrierte Standardsignale von CRM Tree)",
       "tenantConfig": "Konfiguration der Organisation"
     },
+    "inbox": {
+      "backfill": "Erstimport (Tage zurück)",
+      "backfillHint": "Gilt für ab jetzt verbundene Postfächer. Darf nicht länger sein als die Aufbewahrung.",
+      "backfillTooLong": "Der Erstimport darf nicht länger sein als die Aufbewahrung.",
+      "lead": "Wie lange das CRM E-Mails ohne Verknüpfung mit einem Lead oder Partner aufbewahrt und wie viele Tage zurück es E-Mails aus einem neu verbundenen Postfach importiert.",
+      "loading": "Wird geladen…",
+      "range": "Geben Sie eine Anzahl von Tagen zwischen {min} und {max} ein.",
+      "retention": "Aufbewahrung nicht verknüpfter E-Mails (Tage)",
+      "retentionHint": "Nach dieser Zeit verschwinden E-Mails unbekannter Absender aus dem Posteingang. Verknüpfte bleiben.",
+      "save": "Speichern",
+      "saved": "Einstellungen des Posteingangs gespeichert",
+      "title": "Posteingang"
+    },
     "itemLabels": {
       "commissionBasis": {
         "nie_dotyczy": "Nicht zutreffend",

@@ -1543,6 +1543,19 @@
       "systemUpdate": "sistemska posodobitev (vgrajeni privzeti signali CRM Tree)",
       "tenantConfig": "Konfiguracija organizacije"
     },
+    "inbox": {
+      "backfill": "Začetni uvoz (dni nazaj)",
+      "backfillHint": "Velja za nabiralnike, povezane od zdaj naprej. Ne sme biti daljši od hrambe.",
+      "backfillTooLong": "Začetni uvoz ne sme biti daljši od hrambe.",
+      "lead": "Kako dolgo CRM hrani pošto, ki ni povezana z leadom ali partnerjem, in za koliko dni nazaj uvozi pošto iz na novo povezanega nabiralnika.",
+      "loading": "Nalaganje…",
+      "range": "Vnesite število dni od {min} do {max}.",
+      "retention": "Hramba nepovezane pošte (dni)",
+      "retentionHint": "Po tem času pošta neznanih pošiljateljev izgine. Povezana ostane.",
+      "save": "Shrani",
+      "saved": "Nastavitve prejete pošte shranjene",
+      "title": "Prejeta pošta"
+    },
     "itemLabels": {
       "commissionBasis": {
         "nie_dotyczy": "Ni relevantno",

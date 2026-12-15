@@ -1543,6 +1543,19 @@
       "systemUpdate": "actualización del sistema (señales predeterminadas integradas de CRM Tree)",
       "tenantConfig": "Configuración de la organización"
     },
+    "inbox": {
+      "backfill": "Importación inicial (días atrás)",
+      "backfillHint": "Se aplica a los buzones conectados desde ahora. No puede superar el periodo de conservación.",
+      "backfillTooLong": "La importación inicial no puede superar el periodo de conservación.",
+      "lead": "Cuánto tiempo guarda el CRM el correo no vinculado a un lead o partner y cuántos días atrás importa el correo de un buzón recién conectado.",
+      "loading": "Cargando…",
+      "range": "Introduce un número de días entre {min} y {max}.",
+      "retention": "Conservación del correo no vinculado (días)",
+      "retentionHint": "Pasado este tiempo, el correo de remitentes desconocidos desaparece. El vinculado se conserva.",
+      "save": "Guardar",
+      "saved": "Configuración de la bandeja guardada",
+      "title": "Bandeja de entrada"
+    },
     "itemLabels": {
       "commissionBasis": {
         "nie_dotyczy": "No aplica",

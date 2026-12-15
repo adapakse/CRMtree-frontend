@@ -11,6 +11,7 @@ import { PbxService } from '../../core/services/pbx.service';
 import { SoftphoneOverlayComponent } from '../../shared/components/softphone/softphone-overlay.component';
 import { NavSection, SidebarLayout, loadSidebarLayout, orderItems, saveSidebarLayout } from './sidebar-layout';
 import { ProjectUnreadService } from '../../core/services/project-unread.service';
+import { MailboxApiService } from '../../core/services/mailbox-api.service';
 
 const PROJECT_UNREAD_POLL_MS = 20_000;
 
@@ -132,6 +133,7 @@ const PROJECT_UNREAD_POLL_MS = 20_000;
         @case ('prospects') { <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg> }
         @case ('prospectsDashboard') { <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><circle cx="18" cy="8" r="2"/><circle cx="12" cy="2" r="2"/><circle cx="6" cy="12" r="2"/></svg> }
         @case ('callAnalysis') { <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> }
+        @case ('inbox') { <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg> }
         @case ('emailCampaigns') { <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg> }
         @case ('onboarding') { <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> }
         @case ('seoBot') { <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg> }
@@ -422,6 +424,7 @@ export class ShellComponent implements OnInit {
   isSalesManager = computed(() => (this.auth.user() as any)?.crm_role === 'sales_manager');
   private wf     = inject(WorkflowService);
   private readonly projectUnread = inject(ProjectUnreadService);
+  private readonly mailbox = inject(MailboxApiService);
   private readonly destroyRef = inject(DestroyRef);
   private router = inject(Router);
 
@@ -473,6 +476,7 @@ export class ShellComponent implements OnInit {
     { id: 'crm', labelKey: 'sections.crm', isVisible: () => this.hasCrmAccess(), items: [
       { id: 'crmDashboard', route: '/crm/dashboard', labelKey: 'nav.dashboard', isVisible: () => true },
       { id: 'leads', route: '/crm/leads', labelKey: 'nav.leads', isVisible: () => this.auth.hasFeature('leads') },
+      { id: 'inbox', route: '/crm/inbox', labelKey: 'nav.inbox', isVisible: () => this.auth.hasFeature('email_inbox'), badge: () => this.mailbox.unreadUnknown() },
       { id: 'calendar', route: '/crm/calendar', labelKey: 'nav.activityCalendar', isVisible: () => this.auth.hasFeature('leads') },
       { id: 'salesReports', route: '/crm/reports/leads', labelKey: 'nav.salesReports', isVisible: () => this.auth.hasFeature('sales_reports') },
       { id: 'prospects', route: '/admin/prospects', labelKey: 'nav.prospects', isVisible: () => this.auth.hasFeature('prospects') },
@@ -611,11 +615,14 @@ export class ShellComponent implements OnInit {
     this.destroyRef.onDestroy(() => {
       clearInterval(timer);
       this.projectUnread.clear();
+      this.mailbox.clearCounts();
     });
   }
 
   private refreshProjectUnread(): void {
     if (this.auth.hasFeature('projects')) this.projectUnread.refresh();
+    // The Inbox badge shares the chat badge's polling.
+    if (this.hasCrmAccess() && this.auth.hasFeature('email_inbox')) this.mailbox.refreshCounts();
   }
 
   private refreshTaskBadge(): void {

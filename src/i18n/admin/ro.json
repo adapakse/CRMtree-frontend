@@ -1543,6 +1543,19 @@
       "systemUpdate": "actualizare de sistem (semnalele implicite încorporate CRM Tree)",
       "tenantConfig": "Configurația organizației"
     },
+    "inbox": {
+      "backfill": "Import inițial (zile în urmă)",
+      "backfillHint": "Se aplică căsuțelor conectate de acum înainte. Nu poate depăși perioada de păstrare.",
+      "backfillTooLong": "Importul inițial nu poate depăși perioada de păstrare.",
+      "lead": "Cât timp păstrează CRM mesajele neasociate cu un lead sau partener și câte zile în urmă importă mesajele dintr-o căsuță nou conectată.",
+      "loading": "Se încarcă…",
+      "range": "Introduceți un număr de zile între {min} și {max}.",
+      "retention": "Păstrarea mesajelor neasociate (zile)",
+      "retentionHint": "După acest interval, mesajele de la expeditori necunoscuți dispar. Cele asociate rămân.",
+      "save": "Salvare",
+      "saved": "Setările au fost salvate",
+      "title": "Mesaje primite"
+    },
     "itemLabels": {
       "commissionBasis": {
         "nie_dotyczy": "Nu se aplică",
