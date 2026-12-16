@@ -7,9 +7,9 @@ import { ToastService } from '../../../core/services/toast.service';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="toast-container">
+    <div class="toast-container" aria-live="polite">
       @for (t of toast.toasts(); track t.id) {
-        <div class="toast" [class]="'toast-' + t.type" (click)="toast.remove(t.id)">
+        <div class="toast" [class]="'toast-' + t.type" [attr.role]="t.type === 'error' ? 'alert' : 'status'" (click)="toast.remove(t.id)">
           {{ t.message }}
         </div>
       }
