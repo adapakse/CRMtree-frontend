@@ -32,10 +32,10 @@ import { localizedApiErrorMessage } from '../../../core/services/api-error.util'
         <span class="required">company*</span>
         <span>contact_name</span><span>contact_title</span>
         <span>email</span><span>phone</span>
-        <span title="strona_www|polecenie|cold_call|linkedin|targi|partner|agent|kampania|inbound|inne" class="hint">source <i class="ei ei-type"></i></span>
-        <span [title]="stageCodesHint" class="hint">stage <i class="ei ei-type"></i></span>
+        <span title="strona_www|polecenie|cold_call|linkedin|targi|partner|agent|kampania|inbound|inne" class="hint" tabindex="0">source <i class="ei ei-type"></i></span>
+        <span [title]="stageCodesHint" class="hint" tabindex="0">stage <i class="ei ei-type"></i></span>
         <span>value_pln</span>
-        <span title="PLN|EUR|USD|GBP|CHF" class="hint">annual_turnover_currency <i class="ei ei-type"></i></span>
+        <span title="PLN|EUR|USD|GBP|CHF" class="hint" tabindex="0">annual_turnover_currency <i class="ei ei-type"></i></span>
         <span>probability</span><span>close_date</span>
         <span>industry</span><span>assigned_to_email</span>
         <span>notes</span><span>hot</span><span>tags</span>
@@ -91,15 +91,15 @@ import { localizedApiErrorMessage } from '../../../core/services/api-error.util'
         <span>billing_contact_name</span><span>billing_contact_title</span><span>billing_email</span><span>billing_phone</span>
         <span>industry</span><span>group_name</span><span>manager_email</span>
         <span>contract_signed</span><span>contract_expires</span><span>contract_value</span>
-        <span title="onboarding|active|inactive|churned" class="hint">status <i class="ei ei-type"></i></span>
+        <span title="onboarding|active|inactive|churned" class="hint" tabindex="0">status <i class="ei ei-type"></i></span>
         <span>notes</span>
-        <span title="PLN|EUR|USD|GBP|CHF" class="hint">annual_turnover_currency <i class="ei ei-type"></i></span>
+        <span title="PLN|EUR|USD|GBP|CHF" class="hint" tabindex="0">annual_turnover_currency <i class="ei ei-type"></i></span>
         <span>online_pct</span><span>tags</span>
         <span>credit_limit_value</span>
-        <span title="PLN|EUR|USD|GBP" class="hint">credit_limit_currency <i class="ei ei-type"></i></span>
+        <span title="PLN|EUR|USD|GBP" class="hint" tabindex="0">credit_limit_currency <i class="ei ei-type"></i></span>
         <span>deposit_value</span><span>deposit_currency</span><span>deposit_date_in</span><span>deposit_date_out</span>
         <span>commission_value</span>
-        <span title="nie_dotyczy|segmenty|rezerwacje|progi_obrotowe" class="hint">commission_basis <i class="ei ei-type"></i></span>
+        <span title="nie_dotyczy|segmenty|rezerwacje|progi_obrotowe" class="hint" tabindex="0">commission_basis <i class="ei ei-type"></i></span>
         <span>agent_name</span><span>agent_email</span><span>agent_phone</span>
       </div>
       <div class="field-hint"><i class="ei ei-type"></i> = {{ t('csvImport.hints.dictionaryValuesHover') }} · <strong>partner_number</strong>: {{ t('csvImport.hints.partnerNumber') }} · <strong>tags</strong>: {{ t('csvImport.hints.tagsSeparator') }} <code>|</code></div>
@@ -146,10 +146,10 @@ import { localizedApiErrorMessage } from '../../../core/services/api-error.util'
       <p class="card-desc">{{ t('csvImport.cards.documents.description') }}</p>
       <div class="field-list">
         <span class="required">name*</span>
-        <span title="partner_agreement|nda|it_supplier_agreement|employee_agreement" class="hint">doc_type <i class="ei ei-type"></i></span>
-        <span title="no_gdpr|data_processing_entrustment|data_administration" class="hint">gdpr_type <i class="ei ei-type"></i></span>
-        <span title="new|being_edited|being_approved|being_signed|signed|completed|rejected" class="hint">status <i class="ei ei-type"></i></span>
-        <span [title]="t('csvImport.dictionaries.documentGroups')" class="hint">group_name <i class="ei ei-type"></i></span>
+        <span title="partner_agreement|nda|it_supplier_agreement|employee_agreement" class="hint" tabindex="0">doc_type <i class="ei ei-type"></i></span>
+        <span title="no_gdpr|data_processing_entrustment|data_administration" class="hint" tabindex="0">gdpr_type <i class="ei ei-type"></i></span>
+        <span title="new|being_edited|being_approved|being_signed|signed|completed|rejected" class="hint" tabindex="0">status <i class="ei ei-type"></i></span>
+        <span [title]="t('csvImport.dictionaries.documentGroups')" class="hint" tabindex="0">group_name <i class="ei ei-type"></i></span>
         <span>entity_1</span><span>entity_2</span>
         <span>creation_date</span><span>signing_date</span><span>expiration_date</span>
       </div>
