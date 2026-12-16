@@ -1822,7 +1822,7 @@ interface WhatsappConvUiState {
     .hist-item:last-child { border-bottom:none; }
     .hist-dot { width:8px; height:8px; border-radius:50%; margin-top:4px; flex-shrink:0; }
     .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.4); display:flex; align-items:center; justify-content:center; z-index:200; padding:16px; }
-    .modal { background:var(--surface); border-radius:12px; padding:24px; width:380px; display:flex; flex-direction:column; gap:12px; }
+    .modal { background:var(--surface); border-radius:14px; padding:24px; width:380px; display:flex; flex-direction:column; gap:12px; }
     .modal h3 { margin:0; font-size:16px; font-weight:700; display:flex; align-items:center; gap:8px; }
     .modal h3 svg.ic { width:18px; height:18px; color: var(--orange-text); }
     .modal p { margin:0; font-size:12px; color:var(--gray-500); }

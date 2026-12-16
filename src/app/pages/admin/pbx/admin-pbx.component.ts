@@ -232,9 +232,9 @@ interface PbxUserRow {
     .ap-actions     { white-space: nowrap; text-align: right; }
     .ap-actions-row { display: flex; gap: 8px; justify-content: flex-end; }
 
-    .ap-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 1000;
+    .ap-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 1000;
                   display: flex; align-items: center; justify-content: center; }
-    .ap-modal   { background: var(--bg-card, var(--surface)); border-radius: 16px; width: 480px;
+    .ap-modal   { background: var(--bg-card, var(--surface)); border-radius: 14px; width: 480px;
                   max-width: calc(100vw - 32px); box-shadow: var(--shadow-lg);
                   display: flex; flex-direction: column; }
     .ap-modal-sm { width: 400px; }

@@ -471,7 +471,7 @@ interface CalendarDay {
     .de-meta { font-size:12px;color:var(--gray-500);margin-top:4px }
 
     /* Detail panel (meetings) */
-    .detail-overlay { position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px }
+    .detail-overlay { position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px }
     .detail-panel { background:var(--surface);border-radius:14px;width:min(480px,100%);max-height:85vh;overflow-y:auto;box-shadow:var(--shadow-lg);display:flex;flex-direction:column }
     .dp-header { padding:16px 20px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;gap:10px;position:sticky;top:0;background:var(--surface);z-index:1 }
     .dp-badge { font-size:12px;font-weight:700;padding:4px 10px;border-radius:10px }

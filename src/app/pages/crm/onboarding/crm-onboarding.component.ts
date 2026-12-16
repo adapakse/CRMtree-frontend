@@ -603,7 +603,7 @@ const TYPE_LABELS: Record<string, string> = {
     .cal-step-3 { background:color-mix(in srgb, #ffedd5 var(--tint-mix), var(--surface));color:oklch(from #9a3412 max(l, var(--text-min-l)) c h) }
 
     /* Modal */
-    .overlay { position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:200;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(2px) }
+    .overlay { position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(2px) }
     .modal { background:var(--surface);border-radius:14px;width:520px;max-height:85vh;overflow-y:auto;box-shadow:var(--shadow-lg) }
     .modal-head { display:flex;align-items:flex-start;gap:12px;padding:18px 20px;border-bottom:1px solid var(--gray-200) }
     .modal-title { font-size:16px;font-weight:700 }
