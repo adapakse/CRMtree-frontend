@@ -1501,9 +1501,9 @@
         "fetchFailed": "Impossibile recuperare la configurazione ICP (errore {status}).",
         "forbidden": "Non hai i permessi per la configurazione ICP di questo tenant.",
         "loadFailed": "Errore di caricamento della configurazione ICP",
-        "noConnection": "Nessuna connessione al server — verifica che il backend sia attivo e riprova.",
-        "noTenant": "Il tuo account non è assegnato ad alcun tenant, quindi non c’è una configurazione ICP da mostrare.",
-        "noTenantToast": "Nessun tenant assegnato",
+        "noConnection": "Nessuna connessione al server — riprova tra un momento. Se il problema persiste, contatta l’amministratore.",
+        "noTenant": "Il tuo account non è assegnato ad alcuna organizzazione, quindi non c’è una configurazione ICP da mostrare.",
+        "noTenantToast": "Nessuna organizzazione assegnata",
         "notFound": "La configurazione ICP non è disponibile in questa versione del backend (404).",
         "sessionExpired": "Sessione scaduta. Accedi di nuovo.",
         "unknownStatus": "sconosciuto"

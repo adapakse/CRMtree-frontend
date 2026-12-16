@@ -1501,7 +1501,7 @@
         "fetchFailed": "Impossible de récupérer la configuration ICP (erreur {status}).",
         "forbidden": "Vous n’avez pas les droits sur la configuration ICP de cette organisation.",
         "loadFailed": "Erreur de chargement de la configuration ICP",
-        "noConnection": "Pas de connexion au serveur — vérifiez que le backend fonctionne, puis réessayez.",
+        "noConnection": "Pas de connexion au serveur — réessayez dans un instant. Si le problème persiste, contactez votre administrateur.",
         "noTenant": "Votre compte n’est rattaché à aucune organisation : il n’y a donc aucune configuration ICP à afficher.",
         "noTenantToast": "Aucune organisation rattachée",
         "notFound": "La configuration ICP n’est pas disponible dans cette version du backend (404).",
