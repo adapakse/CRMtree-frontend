@@ -44,7 +44,7 @@ interface CalendarDay {
   <span style="flex:1"></span>
 
   <!-- Filtr handlowca (manager) -->
-  <select class="ctl cal-rep" *ngIf="isManager" [(ngModel)]="filterRep" (ngModelChange)="onFilterRepChange()">
+  <select [attr.aria-label]="t('calendar.filters.allReps')" class="ctl cal-rep" *ngIf="isManager" [(ngModel)]="filterRep" (ngModelChange)="onFilterRepChange()">
     <option value="">{{ t('calendar.filters.allReps') }}</option>
     <optgroup [label]="t('leadsList.filters.peopleGroup')" *ngIf="crmUsers.length > 0">
       <option *ngFor="let u of crmUsers" [value]="u.id"><span class="opt-ini">{{ initials(u.display_name) }}</span>{{ u.display_name }}</option>
@@ -55,7 +55,7 @@ interface CalendarDay {
   </select>
 
   <!-- Filtr typu aktywności (zadania) -->
-  <select class="ctl" *ngIf="view === 'tasks'" [(ngModel)]="filterActivityType" (ngModelChange)="loadTasks()">
+  <select [attr.aria-label]="t('calendar.filters.allTypes')" class="ctl" *ngIf="view === 'tasks'" [(ngModel)]="filterActivityType" (ngModelChange)="loadTasks()">
     <option value="">{{ t('calendar.filters.allTypes') }}</option>
     <option value="task">{{ t('labels.activityTypes.task') }}</option>
     <option value="call">{{ t('labels.activityTypes.call') }}</option>
@@ -68,7 +68,7 @@ interface CalendarDay {
   </select>
 
   <!-- Filtr priorytetu (zadania) -->
-  <select class="ctl" *ngIf="view === 'tasks'" [(ngModel)]="filterPriority" (ngModelChange)="loadTasks()">
+  <select [attr.aria-label]="t('calendar.filters.allPriorities')" class="ctl" *ngIf="view === 'tasks'" [(ngModel)]="filterPriority" (ngModelChange)="loadTasks()">
     <option value="">{{ t('calendar.filters.allPriorities') }}</option>
     <option value="asap">{{ t('labels.priorities.asap') }}</option>
     <option value="important">{{ t('labels.priorities.important') }}</option>
