@@ -102,7 +102,7 @@ const CREATE_PERMISSIONS: ProjectTaskPermissions = {
                 </div>
               }
             </div>
-            <button class="mox" (click)="closed.emit()">✕</button>
+            <button class="mox" (click)="closed.emit()" [attr.aria-label]="'actions.close' | transloco">✕</button>
           </header>
 
           @if (isLoading()) {

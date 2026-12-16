@@ -3,7 +3,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TranslocoDirective, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
+import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import {
   CrmApiService,
   ProspectDashLeadRow, ProspectDashScoreRow, ProspectDashAiTagRow,
@@ -84,7 +84,7 @@ function maxOf(rows: BarRow[]): number {
 @Component({
   selector: 'wt-crm-prospects-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslocoDirective],
+  imports: [CommonModule, FormsModule, TranslocoDirective, TranslocoPipe],
   providers: [provideTranslocoScope('prospects')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -307,7 +307,7 @@ function maxOf(rows: BarRow[]): number {
             [(ngModel)]="filter4DbSearch"
             [placeholder]="t('dashboard.searchDatabase')"
             (ngModelChange)="cdr.markForCheck()">
-          <button *ngIf="filter4DbSearch" type="button" class="pd-search-clear" (click)="filter4DbSearch=''">✕</button>
+          <button *ngIf="filter4DbSearch" type="button" class="pd-search-clear" (click)="filter4DbSearch=''" [attr.aria-label]="'actions.remove' | transloco">✕</button>
         </div>
       </div>
     </div>

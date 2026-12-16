@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslocoService } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Observable } from 'rxjs';
 import { ToastService } from '../../../core/services/toast.service';
 import {
@@ -32,7 +32,7 @@ function parseOptions(text: string): string[] {
 @Component({
   selector: 'app-tenant-fields-editor',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="tfe">
@@ -58,7 +58,7 @@ function parseOptions(text: string): string[] {
           </label>
           <button class="del" type="button" [disabled]="saving"
                   [title]="t('settings.customFields.deleteTooltip')"
-                  (click)="remove(definition)">✕</button>
+                  (click)="remove(definition)" [attr.aria-label]="'actions.remove' | transloco">✕</button>
         </div>
       } @empty {
         <p class="muted">{{ t('settings.customFields.empty') }}</p>

@@ -117,7 +117,7 @@ const TODAY_CALLS_GOAL = 37;
           <polyline points="20,6 9,17 4,12"/>
         </svg>
         {{ t('salesDashboard.churn.generateResult', { created: churnGenResult.created, skipped: churnGenResult.skipped }) }}
-        <button class="churn-gen-close" (click)="churnGenResult = null">✕</button>
+        <button class="churn-gen-close" (click)="churnGenResult = null" [attr.aria-label]="'actions.close' | transloco">✕</button>
       </div>
 
       <!-- Lista -->

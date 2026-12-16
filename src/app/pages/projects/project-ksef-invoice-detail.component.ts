@@ -31,7 +31,7 @@ type PaidState = 'paid' | 'partiallyPaid' | 'unpaid' | 'unknown';
           <div class="mot">
             {{ invoice() ? t('ksef.detail.title', { number: invoice()!.invoice_number ?? invoice()!.ksef_number }) : t('ksef.detail.titleLoading') }}
           </div>
-          <button class="mox" (click)="closed.emit()">✕</button>
+          <button class="mox" (click)="closed.emit()" [attr.aria-label]="'actions.close' | transloco">✕</button>
         </div>
         <div class="mob">
           @if (invoice(); as loaded) {

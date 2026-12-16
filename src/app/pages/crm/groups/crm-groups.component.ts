@@ -67,7 +67,7 @@ import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summ
         <div class="vp-header-actions">
           <span *ngIf="viewingGroup.source==='dwh'" class="dwh-tag">DWH</span>
           <button class="icon-btn" *ngIf="isManager && viewingGroup.source !== 'dwh'" (click)="editGroup(viewingGroup)"><i class="ei ei-pencil"></i></button>
-          <button class="close-btn" (click)="closeViewPanel()">✕</button>
+          <button class="close-btn" (click)="closeViewPanel()" [attr.aria-label]="'actions.close' | transloco">✕</button>
         </div>
       </div>
 

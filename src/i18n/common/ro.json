@@ -2,6 +2,7 @@
   "actions": {
     "cancel": "Anulare",
     "close": "Închidere",
+    "remove": "Elimină",
     "save": "Salvare"
   },
   "addToCalendar": {

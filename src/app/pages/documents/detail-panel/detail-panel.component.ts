@@ -329,7 +329,7 @@ interface SelectOption { value: string; label: string; }
                       <span style="font-size:14px"><i class="ei ei-handshake"></i></span>
                       <span style="font-size:14px;font-weight:600;flex:1">{{ p.company }}</span>
                       @if (doc._access === 'full') {
-                        <button style="background:none;border:none;color:var(--gray-400);cursor:pointer;line-height:1;display:inline-flex;padding:4px" (click)="unlinkPartner(p)" [title]="t('detail.partners.unlink')">✕</button>
+                        <button style="background:none;border:none;color:var(--gray-400);cursor:pointer;line-height:1;display:inline-flex;padding:4px" (click)="unlinkPartner(p)" [title]="t('detail.partners.unlink')" [attr.aria-label]="'actions.remove' | transloco">✕</button>
                       }
                     </div>
                   }

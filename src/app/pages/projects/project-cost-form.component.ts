@@ -49,7 +49,7 @@ interface CostForm {
       <div class="mo" (click)="$event.stopPropagation()">
         <div class="moh">
           <div class="mot">{{ t(item() ? 'finance.costForm.editTitle' : 'finance.costForm.addTitle') }}</div>
-          <button class="mox" (click)="closed.emit()">✕</button>
+          <button class="mox" (click)="closed.emit()" [attr.aria-label]="'actions.close' | transloco">✕</button>
         </div>
         <div class="mob">
           <div class="fgrid">

@@ -1282,7 +1282,7 @@ interface DiscoveredCompany {
               <button class="inspect-tab" [class.inspect-tab-active]="inspectView() === 'scoring'"
                 (click)="switchToScoringRules()">{{ t('admin.inspect.tabScoring') }}</button>
             </div>
-            <button class="inspect-close" (click)="inspectTarget.set(null)">✕</button>
+            <button class="inspect-close" (click)="inspectTarget.set(null)" [attr.aria-label]="'actions.close' | transloco">✕</button>
           </div>
         </div>
 
@@ -1658,7 +1658,7 @@ interface DiscoveredCompany {
               {{ t('admin.discoveryModal.subtitle') }}
             </div>
           </div>
-          <button class="inspect-close" (click)="cancelDiscovery()">✕</button>
+          <button class="inspect-close" (click)="cancelDiscovery()" [attr.aria-label]="'actions.close' | transloco">✕</button>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 160px;gap:8px;margin-bottom:10px">

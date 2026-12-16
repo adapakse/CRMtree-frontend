@@ -252,7 +252,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
           </div>
           <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
             <span *ngIf="selected.hot" class="tag tag-orange" style="font-size:10px">🔥</span>
-            <button class="dp-close" (click)="selected=null; cdr.markForCheck()">✕</button>
+            <button class="dp-close" (click)="selected=null; cdr.markForCheck()" [attr.aria-label]="'actions.close' | transloco">✕</button>
           </div>
         </div>
         <div class="dp-actions">
@@ -439,7 +439,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
         <div class="modal-title">{{ t('leadsList.newLead.title') }}</div>
         <div style="font-size:12px;color:var(--gray-400)">{{ t('leadsList.newLead.subtitle') }}</div>
       </div>
-      <button class="dp-close" style="margin-left:auto" (click)="showNew=false">✕</button>
+      <button class="dp-close" style="margin-left:auto" (click)="showNew=false" [attr.aria-label]="'actions.close' | transloco">✕</button>
     </div>
     <div class="modal-body">
       <div class="fgrid2">
@@ -513,7 +513,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
           </div>
           @for (ec of newExtraContacts; track $index; let i = $index) {
             <div style="border:1px solid var(--gray-200);border-radius:8px;padding:10px 12px;margin-bottom:8px;position:relative">
-              <button type="button" style="position:absolute;top:6px;right:8px;background:none;border:none;color:var(--gray-400);font-size:14px;cursor:pointer;line-height:1" (click)="removeNewExtraContact(i)">✕</button>
+              <button type="button" style="position:absolute;top:6px;right:8px;background:none;border:none;color:var(--gray-400);font-size:14px;cursor:pointer;line-height:1" (click)="removeNewExtraContact(i)" [attr.aria-label]="'actions.remove' | transloco">✕</button>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
                 <div class="fg"><label class="fl">{{ t('leadsList.newLead.fullName') }}</label><input class="fi" [(ngModel)]="ec.contact_name" [placeholder]="t('leadsList.newLead.namePlaceholder')"></div>
                 <div class="fg"><label class="fl">{{ t('leadsList.fields.companyRole') }}</label>
@@ -628,7 +628,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
           <div class="tl-head-sub">{{ t('leadsList.timeline.subtitle') }}</div>
         </div>
       </div>
-      <button class="dp-close" style="font-size:18px;padding:4px" (click)="showTimeline=false; cdr.markForCheck()">✕</button>
+      <button class="dp-close" style="font-size:18px;padding:4px" (click)="showTimeline=false; cdr.markForCheck()" [attr.aria-label]="'actions.close' | transloco">✕</button>
     </div>
 
     <!-- Manager filter -->
@@ -764,7 +764,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
            (click)="selectedMeeting=null; meetingEditMode=false; cdr.markForCheck()">
           {{ t('leadsList.meeting.openPartner') }} →
         </a>
-        <button class="dp-close" style="font-size:18px" (click)="selectedMeeting=null; meetingEditMode=false; cdr.markForCheck()">✕</button>
+        <button class="dp-close" style="font-size:18px" (click)="selectedMeeting=null; meetingEditMode=false; cdr.markForCheck()" [attr.aria-label]="'actions.close' | transloco">✕</button>
       </div>
     </div>
 

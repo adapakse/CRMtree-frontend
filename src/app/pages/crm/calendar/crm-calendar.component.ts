@@ -340,7 +340,7 @@ interface CalendarDay {
       </span>
       <span style="flex:1"></span>
       <button class="btn btn-g btn-sm" (click)="startEdit()" *ngIf="!editMode && canEdit(selectedMeeting)"><i class="ei ei-pencil"></i> {{ t('activity.modal.edit') }}</button>
-      <button class="dp-close" (click)="closeMeeting()">✕</button>
+      <button class="dp-close" (click)="closeMeeting()" [attr.aria-label]="'actions.close' | transloco">✕</button>
     </div>
 
     <!-- Tryb widoku -->

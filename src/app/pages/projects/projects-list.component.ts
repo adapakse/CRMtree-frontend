@@ -87,7 +87,7 @@ const SCREEN_PARAMS = ['view', 'status'];
           <div class="mo" (click)="$event.stopPropagation()">
             <div class="moh">
               <div class="mot">{{ t('list.newProject') }}</div>
-              <button class="mox" (click)="isCreateFormOpen.set(false)">✕</button>
+              <button class="mox" (click)="isCreateFormOpen.set(false)" [attr.aria-label]="'actions.close' | transloco">✕</button>
             </div>
             <div class="mob">
               <div class="fg">

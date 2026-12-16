@@ -509,7 +509,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                       <div class="json-item">
                         <span class="json-item-val">{{ jsonItemLabel(field.key, item) }}</span>
                         <span class="json-item-raw">{{ item }}</span>
-                        <button class="json-del" (click)="removeJsonItem(field, jsonItems(field).indexOf(item))" [title]="t('settings.actions.delete')">✕</button>
+                        <button class="json-del" (click)="removeJsonItem(field, jsonItems(field).indexOf(item))" [title]="t('settings.actions.delete')" [attr.aria-label]="'actions.remove' | transloco">✕</button>
                       </div>
                     }
                     @if (jsonItems(field).length === 0) {
@@ -833,7 +833,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                       <div class="json-item">
                         <span class="json-item-val">{{ jsonItemLabel(field.key, item) }}</span>
                         <span class="json-item-raw">{{ item }}</span>
-                        <button class="json-del" (click)="removeJsonItem(field, jsonItems(field).indexOf(item))" [title]="t('settings.actions.delete')">✕</button>
+                        <button class="json-del" (click)="removeJsonItem(field, jsonItems(field).indexOf(item))" [title]="t('settings.actions.delete')" [attr.aria-label]="'actions.remove' | transloco">✕</button>
                       </div>
                     }
                     @if (jsonItems(field).length === 0) {
@@ -1042,7 +1042,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                             </td>
                             <td style="padding:6px 10px;text-align:center">
                               <button class="btn btn-d btn-sm"
-                                      (click)="removeTemplate(field, idx)">✕</button>
+                                      (click)="removeTemplate(field, idx)" [attr.aria-label]="'actions.remove' | transloco">✕</button>
                             </td>
                           </tr>
                         }
@@ -1132,7 +1132,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                             </td>
                             <td style="padding:6px 10px;text-align:center">
                               <button class="btn btn-d btn-sm"
-                                      (click)="removeTemplate(field, idx)">✕</button>
+                                      (click)="removeTemplate(field, idx)" [attr.aria-label]="'actions.remove' | transloco">✕</button>
                             </td>
                           </tr>
                         }

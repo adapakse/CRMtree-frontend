@@ -2,6 +2,7 @@
   "actions": {
     "cancel": "Prekliči",
     "close": "Zapri",
+    "remove": "Odstrani",
     "save": "Shrani"
   },
   "addToCalendar": {

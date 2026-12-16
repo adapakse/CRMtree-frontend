@@ -86,7 +86,7 @@ const TYPE_LABELS: Record<string, string> = {
       <a [routerLink]="['/crm/partners', launchResult()!.id]" style="background:#3BAA5D;color:white;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:600;text-decoration:none">
         → {{ t('onboardingBoard.launch.partnerProfile') }}
       </a>
-      <button (click)="launchResult.set(null)" style="background:none;border:none;color:oklch(from #166534 max(l, var(--text-min-l)) c h);font-size:18px;cursor:pointer;line-height:1">✕</button>
+      <button (click)="launchResult.set(null)" style="background:none;border:none;color:oklch(from #166534 max(l, var(--text-min-l)) c h);font-size:18px;cursor:pointer;line-height:1" [attr.aria-label]="'actions.close' | transloco">✕</button>
     </div>
   }
 
@@ -363,7 +363,7 @@ const TYPE_LABELS: Record<string, string> = {
             <div style="font-size:12px;color:var(--gray-400)">🤝 {{ editingTask!.partner_name }} · {{ t(STEP_LABELS[editingTask!.step]) }}</div>
           }
         </div>
-        <button class="dp-close" (click)="closeTaskModal()">✕</button>
+        <button class="dp-close" (click)="closeTaskModal()" [attr.aria-label]="'actions.close' | transloco">✕</button>
       </div>
       <div class="modal-body">
         <div class="fgrid2">
@@ -448,7 +448,7 @@ const TYPE_LABELS: Record<string, string> = {
     <div class="modal" (click)="$event.stopPropagation()" style="max-width:420px">
       <div class="modal-head">
         <div class="modal-title">🔄 {{ t('onboardingBoard.withdraw.title') }}</div>
-        <button class="dp-close" (click)="closeWithdraw()">✕</button>
+        <button class="dp-close" (click)="closeWithdraw()" [attr.aria-label]="'actions.close' | transloco">✕</button>
       </div>
       <div class="modal-body">
         <div style="font-size:13px;color:var(--gray-600);margin-bottom:12px">

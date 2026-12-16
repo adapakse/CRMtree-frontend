@@ -2,6 +2,7 @@
   "actions": {
     "cancel": "Odustani",
     "close": "Zatvori",
+    "remove": "Ukloni",
     "save": "Spremi"
   },
   "addToCalendar": {

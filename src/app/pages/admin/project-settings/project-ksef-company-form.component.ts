@@ -49,7 +49,7 @@ export function describeKsefAdminError(err: ApiError, transloco: TranslocoServic
       <div class="mo">
         <div class="moh">
           <div class="mot">{{ t(company() ? 'ksef.settings.companyForm.editTitle' : 'ksef.settings.companyForm.addTitle') }}</div>
-          <button class="mox" (click)="closed.emit()">✕</button>
+          <button class="mox" (click)="closed.emit()" [attr.aria-label]="'actions.close' | transloco">✕</button>
         </div>
         <div class="mob">
           <div class="fg">

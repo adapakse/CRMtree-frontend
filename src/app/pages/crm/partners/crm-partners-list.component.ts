@@ -208,7 +208,7 @@ type SortDir = 'asc' | 'desc';
           <div class="modal-title">{{ t('partnersList.create.title') }}</div>
           <div style="font-size:12px;color:var(--gray-400)">{{ t('partnersList.create.hint') }}</div>
         </div>
-        <button class="dp-close" style="margin-left:auto" (click)="showCreate=false">✕</button>
+        <button class="dp-close" style="margin-left:auto" (click)="showCreate=false" [attr.aria-label]="'actions.close' | transloco">✕</button>
       </div>
       <div class="modal-body">
         <div class="fgrid2">

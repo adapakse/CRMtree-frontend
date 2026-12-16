@@ -532,8 +532,8 @@ interface CallAnalysisRow {
             {{ t('callAnalysis.inspect.tabPrompt') }}
           </button>
         </div>
-        <button (click)="closeInspect()"
-                style="width:28px;height:28px;border:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));border-radius:6px;background:none;cursor:pointer;font-size:14px;color:var(--gray-500);line-height:1">
+        <button (click)="closeInspect()" [attr.aria-label]="'actions.close' | transloco"
+                style="width:28px;height:28px;border:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));border-radius:6px;background:none;cursor:pointer;font-size:14px;color:var(--gray-500);line-height:1" [attr.aria-label]="'actions.close' | transloco">
           ✕
         </button>
       </div>

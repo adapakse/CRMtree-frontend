@@ -195,7 +195,7 @@ interface SelectOption { value: string; label: string; }
           @for (tag of form.tags; track $index) {
             <div style="display:flex;gap:8px;margin-bottom:8px;align-items:center">
               <input class="fi" style="flex:1" [placeholder]="t('newDocument.tags.keyPlaceholder')" [(ngModel)]="tag.key">
-              <button class="btn btn-d" (click)="removeTag($index)">✕</button>
+              <button class="btn btn-d" (click)="removeTag($index)" [attr.aria-label]="'actions.remove' | transloco">✕</button>
             </div>
           }
           <button class="btn btn-g" (click)="addTag()" style="margin-bottom:24px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> {{ t('labels.addTag') }}</button>

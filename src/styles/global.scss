@@ -1235,6 +1235,15 @@ input[type="file"] {
   letter-spacing: 0;
 }
 
+/* Tiny "✕" buttons (remove a chip / file / selection, close a panel): the click area is a few
+   pixels larger than the glyph, the look stays the same. */
+:is(.participant-chip button, .file-chip button, .dp-close, .json-del, .sel-clear, .churn-gen-close) { position: relative; }
+:is(.participant-chip button, .file-chip button, .dp-close, .json-del, .sel-clear, .churn-gen-close)::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+
 /* Tab bar of a lead / partner card: always one line with slightly smaller
    labels; when the column is too narrow it scrolls sideways instead of wrapping. */
 .tabs.one-line, .mid-tabs.one-line { flex-wrap: nowrap !important; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }

@@ -5,7 +5,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { TranslocoDirective, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
+import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { environment } from '../../../../environments/environment';
 import { ToastService } from '../../../core/services/toast.service';
 import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
@@ -28,7 +28,7 @@ interface PbxUserRow {
 @Component({
   selector: 'wt-admin-pbx',
   standalone: true,
-  imports: [PhonePipe, CommonModule, FormsModule, TranslocoDirective, FormErrorSummaryComponent],
+  imports: [PhonePipe, CommonModule, FormsModule, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
   providers: [provideTranslocoScope('admin')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -124,7 +124,7 @@ interface PbxUserRow {
                 <div class="ap-modal-title" id="pbx-modal-title">{{ t('pbx.modal.title', { name: editUser()!.display_name }) }}</div>
                 <div class="ap-modal-sub">{{ editUser()!.email }}</div>
               </div>
-              <button class="ap-close" (click)="closeEdit()">✕</button>
+              <button class="ap-close" (click)="closeEdit()" [attr.aria-label]="'actions.close' | transloco">✕</button>
             </div>
 
             <div class="ap-modal-body">
@@ -169,7 +169,7 @@ interface PbxUserRow {
           <div class="ap-modal ap-modal-sm" (click)="$event.stopPropagation()">
             <div class="ap-modal-header">
               <div class="ap-modal-title">{{ t('pbx.deleteModal.title') }}</div>
-              <button class="ap-close" (click)="cancelDelete()">✕</button>
+              <button class="ap-close" (click)="cancelDelete()" [attr.aria-label]="'actions.close' | transloco">✕</button>
             </div>
             <div class="ap-modal-body">
               <p>{{ t('pbx.deleteModal.body', { name: deleteUser()!.display_name }) }}</p>

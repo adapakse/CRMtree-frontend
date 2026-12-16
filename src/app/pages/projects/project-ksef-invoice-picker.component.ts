@@ -46,7 +46,7 @@ interface InvoiceFilters {
       <div class="mo">
         <div class="moh">
           <div class="mot">{{ t(attachTo() ? 'ksef.picker.attachTitle' : 'ksef.picker.title') }}</div>
-          <button class="mox" (click)="closed.emit()">✕</button>
+          <button class="mox" (click)="closed.emit()" [attr.aria-label]="'actions.close' | transloco">✕</button>
         </div>
 
         @if (selectedInvoice(); as invoice) {

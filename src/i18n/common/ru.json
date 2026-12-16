@@ -2,6 +2,7 @@
   "actions": {
     "cancel": "Отмена",
     "close": "Закрыть",
+    "remove": "Удалить",
     "save": "Сохранить"
   },
   "addToCalendar": {
