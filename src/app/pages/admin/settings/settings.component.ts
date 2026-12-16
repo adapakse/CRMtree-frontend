@@ -1637,7 +1637,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
       position: fixed; inset: 0; background: rgba(0,0,0,.45);
       display: flex; align-items: center; justify-content: center; z-index: 1000;
     }
-    .modal { background: var(--surface); border-radius: 12px; width: 480px; max-width: 95vw; box-shadow: 0 12px 39px rgba(0,0,0,0.163); }
+    .modal { background: var(--surface); border-radius: 12px; width: 480px; max-width: 95vw; box-shadow: var(--shadow-lg); }
     .modal-header {
       display: flex; align-items: center; justify-content: space-between;
       padding: 20px 24px 16px; border-bottom: 1px solid var(--gray-200);

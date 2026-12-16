@@ -59,7 +59,7 @@ type CallState = 'dialing' | 'connected' | 'ended';
   border-radius: 16px; padding: 36px 40px;
   min-width: 280px; text-align: center;
   display: flex; flex-direction: column; align-items: center; gap: 10px;
-  box-shadow: 0 14px 39px rgba(0,0,0,0.325);
+  box-shadow: var(--shadow-lg);
 }
 .call-icon { width: 48px; height: 48px; border-radius: 12px; font-size: 24px; margin-bottom: 4px; display: inline-flex; align-items: center; justify-content: center; background: var(--orange-pale); color: var(--orange-text); }
 .call-icon-active { animation: ring .8s ease-in-out infinite alternate; }

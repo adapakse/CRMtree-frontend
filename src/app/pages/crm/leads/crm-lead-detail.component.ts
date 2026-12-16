@@ -316,7 +316,7 @@ interface WhatsappConvUiState {
                   <span style="font-size:10px;color:var(--gray-400)">{{actDueDateOpen ? '▲' : '▾'}}</span>
                 </button>
                 <div *ngIf="actDueDateOpen"
-                     style="position:absolute;top:calc(100% + 4px);left:0;min-width:200px;background:var(--surface);border:1px solid var(--gray-200);border-radius:12px;box-shadow:0 7px 22px rgba(0,0,0,0.108);z-index:100;overflow:hidden">
+                     style="position:absolute;top:calc(100% + 4px);left:0;min-width:200px;background:var(--surface);border:1px solid var(--gray-200);border-radius:12px;box-shadow:var(--shadow);z-index:100;overflow:hidden">
                   <div *ngFor="let p of computedDueDatePresets"
                        style="padding:8px 12px;font-size:12px;cursor:pointer;border-bottom:1px solid var(--gray-100);white-space:nowrap"
                        [style.background]="actDueDatePreset===p.value ? 'color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface))' : 'var(--surface)'"
@@ -1574,7 +1574,7 @@ interface WhatsappConvUiState {
 
 <!-- �?�? MODAL SZCZEGÓ�?ÓW AKTYWNOŚCI (Lead) �?�? -->
 <div *ngIf="selectedAct" style="position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:400;display:flex;align-items:center;justify-content:center;padding:20px" (click)="closeActModal()">
-  <div style="background:var(--surface);border-radius:12px;width:min(520px,100%);max-height:85vh;overflow-y:auto;box-shadow:0 11px 29px rgba(0,0,0,0.135);display:flex;flex-direction:column" (click)="$event.stopPropagation()">
+  <div style="background:var(--surface);border-radius:12px;width:min(520px,100%);max-height:85vh;overflow-y:auto;box-shadow:var(--shadow-lg);display:flex;flex-direction:column" (click)="$event.stopPropagation()">
     <!-- Nagłówek -->
     <div style="padding:16px 24px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;gap:8px;position:sticky;top:0;background:var(--surface);z-index:1">
       <span style="font-size:12px;font-weight:600;color:var(--gray-500)">{{actTypeName(selectedAct.type)}}</span>
@@ -1815,7 +1815,7 @@ interface WhatsappConvUiState {
     .participant-chip { display:inline-flex;align-items:center;gap:4px;background:color-mix(in srgb, #eff6ff var(--tint-mix), var(--surface));color:oklch(from #1d4ed8 max(l, var(--text-min-l)) c h);border-radius:12px;padding:1px 8px;font-size:12px; border:var(--pill-border); }
     .participant-chip button { background:none;border:none;cursor:pointer;color:var(--gray-400);font-size:12px;padding:0;line-height:1; }
     .participant-input { border:none;outline:none;font-size:12px;min-width:100px;flex:1;font-family:inherit; }
-    .suggestions-dropdown { position:absolute;top:100%;left:0;right:0;z-index:100;background:var(--surface);border:1px solid var(--gray-200);border-radius:12px;box-shadow:0 7px 22px rgba(0,0,0,0.108);max-height:160px;overflow-y:auto;margin-top:4px; }
+    .suggestions-dropdown { position:absolute;top:100%;left:0;right:0;z-index:100;background:var(--surface);border:1px solid var(--gray-200);border-radius:12px;box-shadow:var(--shadow);max-height:160px;overflow-y:auto;margin-top:4px; }
     .suggestion-item { padding:8px 12px;font-size:12px;cursor:pointer; }
     .suggestion-item:hover { background:var(--gray-50); }
     .hist-item { display:flex; gap:10px; padding:10px 0; border-bottom:1px solid var(--gray-100); align-items:flex-start; }
@@ -1852,7 +1852,7 @@ interface WhatsappConvUiState {
     .hot-chip { height:36px !important; font-size:14px !important; padding:0 14px !important; justify-self:start; }
     .att-chip { position:relative; display:inline-flex; align-items:center; gap:4px; border-radius:8px; padding:2px 8px; font-size:10px; cursor:default; user-select:none; }
     .att-chip::after { content:''; position:absolute; top:100%; left:0; right:0; height:6px; }
-    .att-chip-actions { display:none; position:absolute; top:calc(100% + 2px); left:0; background:var(--surface); border:1px solid var(--gray-200); border-radius:10px; box-shadow:0 7px 22px rgba(0,0,0,0.108); padding:4px; gap:4px; z-index:30; white-space:nowrap; align-items:center; min-width:max-content; }
+    .att-chip-actions { display:none; position:absolute; top:calc(100% + 2px); left:0; background:var(--surface); border:1px solid var(--gray-200); border-radius:10px; box-shadow:var(--shadow); padding:4px; gap:4px; z-index:30; white-space:nowrap; align-items:center; min-width:max-content; }
     .att-chip:hover .att-chip-actions, .att-chip:focus-within .att-chip-actions { display:flex; }
     .att-chip-actions:hover { display:flex; }
     .att-action-btn { background:none; border:none; cursor:pointer; padding:4px 12px; border-radius:6px; font-size:12px; white-space:nowrap; font-family:inherit; }

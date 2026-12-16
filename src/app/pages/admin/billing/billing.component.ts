@@ -285,7 +285,7 @@ import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summ
       position: fixed; inset: 0; background: rgba(0,0,0,.45);
       display: flex; align-items: center; justify-content: center; z-index: 1000;
     }
-    .modal { background: var(--surface); border-radius: 16px; width: 480px; max-width: 95vw; box-shadow: 0 12px 39px rgba(0,0,0,0.163); }
+    .modal { background: var(--surface); border-radius: 16px; width: 480px; max-width: 95vw; box-shadow: var(--shadow-lg); }
     .modal-sm { width: 360px; }
     .modal-header {
       display: flex; align-items: center; justify-content: space-between;

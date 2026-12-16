@@ -1251,7 +1251,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
 
   <!-- Historia zmian — modal -->
   <div *ngIf="showHistoryModal" style="position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px" (click)="showHistoryModal=false">
-    <div style="background:var(--surface);border-radius:14px;width:min(560px,100%);max-height:85vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 11px 29px rgba(0,0,0,0.135)" (click)="$event.stopPropagation()">
+    <div style="background:var(--surface);border-radius:14px;width:min(560px,100%);max-height:85vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow-lg)" (click)="$event.stopPropagation()">
       <div style="padding:16px 20px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;gap:10px;position:sticky;top:0;background:var(--surface);z-index:1">
         <span style="font-size:14px;font-weight:700;color:var(--gray-800)"><i class="ei ei-clock"></i> {{ t('history.title') }}</span>
         <input type="search" [(ngModel)]="historySearch" [placeholder]="t('partnerDetail.history.searchPlaceholder')">

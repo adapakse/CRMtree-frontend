@@ -565,11 +565,11 @@ function maxOf(rows: BarRow[]): number {
     .pd-search-input {
       box-sizing: border-box; height: 36px; font-size: 12px; font-family: inherit;
       padding: 0 32px 0 34px; border-radius: 12px;
-      border: 1px solid var(--gray-200, color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface))); box-shadow: 0 5px 16px rgba(0,0,0,0.099);
+      border: 1px solid var(--gray-200, color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface))); box-shadow: var(--shadow-field);
       background: var(--surface); color: var(--gray-800, var(--gray-800));
       width: 220px; outline: none;
     }
-    .pd-search-input:focus { border-color: var(--orange, var(--orange-strong)); box-shadow: 0 5px 16px rgba(0,0,0,0.099), 0 0 2px 4px color-mix(in srgb, var(--orange-strong) 20%, transparent); }
+    .pd-search-input:focus { border-color: var(--orange, var(--orange-strong)); box-shadow: var(--shadow-field), 0 0 2px 4px color-mix(in srgb, var(--orange-strong) 20%, transparent); }
     .pd-search-clear {
       position: absolute; right: 12px; background: none; border: none; display: inline-flex;
       font-size: 12px; color: var(--gray-400, var(--gray-400)); cursor: pointer; line-height: 1; padding: 0;

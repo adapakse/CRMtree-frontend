@@ -2201,7 +2201,7 @@ interface DiscoveredCompany {
       width: min(920px, calc(100vw - 32px));
       max-height: 92vh;
       background: var(--surface); border-radius: 14px;
-      box-shadow: 0 14px 43px rgba(0,0,0,0.252);
+      box-shadow: var(--shadow-lg);
       display: flex; flex-direction: column;
       overflow: hidden;
     }

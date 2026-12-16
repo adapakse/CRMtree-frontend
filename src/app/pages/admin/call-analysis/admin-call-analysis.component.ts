@@ -503,7 +503,7 @@ interface CallAnalysisRow {
        (click)="$event.stopPropagation()"
        style="position:fixed;z-index:2001;top:4vh;left:50%;transform:translateX(-50%);
               width:min(960px,calc(100vw - 32px));max-height:92vh;background:var(--surface);
-              border-radius:12px;box-shadow:0 14px 43px rgba(0,0,0,0.252);
+              border-radius:12px;box-shadow:var(--shadow-lg);
               display:flex;flex-direction:column;overflow:hidden">
 
     <!-- Header -->

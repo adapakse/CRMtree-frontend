@@ -472,7 +472,7 @@ interface CalendarDay {
 
     /* Detail panel (meetings) */
     .detail-overlay { position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px }
-    .detail-panel { background:var(--surface);border-radius:14px;width:min(480px,100%);max-height:85vh;overflow-y:auto;box-shadow:0 11px 29px rgba(0,0,0,0.135);display:flex;flex-direction:column }
+    .detail-panel { background:var(--surface);border-radius:14px;width:min(480px,100%);max-height:85vh;overflow-y:auto;box-shadow:var(--shadow-lg);display:flex;flex-direction:column }
     .dp-header { padding:16px 20px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;gap:10px;position:sticky;top:0;background:var(--surface);z-index:1 }
     .dp-badge { font-size:12px;font-weight:700;padding:4px 10px;border-radius:10px }
     .dp-close { background:none;border:none;font-size:18px;color:var(--gray-400);cursor:pointer;margin-left:4px }

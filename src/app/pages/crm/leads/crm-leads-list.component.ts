@@ -956,7 +956,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
 
     /* Detail Panel */
     .dp-overlay { position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:200; display:flex; align-items:center; justify-content:center; }
-    .detail-panel { width:420px; max-height:85vh; background:var(--surface); border-radius:14px; display:flex; flex-direction:column; overflow:hidden; animation:slideIn .2s ease; box-shadow:0 12px 39px rgba(0,0,0,0.163); }
+    .detail-panel { width:420px; max-height:85vh; background:var(--surface); border-radius:14px; display:flex; flex-direction:column; overflow:hidden; animation:slideIn .2s ease; box-shadow:var(--shadow-lg); }
     @keyframes slideIn { from { transform:translateX(16px); opacity:0; } to { transform:none; opacity:1; } }
     .dp-head { padding:14px 16px 12px; border-bottom:1px solid var(--gray-200); background:linear-gradient(135deg,var(--orange-pale) 0%,var(--surface) 70%); flex-shrink:0; }
     .dp-top-row { display:flex; align-items:flex-start; gap:6px; margin-bottom:10px; }
@@ -1010,7 +1010,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
 
     /* Modal */
     .overlay { position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:200; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(2px); }
-    .modal { background:var(--surface); border-radius:14px; width:560px; max-width:95vw; box-shadow:0 11px 29px rgba(0,0,0,0.162); overflow:hidden; animation:scaleIn .2s ease; }
+    .modal { background:var(--surface); border-radius:14px; width:560px; max-width:95vw; box-shadow:var(--shadow-lg); overflow:hidden; animation:scaleIn .2s ease; }
     @keyframes scaleIn { from { transform:scale(.95); opacity:0; } to { transform:scale(1); opacity:1; } }
     .modal-head { padding:18px 22px; border-bottom:1px solid var(--gray-200); display:flex; align-items:center; gap:12px; }
     .modal-icon { width:36px; height:36px; border-radius:9px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
