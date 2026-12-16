@@ -140,7 +140,7 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
           <h1 class="page-title">Zarządzanie tenantami</h1>
           <p class="page-sub">{{ tenants().length }} tenant{{ tenants().length !== 1 ? 'y' : '' }}</p>
         </div>
-        <button class="btn-primary" (click)="openCreate()">+ Nowy tenant</button>
+        <button class="btn btn-p" (click)="openCreate()">+ Nowy tenant</button>
       </div>
       <div class="page-body">
 
@@ -282,8 +282,8 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
                               </button>
                             </div>
                             <div class="panel-footer">
-                              <button class="btn-secondary" (click)="cancelEdit()">Anuluj</button>
-                              <button class="btn-primary" [disabled]="saving()" (click)="saveSettings(t.id)">
+                              <button class="btn btn-g" (click)="cancelEdit()">Anuluj</button>
+                              <button class="btn btn-p" [disabled]="saving()" (click)="saveSettings(t.id)">
                                 {{ saving() ? 'Zapisuję...' : 'Zapisz' }}
                               </button>
                             </div>
@@ -309,8 +309,8 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
                               </div>
                             }
                             <div class="panel-footer">
-                              <button class="btn-secondary" (click)="cancelEdit()">Anuluj</button>
-                              <button class="btn-primary" [disabled]="saving()" (click)="saveFeatures(t.id)">
+                              <button class="btn btn-g" (click)="cancelEdit()">Anuluj</button>
+                              <button class="btn btn-p" [disabled]="saving()" (click)="saveFeatures(t.id)">
                                 {{ saving() ? 'Zapisuję...' : 'Zapisz moduły' }}
                               </button>
                             </div>
@@ -373,30 +373,30 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
                                     bieżący okres rozliczeniowy zostanie jeszcze zafakturowany w całości (bez proracji),
                                     kolejne już nie.
                                   </span>
-                                  <button class="btn-secondary" [disabled]="saving()" (click)="reactivateSubscription(t)">Cofnij rezygnację</button>
+                                  <button class="btn btn-g" [disabled]="saving()" (click)="reactivateSubscription(t)">Cofnij rezygnację</button>
                                 </div>
                               } @else if (t.subscription) {
                                 <div class="billing-hint">
-                                  <button class="btn-secondary" [disabled]="saving()" (click)="cancelSubscription(t)">Zakończ subskrypcję</button>
+                                  <button class="btn btn-g" [disabled]="saving()" (click)="cancelSubscription(t)">Zakończ subskrypcję</button>
                                 </div>
                               }
                               @if (t.subscription) {
                                 @if (isBillingDetailsComplete(t)) {
                                   <div class="billing-hint billing-hint-ok">
                                     <span>✓ Dane rozliczeniowe: kompletne</span>
-                                    <button class="btn-secondary" (click)="openBillingDetailsTab(t)">Edytuj dane rozliczeniowe →</button>
+                                    <button class="btn btn-g" (click)="openBillingDetailsTab(t)">Edytuj dane rozliczeniowe →</button>
                                   </div>
                                 } @else {
                                   <div class="billing-hint billing-hint-warn">
                                     <span>Ten tenant nie ma jeszcze kompletnych danych rozliczeniowych. Uzupełnij je w zakładce Dane rozliczeniowe.</span>
-                                    <button class="btn-secondary" (click)="openBillingDetailsTab(t)">Uzupełnij dane rozliczeniowe →</button>
+                                    <button class="btn btn-g" (click)="openBillingDetailsTab(t)">Uzupełnij dane rozliczeniowe →</button>
                                   </div>
                                 }
                               }
                               <div class="panel-footer">
                                 <wt-form-error-summary [count]="formErrorCount('plan')" />
-                                <button class="btn-secondary" [disabled]="isPlanDraftUnchanged(t)" (click)="cancelPlanEdit(t)">Anuluj</button>
-                                <button class="btn-primary"
+                                <button class="btn btn-g" [disabled]="isPlanDraftUnchanged(t)" (click)="cancelPlanEdit(t)">Anuluj</button>
+                                <button class="btn btn-p"
                                   [disabled]="saving()"
                                   (click)="isFormInvalid('plan') || openPlanChangeConfirm(t)">
                                   {{ saving() ? 'Zapisuję...' : 'Zapisz plan' }}
@@ -447,11 +447,11 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
                                 </div>
                               </div>
                               <div class="panel-footer">
-                                <button class="btn-secondary" [disabled]="isBillingDetailsDraftUnchanged(t)" (click)="cancelBillingDetailsEdit(t)">Anuluj</button>
+                                <button class="btn btn-g" [disabled]="isBillingDetailsDraftUnchanged(t)" (click)="cancelBillingDetailsEdit(t)">Anuluj</button>
                                 @if (t.billing_details) {
-                                  <button class="btn-danger" [disabled]="saving()" (click)="openDeleteBillingDetails(t)">Usuń dane rozliczeniowe</button>
+                                  <button class="btn btn-d" [disabled]="saving()" (click)="openDeleteBillingDetails(t)">Usuń dane rozliczeniowe</button>
                                 }
-                                <button class="btn-primary" [disabled]="saving()" (click)="saveBillingDetails(t.id)">
+                                <button class="btn btn-p" [disabled]="saving()" (click)="saveBillingDetails(t.id)">
                                   {{ saving() ? 'Zapisuję...' : 'Zapisz dane rozliczeniowe' }}
                                 </button>
                               </div>
@@ -530,10 +530,10 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
                                   </div>
                                   <div class="provider-actions">
                                     @if (gmailProvider()) {
-                                      <button class="btn-danger-sm" [disabled]="saving()" (click)="deleteEmailProvider(t.id, 'gmail')">Usuń</button>
+                                      <button class="btn btn-d" [disabled]="saving()" (click)="deleteEmailProvider(t.id, 'gmail')">Usuń</button>
                                     }
                                     <wt-form-error-summary [count]="formErrorCount('gmail')" />
-                                    <button class="btn-primary" [disabled]="saving()"
+                                    <button class="btn btn-p" [disabled]="saving()"
                                             (click)="isFormInvalid('gmail') || saveEmailProvider(t.id, 'gmail')">
                                       {{ saving() ? 'Zapisuję...' : (gmailProvider() ? 'Aktualizuj' : 'Zapisz') }}
                                     </button>
@@ -591,10 +591,10 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
                                   </div>
                                   <div class="provider-actions">
                                     @if (outlookProvider()) {
-                                      <button class="btn-danger-sm" [disabled]="saving()" (click)="deleteEmailProvider(t.id, 'outlook')">Usuń</button>
+                                      <button class="btn btn-d" [disabled]="saving()" (click)="deleteEmailProvider(t.id, 'outlook')">Usuń</button>
                                     }
                                     <wt-form-error-summary [count]="formErrorCount('outlook')" />
-                                    <button class="btn-primary" [disabled]="saving()"
+                                    <button class="btn btn-p" [disabled]="saving()"
                                             (click)="isFormInvalid('outlook') || saveEmailProvider(t.id, 'outlook')">
                                       {{ saving() ? 'Zapisuję...' : (outlookProvider() ? 'Aktualizuj' : 'Zapisz') }}
                                     </button>
@@ -647,10 +647,10 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
                                   </div>
                                   <div class="provider-actions">
                                     @if (zohoProvider()) {
-                                      <button class="btn-danger-sm" [disabled]="saving()" (click)="deleteEmailProvider(t.id, 'zoho')">Usuń</button>
+                                      <button class="btn btn-d" [disabled]="saving()" (click)="deleteEmailProvider(t.id, 'zoho')">Usuń</button>
                                     }
                                     <wt-form-error-summary [count]="formErrorCount('zoho')" />
-                                    <button class="btn-primary" [disabled]="saving()"
+                                    <button class="btn btn-p" [disabled]="saving()"
                                             (click)="isFormInvalid('zoho') || saveEmailProvider(t.id, 'zoho')">
                                       {{ saving() ? 'Zapisuję...' : (zohoProvider() ? 'Aktualizuj' : 'Zapisz') }}
                                     </button>
@@ -708,10 +708,10 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
                                   </div>
                                   <div class="provider-actions">
                                     @if (yandexProvider()) {
-                                      <button class="btn-danger-sm" [disabled]="saving()" (click)="deleteEmailProvider(t.id, 'yandex')">Usuń</button>
+                                      <button class="btn btn-d" [disabled]="saving()" (click)="deleteEmailProvider(t.id, 'yandex')">Usuń</button>
                                     }
                                     <wt-form-error-summary [count]="formErrorCount('yandex')" />
-                                    <button class="btn-primary" [disabled]="saving()"
+                                    <button class="btn btn-p" [disabled]="saving()"
                                             (click)="isFormInvalid('yandex') || saveEmailProvider(t.id, 'yandex')">
                                       {{ saving() ? 'Zapisuję...' : (yandexProvider() ? 'Aktualizuj' : 'Zapisz') }}
                                     </button>
@@ -720,7 +720,7 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
                               </div>
 
                               <div class="panel-footer">
-                                <button class="btn-secondary" (click)="cancelEdit()">Zamknij</button>
+                                <button class="btn btn-g" (click)="cancelEdit()">Zamknij</button>
                               </div>
                             }
                           </div>
@@ -807,11 +807,11 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
                                       Verify token:
                                       @if (whatsappShowVerifyToken()) {
                                         <code>{{ whatsappConfig()!.webhook_verify_token }}</code>
-                                        <button class="btn-secondary btn-mini" (click)="copyWhatsappVerifyToken()">Kopiuj</button>
+                                        <button class="btn btn-g btn-sm btn-mini" (click)="copyWhatsappVerifyToken()">Kopiuj</button>
                                       } @else {
                                         <code>••••••••••••••••</code>
                                       }
-                                      <button class="btn-secondary btn-mini" (click)="whatsappShowVerifyToken.set(!whatsappShowVerifyToken())">
+                                      <button class="btn btn-g btn-sm btn-mini" (click)="whatsappShowVerifyToken.set(!whatsappShowVerifyToken())">
                                         {{ whatsappShowVerifyToken() ? 'Ukryj' : 'Pokaż' }}
                                       </button>
                                     </div>
@@ -819,10 +819,10 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
 
                                   <div class="provider-actions">
                                     @if (whatsappConfig()?.configured) {
-                                      <button class="btn-danger-sm" [disabled]="saving()" (click)="deleteWhatsappConfig(t.id)">Usuń</button>
+                                      <button class="btn btn-d" [disabled]="saving()" (click)="deleteWhatsappConfig(t.id)">Usuń</button>
                                     }
                                     <wt-form-error-summary [count]="formErrorCount('whatsapp')" />
-                                    <button class="btn-primary" [disabled]="saving()"
+                                    <button class="btn btn-p" [disabled]="saving()"
                                             (click)="isFormInvalid('whatsapp') || saveWhatsappConfig(t.id)">
                                       {{ saving() ? 'Zapisuję...' : (whatsappConfig()?.configured ? 'Aktualizuj' : 'Zapisz') }}
                                     </button>
@@ -831,7 +831,7 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
                               </div>
 
                               <div class="panel-footer">
-                                <button class="btn-secondary" (click)="cancelEdit()">Zamknij</button>
+                                <button class="btn btn-g" (click)="cancelEdit()">Zamknij</button>
                               </div>
                             }
                           </div>
@@ -842,7 +842,7 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
                           <div class="tab-body">
                             <app-onboarding-survey-answers [tenantId]="t.id" />
                             <div class="panel-footer">
-                              <button class="btn-secondary" (click)="cancelEdit()">Zamknij</button>
+                              <button class="btn btn-g" (click)="cancelEdit()">Zamknij</button>
                             </div>
                           </div>
                         }
@@ -894,8 +894,8 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
                               </table>
                             }
                             <div class="panel-footer">
-                              <button class="btn-secondary" (click)="cancelEdit()">Zamknij</button>
-                              <button class="btn-primary" (click)="openAddUser(t.id)">+ Dodaj użytkownika</button>
+                              <button class="btn btn-g" (click)="cancelEdit()">Zamknij</button>
+                              <button class="btn btn-p" (click)="openAddUser(t.id)">+ Dodaj użytkownika</button>
                             </div>
                           </div>
                         }
@@ -946,8 +946,8 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
           </div>
           <div class="modal-footer">
             <wt-form-error-summary [count]="formErrorCount('create')" />
-            <button class="btn-secondary" (click)="closeCreate()">Anuluj</button>
-            <button class="btn-primary" [disabled]="saving()" (click)="isFormInvalid('create') || submitCreate()">
+            <button class="btn btn-g" (click)="closeCreate()">Anuluj</button>
+            <button class="btn btn-p" [disabled]="saving()" (click)="isFormInvalid('create') || submitCreate()">
               {{ saving() ? 'Tworzę...' : 'Utwórz tenant' }}
             </button>
           </div>
@@ -993,8 +993,8 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
           </div>
           <div class="modal-footer">
             <wt-form-error-summary [count]="formErrorCount('addUser')" />
-            <button class="btn-secondary" (click)="closeAddUser()">Anuluj</button>
-            <button class="btn-primary"
+            <button class="btn btn-g" (click)="closeAddUser()">Anuluj</button>
+            <button class="btn btn-p"
                     [disabled]="saving()"
                     (click)="isFormInvalid('addUser') || submitAddUser()">
               {{ saving() ? 'Tworzę...' : 'Utwórz użytkownika' }}
@@ -1018,8 +1018,8 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
             <div class="info-box">Skopiuj hasło teraz — nie będzie dostępne po zamknięciu tego okna.</div>
           </div>
           <div class="modal-footer">
-            <button class="btn-secondary" (click)="copyTempPassword()">Kopiuj</button>
-            <button class="btn-primary" (click)="closeTempPassword()">Zamknij</button>
+            <button class="btn btn-g" (click)="copyTempPassword()">Kopiuj</button>
+            <button class="btn btn-p" (click)="closeTempPassword()">Zamknij</button>
           </div>
         </div>
       </div>
@@ -1040,8 +1040,8 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
             <p class="hint">Otrzymasz nowy token dostępu (ważny 15 min). Twoja sesja nie zostanie zakończona.</p>
           </div>
           <div class="modal-footer">
-            <button class="btn-secondary" (click)="cancelImpersonate()">Anuluj</button>
-            <button class="btn-danger" [disabled]="saving()" (click)="confirmImpersonate()">
+            <button class="btn btn-g" (click)="cancelImpersonate()">Anuluj</button>
+            <button class="btn btn-d" [disabled]="saving()" (click)="confirmImpersonate()">
               {{ saving() ? 'Ładowanie...' : 'Impersonuj' }}
             </button>
           </div>
@@ -1080,8 +1080,8 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
             </p>
           </div>
           <div class="modal-footer">
-            <button class="btn-secondary" (click)="cancelPlanChangeConfirm()">Anuluj</button>
-            <button class="btn-primary" [disabled]="saving()" (click)="confirmPlanChange()">
+            <button class="btn btn-g" (click)="cancelPlanChangeConfirm()">Anuluj</button>
+            <button class="btn btn-p" [disabled]="saving()" (click)="confirmPlanChange()">
               {{ saving() ? 'Zapisuję...' : 'Potwierdź zmianę' }}
             </button>
           </div>
@@ -1108,8 +1108,8 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
             </p>
           </div>
           <div class="modal-footer">
-            <button class="btn-secondary" (click)="cancelDeleteTenant()">Anuluj</button>
-            <button class="btn-danger" [disabled]="saving()" (click)="confirmDeleteTenant()">
+            <button class="btn btn-g" (click)="cancelDeleteTenant()">Anuluj</button>
+            <button class="btn btn-d" [disabled]="saving()" (click)="confirmDeleteTenant()">
               {{ saving() ? 'Usuwam...' : 'Usuń tenant' }}
             </button>
           </div>
@@ -1137,8 +1137,8 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
             </p>
           </div>
           <div class="modal-footer">
-            <button class="btn-secondary" (click)="cancelDeleteBillingDetails()">Anuluj</button>
-            <button class="btn-danger" [disabled]="saving()" (click)="confirmDeleteBillingDetails()">
+            <button class="btn btn-g" (click)="cancelDeleteBillingDetails()">Anuluj</button>
+            <button class="btn btn-d" [disabled]="saving()" (click)="confirmDeleteBillingDetails()">
               {{ saving() ? 'Usuwam...' : 'Usuń dane rozliczeniowe' }}
             </button>
           </div>
@@ -1166,7 +1166,8 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
     }
     .billing-hint-warn { background: color-mix(in srgb, #fffbeb var(--tint-mix), var(--surface)); border: 1px solid #fde68a; color: oklch(from #92400e max(l, var(--text-min-l)) c h); }
     .billing-hint-ok   { background: color-mix(in srgb, #ecfdf5 var(--tint-mix), var(--surface)); border: 1px solid #a7f3d0; color: oklch(from #065f46 max(l, var(--text-min-l)) c h); }
-    .billing-hint .btn-secondary { flex-shrink: 0; padding: 4px 12px; font-size: 12px; border-radius: 9px; }
+    .billing-hint .btn { flex-shrink: 0; }
+    .btn-mini { margin-left: 4px; }
 
     /* Table */
     .table-wrap { overflow-x: auto; background: var(--surface); border-radius: 12px; box-shadow: var(--shadow-sm); }
@@ -1261,29 +1262,6 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
     .users-table tr:last-child td { border-bottom: none; }
 
     /* Buttons */
-    .btn-primary {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 8px 16px; background: var(--orange-strong); color: white;
-      border: none; border-radius: 10px; font-size: 12px; font-weight: 500;
-      cursor: pointer; transition: background .12s;
-    }
-    .btn-primary:hover:not(:disabled) { background: var(--orange-dark); }
-    .btn-primary:disabled { opacity: .55; cursor: not-allowed; }
-    .btn-secondary {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 8px 16px; background: var(--surface); color: var(--gray-700);
-      border: 1px solid var(--gray-200); border-radius: 10px; font-size: 12px;
-      cursor: pointer; transition: background .12s;
-    }
-    .btn-secondary.btn-mini { padding: 2px 8px; font-size: 12px; border-radius: 8px; margin-left: 4px; }
-    .btn-secondary:hover { background: var(--gray-50); }
-    .btn-danger {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 8px 16px; background: color-mix(in srgb, #FEF2F2 var(--tint-mix), var(--surface)); color: oklch(from #dc2626 max(l, var(--text-min-l)) c h);
-      border: 1px solid color-mix(in srgb, #fecaca var(--tint-mix), var(--surface)); border-radius: 10px; font-size: 12px; font-weight: 500; cursor: pointer;
-    }
-    .btn-danger:hover:not(:disabled) { background: color-mix(in srgb, #fee2e2 var(--tint-mix), var(--surface)); }
-    .btn-danger:disabled { opacity: .55; cursor: not-allowed; }
 
     /* Modal */
     .modal-backdrop {
@@ -1346,13 +1324,6 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
     .provider-meta code { background: var(--gray-100); padding: 1px 6px; border-radius: 999px; font-size: 12px; }
     .provider-form { padding: 14px 16px 16px; }
     .provider-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
-    .btn-danger-sm {
-      padding: 8px 16px; background: color-mix(in srgb, #FEF2F2 var(--tint-mix), var(--surface)); color: oklch(from #dc2626 max(l, var(--text-min-l)) c h);
-      border: 1px solid color-mix(in srgb, #fecaca var(--tint-mix), var(--surface)); border-radius: 10px; font-size: 12px; font-weight: 500; cursor: pointer;
-      transition: background .12s;
-    }
-    .btn-danger-sm:hover:not(:disabled) { background: color-mix(in srgb, #fee2e2 var(--tint-mix), var(--surface)); }
-    .btn-danger-sm:disabled { opacity: .55; cursor: not-allowed; }
 
     /* Active email provider — small radio in each card header + toolbar "none" option */
     .email-tab-toolbar {

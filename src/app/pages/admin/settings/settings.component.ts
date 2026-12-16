@@ -578,7 +578,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                   <div class="icp-error">
                     <div><strong>{{ t('settings.leadStages.loadFailedTitle') }}</strong></div>
                     <div style="margin-top:4px">{{ err }}</div>
-                    <button class="btn-secondary" style="margin-top:12px" (click)="loadLeadStages()">{{ t('settings.icp.retry') }}</button>
+                    <button class="btn btn-g" style="margin-top:12px" (click)="loadLeadStages()">{{ t('settings.icp.retry') }}</button>
                   </div>
                 } @else {
                   <div class="stage-list">
@@ -1321,7 +1321,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
             <div class="icp-error">
               <div><strong>{{ t('settings.icp.loadFailedTitle') }}</strong></div>
               <div style="margin-top:4px">{{ err }}</div>
-              <button class="btn-secondary" style="margin-top:12px" (click)="loadIcpConfig()">{{ t('settings.icp.retry') }}</button>
+              <button class="btn btn-g" style="margin-top:12px" (click)="loadIcpConfig()">{{ t('settings.icp.retry') }}</button>
             </div>
           } @else if (icpConfig(); as cfg) {
 
@@ -1373,8 +1373,8 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                     @if (isIcpRowDirty(row)) {
                       <button class="icp-save-check" [disabled]="icpSaving()" [title]="t('settings.actions.saveChanges')" (click)="saveIcpRowQuickFields(row)">✓</button>
                     }
-                    <button class="btn-secondary" style="padding:4px 10px;font-size:12px" [disabled]="icpSaving()" (click)="openIcpEditModal(row.signal)">{{ t('settings.icp.edit') }}</button>
-                    <button class="btn-danger-sm" style="padding:4px 10px;font-size:12px" [disabled]="icpSaving()" (click)="deleteIcpRow(row)">{{ t('settings.actions.delete') }}</button>
+                    <button class="btn btn-g" style="padding:4px 10px;font-size:12px" [disabled]="icpSaving()" (click)="openIcpEditModal(row.signal)">{{ t('settings.icp.edit') }}</button>
+                    <button class="btn btn-d btn-sm" style="padding:4px 10px;font-size:12px" [disabled]="icpSaving()" (click)="deleteIcpRow(row)">{{ t('settings.actions.delete') }}</button>
                   </div>
                 </div>
               } @empty {
@@ -1383,7 +1383,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
             </div>
 
             <div class="panel-footer">
-              <button class="btn-primary" [disabled]="icpSaving()" (click)="openIcpEditModal(null)">+ {{ t('settings.icp.addSignal') }}</button>
+              <button class="btn btn-p" [disabled]="icpSaving()" (click)="openIcpEditModal(null)">+ {{ t('settings.icp.addSignal') }}</button>
             </div>
           }
         }
@@ -1437,8 +1437,8 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
           </div>
           <div class="modal-footer">
             @if (isIcpSubmitted) { <wt-form-error-summary [count]="(icpModalDraft.label.trim() ? 0 : 1) + (icpModalDraft.ai_definition.trim() ? 0 : 1)" /> }
-            <button class="btn-secondary" [disabled]="icpSaving()" (click)="closeIcpEditModal()">{{ 'actions.cancel' | transloco }}</button>
-            <button class="btn-primary" [disabled]="icpSaving()"
+            <button class="btn btn-g" [disabled]="icpSaving()" (click)="closeIcpEditModal()">{{ 'actions.cancel' | transloco }}</button>
+            <button class="btn btn-p" [disabled]="icpSaving()"
                     (click)="saveIcpModalDraft()">
               {{ icpSaving() ? t('settings.icp.modal.saving') : ('actions.save' | transloco) }}
             </button>
@@ -1672,26 +1672,6 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
     }
     .field-check { display: flex; align-items: flex-end; padding-bottom: 2px; }
     .check-label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--gray-700); cursor: pointer; }
-    .btn-primary {
-      padding: 8px 18px; background: var(--orange-strong); color: white;
-      border: none; border-radius: 7px; font-size: 14px; font-weight: 500;
-      cursor: pointer; transition: background .12s;
-    }
-    .btn-primary:hover:not(:disabled) { background: var(--orange-dark); }
-    .btn-primary:disabled { opacity: .55; cursor: not-allowed; }
-    .btn-secondary {
-      padding: 8px 18px; background: var(--surface); color: var(--gray-700);
-      border: 1px solid var(--gray-300); border-radius: 7px; font-size: 14px;
-      cursor: pointer; transition: background .12s;
-    }
-    .btn-secondary:hover { background: var(--gray-50); }
-    .btn-danger-sm {
-      padding: 6px 12px; background: color-mix(in srgb, #fee2e2 var(--tint-mix), var(--surface)); color: oklch(from #dc2626 max(l, var(--text-min-l)) c h);
-      border: 1px solid #fca5a5; border-radius: 6px; font-size: 12px; cursor: pointer;
-      transition: background .12s;
-    }
-    .btn-danger-sm:hover:not(:disabled) { background: color-mix(in srgb, #fecaca var(--tint-mix), var(--surface)); }
-    .btn-danger-sm:disabled { opacity: .55; cursor: not-allowed; }
     .survey-link {
       display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding: 12px 18px;
       background: var(--orange-pale); border: 1px solid var(--orange); border-radius: 10px;
