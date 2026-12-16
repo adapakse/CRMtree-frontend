@@ -774,7 +774,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
             <quill-editor [(ngModel)]="emailForm.body" [modules]="quillModules" [placeholder]="t('email.placeholders.body')" style="display:block" theme="snow"></quill-editor>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
               <input type="file" multiple (change)="onAttachmentChange($event)" style="font-size:12px;color:var(--gray-500);flex:1;min-width:0">
-              <button *ngIf="emailProviderKey==='gmail' && emailConnected && !driveNeedsReauth" (click)="openDrivePicker()" [disabled]="drivePickerLoading" style="flex-shrink:0;font-size:12px;padding:4px 10px;border:1px solid #a5b4fc;border-radius:6px;background:color-mix(in srgb, #eef2ff var(--tint-mix), var(--surface));color:oklch(from #4338ca max(l, var(--text-min-l)) c h);cursor:pointer">@if (drivePickerLoading) { … } @else { <i class="ei ei-folder"></i> {{ t('email.fromGoogleDrive') }} }</button>
+              <button *ngIf="emailProviderKey==='gmail' && emailConnected && !driveNeedsReauth" class="btn btn-g btn-sm" style="flex-shrink:0" (click)="openDrivePicker()" [disabled]="drivePickerLoading">@if (drivePickerLoading) { {{ 'states.loading' | transloco }} } @else { <i class="ei ei-folder"></i> {{ t('email.fromGoogleDrive') }} }</button>
             </div>
             <div *ngIf="driveNeedsReauth" style="font-size:12px;color:oklch(from #9a3412 max(l, var(--text-min-l)) c h);background:color-mix(in srgb, #fff7ed var(--tint-mix), var(--surface));border:1px solid color-mix(in srgb, #fed7aa var(--tint-mix), var(--surface));border-radius:6px;padding:6px 10px">
               <i class="ei ei-warn"></i> {{ t('email.driveReauthRequired') }}
@@ -856,10 +856,11 @@ function getMonthRange(preset: string): { from: string; to: string } {
               <!-- Collapsible fields -->
               <ng-container *ngIf="showReplyDetails">
                 <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.to') }}
-                  <div class="participant-chips">
+                  <div class="participant-chips" [class.fi-err]="inlineReplySubmitted && !inlineReplyForm.recipientList?.length">
                     <span *ngFor="let r of inlineReplyForm.recipientList; let i=index" class="participant-chip">{{r}}<button (click)="inlineReplyForm.recipientList.splice(i,1)" type="button">✕</button></span>
                     <input class="participant-input" [(ngModel)]="inlineReplyRecipientQuery" (keydown.enter)="addInlineReplyRecipient()" (keydown.Tab)="addInlineReplyRecipient()" [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
                   </div>
+                  @if (inlineReplySubmitted && !inlineReplyForm.recipientList?.length) { <span class="ferr">{{ t('fieldErrors.recipients') }}</span> }
                 </label>
                 <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.cc') }}
                   <div class="participant-chips">
@@ -868,7 +869,8 @@ function getMonthRange(preset: string): { from: string; to: string } {
                   </div>
                 </label>
                 <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.subject') }}
-                  <input class="act-input" [(ngModel)]="inlineReplyForm.subject">
+                  <input class="act-input" [(ngModel)]="inlineReplyForm.subject" [class.fi-err]="inlineReplySubmitted && !inlineReplyForm.subject?.trim()">
+                  @if (inlineReplySubmitted && !inlineReplyForm.subject?.trim()) { <span class="ferr">{{ t('fieldErrors.subject') }}</span> }
                 </label>
               </ng-container>
               <quill-editor [(ngModel)]="inlineReplyForm.body" [modules]="quillModules" [placeholder]="t('email.placeholders.replyBody')" style="display:block" theme="snow"
@@ -882,7 +884,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
               </div>
               <div *ngIf="inlineReplyError" style="color:oklch(from #ef4444 max(l, var(--text-min-l)) c h);font-size:12px;background:color-mix(in srgb, #fef2f2 var(--tint-mix), var(--surface));border-radius:6px;padding:4px 10px"><i class="ei ei-warn"></i> {{inlineReplyError}}</div>
               <div style="display:flex;gap:6px;justify-content:flex-end">
-                @if (inlineReplySubmitted) { <wt-form-error-summary [count]="inlineReplyForm.body?.trim() ? 0 : 1" /> }
+                @if (inlineReplySubmitted) { <wt-form-error-summary [count]="inlineReplyErrorCount()" /> }
                 <button class="btn btn-g" (click)="cancelInlineReply()">{{ 'actions.cancel' | transloco }}</button>
                 <button class="btn btn-p" (click)="sendInlineReply()" [disabled]="inlineReplySending">@if (inlineReplySending) { {{ t('email.sending') }} } @else { <i class="ei ei-send"></i> {{ t('email.reply.send') }} }</button>
               </div>
@@ -1796,27 +1798,39 @@ function getMonthRange(preset: string): { from: string; to: string } {
     </div>
     <!-- Reply form -->
     <div class="modal-body" style="gap:10px" *ngIf="msgModalReply">
-      <div style="font-size:12px;font-weight:600;color:var(--gray-700);margin-bottom:4px">{{ t('email.replyHeading') }}</div>
-      <div class="participant-chips" style="position:relative" [class.fi-err]="msgReplySubmitted && !msgModalForm.recipientList?.length">
-        <span *ngFor="let r of msgModalForm.recipientList; let i=index" class="participant-chip">
-          {{r}}<button (click)="msgModalForm.recipientList.splice(i,1)" type="button">✕</button>
-        </span>
-        <input class="participant-input" [(ngModel)]="msgModalRecipientQuery"
-               (keydown.enter)="pushMsgRecipient()"
-               [placeholder]="t('email.placeholders.toShort')" autocomplete="off">
-      </div>
-      @if (msgReplySubmitted && !msgModalForm.recipientList?.length) { <span class="ferr">{{ t('fieldErrors.recipients') }}</span> }
-      <div class="participant-chips" style="position:relative">
-        <span *ngFor="let r of msgModalForm.ccList; let i=index" class="participant-chip">
-          {{r}}<button (click)="msgModalForm.ccList.splice(i,1)" type="button">✕</button>
-        </span>
-        <input class="participant-input" [(ngModel)]="msgModalCcQuery"
-               (keydown.enter)="pushMsgCc()"
-               [placeholder]="t('email.placeholders.ccShort')" autocomplete="off">
-      </div>
-      <input class="act-input" [(ngModel)]="msgModalForm.subject" [placeholder]="t('email.fields.subject')" [class.fi-err]="msgReplySubmitted && !msgModalForm.subject?.trim()">
-      @if (msgReplySubmitted && !msgModalForm.subject?.trim()) { <span class="ferr">{{ t('fieldErrors.subject') }}</span> }
-      <textarea class="act-input" id="partner-msg-reply-textarea" [(ngModel)]="msgModalForm.body" rows="7" [placeholder]="t('activity.form.bodyShortPlaceholder')"></textarea>
+      <div style="font-size:12px;font-weight:700;color:var(--gray-700)">↩ {{ t('email.reply.action') }}</div>
+      <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">
+        {{ t('email.fields.to') }}
+        <div class="participant-chips" [class.fi-err]="msgReplySubmitted && !msgModalForm.recipientList?.length">
+          <span *ngFor="let r of msgModalForm.recipientList; let i=index" class="participant-chip">
+            {{r}}<button (click)="msgModalForm.recipientList.splice(i,1)" type="button">✕</button>
+          </span>
+          <input class="participant-input" [(ngModel)]="msgModalRecipientQuery"
+                 (keydown.enter)="pushMsgRecipient()" (keydown.Tab)="pushMsgRecipient()"
+                 [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
+        </div>
+        @if (msgReplySubmitted && !msgModalForm.recipientList?.length) { <span class="ferr">{{ t('fieldErrors.recipients') }}</span> }
+      </label>
+      <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">
+        {{ t('email.fields.cc') }}
+        <div class="participant-chips">
+          <span *ngFor="let r of msgModalForm.ccList; let i=index" class="participant-chip">
+            {{r}}<button (click)="msgModalForm.ccList.splice(i,1)" type="button">✕</button>
+          </span>
+          <input class="participant-input" [(ngModel)]="msgModalCcQuery"
+                 (keydown.enter)="pushMsgCc()" (keydown.Tab)="pushMsgCc()"
+                 [placeholder]="t('email.placeholders.cc')" autocomplete="off">
+        </div>
+      </label>
+      <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">
+        {{ t('email.fields.subject') }}
+        <input class="act-input" [(ngModel)]="msgModalForm.subject" [placeholder]="t('email.placeholders.subject')" [class.fi-err]="msgReplySubmitted && !msgModalForm.subject?.trim()">
+        @if (msgReplySubmitted && !msgModalForm.subject?.trim()) { <span class="ferr">{{ t('fieldErrors.subject') }}</span> }
+      </label>
+      <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">
+        {{ t('email.fields.body') }}
+        <textarea class="act-input" id="partner-msg-reply-textarea" [(ngModel)]="msgModalForm.body" rows="7" [placeholder]="t('email.placeholders.replyBody')"></textarea>
+      </label>
       <!-- Załączniki w odpowiedzi -->
       <div style="display:flex;flex-direction:column;gap:4px">
         <span style="font-size:12px;font-weight:600">{{ t('email.fields.attachments') }}</span>
@@ -1824,7 +1838,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
           <input type="file" multiple (change)="onMsgReplyAttachmentChange($event)" style="font-size:12px;color:var(--gray-500);flex:1;min-width:0">
           <button *ngIf="emailProviderKey==='gmail' && emailConnected && !driveNeedsReauth"
                   (click)="openDrivePicker('reply')" [disabled]="drivePickerLoading"
-                  style="flex-shrink:0;font-size:12px;padding:4px 10px;border:1px solid #a5b4fc;border-radius:6px;background:color-mix(in srgb, #eef2ff var(--tint-mix), var(--surface));color:oklch(from #4338ca max(l, var(--text-min-l)) c h);cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:4px">
+                  class="btn btn-g btn-sm" style="flex-shrink:0">
             <span *ngIf="!drivePickerLoading"><i class="ei ei-folder"></i> {{ t('email.fromGoogleDrive') }}</span>
             <span *ngIf="drivePickerLoading"><i class="ei ei-hourglass"></i> {{ 'states.loading' | transloco }}</span>
           </button>
@@ -4538,12 +4552,19 @@ export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
     this.cdr.markForCheck();
   }
 
+  inlineReplyErrorCount(): number {
+    const form = this.inlineReplyForm;
+    return (form.recipientList?.length ? 0 : 1) + (form.subject?.trim() ? 0 : 1) + (form.body?.trim() ? 0 : 1);
+  }
+
   sendInlineReply(): void {
     this.addInlineReplyRecipient();
     this.addInlineReplyCc();
     if (!this.partner) return;
-    if (!this.inlineReplyForm.body?.trim()) {
+    if (this.inlineReplyErrorCount() > 0) {
       this.inlineReplySubmitted = true;
+      // Recipient and subject sit in the collapsed details — open them so their errors are visible.
+      if (!this.inlineReplyForm.recipientList?.length || !this.inlineReplyForm.subject?.trim()) this.showReplyDetails = true;
       this.cdr.markForCheck();
       return;
     }
