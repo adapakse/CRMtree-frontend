@@ -7,6 +7,12 @@
 // a `storage` event on a `<provider>_oauth_connected` localStorage key, and
 // `window.postMessage` to the opener.
 //
+// None of the three works when the callback page lives on another origin than
+// the page that opened the popup (the backend sends the popup to app.crmtree.pl,
+// users work on <tenant>.crmtree.pl). So after `arm()` the service also emits
+// 'recheck' whenever the user comes back to this tab; consumers then ask the
+// server for the mailbox status. `disarm()` (or any real result) stops that.
+//
 // Provide this per-component (not providedIn: 'root') so each consumer gets
 // its own listeners, torn down automatically via ngOnDestroy when the
 // component is destroyed.
@@ -21,18 +27,32 @@ export class EmailOauthListenerService implements OnDestroy {
   private channels: BroadcastChannel[] = [];
   private resultSubject = new Subject<string>();
   readonly result$ = this.resultSubject.asObservable();
+  private armed = false;
+
+  /** Call right before opening the OAuth popup. */
+  arm(): void { this.armed = true; }
+  disarm(): void { this.armed = false; }
+
+  private emit(status: string): void {
+    this.armed = false;
+    this.resultSubject.next(status);
+  }
+
+  private returnHandler = (): void => {
+    if (this.armed && document.visibilityState === 'visible') this.resultSubject.next('recheck');
+  };
 
   private storageHandler = (e: StorageEvent): void => {
     if (e.key?.endsWith('_oauth_connected') && e.newValue) {
       localStorage.removeItem(e.key);
-      this.resultSubject.next('connected');
+      this.emit('connected');
     }
   };
 
   private messageHandler = (e: MessageEvent): void => {
     if (e.origin !== window.location.origin) return;
     if (typeof e.data?.type === 'string' && e.data.type.endsWith('-oauth-result')) {
-      this.resultSubject.next(e.data.status);
+      this.emit(e.data.status);
     }
   };
 
@@ -42,7 +62,7 @@ export class EmailOauthListenerService implements OnDestroy {
         const bc = new BroadcastChannel(name);
         bc.onmessage = (e) => {
           if (typeof e.data?.type === 'string' && e.data.type.endsWith('-oauth-result')) {
-            this.resultSubject.next(e.data.status);
+            this.emit(e.data.status);
           }
         };
         this.channels.push(bc);
@@ -50,6 +70,8 @@ export class EmailOauthListenerService implements OnDestroy {
     }
     window.addEventListener('storage', this.storageHandler);
     window.addEventListener('message', this.messageHandler);
+    window.addEventListener('focus', this.returnHandler);
+    document.addEventListener('visibilitychange', this.returnHandler);
   }
 
   ngOnDestroy(): void {
@@ -57,6 +79,8 @@ export class EmailOauthListenerService implements OnDestroy {
     this.channels = [];
     window.removeEventListener('storage', this.storageHandler);
     window.removeEventListener('message', this.messageHandler);
+    window.removeEventListener('focus', this.returnHandler);
+    document.removeEventListener('visibilitychange', this.returnHandler);
     this.resultSubject.complete();
   }
 }

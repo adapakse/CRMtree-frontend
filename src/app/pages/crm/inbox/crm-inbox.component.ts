@@ -367,7 +367,8 @@ export class CrmInboxComponent implements OnInit {
   ngOnInit(): void {
     this.loadStatus();
     this.oauthListener.result$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(status => {
-      if (status === 'connected') this.loadStatus();
+      // 'recheck' = back on this tab after the OAuth popup (its signal may not arrive across subdomains).
+      if (status === 'connected' || status === 'recheck') this.loadStatus();
     });
   }
 
@@ -394,7 +395,7 @@ export class CrmInboxComponent implements OnInit {
 
   connectMailbox(): void {
     this.crmApi.getMyEmailOauthUrl().subscribe({
-      next: ({ url }) => window.open(url, 'mailbox-oauth', 'width=520,height=650'),
+      next: ({ url }) => { this.oauthListener.arm(); window.open(url, 'mailbox-oauth', 'width=520,height=650'); },
       error: error => this.toast.error(describeHttpError(error, this.transloco)),
     });
   }

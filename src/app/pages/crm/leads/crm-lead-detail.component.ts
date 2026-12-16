@@ -541,8 +541,8 @@ interface WhatsappConvUiState {
             <div *ngIf="emailError" class="lead-note lead-note-err"><i class="ei ei-warn"></i> {{emailError}}</div>
             <div style="display:flex;gap:8px;justify-content:flex-end">
               @if (emailSubmitted) { <wt-form-error-summary [count]="emailErrorCount()" /> }
-              <button class="btn btn-g btn-sm" (click)="showEmailCompose=false">{{ 'actions.cancel' | transloco }}</button>
-              <button class="btn btn-p btn-sm" (click)="sendEmail()" [disabled]="sendingEmail">@if (sendingEmail) { {{ t('email.sending') }} } @else { <i class="ei ei-send"></i> {{ t('email.sendAction') }} }</button>
+              <button class="btn btn-g" (click)="showEmailCompose=false">{{ 'actions.cancel' | transloco }}</button>
+              <button class="btn btn-p" (click)="sendEmail()" [disabled]="sendingEmail">@if (sendingEmail) { {{ t('email.sending') }} } @else { <i class="ei ei-send"></i> {{ t('email.sendAction') }} }</button>
             </div>
           </ng-container>
         </div>
@@ -642,8 +642,8 @@ interface WhatsappConvUiState {
               <div *ngIf="inlineReplyError" class="lead-note lead-note-err"><i class="ei ei-warn"></i> {{inlineReplyError}}</div>
               <div style="display:flex;gap:8px;justify-content:flex-end">
                 @if (inlineReplySubmitted) { <wt-form-error-summary [count]="inlineReplyErrorCount()" /> }
-                <button class="btn btn-g btn-sm" (click)="cancelInlineReply()">{{ 'actions.cancel' | transloco }}</button>
-                <button class="btn btn-p btn-sm" (click)="sendInlineReply()" [disabled]="inlineReplySending">@if (inlineReplySending) { {{ t('email.sending') }} } @else { <i class="ei ei-send"></i> {{ t('email.reply.send') }} }</button>
+                <button class="btn btn-g" (click)="cancelInlineReply()">{{ 'actions.cancel' | transloco }}</button>
+                <button class="btn btn-p" (click)="sendInlineReply()" [disabled]="inlineReplySending">@if (inlineReplySending) { {{ t('email.sending') }} } @else { <i class="ei ei-send"></i> {{ t('email.reply.send') }} }</button>
               </div>
             </div>
             <div *ngIf="!showReplyInline" style="display:flex;gap:8px">
@@ -1884,6 +1884,20 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
   // unified status instead of tracking per-provider flags. If a "Nowy email"
   // click triggered the connect popup, resume opening compose once connected.
   private onEmailOauthResult(status: string): void {
+    if (status === 'recheck') {
+      // User came back to this tab after the OAuth popup. The popup's own signal
+      // does not arrive when it finished on another subdomain (app.crmtree.pl vs
+      // the tenant's), so ask the server instead of waiting for a page refresh.
+      this.loadEmailStatus(() => {
+        if (this.emailConnected) {
+          this.emailOauthListener.disarm();
+          this.onEmailOauthResult('connected');
+        } else {
+          this.connectingEmail = false;
+        }
+      });
+      return;
+    }
     this.connectingEmail = false;
     if (status !== 'connected') { this.pendingEmailComposeThreadId = null; return; }
     this.loadEmailStatus(() => {
@@ -3193,7 +3207,7 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
       this.pendingEmailComposeThreadId = prefillThreadId ?? '';
       this.connectingEmail = true;
       this.api.getMyEmailOauthUrl().subscribe({
-        next: ({ url }) => window.open(url, 'mailbox-oauth', 'width=520,height=650'),
+        next: ({ url }) => { this.emailOauthListener.arm(); window.open(url, 'mailbox-oauth', 'width=520,height=650'); },
         error: () => this.zone.run(() => {
           this.connectingEmail = false;
           this.pendingEmailComposeThreadId = null;
