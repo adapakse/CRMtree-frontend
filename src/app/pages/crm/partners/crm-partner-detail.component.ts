@@ -40,6 +40,7 @@ import { localizedApiErrorMessage } from '../../../core/services/api-error.util'
 import { LeadStagesService } from '../../../core/services/lead-stages.service';
 import { withdrawOnboardingErrorMessage } from '../onboarding/withdraw-onboarding-error.util';
 import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../../core/i18n/tenant-default-label.pipe';
+import { ConfirmService } from '../../../core/services/confirm.service';
 
 // One WhatsApp conversation = all messages with a single counterpart phone
 // number. Numbers are never merged into each other's history.
@@ -2139,6 +2140,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
 export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
   @Input() id!: string;
   private route  = inject(ActivatedRoute);
+  private readonly confirmDialog = inject(ConfirmService);
   private zone   = inject(NgZone);
   private cdr    = inject(ChangeDetectorRef);
   private api    = inject(CrmApiService);
@@ -2964,13 +2966,16 @@ export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
   }
 
   unlinkDoc(d: LinkedDocument): void {
-    if (!this.partner || !confirm(this.transloco.translate('crm.documents.unlinkConfirm'))) return;
-    this.api.unlinkPartnerDocument(this.pid, d.document_id).subscribe({
-      next: () => this.zone.run(() => {
-        this.linkedDocs = this.linkedDocs.filter(x => x.document_id !== d.document_id);
-        this.cdr.markForCheck();
-      }),
-      error: () => {},
+    if (!this.partner) return;
+    this.confirmDialog.ask(this.transloco.translate('crm.documents.unlinkConfirm'), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.api.unlinkPartnerDocument(this.pid, d.document_id).subscribe({
+        next: () => this.zone.run(() => {
+          this.linkedDocs = this.linkedDocs.filter(x => x.document_id !== d.document_id);
+          this.cdr.markForCheck();
+        }),
+        error: () => {},
+      });
     });
   }
 
@@ -3555,7 +3560,7 @@ export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
         // Nie używamy wyniku PATCH bezpośrednio — nie zawiera pól DWH.
         this.api.savePartnerContacts(partnerId, extraContacts).pipe(
           catchError(() => {
-            alert(this.transloco.translate('crm.partnerDetail.edit.contactsSaveFailed'));
+            this.toast.error(this.transloco.translate('crm.partnerDetail.edit.contactsSaveFailed'));
             return of(null);
           }),
           switchMap(() => this.api.getPartner(partnerId)),
@@ -3586,7 +3591,7 @@ export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
         this.zone.run(() => {
           this.saving = false;
           const msg = localizedApiErrorMessage(err?.error?.error, this.transloco) || this.transloco.translate('crm.partnerDetail.edit.saveFailed');
-          alert(msg);
+          if (msg) this.toast.error(msg);
           this.cdr.markForCheck();
         });
       },
@@ -3736,16 +3741,19 @@ export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
   }
 
   deleteTask(t: OnboardingTask): void {
-    if (!this.partner || !confirm(this.transloco.translate('crm.partnerDetail.onboarding.deleteTaskConfirm', { title: t.title }))) return;
-    this.api.deleteOnboardingTask(this.pid, t.id).subscribe({
-      next: () => {
-        this.zone.run(() => {
-          this.tasksByStep[t.step] = this.tasksByStep[t.step].filter(x => x.id !== t.id);
-          this.tasks = this.tasks.filter(x => x.id !== t.id);
-          this.cdr.markForCheck();
-        });
-      },
-      error: () => {},
+    if (!this.partner) return;
+    this.confirmDialog.ask(this.transloco.translate('crm.partnerDetail.onboarding.deleteTaskConfirm', { title: t.title }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.api.deleteOnboardingTask(this.pid, t.id).subscribe({
+        next: () => {
+          this.zone.run(() => {
+            this.tasksByStep[t.step] = this.tasksByStep[t.step].filter(x => x.id !== t.id);
+            this.tasks = this.tasks.filter(x => x.id !== t.id);
+            this.cdr.markForCheck();
+          });
+        },
+        error: () => {},
+      });
     });
   }
 
@@ -3765,7 +3773,7 @@ export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
       error: (err) => {
         this.zone.run(() => {
           const msg = localizedApiErrorMessage(err?.error?.error, this.transloco) || this.transloco.translate('crm.partnerDetail.onboarding.finishFailed');
-          alert(msg);
+          if (msg) this.toast.error(msg);
           this.cdr.markForCheck();
         });
       },
@@ -3790,7 +3798,7 @@ export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
       error: (err) => {
         this.zone.run(() => {
           const msg = localizedApiErrorMessage(err?.error?.error, this.transloco) || this.transloco.translate('crm.partnerDetail.onboarding.advanceFailed');
-          alert(msg);
+          if (msg) this.toast.error(msg);
           this.cdr.markForCheck();
         });
       },
@@ -3833,18 +3841,20 @@ export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
       return;
     }
     const stage = this.leadStages.label(this.withdrawTargetStage);
-    if (!confirm(this.transloco.translate('crm.onboardingBoard.withdraw.confirmPrompt', { company: this.partner.company, stage }))) return;
-    this.withdrawingOnboarding = true;
-    this.api.withdrawPartnerOnboarding(this.pid, this.withdrawTargetStage).subscribe({
-      next: r => this.zone.run(() => {
-        this.toast.success(this.transloco.translate('crm.onboardingBoard.withdraw.success', { company: this.partner?.company }));
-        this.router.navigate(['/crm/leads', r.lead_id]);
-      }),
-      error: (err: unknown) => this.zone.run(() => {
-        this.withdrawingOnboarding = false;
-        this.toast.error(withdrawOnboardingErrorMessage(err, this.transloco));
-        this.cdr.markForCheck();
-      }),
+    this.confirmDialog.ask(this.transloco.translate('crm.onboardingBoard.withdraw.confirmPrompt', { company: this.partner.company, stage }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.withdrawingOnboarding = true;
+      this.api.withdrawPartnerOnboarding(this.pid, this.withdrawTargetStage).subscribe({
+        next: r => this.zone.run(() => {
+          this.toast.success(this.transloco.translate('crm.onboardingBoard.withdraw.success', { company: this.partner?.company }));
+          this.router.navigate(['/crm/leads', r.lead_id]);
+        }),
+        error: (err: unknown) => this.zone.run(() => {
+          this.withdrawingOnboarding = false;
+          this.toast.error(withdrawOnboardingErrorMessage(err, this.transloco));
+          this.cdr.markForCheck();
+        }),
+      });
     });
   }
 
@@ -3960,12 +3970,12 @@ export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
       next: (result: any) => this.zone.run(() => {
         this.debugProcessing = false;
         console.log('[Debug] processEmail result:', result);
-        alert(this.transloco.translate('crm.email.debug.newMessages', { count: result.newMessages_found ?? 0 }));
+        this.toast.info(this.transloco.translate('crm.email.debug.newMessages', { count: result.newMessages_found ?? 0 }));
         this.cdr.markForCheck();
       }),
       error: (e: any) => this.zone.run(() => {
         this.debugProcessing = false;
-        alert(this.transloco.translate('crm.email.debug.error', { message: e.error?.error || e.message }));
+        this.toast.error(this.transloco.translate('crm.email.debug.error', { message: e.error?.error || e.message }));
         this.cdr.markForCheck();
       }),
     });
@@ -4017,16 +4027,18 @@ export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
   openEmailModal(prefillThreadId?: string): void { this.openEmailCompose(prefillThreadId); }
 
   disconnectEmail(): void {
-    if (!confirm(this.transloco.translate('crm.email.disconnectConfirm'))) return;
-    this.api.disconnectMyEmail().subscribe({
-      next: () => this.zone.run(() => {
-        this.emailStatus     = null;
-        this.emailAddress    = '';
-        this.showEmailCompose = false;
-        this.loadEmailStatus();
-        this.cdr.markForCheck();
-      }),
-      error: () => {},
+    this.confirmDialog.ask(this.transloco.translate('crm.email.disconnectConfirm'), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.api.disconnectMyEmail().subscribe({
+        next: () => this.zone.run(() => {
+          this.emailStatus     = null;
+          this.emailAddress    = '';
+          this.showEmailCompose = false;
+          this.loadEmailStatus();
+          this.cdr.markForCheck();
+        }),
+        error: () => {},
+      });
     });
   }
 
@@ -5108,20 +5120,23 @@ export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
   }
 
   deleteActivity(a: any): void {
-    if (!this.partner || !confirm(this.transloco.translate('crm.activity.deleteConfirm', { title: a.title }))) return;
-    this.api.deletePartnerActivity(this.pid, a.id).subscribe({
-      next: () => {
-        this.zone.run(() => {
-          if (this.partner) {
-            this.partner = {
-              ...this.partner,
-              activities: (this.partner.activities || []).filter(x => x.id !== a.id),
-            };
-          }
-          this.cdr.markForCheck();
-        });
-      },
-      error: () => {},
+    if (!this.partner) return;
+    this.confirmDialog.ask(this.transloco.translate('crm.activity.deleteConfirm', { title: a.title }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.api.deletePartnerActivity(this.pid, a.id).subscribe({
+        next: () => {
+          this.zone.run(() => {
+            if (this.partner) {
+              this.partner = {
+                ...this.partner,
+                activities: (this.partner.activities || []).filter(x => x.id !== a.id),
+              };
+            }
+            this.cdr.markForCheck();
+          });
+        },
+        error: () => {},
+      });
     });
   }
 

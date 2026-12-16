@@ -26,6 +26,7 @@ import { Tenant } from '../../../core/models/models';
 import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
 import { TenantDefaultLabels } from '../../../core/i18n/tenant-default-label.pipe';
 import { TenantDictionary } from '../../../core/i18n/tenant-default-labels';
+import { ConfirmService } from '../../../core/services/confirm.service';
 
 interface SettingField {
   key: string;
@@ -1689,6 +1690,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
 })
 export class SettingsComponent implements OnInit {
   private settingsSvc = inject(AppSettingsService);
+  private readonly confirmDialog = inject(ConfirmService);
   private aiConfigSvc = inject(AiConfigService);
   private tenantFieldsSvc = inject(TenantFieldsService);
   private leadStages  = inject(LeadStagesService);
@@ -1935,13 +1937,15 @@ export class SettingsComponent implements OnInit {
       this.toast.info(this.transloco.translate('admin.settings.groups.cannotDelete'));
       return;
     }
-    if (!confirm(this.transloco.translate('admin.settings.groups.deleteConfirm', { name: this.groupDisplayName(g) }))) return;
-    this.http.delete(`${environment.apiUrl}/admin/settings/groups/${g.id}`).subscribe({
-      next: () => {
-        this.groups.update(list => list.filter(x => x.id !== g.id));
-        this.toast.success(this.transloco.translate('admin.settings.groups.deleted', { name: this.groupDisplayName(g) }));
-      },
-      error: err => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('admin.settings.groups.deleteFailed')),
+    this.confirmDialog.ask(this.transloco.translate('admin.settings.groups.deleteConfirm', { name: this.groupDisplayName(g) }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.http.delete(`${environment.apiUrl}/admin/settings/groups/${g.id}`).subscribe({
+        next: () => {
+          this.groups.update(list => list.filter(x => x.id !== g.id));
+          this.toast.success(this.transloco.translate('admin.settings.groups.deleted', { name: this.groupDisplayName(g) }));
+        },
+        error: err => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('admin.settings.groups.deleteFailed')),
+      });
     });
   }
 
@@ -2098,13 +2102,15 @@ export class SettingsComponent implements OnInit {
   }
 
   deleteTooltip(key: string): void {
-    if (!confirm(this.transloco.translate('admin.settings.tooltips.deleteConfirm', { key }))) return;
-    this.http.delete(`${environment.apiUrl}/admin/settings/tooltips/${encodeURIComponent(key)}`).subscribe({
-      next: () => {
-        this.toast.success(this.transloco.translate('admin.settings.tooltips.deleted', { key }));
-        this.settingsSvc.reload().then(() => this.buildFields(this.settingsSvc.meta()));
-      },
-      error: err => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('admin.settings.tooltips.deleteFailed')),
+    this.confirmDialog.ask(this.transloco.translate('admin.settings.tooltips.deleteConfirm', { key }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.http.delete(`${environment.apiUrl}/admin/settings/tooltips/${encodeURIComponent(key)}`).subscribe({
+        next: () => {
+          this.toast.success(this.transloco.translate('admin.settings.tooltips.deleted', { key }));
+          this.settingsSvc.reload().then(() => this.buildFields(this.settingsSvc.meta()));
+        },
+        error: err => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('admin.settings.tooltips.deleteFailed')),
+      });
     });
   }
 
@@ -2405,20 +2411,22 @@ export class SettingsComponent implements OnInit {
           name, count, target: this.stageNameByKey(row.stage.delete_target_key),
         })
       : this.transloco.translate('admin.settings.leadStages.confirmDelete', { name });
-    if (!confirm(question)) return;
+    this.confirmDialog.ask(question, { danger: true }).then(ok => {
+      if (!ok) return;
 
-    this.stagesSaving.set(true);
-    this.leadStages.remove(row.stage.id).subscribe({
-      next: res => {
-        this.stagesSaving.set(false);
-        if (res.movedLeads) {
-          this.toast.success(this.transloco.translate('admin.settings.leadStages.movedLeads', {
-            count: res.movedLeads, stage: this.stageNameByKey(res.movedTo),
-          }));
-        }
-        this.loadLeadStages();
-      },
-      error: err => this.onStageError(err),
+      this.stagesSaving.set(true);
+      this.leadStages.remove(row.stage.id!).subscribe({
+        next: res => {
+          this.stagesSaving.set(false);
+          if (res.movedLeads) {
+            this.toast.success(this.transloco.translate('admin.settings.leadStages.movedLeads', {
+              count: res.movedLeads, stage: this.stageNameByKey(res.movedTo),
+            }));
+          }
+          this.loadLeadStages();
+        },
+        error: err => this.onStageError(err),
+      });
     });
   }
 
@@ -2654,18 +2662,21 @@ export class SettingsComponent implements OnInit {
 
   deleteIcpRow(row: IcpRow): void {
     const tenantId = this.icpTenantId();
-    if (!tenantId || !confirm(this.transloco.translate('admin.settings.icp.deleteConfirm', { name: row.signal.label }))) return;
-    const cfg = this.icpConfig();
-    this.icpSaving.set(true);
-    this.http.delete(this.icpSignalsUrl(row.signal.id), {
-      body: { expected_revision: cfg?.config_revision },
-    }).subscribe({
-      next: () => {
-        this.icpSaving.set(false);
-        this.toast.success(this.transloco.translate('admin.settings.icp.signalDeleted'));
-        this.loadIcpConfig();
-      },
-      error: err => this.handleIcpError(err),
+    if (!tenantId) return;
+    this.confirmDialog.ask(this.transloco.translate('admin.settings.icp.deleteConfirm', { name: row.signal.label }), { danger: true }).then(ok => {
+      if (!ok) return;
+      const cfg = this.icpConfig();
+      this.icpSaving.set(true);
+      this.http.delete(this.icpSignalsUrl(row.signal.id), {
+        body: { expected_revision: cfg?.config_revision },
+      }).subscribe({
+        next: () => {
+          this.icpSaving.set(false);
+          this.toast.success(this.transloco.translate('admin.settings.icp.signalDeleted'));
+          this.loadIcpConfig();
+        },
+        error: err => this.handleIcpError(err),
+      });
     });
   }
 

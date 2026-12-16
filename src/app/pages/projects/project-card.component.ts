@@ -16,6 +16,7 @@ import { ProjectCrmLinkComponent } from './project-crm-link.component';
 import { PROJECTS_SHARED_STYLES } from './projects-shared.styles';
 import { localizedApiErrorMessage } from '../../core/services/api-error.util';
 import { PhonePipe } from '../../shared/utils/phone-format.util';
+import { ConfirmService } from '../../core/services/confirm.service';
 
 // PM always has full access and the controller is always read-only, so the
 // access level is a choice only for the two participant roles.
@@ -226,6 +227,7 @@ const ROLES_WITH_FIXED_ACCESS: ProjectRole[] = ['pm', 'controller'];
 })
 export class ProjectCardComponent {
   private readonly api = inject(ProjectsApiService);
+  private readonly confirmDialog = inject(ConfirmService);
   readonly format = inject(ProjectFinanceFormatService);
   private readonly toast = inject(ToastService);
   private readonly transloco = inject(TranslocoService);
@@ -302,10 +304,12 @@ export class ProjectCardComponent {
   }
 
   closeProject(): void {
-    if (!confirm(this.transloco.translate('projects.card.closeConfirm'))) return;
-    this.api.closeProject(this.projectId).subscribe({
-      next: () => this.changed.emit(),
-      error: err => this.showError(err, 'projects.card.errors.closeProjectFailed'),
+    this.confirmDialog.ask(this.transloco.translate('projects.card.closeConfirm')).then(ok => {
+      if (!ok) return;
+      this.api.closeProject(this.projectId).subscribe({
+        next: () => this.changed.emit(),
+        error: err => this.showError(err, 'projects.card.errors.closeProjectFailed'),
+      });
     });
   }
 
@@ -366,10 +370,12 @@ export class ProjectCardComponent {
   }
 
   removeMember(member: ProjectMember): void {
-    if (!confirm(this.transloco.translate('projects.card.members.removeConfirm', { name: member.display_name }))) return;
-    this.api.removeMember(this.projectId, member.user_id).subscribe({
-      next: () => this.changed.emit(),
-      error: err => this.showError(err, 'projects.card.errors.removeMemberFailed'),
+    this.confirmDialog.ask(this.transloco.translate('projects.card.members.removeConfirm', { name: member.display_name }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.api.removeMember(this.projectId, member.user_id).subscribe({
+        next: () => this.changed.emit(),
+        error: err => this.showError(err, 'projects.card.errors.removeMemberFailed'),
+      });
     });
   }
 
@@ -391,8 +397,10 @@ export class ProjectCardComponent {
   }
 
   removeField(field: ProjectField): void {
-    if (!confirm(this.transloco.translate('projects.card.fields.removeConfirm', { name: field.name }))) return;
-    this.saveFields(this.currentFieldPayload().filter(item => item.field_definition_id !== field.field_definition_id));
+    this.confirmDialog.ask(this.transloco.translate('projects.card.fields.removeConfirm', { name: field.name }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.saveFields(this.currentFieldPayload().filter(item => item.field_definition_id !== field.field_definition_id));
+    });
   }
 
   private currentFieldPayload(): { field_definition_id: string; is_required: boolean }[] {

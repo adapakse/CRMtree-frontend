@@ -2,6 +2,7 @@
   "actions": {
     "cancel": "Prekliči",
     "close": "Zapri",
+    "confirm": "Potrdi",
     "remove": "Odstrani",
     "save": "Shrani"
   },

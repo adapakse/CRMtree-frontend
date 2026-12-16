@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { UserService, GroupService } from '../../core/services/api.services';
 import { ToastService } from '../../core/services/toast.service';
+import { ConfirmService } from '../../core/services/confirm.service';
 import { AppSettingsService } from '../../core/services/app-settings.service';
 import { User, GroupProfile, VisibilityGrant } from '../../core/models/models';
 import { AvatarComponent, GroupPillComponent } from '../../shared/components/badges.components';
@@ -638,6 +639,7 @@ export class UsersComponent implements OnInit {
   private userSvc     = inject(UserService);
   private groupSvc    = inject(GroupService);
   private toast       = inject(ToastService);
+  private readonly confirmDialog = inject(ConfirmService);
   private appSettings = inject(AppSettingsService);
   private crmApi      = inject(CrmApiService);
   private auth        = inject(AuthService);
@@ -1016,15 +1018,17 @@ export class UsersComponent implements OnInit {
   deleteUser(): void {
     const u = this.selected();
     if (!u) return;
-    if (!confirm(this.transloco.translate('admin.users.edit.deleteConfirm', { name: u.display_name, email: u.email }))) return;
-    this.userSvc.delete(u.id).subscribe({
-      next: () => {
-        this.users.update(list => list.filter(x => x.id !== u.id));
-        this.total.update(n => n - 1);
-        this.selected.set(null);
-        this.toast.success(this.transloco.translate('admin.users.edit.deleted'));
-      },
-      error: err => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('admin.users.edit.deleteFailed')),
+    this.confirmDialog.ask(this.transloco.translate('admin.users.edit.deleteConfirm', { name: u.display_name, email: u.email }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.userSvc.delete(u.id).subscribe({
+        next: () => {
+          this.users.update(list => list.filter(x => x.id !== u.id));
+          this.total.update(n => n - 1);
+          this.selected.set(null);
+          this.toast.success(this.transloco.translate('admin.users.edit.deleted'));
+        },
+        error: err => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('admin.users.edit.deleteFailed')),
+      });
     });
   }
 

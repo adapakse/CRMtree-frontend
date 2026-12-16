@@ -26,6 +26,7 @@ import { localizedApiErrorMessage } from '../../../core/services/api-error.util'
 import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summary.component';
 import { scrollToFirstError } from '../../../shared/forms/form-errors';
 import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../../core/i18n/tenant-default-label.pipe';
+import { ConfirmService } from '../../../core/services/confirm.service';
 
 // Built-in values have translated names; any other value comes from App
 // Settings and is its own display name.
@@ -693,6 +694,7 @@ export class DetailPanelComponent implements OnChanges {
   @Output() deleted = new EventEmitter<string>();
 
   private docSvc      = inject(DocumentService);
+  private readonly confirmDialog = inject(ConfirmService);
   private wfSvc       = inject(WorkflowService);
   private groupSvc    = inject(GroupService);
   private userSvc     = inject(UserService);
@@ -1118,13 +1120,15 @@ export class DetailPanelComponent implements OnChanges {
   }
 
   deleteAttachment(attId: string): void {
-    if (!confirm(this.transloco.translate('documents.detail.attachments.deleteConfirm'))) return;
-    const attName = this.attachments().find((a:any) => a.id === attId)?.name ?? attId;
-    this.docSvc.deleteAttachment(this.doc.id, attId).subscribe(() => {
-      this.attachments.update(list => list.filter((a: any) => a.id !== attId));
-      this.attachmentEvents.update(evts => [{icon:'trash', title: this.transloco.translate('documents.detail.attachments.events.deleted', { name: attName }), date: new Date().toISOString()}, ...evts]);
-      this.toast.success(this.transloco.translate('documents.detail.attachments.deleted'));
-      this.reloadHistory();
+    this.confirmDialog.ask(this.transloco.translate('documents.detail.attachments.deleteConfirm'), { danger: true }).then(ok => {
+      if (!ok) return;
+      const attName = this.attachments().find((a:any) => a.id === attId)?.name ?? attId;
+      this.docSvc.deleteAttachment(this.doc.id, attId).subscribe(() => {
+        this.attachments.update(list => list.filter((a: any) => a.id !== attId));
+        this.attachmentEvents.update(evts => [{icon:'trash', title: this.transloco.translate('documents.detail.attachments.events.deleted', { name: attName }), date: new Date().toISOString()}, ...evts]);
+        this.toast.success(this.transloco.translate('documents.detail.attachments.deleted'));
+        this.reloadHistory();
+      });
     });
   }
 
@@ -1200,10 +1204,12 @@ export class DetailPanelComponent implements OnChanges {
   }
 
   unlinkPartner(p: any): void {
-    if (!confirm(this.transloco.translate('documents.detail.partners.unlinkConfirm', { company: p.company }))) return;
-    this.crmApi.unlinkDocumentPartner(this.doc.id, p.id).subscribe({
-      next: () => { this.loadLinkedPartners(); this.toast.success(this.transloco.translate('documents.detail.partners.unlinked')); },
-      error: () => this.toast.error(this.transloco.translate('documents.detail.partners.unlinkFailed')),
+    this.confirmDialog.ask(this.transloco.translate('documents.detail.partners.unlinkConfirm', { company: p.company }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.crmApi.unlinkDocumentPartner(this.doc.id, p.id).subscribe({
+        next: () => { this.loadLinkedPartners(); this.toast.success(this.transloco.translate('documents.detail.partners.unlinked')); },
+        error: () => this.toast.error(this.transloco.translate('documents.detail.partners.unlinkFailed')),
+      });
     });
   }
 
@@ -1222,8 +1228,10 @@ export class DetailPanelComponent implements OnChanges {
   }
 
   deleteDoc(): void {
-    if (!confirm(this.transloco.translate('documents.detail.deleteConfirm', { name: this.doc.name }))) return;
-    this.docSvc.delete(this.doc.id).subscribe(() => this.deleted.emit(this.doc.id));
+    this.confirmDialog.ask(this.transloco.translate('documents.detail.deleteConfirm', { name: this.doc.name }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.docSvc.delete(this.doc.id).subscribe(() => this.deleted.emit(this.doc.id));
+    });
   }
 
   onUserSearch(q: string): void {

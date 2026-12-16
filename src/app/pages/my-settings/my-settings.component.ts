@@ -20,6 +20,8 @@ import { FormErrorSummaryComponent } from '../../shared/forms/form-error-summary
 import { LocaleService } from '../../core/i18n/locale.service';
 import { localizedApiErrorMessage } from '../../core/services/api-error.util';
 import { PhonePipe } from '../../shared/utils/phone-format.util';
+import { ConfirmService } from '../../core/services/confirm.service';
+import { ToastService } from '../../core/services/toast.service';
 
 const BASE = environment.apiUrl;
 
@@ -360,6 +362,8 @@ const BASE = environment.apiUrl;
 })
 export class MySettingsComponent implements OnInit {
   private http       = inject(HttpClient);
+  private readonly confirmDialog = inject(ConfirmService);
+  private readonly toast = inject(ToastService);
   private sanitizer  = inject(DomSanitizer);
   private cdr        = inject(ChangeDetectorRef);
   private api        = inject(CrmApiService);
@@ -412,7 +416,7 @@ export class MySettingsComponent implements OnInit {
         this.pwdSaving.set(false);
         this.pwdCurrent = ''; this.pwdNew = ''; this.pwdRepeat = '';
         this.pwdError = '';
-        alert(this.transloco.translate('account.mySettings.password.saved'));
+        this.toast.success(this.transloco.translate('account.mySettings.password.saved'));
         this.cdr.markForCheck();
       },
       error: (err) => {
@@ -562,10 +566,12 @@ export class MySettingsComponent implements OnInit {
   }
 
   clear() {
-    if (!confirm(this.transloco.translate('account.mySettings.signature.deleteConfirm'))) return;
-    this.signatureHtml = '';
-    this.updatePreview();
-    this.save();
+    this.confirmDialog.ask(this.transloco.translate('account.mySettings.signature.deleteConfirm'), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.signatureHtml = '';
+      this.updatePreview();
+      this.save();
+    });
   }
 
   // ── Szablony emaili ─────────────────────────────────────────────────────────
@@ -627,18 +633,20 @@ export class MySettingsComponent implements OnInit {
   }
 
   deleteTpl(t: EmailTemplate) {
-    if (!confirm(this.transloco.translate('account.mySettings.templates.deleteConfirm', { name: t.name }))) return;
-    this.tplSaving = true;
-    this.api.deleteEmailTemplate(t.id).subscribe({
-      next: () => {
-        this.tplSaving = false;
-        this.loadTemplates();
-        this.cdr.markForCheck();
-      },
-      error: () => {
-        this.tplSaving = false;
-        this.cdr.markForCheck();
-      },
+    this.confirmDialog.ask(this.transloco.translate('account.mySettings.templates.deleteConfirm', { name: t.name }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.tplSaving = true;
+      this.api.deleteEmailTemplate(t.id).subscribe({
+        next: () => {
+          this.tplSaving = false;
+          this.loadTemplates();
+          this.cdr.markForCheck();
+        },
+        error: () => {
+          this.tplSaving = false;
+          this.cdr.markForCheck();
+        },
+      });
     });
   }
 

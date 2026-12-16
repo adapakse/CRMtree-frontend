@@ -127,6 +127,7 @@ const PLAN_DISPLAY_ORDER: Record<string, number> = { lite: 0, standard: 1, profe
 
 import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summary.component';
 import { PhonePipe } from '../../../shared/utils/phone-format.util';
+import { ConfirmService } from '../../../core/services/confirm.service';
 @Component({
   selector: 'app-tenants',
   standalone: true,
@@ -1350,6 +1351,7 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
 })
 export class TenantsComponent implements OnInit {
   private http  = inject(HttpClient);
+  private readonly confirmDialog = inject(ConfirmService);
   private toast = inject(ToastService);
   auth = inject(AuthService);
 
@@ -1449,14 +1451,16 @@ export class TenantsComponent implements OnInit {
   cancelEdit(): void { this.expandedId.set(null); }
 
   reinit(id: string): void {
-    if (!confirm('Skopiować app_settings, group_profiles i feature flags z crmtree-gold do tego tenanta? Istniejące ustawienia zostaną nadpisane.')) return;
-    this.saving.set(true);
-    this.http.post<{ settings_upserted: number; groups_inserted: number }>(`${API}/admin/tenants/${id}/reinit`, {}).subscribe({
-      next: result => {
-        this.saving.set(false);
-        this.toast.success(`Reinit zakończony — ${result.settings_upserted} ustawień, ${result.groups_inserted} grup`);
-      },
-      error: err => { this.saving.set(false); this.toast.error(err?.error?.error ?? 'Błąd reinit'); },
+    this.confirmDialog.ask('Skopiować app_settings, group_profiles i feature flags z crmtree-gold do tego tenanta? Istniejące ustawienia zostaną nadpisane.', { danger: true }).then(ok => {
+      if (!ok) return;
+      this.saving.set(true);
+      this.http.post<{ settings_upserted: number; groups_inserted: number }>(`${API}/admin/tenants/${id}/reinit`, {}).subscribe({
+        next: result => {
+          this.saving.set(false);
+          this.toast.success(`Reinit zakończony — ${result.settings_upserted} ustawień, ${result.groups_inserted} grup`);
+        },
+        error: err => { this.saving.set(false); this.toast.error(err?.error?.error ?? 'Błąd reinit'); },
+      });
     });
   }
 
@@ -1685,17 +1689,19 @@ export class TenantsComponent implements OnInit {
   // record, independent from tenants.is_active. The already-running/closed
   // billing period is still invoiced in full once it ends; nothing after it.
   cancelSubscription(t: Tenant): void {
-    if (!confirm(`Zakończyć subskrypcję tenanta „${t.name}"? Bieżący okres rozliczeniowy zostanie jeszcze zafakturowany w całości (bez proracji) po jego zakończeniu — kolejne już nie, do czasu ponownego przypisania planu lub cofnięcia rezygnacji.`)) return;
-    this.saving.set(true);
-    this.http.put<{ cancelled_at: string }>(`${API}/admin/tenants/${t.id}/subscription/cancel`, {}).subscribe({
-      next: res => {
-        this.tenants.update(ts => ts.map(x => x.id === t.id && x.subscription
-          ? { ...x, subscription: { ...x.subscription, cancelled_at: res.cancelled_at } }
-          : x));
-        this.saving.set(false);
-        this.toast.success('Subskrypcja zakończona');
-      },
-      error: err => { this.saving.set(false); this.toast.error(err?.error?.error ?? 'Błąd kończenia subskrypcji'); },
+    this.confirmDialog.ask(`Zakończyć subskrypcję tenanta „${t.name}"? Bieżący okres rozliczeniowy zostanie jeszcze zafakturowany w całości (bez proracji) po jego zakończeniu — kolejne już nie, do czasu ponownego przypisania planu lub cofnięcia rezygnacji.`, { danger: true }).then(ok => {
+      if (!ok) return;
+      this.saving.set(true);
+      this.http.put<{ cancelled_at: string }>(`${API}/admin/tenants/${t.id}/subscription/cancel`, {}).subscribe({
+        next: res => {
+          this.tenants.update(ts => ts.map(x => x.id === t.id && x.subscription
+            ? { ...x, subscription: { ...x.subscription, cancelled_at: res.cancelled_at } }
+            : x));
+          this.saving.set(false);
+          this.toast.success('Subskrypcja zakończona');
+        },
+        error: err => { this.saving.set(false); this.toast.error(err?.error?.error ?? 'Błąd kończenia subskrypcji'); },
+      });
     });
   }
 
@@ -2035,24 +2041,26 @@ export class TenantsComponent implements OnInit {
   }
 
   deleteEmailProvider(tenantId: string, provider: EmailProviderKey): void {
-    if (!confirm(`Usunąć konfigurację ${TenantsComponent.PROVIDER_LABELS[provider]}?`)) return;
-    this.saving.set(true);
-    this.http.delete(`${API}/admin/tenants/${tenantId}/email-providers/${provider}`).subscribe({
-      next: () => {
-        if (provider === 'gmail')        { this.gmailProvider.set(null);   this.gmailForm = this.emptyGmailForm(); }
-        else if (provider === 'outlook') { this.outlookProvider.set(null); this.outlookForm = this.emptyOutlookForm(); }
-        else if (provider === 'zoho')    { this.zohoProvider.set(null);    this.zohoForm = this.emptyZohoForm(); }
-        else                              { this.yandexProvider.set(null); this.yandexForm = this.emptyYandexForm(); }
-        // Deleting the active provider's config deactivates it tenant-wide (mirrors backend).
-        if (this.activeProvider() === provider) { this.activeProvider.set(null); }
-        this.tenants.update(ts => ts.map(t => t.id === tenantId
-          ? { ...t, active_email_provider: this.activeProvider() }
-          : t
-        ));
-        this.saving.set(false);
-        this.toast.success(`${TenantsComponent.PROVIDER_LABELS[provider]} usunięty`);
-      },
-      error: () => { this.saving.set(false); this.toast.error('Błąd usuwania'); },
+    this.confirmDialog.ask(`Usunąć konfigurację ${TenantsComponent.PROVIDER_LABELS[provider]}?`, { danger: true }).then(ok => {
+      if (!ok) return;
+      this.saving.set(true);
+      this.http.delete(`${API}/admin/tenants/${tenantId}/email-providers/${provider}`).subscribe({
+        next: () => {
+          if (provider === 'gmail')        { this.gmailProvider.set(null);   this.gmailForm = this.emptyGmailForm(); }
+          else if (provider === 'outlook') { this.outlookProvider.set(null); this.outlookForm = this.emptyOutlookForm(); }
+          else if (provider === 'zoho')    { this.zohoProvider.set(null);    this.zohoForm = this.emptyZohoForm(); }
+          else                              { this.yandexProvider.set(null); this.yandexForm = this.emptyYandexForm(); }
+          // Deleting the active provider's config deactivates it tenant-wide (mirrors backend).
+          if (this.activeProvider() === provider) { this.activeProvider.set(null); }
+          this.tenants.update(ts => ts.map(t => t.id === tenantId
+            ? { ...t, active_email_provider: this.activeProvider() }
+            : t
+          ));
+          this.saving.set(false);
+          this.toast.success(`${TenantsComponent.PROVIDER_LABELS[provider]} usunięty`);
+        },
+        error: () => { this.saving.set(false); this.toast.error('Błąd usuwania'); },
+      });
     });
   }
 
@@ -2144,16 +2152,18 @@ export class TenantsComponent implements OnInit {
   }
 
   deleteWhatsappConfig(tenantId: string): void {
-    if (!confirm('Usunąć konfigurację WhatsApp?')) return;
-    this.saving.set(true);
-    this.http.delete(`${API}/admin/tenants/${tenantId}/whatsapp-config`).subscribe({
-      next: () => {
-        this.whatsappConfig.set(null);
-        this.whatsappForm = this.emptyWhatsappForm();
-        this.saving.set(false);
-        this.toast.success('WhatsApp usunięty');
-      },
-      error: () => { this.saving.set(false); this.toast.error('Błąd usuwania'); },
+    this.confirmDialog.ask('Usunąć konfigurację WhatsApp?', { danger: true }).then(ok => {
+      if (!ok) return;
+      this.saving.set(true);
+      this.http.delete(`${API}/admin/tenants/${tenantId}/whatsapp-config`).subscribe({
+        next: () => {
+          this.whatsappConfig.set(null);
+          this.whatsappForm = this.emptyWhatsappForm();
+          this.saving.set(false);
+          this.toast.success('WhatsApp usunięty');
+        },
+        error: () => { this.saving.set(false); this.toast.error('Błąd usuwania'); },
+      });
     });
   }
 

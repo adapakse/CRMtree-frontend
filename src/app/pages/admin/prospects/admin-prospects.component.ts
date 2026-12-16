@@ -15,6 +15,7 @@ import { ToastService } from '../../../core/services/toast.service';
 import { AuthService } from '../../../core/auth/auth.service';
 import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
 import { PhonePipe } from '../../../shared/utils/phone-format.util';
+import { ConfirmService } from '../../../core/services/confirm.service';
 
 const API = `${environment.apiUrl}/admin/prospects`;
 
@@ -2345,6 +2346,7 @@ interface DiscoveredCompany {
 })
 export class AdminProspectsComponent implements OnInit, OnDestroy {
   private http        = inject(HttpClient);
+  private readonly confirmDialog = inject(ConfirmService);
   private router      = inject(Router);
   private route       = inject(ActivatedRoute);
   private appSettings = inject(AppSettingsService);
@@ -3341,18 +3343,20 @@ export class AdminProspectsComponent implements OnInit, OnDestroy {
   deleteProspect(p: Prospect) {
     const label = p.company_name || p.nip;
     const warn  = p.crm_lead_id ? '\n\n' + this.tr('confirm.deleteKeepsLead') : '';
-    if (!confirm(this.tr('confirm.deleteProspect', { name: label }) + warn)) return;
-    this.closeMenu();
+    this.confirmDialog.ask(this.tr('confirm.deleteProspect', { name: label }) + warn, { danger: true }).then(ok => {
+      if (!ok) return;
+      this.closeMenu();
 
-    this.statusActioning.set(p.id);
-    this.http.delete<{ deleted: boolean }>(`${API}/${p.id}`).subscribe({
-      next: () => {
-        this.statusActioning.set(null);
-        this.expanded.set(null);
-        this.rows.update(rows => rows.filter(r => r.id !== p.id));
-        this.total.update(t => t - 1);
-      },
-      error: () => this.statusActioning.set(null),
+      this.statusActioning.set(p.id);
+      this.http.delete<{ deleted: boolean }>(`${API}/${p.id}`).subscribe({
+        next: () => {
+          this.statusActioning.set(null);
+          this.expanded.set(null);
+          this.rows.update(rows => rows.filter(r => r.id !== p.id));
+          this.total.update(t => t - 1);
+        },
+        error: () => this.statusActioning.set(null),
+      });
     });
   }
 
@@ -3433,16 +3437,18 @@ export class AdminProspectsComponent implements OnInit, OnDestroy {
   bulkDelete() {
     const ids = [...this.selectedIds()];
     if (!ids.length) return;
-    if (!confirm(this.tr('confirm.deleteSelected', { count: ids.length }))) return;
-    this.bulkActioning.set(true);
-    forkJoin(ids.map(id => this.http.delete<any>(`${API}/${id}`))).subscribe({
-      next: () => {
-        this.bulkActioning.set(false);
-        this.clearSelection();
-        this.expanded.set(null);
-        this.load();
-      },
-      error: () => { this.bulkActioning.set(false); this.load(); },
+    this.confirmDialog.ask(this.tr('confirm.deleteSelected', { count: ids.length }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.bulkActioning.set(true);
+      forkJoin(ids.map(id => this.http.delete<any>(`${API}/${id}`))).subscribe({
+        next: () => {
+          this.bulkActioning.set(false);
+          this.clearSelection();
+          this.expanded.set(null);
+          this.load();
+        },
+        error: () => { this.bulkActioning.set(false); this.load(); },
+      });
     });
   }
 

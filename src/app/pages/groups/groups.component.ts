@@ -9,6 +9,7 @@ import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoSc
 import { FormErrorSummaryComponent } from '../../shared/forms/form-error-summary.component';
 import { scrollToFirstError } from '../../shared/forms/form-errors';
 import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../core/i18n/tenant-default-label.pipe';
+import { ConfirmService } from '../../core/services/confirm.service';
 
 @Component({
   selector: 'wt-groups',
@@ -194,6 +195,7 @@ import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../core/i18n/ten
 })
 export class GroupsComponent implements OnInit {
   private groupSvc = inject(GroupService);
+  private readonly confirmDialog = inject(ConfirmService);
   toast            = inject(ToastService);
   auth             = inject(AuthService);
   private transloco = inject(TranslocoService);
@@ -240,11 +242,14 @@ export class GroupsComponent implements OnInit {
 
   deactivateGroup(): void {
     const g = this.selected();
-    if (!g || !confirm(this.transloco.translate('admin.userGroups.deactivate.confirm', { name: this.tenantLabels.label('groups', g.display_name) }))) return;
-    this.groupSvc.delete(g.id).subscribe(() => {
-      this.selected.set(null);
-      this.loadGroups();
-      this.toast.success(this.transloco.translate('admin.userGroups.deactivate.done'));
+    if (!g) return;
+    this.confirmDialog.ask(this.transloco.translate('admin.userGroups.deactivate.confirm', { name: this.tenantLabels.label('groups', g.display_name) }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.groupSvc.delete(g.id).subscribe(() => {
+        this.selected.set(null);
+        this.loadGroups();
+        this.toast.success(this.transloco.translate('admin.userGroups.deactivate.done'));
+      });
     });
   }
 

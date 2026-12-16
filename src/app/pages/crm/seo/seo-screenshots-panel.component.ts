@@ -5,6 +5,7 @@ import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoSc
 import { CrmSeoService, SeoScreenshot } from '../../../core/services/crm-seo.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summary.component';
+import { ConfirmService } from '../../../core/services/confirm.service';
 
 @Component({
   selector: 'wt-seo-screenshots-panel',
@@ -87,6 +88,7 @@ import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summ
 })
 export class SeoScreenshotsPanelComponent implements OnInit {
   readonly seoService = inject(CrmSeoService);
+  private readonly confirmDialog = inject(ConfirmService);
   private toast = inject(ToastService);
   private transloco = inject(TranslocoService);
 
@@ -161,10 +163,12 @@ export class SeoScreenshotsPanelComponent implements OnInit {
   }
 
   remove(id: number): void {
-    if (!confirm(this.transloco.translate('crm.seo.screenshots.deleteConfirm'))) return;
-    this.seoService.deleteScreenshot(id).subscribe({
-      next: () => { this.toast.success(this.transloco.translate('crm.seo.screenshots.toasts.deleted')); this.load(); },
-      error: (err) => this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.screenshots.toasts.deleteFailed')),
+    this.confirmDialog.ask(this.transloco.translate('crm.seo.screenshots.deleteConfirm'), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.seoService.deleteScreenshot(id).subscribe({
+        next: () => { this.toast.success(this.transloco.translate('crm.seo.screenshots.toasts.deleted')); this.load(); },
+        error: (err) => this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.screenshots.toasts.deleteFailed')),
+      });
     });
   }
 }

@@ -12,6 +12,7 @@ import { SeoAuthorsPanelComponent } from './seo-authors-panel.component';
 import { SeoPublishingCalendarComponent } from './seo-publishing-calendar.component';
 import { SeoScreenshotsPanelComponent } from './seo-screenshots-panel.component';
 import { SeoContentSlotsComponent } from './seo-content-slots.component';
+import { ConfirmService } from '../../../core/services/confirm.service';
 
 const STATUS_LABEL_KEYS: Record<SeoContentStatus, string> = {
   draft: 'crm.seo.main.statuses.draft',
@@ -458,6 +459,7 @@ const SOCIAL_STATUS_LABEL_KEYS: Record<SocialPost['status'], string> = {
 })
 export class CrmSeoComponent implements OnInit {
   private seoService = inject(CrmSeoService);
+  private readonly confirmDialog = inject(ConfirmService);
   private toast = inject(ToastService);
   private transloco = inject(TranslocoService);
 
@@ -623,10 +625,12 @@ export class CrmSeoComponent implements OnInit {
   }
 
   applyRefresh(id: number): void {
-    if (!confirm(this.transloco.translate('crm.seo.main.refresh.applyConfirm'))) return;
-    this.seoService.applyRefresh(id).subscribe({
-      next: () => { this.toast.success(this.transloco.translate('crm.seo.main.toasts.refreshApplied')); this.select(id); this.loadList(); },
-      error: (err) => this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.main.toasts.refreshApplyFailed')),
+    this.confirmDialog.ask(this.transloco.translate('crm.seo.main.refresh.applyConfirm')).then(ok => {
+      if (!ok) return;
+      this.seoService.applyRefresh(id).subscribe({
+        next: () => { this.toast.success(this.transloco.translate('crm.seo.main.toasts.refreshApplied')); this.select(id); this.loadList(); },
+        error: (err) => this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.main.toasts.refreshApplyFailed')),
+      });
     });
   }
 

@@ -13,6 +13,7 @@ import { ProjectKsefOtherLinksComponent } from './project-ksef-other-links.compo
 import { PROJECT_FINANCE_STYLES } from './project-finance.styles';
 import { localizedApiErrorMessage } from '../../core/services/api-error.util';
 import { TenantDefaultLabelPipe } from '../../core/i18n/tenant-default-label.pipe';
+import { ConfirmService } from '../../core/services/confirm.service';
 
 /**
  * "Costs" section of the task panel. Someone with finance read rights sees
@@ -120,6 +121,7 @@ import { TenantDefaultLabelPipe } from '../../core/i18n/tenant-default-label.pip
 })
 export class ProjectTaskCostsComponent implements OnInit {
   private readonly api = inject(ProjectFinanceApiService);
+  private readonly confirmDialog = inject(ConfirmService);
   private readonly auth = inject(AuthService);
   private readonly toast = inject(ToastService);
   private readonly transloco = inject(TranslocoService);
@@ -179,19 +181,23 @@ export class ProjectTaskCostsComponent implements OnInit {
 
   unlinkInvoice(item: ProjectCostItem): void {
     const invoice = item.ksef_invoice?.invoice_number ?? item.ksef_invoice?.ksef_number ?? '';
-    if (!confirm(this.transloco.translate('projects.ksef.costs.unlinkConfirm', { invoice }))) return;
-    this.api.updateCost(this.projectId(), item.id, { ksef_invoice_id: null }).subscribe({
-      next: () => { this.loadCosts(); this.costsChanged.emit(); },
-      error: err => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('projects.ksef.costs.unlinkFailed')),
+    this.confirmDialog.ask(this.transloco.translate('projects.ksef.costs.unlinkConfirm', { invoice }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.api.updateCost(this.projectId(), item.id, { ksef_invoice_id: null }).subscribe({
+        next: () => { this.loadCosts(); this.costsChanged.emit(); },
+        error: err => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('projects.ksef.costs.unlinkFailed')),
+      });
     });
   }
 
   remove(item: ProjectCostItem): void {
     const label = `${this.format.date(item.date)}, ${this.format.money(item.amount, this.access().currency)}`;
-    if (!confirm(this.transloco.translate('projects.finance.costs.deleteConfirm', { item: label }))) return;
-    this.api.deleteCost(this.projectId(), item.id).subscribe({
-      next: () => { this.loadCosts(); this.costsChanged.emit(); },
-      error: err => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('projects.finance.costs.deleteFailed')),
+    this.confirmDialog.ask(this.transloco.translate('projects.finance.costs.deleteConfirm', { item: label }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.api.deleteCost(this.projectId(), item.id).subscribe({
+        next: () => { this.loadCosts(); this.costsChanged.emit(); },
+        error: err => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('projects.finance.costs.deleteFailed')),
+      });
     });
   }
 

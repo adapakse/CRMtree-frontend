@@ -2,6 +2,7 @@
   "actions": {
     "cancel": "Cancelar",
     "close": "Cerrar",
+    "confirm": "Confirmar",
     "remove": "Quitar",
     "save": "Guardar"
   },

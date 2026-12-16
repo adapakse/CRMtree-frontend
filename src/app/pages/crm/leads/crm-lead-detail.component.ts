@@ -47,6 +47,7 @@ import { PhoneInputComponent } from '../../../shared/components/phone-input/phon
 import { describeHttpError } from '../../../core/services/http-error-message';
 import { amountError, scrollToFirstFieldError } from '../../../shared/utils/field-error.util';
 import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../../core/i18n/tenant-default-label.pipe';
+import { ConfirmService } from '../../../core/services/confirm.service';
 
 // One WhatsApp conversation = all messages with a single counterpart phone
 // number. Numbers are never merged into each other's history.
@@ -1908,6 +1909,7 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
 
   @Input() id!: string;
   private route    = inject(ActivatedRoute);
+  private readonly confirmDialog = inject(ConfirmService);
   private zone     = inject(NgZone);
   private api      = inject(CrmApiService);
   private auth     = inject(AuthService);
@@ -2258,15 +2260,17 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
 
   archiveLead(): void {
     if (!this.lead) return;
-    if (!confirm(this.transloco.translate('crm.leadDetail.archive.confirm', { company: this.lead.company }))) return;
-    this.api.archiveLead(this.lead.id).subscribe({
-      next: updated => this.zone.run(() => {
-        this.lead = { ...this.lead!, ...updated };
-        this.cdr.markForCheck();
-      }),
-      error: (err: any) => this.zone.run(() => {
-        alert(localizedApiErrorMessage(err?.error?.error, this.transloco) || this.transloco.translate('crm.leadDetail.archive.failed'));
-      }),
+    this.confirmDialog.ask(this.transloco.translate('crm.leadDetail.archive.confirm', { company: this.lead.company }), { danger: true }).then(ok => {
+      if (!ok || !this.lead) return;
+      this.api.archiveLead(this.lead.id).subscribe({
+        next: updated => this.zone.run(() => {
+          this.lead = { ...this.lead!, ...updated };
+          this.cdr.markForCheck();
+        }),
+        error: (err: any) => this.zone.run(() => {
+          this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) || this.transloco.translate('crm.leadDetail.archive.failed'));
+        }),
+      });
     });
   }
 
@@ -3178,13 +3182,13 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
       next: (result: any) => this.zone.run(() => {
         this.debugProcessing = false;
         console.log('[Debug] processEmail result:', result);
-        alert(this.transloco.translate('crm.email.debug.newMessages', { count: result.newMessages_found ?? 0 }));
+        this.toast.info(this.transloco.translate('crm.email.debug.newMessages', { count: result.newMessages_found ?? 0 }));
         this.refreshEmailActivities();
         this.cdr.markForCheck();
       }),
       error: (e: any) => this.zone.run(() => {
         this.debugProcessing = false;
-        alert(this.transloco.translate('crm.email.debug.error', { message: e.error?.error || e.message }));
+        this.toast.error(this.transloco.translate('crm.email.debug.error', { message: e.error?.error || e.message }));
         this.cdr.markForCheck();
       }),
     });
@@ -3234,16 +3238,18 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
   openEmailModal(prefillThreadId?: string): void { this.openEmailCompose(prefillThreadId); }
 
   disconnectEmail(): void {
-    if (!confirm(this.transloco.translate('crm.email.disconnectConfirm'))) return;
-    this.api.disconnectMyEmail().subscribe({
-      next: () => this.zone.run(() => {
-        this.emailStatus     = null;
-        this.emailAddress    = '';
-        this.showEmailCompose = false;
-        this.loadEmailStatus();
-        this.cdr.markForCheck();
-      }),
-      error: () => {},
+    this.confirmDialog.ask(this.transloco.translate('crm.email.disconnectConfirm'), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.api.disconnectMyEmail().subscribe({
+        next: () => this.zone.run(() => {
+          this.emailStatus     = null;
+          this.emailAddress    = '';
+          this.showEmailCompose = false;
+          this.loadEmailStatus();
+          this.cdr.markForCheck();
+        }),
+        error: () => {},
+      });
     });
   }
 
@@ -4461,20 +4467,23 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
   }
 
   deleteActivity(a: any): void {
-    if (!this.lead || !confirm(this.transloco.translate('crm.activity.deleteConfirm', { title: a.title }))) return;
-    this.api.deleteLeadActivity(this.lead.id, a.id).subscribe({
-      next: () => {
-        this.zone.run(() => {
-          if (this.lead) {
-            this.lead = {
-              ...this.lead,
-              activities: (this.lead.activities || []).filter(x => x.id !== a.id),
-            };
-          }
-          this.cdr.markForCheck();
-        });
-      },
-      error: () => {},
+    if (!this.lead) return;
+    this.confirmDialog.ask(this.transloco.translate('crm.activity.deleteConfirm', { title: a.title }), { danger: true }).then(ok => {
+      if (!ok || !this.lead) return;
+      this.api.deleteLeadActivity(this.lead.id, a.id).subscribe({
+        next: () => {
+          this.zone.run(() => {
+            if (this.lead) {
+              this.lead = {
+                ...this.lead,
+                activities: (this.lead.activities || []).filter(x => x.id !== a.id),
+              };
+            }
+            this.cdr.markForCheck();
+          });
+        },
+        error: () => {},
+      });
     });
   }
 
@@ -4879,13 +4888,16 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
   }
 
   unlinkDoc(d: LinkedDocument): void {
-    if (!this.lead || !confirm(this.transloco.translate('crm.documents.unlinkConfirm'))) return;
-    this.api.unlinkLeadDocument(this.lead.id, d.document_id).subscribe({
-      next: () => this.zone.run(() => {
-        this.linkedDocs = this.linkedDocs.filter(x => x.document_id !== d.document_id);
-        this.cdr.markForCheck();
-      }),
-      error: () => {},
+    if (!this.lead) return;
+    this.confirmDialog.ask(this.transloco.translate('crm.documents.unlinkConfirm'), { danger: true }).then(ok => {
+      if (!ok || !this.lead) return;
+      this.api.unlinkLeadDocument(this.lead.id, d.document_id).subscribe({
+        next: () => this.zone.run(() => {
+          this.linkedDocs = this.linkedDocs.filter(x => x.document_id !== d.document_id);
+          this.cdr.markForCheck();
+        }),
+        error: () => {},
+      });
     });
   }
 

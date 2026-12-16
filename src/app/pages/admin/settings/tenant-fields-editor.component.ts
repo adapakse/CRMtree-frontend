@@ -8,6 +8,7 @@ import {
   TenantFieldsService,
 } from '../../../core/services/tenant-fields.service';
 import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
+import { ConfirmService } from '../../../core/services/confirm.service';
 
 const FIELD_TYPE_OPTIONS: { value: TenantFieldType; labelKey: string }[] = [
   { value: 'text', labelKey: 'text' },
@@ -128,6 +129,7 @@ function parseOptions(text: string): string[] {
 })
 export class TenantFieldsEditorComponent {
   private readonly api = inject(TenantFieldsService);
+  private readonly confirmDialog = inject(ConfirmService);
   private readonly toast = inject(ToastService);
   private readonly transloco = inject(TranslocoService);
 
@@ -188,8 +190,10 @@ export class TenantFieldsEditorComponent {
    */
   remove(definition: TenantFieldDefinition): void {
     const question = this.t('settings.customFields.deleteConfirm', { name: definition.name });
-    if (!confirm(question)) return;
-    this.save(this.api.remove(definition.id));
+    this.confirmDialog.ask(question, { danger: true }).then(ok => {
+      if (!ok) return;
+      this.save(this.api.remove(definition.id));
+    });
   }
 
   add(): void {

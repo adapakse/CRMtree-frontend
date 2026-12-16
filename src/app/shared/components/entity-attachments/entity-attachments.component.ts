@@ -10,6 +10,7 @@ import { ListColumnHeaderComponent } from '../../list/list-column-header.compone
 import { ListPagerComponent } from '../../list/list-pager.component';
 import { ListQueryState, createListLoader } from '../../list/list-query';
 import { ATTACHMENT_ACCEPTED_EXTENSIONS, ATTACHMENT_MAX_SIZE_MB, formatAttachmentSize } from './attachment-files';
+import { ConfirmService } from '../../../core/services/confirm.service';
 
 @Component({
   selector: 'wt-entity-attachments',
@@ -189,6 +190,7 @@ export class EntityAttachmentsComponent {
   readonly busyIds = signal<string[]>([]);
   readonly query = new ListQueryState();
   private readonly api = inject(EntityAttachmentsApiService);
+  private readonly confirmDialog = inject(ConfirmService);
   private readonly toast = inject(ToastService);
   private readonly transloco = inject(TranslocoService);
   private readonly route = inject(ActivatedRoute);
@@ -321,10 +323,12 @@ export class EntityAttachmentsComponent {
   }
 
   remove(file: EntityAttachment): void {
-    if (!confirm(this.transloco.translate('attachments.deleteConfirm', { name: file.filename }))) return;
-    this.busyIds.update(ids => [...ids, file.id]);
-    this.api.delete(file).pipe(finalize(() => this.busyIds.update(ids => ids.filter(id => id !== file.id)))).subscribe({
-      next: () => this.list.reload(), error: () => this.toast.error(this.text('deleteFailed')),
+    this.confirmDialog.ask(this.transloco.translate('attachments.deleteConfirm', { name: file.filename }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.busyIds.update(ids => [...ids, file.id]);
+      this.api.delete(file).pipe(finalize(() => this.busyIds.update(ids => ids.filter(id => id !== file.id)))).subscribe({
+        next: () => this.list.reload(), error: () => this.toast.error(this.text('deleteFailed')),
+      });
     });
   }
 }

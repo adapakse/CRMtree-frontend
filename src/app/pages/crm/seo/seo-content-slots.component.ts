@@ -6,6 +6,7 @@ import {
 } from '../../../core/services/crm-seo.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summary.component';
+import { ConfirmService } from '../../../core/services/confirm.service';
 
 const SLOT_TYPE_LABELS: Record<SeoSlotType, string> = {
   expert_comment: 'crm.seo.contentSlots.types.expert_comment',
@@ -171,6 +172,7 @@ export class SeoContentSlotsComponent {
   readonly screenshotAdded = output<void>();
 
   readonly seoService = inject(CrmSeoService);
+  private readonly confirmDialog = inject(ConfirmService);
   private toast = inject(ToastService);
   private transloco = inject(TranslocoService);
 
@@ -261,11 +263,13 @@ export class SeoContentSlotsComponent {
   }
 
   remove(slot: SeoEnrichmentSlot): void {
-    if (!confirm(this.transloco.translate('crm.seo.contentSlots.removeConfirm'))) return;
-    this.busy.set(true);
-    this.seoService.removeSlot(this.content().id, slot.id).subscribe({
-      next: (updated) => { this.busy.set(false); this.contentChanged.emit(updated); },
-      error: (err) => { this.busy.set(false); this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.contentSlots.toasts.removeFailed')); },
+    this.confirmDialog.ask(this.transloco.translate('crm.seo.contentSlots.removeConfirm'), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.busy.set(true);
+      this.seoService.removeSlot(this.content().id, slot.id).subscribe({
+        next: (updated) => { this.busy.set(false); this.contentChanged.emit(updated); },
+        error: (err) => { this.busy.set(false); this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.contentSlots.toasts.removeFailed')); },
+      });
     });
   }
 

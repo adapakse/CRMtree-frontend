@@ -10,6 +10,7 @@ import { PROJECTS_SHARED_STYLES } from './projects-shared.styles';
 import { PROJECT_FINANCE_STYLES } from './project-finance.styles';
 import { localizedApiErrorMessage } from '../../core/services/api-error.util';
 import { FormErrorSummaryComponent } from '../../shared/forms/form-error-summary.component';
+import { ConfirmService } from '../../core/services/confirm.service';
 
 const REVENUE_STATUSES: ProjectRevenueStatus[] = ['planned', 'invoiced', 'paid'];
 
@@ -122,6 +123,7 @@ interface RevenueForm {
 })
 export class ProjectFinanceRevenuesComponent {
   private readonly api = inject(ProjectFinanceApiService);
+  private readonly confirmDialog = inject(ConfirmService);
   private readonly toast = inject(ToastService);
   private readonly transloco = inject(TranslocoService);
   readonly format = inject(ProjectFinanceFormatService);
@@ -187,10 +189,12 @@ export class ProjectFinanceRevenuesComponent {
 
   remove(item: ProjectRevenueItem): void {
     const label = `${this.format.date(item.date)}, ${this.format.money(item.amount, this.currency())}`;
-    if (!confirm(this.transloco.translate('projects.finance.revenues.deleteConfirm', { item: label }))) return;
-    this.api.deleteRevenue(this.projectId(), item.id).subscribe({
-      next: () => this.changed.emit(),
-      error: err => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('projects.finance.revenues.deleteFailed')),
+    this.confirmDialog.ask(this.transloco.translate('projects.finance.revenues.deleteConfirm', { item: label }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.api.deleteRevenue(this.projectId(), item.id).subscribe({
+        next: () => this.changed.emit(),
+        error: err => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('projects.finance.revenues.deleteFailed')),
+      });
     });
   }
 

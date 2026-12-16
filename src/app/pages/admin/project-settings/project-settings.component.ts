@@ -7,6 +7,7 @@ import { ProjectFieldsEditorComponent } from './project-fields-editor.component'
 import { ProjectKsefSettingsComponent } from './project-ksef-settings.component';
 import { ProjectTransitionsEditorComponent } from './project-transitions-editor.component';
 import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
+import { ConfirmService } from '../../../core/services/confirm.service';
 
 const MIN_AT_RISK_DAYS = 0;
 const MAX_AT_RISK_DAYS = 30;
@@ -100,6 +101,7 @@ const MAX_AT_RISK_DAYS = 30;
 export class ProjectSettingsComponent implements OnInit {
   private readonly api = inject(ProjectsApiService);
   private readonly toast = inject(ToastService);
+  private readonly confirmDialog = inject(ConfirmService);
   private readonly transloco = inject(TranslocoService);
 
   readonly config = signal<ProjectConfig | null>(null);
@@ -134,16 +136,21 @@ export class ProjectSettingsComponent implements OnInit {
   toggleFinance(event: Event): void {
     const checkbox = event.target as HTMLInputElement;
     const isEnabled = checkbox.checked;
-    if (!isEnabled && !confirm(this.transloco.translate('projects.settings.finance.disableConfirm'))) {
-      checkbox.checked = true;
+    const proceed = () => {
+      this.api.setFinanceEnabled(isEnabled).subscribe({
+        next: config => this.config.set(config),
+        error: err => {
+          checkbox.checked = !isEnabled;
+          this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('projects.settings.finance.saveFailed'));
+        },
+      });
+    };
+    if (!isEnabled) {
+      this.confirmDialog.ask(this.transloco.translate('projects.settings.finance.disableConfirm'), { danger: true }).then(ok => {
+        if (ok) proceed(); else checkbox.checked = true;
+      });
       return;
     }
-    this.api.setFinanceEnabled(isEnabled).subscribe({
-      next: config => this.config.set(config),
-      error: err => {
-        checkbox.checked = !isEnabled;
-        this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('projects.settings.finance.saveFailed'));
-      },
-    });
+    proceed();
   }
 }

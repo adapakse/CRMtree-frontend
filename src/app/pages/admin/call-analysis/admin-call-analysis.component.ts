@@ -9,6 +9,8 @@ import { CrmApiService, CrmUser } from '../../../core/services/crm-api.service';
 import { NavBackService } from '../../../core/services/nav-back.service';
 import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
+import { ConfirmService } from '../../../core/services/confirm.service';
+import { ToastService } from '../../../core/services/toast.service';
 
 const API = `${environment.apiUrl}/admin/call-analysis`;
 const ROW_POLL_TIMEOUT_MS = 120000;
@@ -785,6 +787,8 @@ interface CallAnalysisRow {
 })
 export class AdminCallAnalysisComponent implements OnInit, OnDestroy {
   private http    = inject(HttpClient);
+  private readonly confirmDialog = inject(ConfirmService);
+  private readonly toast = inject(ToastService);
   private cdr     = inject(ChangeDetectorRef);
   private router  = inject(Router);
   private route   = inject(ActivatedRoute);
@@ -1128,27 +1132,32 @@ export class AdminCallAnalysisComponent implements OnInit, OnDestroy {
   bulkAction(action: string, status?: string) {
     const nips = Array.from(this.selectedNips);
     if (!nips.length) return;
-    if (action === 'delete' && !confirm(this.transloco.translate('crm.callAnalysis.confirm.deleteSelected', { count: nips.length }))) return;
+    const proceed = () => {
+      const body: any = { action, nips };
+      if (status) body.status = status;
 
-    const body: any = { action, nips };
-    if (status) body.status = status;
-
-    this.http.post<any>(`${API}/bulk`, body).subscribe({
-      next: r => {
-        this.selectedNips.clear();
-        this.load();
-        if (action === 're-analyze' && r?.started) {
-          if (r.nips?.length === 1) {
-            this.startRowPolling(r.nips[0]);
-          } else {
-            this.batchStartedHere = true;
-            this.startPolling();
+      this.http.post<any>(`${API}/bulk`, body).subscribe({
+        next: r => {
+          this.selectedNips.clear();
+          this.load();
+          if (action === 're-analyze' && r?.started) {
+            if (r.nips?.length === 1) {
+              this.startRowPolling(r.nips[0]);
+            } else {
+              this.batchStartedHere = true;
+              this.startPolling();
+            }
           }
-        }
-        this.cdr.markForCheck();
-      },
-      error: e => alert(localizedApiErrorMessage(e.error?.error, this.transloco) || this.transloco.translate('crm.callAnalysis.errors.bulkFailed')),
-    });
+          this.cdr.markForCheck();
+        },
+        error: e => this.toast.error(localizedApiErrorMessage(e.error?.error, this.transloco) || this.transloco.translate('crm.callAnalysis.errors.bulkFailed')),
+      });
+    };
+    if (action === 'delete') {
+      this.confirmDialog.ask(this.transloco.translate('crm.callAnalysis.confirm.deleteSelected', { count: nips.length }), { danger: true }).then(ok => { if (ok) proceed(); });
+      return;
+    }
+    proceed();
   }
 
   // ── Menu kontekstowe ─────────────────────────────────────────────────
@@ -1205,7 +1214,7 @@ export class AdminCallAnalysisComponent implements OnInit, OnDestroy {
         r.follow_up_done = newDone;
         this.cdr.markForCheck();
       },
-      error: e => alert(localizedApiErrorMessage(e.error?.error, this.transloco) || this.transloco.translate('crm.callAnalysis.errors.followUpUpdateFailed')),
+      error: e => this.toast.error(localizedApiErrorMessage(e.error?.error, this.transloco) || this.transloco.translate('crm.callAnalysis.errors.followUpUpdateFailed')),
     });
   }
 
@@ -1218,7 +1227,7 @@ export class AdminCallAnalysisComponent implements OnInit, OnDestroy {
         if (row) (row as any).analysis_status = status;
         this.cdr.markForCheck();
       },
-      error: e => alert(localizedApiErrorMessage(e.error?.error, this.transloco) || this.transloco.translate('crm.callAnalysis.errors.statusChangeFailed')),
+      error: e => this.toast.error(localizedApiErrorMessage(e.error?.error, this.transloco) || this.transloco.translate('crm.callAnalysis.errors.statusChangeFailed')),
     });
   }
 
@@ -1232,7 +1241,7 @@ export class AdminCallAnalysisComponent implements OnInit, OnDestroy {
         this.startRowPolling(nip);
         this.cdr.markForCheck();
       },
-      error: e => alert(localizedApiErrorMessage(e.error?.error, this.transloco) || this.transloco.translate('crm.callAnalysis.errors.reanalyzeFailed')),
+      error: e => this.toast.error(localizedApiErrorMessage(e.error?.error, this.transloco) || this.transloco.translate('crm.callAnalysis.errors.reanalyzeFailed')),
     });
   }
 
@@ -1259,14 +1268,16 @@ export class AdminCallAnalysisComponent implements OnInit, OnDestroy {
   deleteRow(r: CallAnalysisRow, event: Event) {
     event.stopPropagation();
     this.openMenuNip = null;
-    if (!confirm(this.transloco.translate('crm.callAnalysis.confirm.deleteRow', { name: r.company_name || r.nip }))) return;
-    this.http.delete(`${API}/${r.nip}`).subscribe({
-      next: () => {
-        this.rows = this.rows.filter(x => x.nip !== r.nip);
-        this.total--;
-        this.cdr.markForCheck();
-      },
-      error: e => alert(localizedApiErrorMessage(e.error?.error, this.transloco) || this.transloco.translate('crm.callAnalysis.errors.deleteFailed')),
+    this.confirmDialog.ask(this.transloco.translate('crm.callAnalysis.confirm.deleteRow', { name: r.company_name || r.nip }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.http.delete(`${API}/${r.nip}`).subscribe({
+        next: () => {
+          this.rows = this.rows.filter(x => x.nip !== r.nip);
+          this.total--;
+          this.cdr.markForCheck();
+        },
+        error: e => this.toast.error(localizedApiErrorMessage(e.error?.error, this.transloco) || this.transloco.translate('crm.callAnalysis.errors.deleteFailed')),
+      });
     });
   }
 

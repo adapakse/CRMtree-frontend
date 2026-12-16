@@ -4,6 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 import { ToastService } from '../../core/services/toast.service';
 import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
+import { ConfirmService } from '../../core/services/confirm.service';
 
 interface SignedInDevice {
   device_id: string;
@@ -67,6 +68,7 @@ interface SignedInDevice {
 })
 export class MyDevicesComponent implements OnInit {
   private http = inject(HttpClient);
+  private readonly confirmDialog = inject(ConfirmService);
   private toast = inject(ToastService);
   private transloco = inject(TranslocoService);
   private readonly api = `${environment.apiUrl}/auth/devices`;
@@ -84,18 +86,20 @@ export class MyDevicesComponent implements OnInit {
 
   signOut(device: SignedInDevice): void {
     const name = device.device_name || this.transloco.translate('account.myDevices.thisDevice');
-    if (!confirm(this.transloco.translate('account.myDevices.signOutConfirm', { name }))) return;
-    this.signingOut.set(device.device_id);
-    this.http.delete<void>(`${this.api}/${encodeURIComponent(device.device_id)}`).subscribe({
-      next: () => {
-        this.devices.update((list) => list.filter((d) => d.device_id !== device.device_id));
-        this.signingOut.set(null);
-        this.toast.success(this.transloco.translate('account.myDevices.signedOut', { name }));
-      },
-      error: () => {
-        this.signingOut.set(null);
-        this.toast.error(this.transloco.translate('account.myDevices.signOutFailed'));
-      },
+    this.confirmDialog.ask(this.transloco.translate('account.myDevices.signOutConfirm', { name }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.signingOut.set(device.device_id);
+      this.http.delete<void>(`${this.api}/${encodeURIComponent(device.device_id)}`).subscribe({
+        next: () => {
+          this.devices.update((list) => list.filter((d) => d.device_id !== device.device_id));
+          this.signingOut.set(null);
+          this.toast.success(this.transloco.translate('account.myDevices.signedOut', { name }));
+        },
+        error: () => {
+          this.signingOut.set(null);
+          this.toast.error(this.transloco.translate('account.myDevices.signOutFailed'));
+        },
+      });
     });
   }
 }

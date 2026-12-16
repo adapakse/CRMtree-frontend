@@ -19,6 +19,7 @@ import { LocaleService } from '../../../core/i18n/locale.service';
 import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
 import { LeadStagesService } from '../../../core/services/lead-stages.service';
 import { withdrawOnboardingErrorMessage } from './withdraw-onboarding-error.util';
+import { ConfirmService } from '../../../core/services/confirm.service';
 
 // Translation keys relative to the `crm` scope.
 const STEP_LABELS = [
@@ -618,6 +619,7 @@ const TYPE_LABELS: Record<string, string> = {
 })
 export class CrmOnboardingComponent implements OnInit {
   private api      = inject(CrmApiService);
+  private readonly confirmDialog = inject(ConfirmService);
   private settings = inject(AppSettingsService);
   private auth     = inject(AuthService);
   private toast    = inject(ToastService);
@@ -992,20 +994,22 @@ export class CrmOnboardingComponent implements OnInit {
       this.toast.error(this.transloco.translate('crm.onboardingBoard.launch.remainingTasks', { count: p.task_count - p.done_count }));
       return;
     }
-    if (!confirm(this.transloco.translate('crm.onboardingBoard.launch.confirm', { company: p.company }))) return;
-    this.launching.set(p.id);
-    this.api.updatePartner(p.id, { status: 'active' } as any).subscribe({
-      next: () => this.zone.run(() => {
-        this.launching.set(null);
-        this.launchResult.set({ company: p.company, id: p.id });
-        this.loadPartners();
-        this.loadTasks();
-      }),
-      error: (err: any) => this.zone.run(() => {
-        this.launching.set(null);
-        this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.onboardingBoard.launch.failed'));
-        this.cdr.markForCheck();
-      }),
+    this.confirmDialog.ask(this.transloco.translate('crm.onboardingBoard.launch.confirm', { company: p.company })).then(ok => {
+      if (!ok) return;
+      this.launching.set(p.id);
+      this.api.updatePartner(p.id, { status: 'active' } as any).subscribe({
+        next: () => this.zone.run(() => {
+          this.launching.set(null);
+          this.launchResult.set({ company: p.company, id: p.id });
+          this.loadPartners();
+          this.loadTasks();
+        }),
+        error: (err: any) => this.zone.run(() => {
+          this.launching.set(null);
+          this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.onboardingBoard.launch.failed'));
+          this.cdr.markForCheck();
+        }),
+      });
     });
   }
 
@@ -1033,33 +1037,37 @@ export class CrmOnboardingComponent implements OnInit {
       return;
     }
     const stage = this.leadStages.label(this.withdrawTargetStage);
-    if (!confirm(this.transloco.translate('crm.onboardingBoard.withdraw.confirmPrompt', { company: p.company, stage }))) return;
-    this.withdrawing.set(true);
-    this.api.withdrawPartnerOnboarding(p.id, this.withdrawTargetStage).subscribe({
-      next: () => this.zone.run(() => {
-        this.withdrawing.set(false);
-        this.closeWithdraw();
-        this.toast.success(this.transloco.translate('crm.onboardingBoard.withdraw.success', { company: p.company }));
-        this.loadPartners();
-        this.loadTasks();
-      }),
-      error: (err: unknown) => this.zone.run(() => {
-        this.withdrawing.set(false);
-        this.toast.error(withdrawOnboardingErrorMessage(err, this.transloco));
-        this.cdr.markForCheck();
-      }),
+    this.confirmDialog.ask(this.transloco.translate('crm.onboardingBoard.withdraw.confirmPrompt', { company: p.company, stage }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.withdrawing.set(true);
+      this.api.withdrawPartnerOnboarding(p.id, this.withdrawTargetStage).subscribe({
+        next: () => this.zone.run(() => {
+          this.withdrawing.set(false);
+          this.closeWithdraw();
+          this.toast.success(this.transloco.translate('crm.onboardingBoard.withdraw.success', { company: p.company }));
+          this.loadPartners();
+          this.loadTasks();
+        }),
+        error: (err: unknown) => this.zone.run(() => {
+          this.withdrawing.set(false);
+          this.toast.error(withdrawOnboardingErrorMessage(err, this.transloco));
+          this.cdr.markForCheck();
+        }),
+      });
     });
   }
 
   quickDeleteTask(t: OnboardingTask, onDone?: () => void): void {
-    if (!confirm(this.transloco.translate('crm.partnerDetail.onboarding.deleteTaskConfirm', { title: t.title }))) return;
-    this.api.deleteOnboardingTask(t.partner_id, t.id).subscribe({
-      next: () => this.zone.run(() => {
-        if (onDone) onDone();
-        this.loadTasks();
-        this.toast.success(this.transloco.translate('crm.onboardingBoard.toasts.taskDeleted'));
-      }),
-      error: () => this.toast.error(this.transloco.translate('crm.onboardingBoard.toasts.taskDeleteFailed')),
+    this.confirmDialog.ask(this.transloco.translate('crm.partnerDetail.onboarding.deleteTaskConfirm', { title: t.title }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.api.deleteOnboardingTask(t.partner_id, t.id).subscribe({
+        next: () => this.zone.run(() => {
+          if (onDone) onDone();
+          this.loadTasks();
+          this.toast.success(this.transloco.translate('crm.onboardingBoard.toasts.taskDeleted'));
+        }),
+        error: () => this.toast.error(this.transloco.translate('crm.onboardingBoard.toasts.taskDeleteFailed')),
+      });
     });
   }
 

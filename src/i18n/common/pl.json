@@ -2,6 +2,7 @@
   "actions": {
     "cancel": "Anuluj",
     "close": "Zamknij",
+    "confirm": "Potwierdź",
     "remove": "Usuń",
     "save": "Zapisz"
   },

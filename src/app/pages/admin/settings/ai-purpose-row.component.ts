@@ -6,6 +6,7 @@ import {
   AiConfig, AiConfigService, AiModelOption, AiProviderOption, AiPurpose,
 } from '../../../core/services/ai-config.service';
 import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
+import { ConfirmService } from '../../../core/services/confirm.service';
 
 const CUSTOM_MODEL = '__custom__';
 const API_ADDRESS_EXAMPLE = 'https://<resource>.openai.azure.com/openai/v1';
@@ -258,6 +259,7 @@ export interface SavedProvider {
 })
 export class AiPurposeRowComponent {
   private readonly api = inject(AiConfigService);
+  private readonly confirmDialog = inject(ConfirmService);
   private readonly toast = inject(ToastService);
   private readonly transloco = inject(TranslocoService);
 
@@ -516,21 +518,23 @@ export class AiPurposeRowComponent {
   }
 
   remove(): void {
-    if (!confirm(this.t('settings.ai.confirmRemove'))) return;
-    this.busy.set(true);
-    this.api.remove(this.purpose().key, this.tenantId()).subscribe({
-      next: () => {
-        this.busy.set(false);
-        this.initialisedFor = null;
-        this.keyEditing.set(false);
-        this.draftApiAddress = '';
-        this.isApiAddressOpen.set(false);
-        this.changed.emit();
-      },
-      error: err => {
-        this.busy.set(false);
-        this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.t('settings.ai.saveFailed'));
-      },
+    this.confirmDialog.ask(this.t('settings.ai.confirmRemove'), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.busy.set(true);
+      this.api.remove(this.purpose().key, this.tenantId()).subscribe({
+        next: () => {
+          this.busy.set(false);
+          this.initialisedFor = null;
+          this.keyEditing.set(false);
+          this.draftApiAddress = '';
+          this.isApiAddressOpen.set(false);
+          this.changed.emit();
+        },
+        error: err => {
+          this.busy.set(false);
+          this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.t('settings.ai.saveFailed'));
+        },
+      });
     });
   }
 }

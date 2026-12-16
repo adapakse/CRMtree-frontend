@@ -8,6 +8,7 @@ import { AuthService } from '../../../core/auth/auth.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summary.component';
+import { ConfirmService } from '../../../core/services/confirm.service';
 
 @Component({
   selector: 'wt-crm-groups',
@@ -185,6 +186,7 @@ import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summ
 })
 export class CrmGroupsComponent implements OnInit {
   private api   = inject(CrmApiService);
+  private readonly confirmDialog = inject(ConfirmService);
   private zone  = inject(NgZone);
   private cdr   = inject(ChangeDetectorRef);
   private auth  = inject(AuthService);
@@ -281,8 +283,10 @@ export class CrmGroupsComponent implements OnInit {
 
   deleteGroup() {
     if (!this.editingGroup) return;
-    if (!confirm(this.transloco.translate('crm.partnerGroups.messages.deleteConfirm', { name: this.editingGroup.name }))) return;
-    this.saving = true;
-    this.api.deleteGroup(this.editingGroup.id!).subscribe({ next: () => { this.saving = false; this.closePanel(); this.loadGroups(); }, error: () => { this.saving = false; this.toast.error(this.transloco.translate('crm.partnerGroups.messages.deleteFailed')); } });
+    this.confirmDialog.ask(this.transloco.translate('crm.partnerGroups.messages.deleteConfirm', { name: this.editingGroup.name }), { danger: true }).then(ok => {
+      if (!ok || !this.editingGroup) return;
+      this.saving = true;
+      this.api.deleteGroup(this.editingGroup.id!).subscribe({ next: () => { this.saving = false; this.closePanel(); this.loadGroups(); }, error: () => { this.saving = false; this.toast.error(this.transloco.translate('crm.partnerGroups.messages.deleteFailed')); } });
+    });
   }
 }

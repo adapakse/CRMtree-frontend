@@ -7,6 +7,7 @@ import {
   SubstitutionsService, Absence, AbsenceReason, CrmUserOption, CrmGroupOption,
 } from '../../../core/services/substitutions.service';
 import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
+import { ConfirmService } from '../../../core/services/confirm.service';
 
 interface AbsenceForm {
   absent_user_id: string;
@@ -345,6 +346,7 @@ const REASON_LABEL: Record<AbsenceReason, string> = {
 })
 export class CrmSubstitutionsComponent implements OnInit {
   private svc  = inject(SubstitutionsService);
+  private readonly confirmDialog = inject(ConfirmService);
   private auth = inject(AuthService);
   private transloco = inject(TranslocoService);
 
@@ -565,18 +567,20 @@ export class CrmSubstitutionsComponent implements OnInit {
 
   cancel(a: Absence): void {
     if (this.cancellingId()) return;
-    if (!confirm(this.transloco.translate('crm.substitutions.cancel.confirm'))) return;
-    this.cancellingId.set(a.id);
-    this.cancelError.set('');
-    this.svc.cancel(a.id).subscribe({
-      next: () => {
-        this.cancellingId.set(null);
-        this.reload(); // state from the backend — do not fake the cancel locally
-      },
-      error: err => {
-        this.cancellingId.set(null);
-        this.cancelError.set(localizedApiErrorMessage(err.error?.error, this.transloco) ?? this.transloco.translate('crm.substitutions.cancel.failed'));
-      },
+    this.confirmDialog.ask(this.transloco.translate('crm.substitutions.cancel.confirm'), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.cancellingId.set(a.id);
+      this.cancelError.set('');
+      this.svc.cancel(a.id).subscribe({
+        next: () => {
+          this.cancellingId.set(null);
+          this.reload(); // state from the backend — do not fake the cancel locally
+        },
+        error: err => {
+          this.cancellingId.set(null);
+          this.cancelError.set(localizedApiErrorMessage(err.error?.error, this.transloco) ?? this.transloco.translate('crm.substitutions.cancel.failed'));
+        },
+      });
     });
   }
 

@@ -4,6 +4,7 @@ import { ToastService } from '../../../core/services/toast.service';
 import { ProjectConfig, ProjectRole, ProjectsApiService } from '../../../core/services/projects-api.service';
 import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
 import { TenantDefaultLabelPipe } from '../../../core/i18n/tenant-default-label.pipe';
+import { ConfirmService } from '../../../core/services/confirm.service';
 
 type TransitionRole = Exclude<ProjectRole, 'pm'>;
 
@@ -77,6 +78,7 @@ const transitionKey = (fromStatusId: string, toStatusId: string): string => `${f
 })
 export class ProjectTransitionsEditorComponent {
   private readonly api = inject(ProjectsApiService);
+  private readonly confirmDialog = inject(ConfirmService);
   private readonly toast = inject(ToastService);
   private readonly transloco = inject(TranslocoService);
 
@@ -107,8 +109,14 @@ export class ProjectTransitionsEditorComponent {
   }
 
   selectRole(role: TransitionRole): void {
-    if (this.isDirty() && !confirm(this.transloco.translate('projects.settings.transitions.discardConfirm'))) return;
-    this.selectedRole.set(role);
+    const proceed = () => {
+      this.selectedRole.set(role);
+    };
+    if (this.isDirty()) {
+      this.confirmDialog.ask(this.transloco.translate('projects.settings.transitions.discardConfirm'), { danger: true }).then(ok => { if (ok) proceed(); });
+      return;
+    }
+    proceed();
   }
 
   toggle(fromStatusId: string, toStatusId: string): void {
