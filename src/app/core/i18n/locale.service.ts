@@ -1,5 +1,5 @@
 import { Injectable, PLATFORM_ID, REQUEST_CONTEXT, effect, inject, signal } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
@@ -34,6 +34,7 @@ export class LocaleService {
   private readonly transloco = inject(TranslocoService);
   private readonly auth = inject(AuthService);
   private readonly http = inject(HttpClient);
+  private readonly document = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly requestContext = inject(REQUEST_CONTEXT, { optional: true }) as { hostLocale?: string } | null;
 
@@ -59,6 +60,8 @@ export class LocaleService {
     if (this.isBrowser && !this.auth.user()) this.hostLocale = await this.loadHostLocale();
     const locale = this.resolveLocale();
     this._activeLocale.set(locale);
+    // Atrybut lang strony (czytnik ekranu, pole daty) idzie za językiem interfejsu, nie za statycznym „pl” z index.html.
+    this.document.documentElement.lang = locale;
     if (this.auth.user()) this.remember(locale);
     this.transloco.setActiveLang(locale);
     // Loaded up front so the first screen never flashes untranslated keys.

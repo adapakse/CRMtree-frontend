@@ -93,7 +93,7 @@ function getPeriodDates(preset: string): { from: string; to: string; periodEnd: 
   </div>
 
   <!-- loading bar -->
-  <div *ngIf="loading" style="height:3px;background:linear-gradient(90deg,#3BAA5D,#4DC671);border-radius:2px;margin-bottom:16px"></div>
+  <div *ngIf="loading" style="height:3px;background:linear-gradient(90deg,var(--orange-strong),#4DC671);border-radius:2px;margin-bottom:16px"></div>
 
   <!-- Brak danych -->
   <div *ngIf="!loading && !kpi" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;color:var(--gray-400)">
@@ -107,7 +107,7 @@ function getPeriodDates(preset: string): { from: string; to: string; periodEnd: 
   <!-- KPI ROW -->
   <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:20px">
     <div class="stat-card">
-      <div class="stat-val" style="color:oklch(from #3baa5d max(l, var(--text-min-l)) c h);cursor:pointer"
+      <div class="stat-val" style="color:var(--orange-text);cursor:pointer"
            (click)="goToLeads({}, t('reports.leads.drilldown.pipelineAll'))"
            [title]="t('reports.leads.tooltips.viewLeads')">{{ kpi.pipeline_value | number:'1.0-0' }}</div>
       <div class="stat-lbl">{{ t('leadsList.stats.pipeline') }}<wt-tooltip key="crm.leads.kpi.pipeline"></wt-tooltip></div>
@@ -116,7 +116,7 @@ function getPeriodDates(preset: string): { from: string; to: string; periodEnd: 
            (click)="goToLeads({close_date_from: dateFrom, close_date_to: periodEnd}, t('reports.leads.drilldown.plannedInPeriod'))"
            [title]="t('reports.leads.tooltips.viewLeadsClosingInPeriod')">
         <div style="font-size:10px;color:var(--gray-400);font-weight:500">{{ t('reports.leads.kpi.plannedDelivery') }} ↗</div>
-        <div style="font-size:14px;font-weight:700;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h)">
+        <div style="font-size:14px;font-weight:700;color:var(--orange-text)">
           {{ (kpi.pipeline_in_period ?? 0) | number:'1.0-0' }} PLN
         </div>
       </div>
@@ -187,7 +187,7 @@ function getPeriodDates(preset: string): { from: string; to: string; periodEnd: 
         </div>
         <div style="background:var(--gray-50);border-radius:8px;padding:8px 10px">
           <div style="color:var(--gray-400);margin-bottom:2px">{{ t('leadsList.stats.hot') }} <i class="ei ei-flame"></i><wt-tooltip key="crm.leads.funnel.hot"></wt-tooltip></div>
-          <div style="font-weight:700;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h);font-family:'Sora',sans-serif">{{ kpi.hot }}</div>
+          <div style="font-weight:700;color:var(--orange-text);font-family:'Sora',sans-serif">{{ kpi.hot }}</div>
         </div>
       </div>
     </div>
@@ -198,7 +198,7 @@ function getPeriodDates(preset: string): { from: string; to: string; periodEnd: 
         <div style="font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:var(--gray-800)">{{ t('reports.leads.trend.title') }}<wt-tooltip key="crm.leads.trend.title"></wt-tooltip></div>
         <div style="display:flex;gap:10px;font-size:12px;color:var(--gray-400)">
           <span style="display:flex;align-items:center;gap:4px">
-            <span style="width:10px;height:10px;background:#3BAA5D;border-radius:2px;display:inline-block"></span>{{ t('reports.leads.trend.won') }}
+            <span style="width:10px;height:10px;background:var(--orange-strong);border-radius:2px;display:inline-block"></span>{{ t('reports.leads.trend.won') }}
           </span>
           <span style="display:flex;align-items:center;gap:4px">
             <span style="width:10px;height:10px;background:color-mix(in srgb, #bfdbfe var(--tint-mix), var(--surface));border-radius:2px;display:inline-block"></span>{{ t('reports.leads.trend.new') }}
@@ -239,7 +239,7 @@ function getPeriodDates(preset: string): { from: string; to: string; periodEnd: 
               </div>
             </td>
             <td style="text-align:right;padding:8px 8px;color:var(--gray-500)">{{ r.total }}</td>
-            <td style="text-align:right;padding:8px 8px;font-weight:600;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h);font-family:'Sora',sans-serif">{{ r.pipeline_value | number:'1.0-0' }}</td>
+            <td style="text-align:right;padding:8px 8px;font-weight:600;color:var(--orange-text);font-family:'Sora',sans-serif">{{ r.pipeline_value | number:'1.0-0' }}</td>
             <td style="text-align:right;padding:8px 8px;color:oklch(from #22c55e max(l, var(--text-min-l)) c h);font-weight:600">{{ r.won_value > 0 ? (r.won_value | number:'1.0-0') : '—' }}</td>
             <td style="text-align:right;padding:8px 8px;color:var(--gray-500)">{{ r.win_rate || 0 }}%</td>
             <td style="padding:8px 8px">
@@ -292,7 +292,7 @@ function getPeriodDates(preset: string): { from: string; to: string; periodEnd: 
         <div style="display:flex;flex-direction:column;gap:4px;font-size:12px">
           <div *ngFor="let s of topSourcesWin" style="display:flex;justify-content:space-between">
             <span>{{ s.label }}</span>
-            <span [style.color]="s.wr >= 50 ? 'oklch(from #22c55e max(l, var(--text-min-l)) c h)' : s.wr >= 30 ? 'oklch(from #3baa5d max(l, var(--text-min-l)) c h)' : 'var(--gray-400)'" style="font-weight:700">{{ t('reports.common.leadSources.winRate', { value: s.wr }) }}</span>
+            <span [style.color]="s.wr >= 50 ? 'oklch(from #22c55e max(l, var(--text-min-l)) c h)' : s.wr >= 30 ? 'var(--orange-text)' : 'var(--gray-400)'" style="font-weight:700">{{ t('reports.common.leadSources.winRate', { value: s.wr }) }}</span>
           </div>
         </div>
       </div>
@@ -379,7 +379,7 @@ export class CrmReportsLeadsComponent implements OnInit, AfterViewInit {
   readonly ACTIVITY_TYPES = [
     { key: 'call',    labelKey: 'activity.tabs.calls',                  color: 'oklch(from #3b82f6 max(l, var(--text-min-l)) c h)' },
     { key: 'meeting', labelKey: 'activity.tabs.meetings',               color: 'oklch(from #22c55e max(l, var(--text-min-l)) c h)' },
-    { key: 'email',   labelKey: 'reports.leads.activity.types.email',   color: 'oklch(from #3baa5d max(l, var(--text-min-l)) c h)' },
+    { key: 'email',   labelKey: 'reports.leads.activity.types.email',   color: 'var(--orange-text)' },
     { key: 'task',    labelKey: 'activity.tabs.tasks',                  color: '#A855F7' },
     { key: 'note',    labelKey: 'activity.tabs.notes',                  color: 'oklch(from #f59e0b max(l, var(--text-min-l)) c h)' },
   ];
@@ -732,9 +732,9 @@ export class CrmReportsLeadsComponent implements OnInit, AfterViewInit {
       col.innerHTML = `
         <div style="width:100%;display:flex;gap:2px;align-items:flex-end;justify-content:center">
           ${d.active_leads ? `<div style="flex:1;height:${activeH}px;background:color-mix(in srgb, #bfdbfe var(--tint-mix), var(--surface));border-radius:3px 3px 0 0" title="${this.transloco.translate('crm.reports.leads.trend.activeTooltip', { count: d.active_leads })}"></div>` : '<div style="flex:1"></div>'}
-          ${d.won ? `<div style="flex:1;height:${wonH}px;background:#3BAA5D;border-radius:3px 3px 0 0" title="${this.transloco.translate('crm.reports.leads.trend.wonTooltip', { count: d.won })}"></div>` : '<div style="flex:1"></div>'}
+          ${d.won ? `<div style="flex:1;height:${wonH}px;background:var(--orange-strong);border-radius:3px 3px 0 0" title="${this.transloco.translate('crm.reports.leads.trend.wonTooltip', { count: d.won })}"></div>` : '<div style="flex:1"></div>'}
         </div>
-        ${d.won ? `<div style="font-size:10px;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h);font-weight:700">${d.won}</div>` : '<div style="height:14px"></div>'}`;
+        ${d.won ? `<div style="font-size:10px;color:var(--orange-text);font-weight:700">${d.won}</div>` : '<div style="height:14px"></div>'}`;
       el.appendChild(col);
       const lbl = document.createElement('div');
       lbl.style.cssText = 'flex:1;text-align:center;font-size:12px;color:var(--gray-400)';

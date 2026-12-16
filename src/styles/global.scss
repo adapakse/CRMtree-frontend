@@ -260,7 +260,7 @@ router-outlet + * {
   width: 100%;
   &:focus {
     border-color: var(--orange);
-    box-shadow: 0 0 0 3px rgba(59,170,93,.2);
+    box-shadow: var(--ring-field);
     background: var(--surface);
   }
 }
@@ -452,13 +452,16 @@ router-outlet + * {
   font-weight: 500;
   box-shadow: var(--shadow-lg);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   pointer-events: all;
   animation: toastIn .2s ease;
   max-width: 340px;
   &.toast-success::before { content: '✓'; background: #22C55E; }
   &.toast-error::before   { content: '✕'; background: #EF4444; }
+  &.toast-info::before    { content: 'i'; background: #3B82F6; }
+  .toast-text { flex: 1; min-width: 0; padding-top: 1px; overflow-wrap: anywhere; }
+  .toast-close { flex-shrink: 0; min-width: 24px; height: 24px; margin: -2px -8px -2px 0; padding: 0; border: none; border-radius: 6px; background: transparent; color: rgba(255,255,255,.7); font: inherit; font-size: 12px; cursor: pointer; &:hover { color: white; } &:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; color: white; } }
   &::before {
     width: 20px;
     height: 20px;
@@ -584,7 +587,7 @@ quill-editor { display: block; }
 }
 quill-editor:focus-within .ql-toolbar.ql-snow,
 quill-editor:focus-within .ql-container.ql-snow {
-  border-color: #3BAA5D !important;
+  border-color: var(--orange-strong) !important;
 }
 .ql-snow .ql-tooltip { display: none !important; }
 
@@ -828,7 +831,7 @@ input:is([type=date], [type=datetime-local], [type=month], [type=time]):not([dat
   box-shadow: var(--shadow-field);
   transition: border-color .15s, box-shadow .15s;
   &:hover { border-color: var(--orange); }
-  &:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(59,170,93,.2); }
+  &:focus { outline: none; border-color: var(--orange); box-shadow: var(--ring-field); }
   &::-webkit-calendar-picker-indicator {
     cursor: pointer;
     opacity: .75;
@@ -929,7 +932,7 @@ table :is(th, td):has(> input[type=checkbox]:only-child) {
   &:hover:not(:disabled) { background: var(--gray-100); }
   &:disabled { opacity: .35; }
 }
-.crm-dp__day--today { box-shadow: inset 0 0 0 1.5px #3BAA5D; }
+.crm-dp__day--today { box-shadow: inset 0 0 0 1.5px var(--orange-strong); }
 .crm-dp__day--selected,
 .crm-dp__day--selected:hover:not(:disabled) {
   background: linear-gradient(135deg, #46B467, #36A057);
@@ -947,7 +950,7 @@ table :is(th, td):has(> input[type=checkbox]:only-child) {
 .crm-dp__today {
   font-size: 12px;
   font-weight: 600;
-  color: oklch(from #3baa5d max(l, var(--text-min-l)) c h);
+  color: var(--orange-text);
   padding: 4px 6px;
   border-radius: 8px;
   &:hover:not(:disabled) { background: var(--gray-100); }
@@ -1199,6 +1202,13 @@ input[type="file"] {
   &:focus { outline: none; border-color: var(--orange); box-shadow: var(--shadow-field), var(--ring-field); }
 }
 
+/* Recipient fields („Do”, „DW”, participants): the chip frame is the field, so it carries the
+   field shadow and focus ring; the borderless input inside it must not draw its own shadow
+   (it used to show as a cut-off strip next to the chips). */
+.participant-chips:not([data-n1]):not([data-n2]) { box-shadow: var(--shadow-field); }
+.participant-chips:focus-within:not([data-n1]):not([data-n2]) { box-shadow: var(--shadow-field), var(--ring-field); }
+.participant-chips input.participant-input { box-shadow: none !important; background: transparent; }
+
 /* A field with an error, anywhere in the CRM: red frame (red ring on focus)
    and a short message directly under the field. */
 :is(input, textarea, select).fi-err:not([data-n1]):not([data-n2]) {
@@ -1207,6 +1217,7 @@ input[type="file"] {
 }
 /* Composite fields (recipient chips, rich-text editor) get the same red frame. */
 .participant-chips.fi-err, quill-editor.fi-err .ql-toolbar, quill-editor.fi-err .ql-container { border-color: #DC2626 !important; }
+.participant-chips.fi-err:focus-within:not([data-n1]):not([data-n2]) { box-shadow: var(--shadow-field), 0 0 0 3px rgba(220,38,38,.15); }
 
 /* Summary next to a submit button after a click with errors: "Fix the fields marked in red (N)". */
 .pf-err {
@@ -1226,6 +1237,21 @@ input[type="file"] {
   color: oklch(from #dc2626 max(l, var(--text-min-l)) c h);
   text-transform: none;
   letter-spacing: 0;
+}
+
+/* Notice strip inside a card or form (warning / error / ok): the same everywhere. */
+.lead-note { display: flex; align-items: center; gap: 8px; font-size: 12px; border-radius: 10px; padding: 8px 12px; }
+.lead-note-warn { background: color-mix(in srgb, #fef3c7 var(--tint-mix), var(--surface)); color: oklch(from #92400e max(l, var(--text-min-l)) c h); }
+.lead-note-err { background: color-mix(in srgb, #fef2f2 var(--tint-mix), var(--surface)); color: oklch(from #dc2626 max(l, var(--text-min-l)) c h); }
+.lead-note-ok { background: color-mix(in srgb, #f0fdf4 var(--tint-mix), var(--surface)); color: oklch(from #15803d max(l, var(--text-min-l)) c h); }
+
+/* Tiny "✕" buttons (remove a chip / file / selection, close a panel): the click area is a few
+   pixels larger than the glyph, the look stays the same. */
+:is(.participant-chip button, .file-chip button, .dp-close, .json-del, .sel-clear, .churn-gen-close) { position: relative; }
+:is(.participant-chip button, .file-chip button, .dp-close, .json-del, .sel-clear, .churn-gen-close)::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
 }
 
 /* Tab bar of a lead / partner card: always one line with slightly smaller
@@ -1251,7 +1277,7 @@ svg.ic.ic-amber  { color: oklch(from #f59e0b max(l, var(--text-min-l)) c h); }
 svg.ic.ic-blue   { color: oklch(from #3b82f6 max(l, var(--text-min-l)) c h); }
 svg.ic.ic-green  { color: oklch(from #16a34a max(l, var(--text-min-l)) c h); }
 svg.ic.ic-red    { color: oklch(from #dc2626 max(l, var(--text-min-l)) c h); }
-svg.ic.ic-orange { color: oklch(from #f97316 max(l, var(--text-min-l)) c h); }
+svg.ic.ic-orange { color: var(--orange-text); }
 svg.ic.ic-brown  { color: oklch(from #b45309 max(l, var(--text-min-l)) c h); }
 svg.ic.ic-gray   { color: var(--gray-500); }
 svg.ic.ic-purple { color: #8B5CF6; }
@@ -1666,3 +1692,6 @@ select:not([multiple]):is(:focus, :focus-visible, :open) {
 .ei-warn { --ei: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E"); }
 .ei-x-circle { --ei: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m15 9-6 6'/%3E%3Cpath d='m9 9 6 6'/%3E%3C/svg%3E"); }
 .ei-zap { --ei: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 2 3 14h9l-1 8 10-12h-9z'/%3E%3C/svg%3E"); }
+
+/* Wiersze i karty klikane myszką (dyrektywa wtActivate): widoczny fokus z klawiatury. */
+[wtActivate]:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; }

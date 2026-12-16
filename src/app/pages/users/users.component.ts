@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { UserService, GroupService } from '../../core/services/api.services';
 import { ToastService } from '../../core/services/toast.service';
+import { ConfirmService } from '../../core/services/confirm.service';
 import { AppSettingsService } from '../../core/services/app-settings.service';
 import { User, GroupProfile, VisibilityGrant } from '../../core/models/models';
 import { AvatarComponent, GroupPillComponent } from '../../shared/components/badges.components';
@@ -12,11 +13,13 @@ import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoSc
 import { LocaleService } from '../../core/i18n/locale.service';
 import { localizedApiErrorMessage } from '../../core/services/api-error.util';
 import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../core/i18n/tenant-default-label.pipe';
+import { PhoneInputComponent } from '../../shared/components/phone-input/phone-input.component';
+import { ActivateDirective } from '../../shared/utils/activate.directive';
 
 @Component({
   selector: 'wt-users',
   standalone: true,
-  imports: [CommonModule, FormsModule, AvatarComponent, GroupPillComponent, TranslocoDirective, TranslocoPipe, TenantDefaultLabelPipe],
+  imports: [ActivateDirective, PhoneInputComponent, CommonModule, FormsModule, AvatarComponent, GroupPillComponent, TranslocoDirective, TranslocoPipe, TenantDefaultLabelPipe],
   providers: [provideTranslocoScope('admin')],
   template: `
 <ng-container *transloco="let t; prefix: 'admin'">
@@ -66,7 +69,7 @@ import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../core/i18n/ten
         }
 
         @for (user of sortedUsers(); track user.id) {
-          <div class="tr" style="grid-template-columns:40px 1fr 200px 1fr 110px 120px 80px" (click)="openUser(user)">
+          <div class="tr" style="grid-template-columns:40px 1fr 200px 1fr 110px 120px 80px" (click)="openUser(user)" wtActivate>
             <div class="td"><wt-avatar [name]="user.display_name" [size]="28" /></div>
             <div class="td">
               <div style="font-weight:500;color:var(--gray-900)">{{ user.display_name }}</div>
@@ -105,7 +108,7 @@ import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../core/i18n/ten
               }
             </div>
             <div class="td" style="font-size:12px;color:var(--gray-400)">
-              {{ user.last_login_at ? (user.last_login_at | date:'dd.MM.yy HH:mm') : t('users.neverLoggedIn') }}
+              {{ user.last_login_at ? (user.last_login_at | date:'d MMM y, HH:mm') : t('users.neverLoggedIn') }}
             </div>
             <div class="td">
               <span class="badge" [class]="user.is_active ? 's-signed' : 's-rejected'">
@@ -150,37 +153,37 @@ import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../core/i18n/ten
           <div style="padding:24px">
             <div class="fgrid">
               <div class="fg">
-                <label class="fl">{{ t('users.fields.firstName') }} <span class="req">*</span></label>
-                <input class="fi" [(ngModel)]="newFirst" [placeholder]="t('users.create.firstNamePlaceholder')" [class.fi-err]="submitted && !newFirst">
-                @if (submitted && !newFirst) { <span class="ferr">{{ t('users.fields.required') }}</span> }
+                <label class="fl" for="f-users-1">{{ t('users.fields.firstName') }} <span class="req">*</span></label>
+                <input id="f-users-1" class="fi" [(ngModel)]="newFirst" [placeholder]="t('users.create.firstNamePlaceholder')" [class.fi-err]="submitted && !newFirst" [attr.aria-invalid]="!!(submitted && !newFirst)" aria-describedby="f-users-1-err">
+                @if (submitted && !newFirst) { <span class="ferr" id="f-users-1-err" role="alert">{{ t('users.fields.required') }}</span> }
               </div>
               <div class="fg">
-                <label class="fl">{{ t('users.fields.lastName') }} <span class="req">*</span></label>
-                <input class="fi" [(ngModel)]="newLast" [placeholder]="t('users.create.lastNamePlaceholder')" [class.fi-err]="submitted && !newLast">
-                @if (submitted && !newLast) { <span class="ferr">{{ t('users.fields.required') }}</span> }
+                <label class="fl" for="f-users-2">{{ t('users.fields.lastName') }} <span class="req">*</span></label>
+                <input id="f-users-2" class="fi" [(ngModel)]="newLast" [placeholder]="t('users.create.lastNamePlaceholder')" [class.fi-err]="submitted && !newLast" [attr.aria-invalid]="!!(submitted && !newLast)" aria-describedby="f-users-2-err">
+                @if (submitted && !newLast) { <span class="ferr" id="f-users-2-err" role="alert">{{ t('users.fields.required') }}</span> }
               </div>
               <div class="fg" style="grid-column:1/-1">
-                <label class="fl">{{ t('users.fields.email') }} <span class="req">*</span></label>
-                <input class="fi" type="email" [(ngModel)]="newEmail" [placeholder]="t('users.create.emailPlaceholder')" [class.fi-err]="submitted && !newEmail">
-                @if (submitted && !newEmail) { <span class="ferr">{{ t('users.fields.required') }}</span> }
+                <label class="fl" for="f-users-3">{{ t('users.fields.email') }} <span class="req">*</span></label>
+                <input id="f-users-3" class="fi" type="email" [(ngModel)]="newEmail" [placeholder]="t('users.create.emailPlaceholder')" [class.fi-err]="submitted && !newEmail" [attr.aria-invalid]="!!(submitted && !newEmail)" aria-describedby="f-users-3-err">
+                @if (submitted && !newEmail) { <span class="ferr" id="f-users-3-err" role="alert">{{ t('users.fields.required') }}</span> }
               </div>
               <div class="fg">
-                <label class="fl">{{ t('users.fields.status') }}</label>
-                <select class="fsel" [(ngModel)]="newActive">
+                <label class="fl" for="f-users-4">{{ t('users.fields.status') }}</label>
+                <select id="f-users-4" class="fsel" [(ngModel)]="newActive">
                   <option [ngValue]="true">{{ t('users.statuses.active') }}</option>
                   <option [ngValue]="false">{{ t('users.statuses.inactive') }}</option>
                 </select>
               </div>
               <div class="fg">
-                <label class="fl">{{ t('users.fields.adminRole') }}</label>
-                <select class="fsel" [(ngModel)]="newAdmin">
+                <label class="fl" for="f-users-5">{{ t('users.fields.adminRole') }}</label>
+                <select id="f-users-5" class="fsel" [(ngModel)]="newAdmin">
                   <option [ngValue]="false">{{ t('users.adminRoles.regular') }}</option>
                   <option [ngValue]="true">{{ t('users.adminRoles.admin') }}</option>
                 </select>
               </div>
               <div class="fg" style="grid-column:1/-1">
-                <label class="fl">{{ t('users.fields.crmRole') }}</label>
-                <select class="fsel" [(ngModel)]="newCrmRole">
+                <label class="fl" for="f-users-6">{{ t('users.fields.crmRole') }}</label>
+                <select id="f-users-6" class="fsel" [(ngModel)]="newCrmRole">
                   <option value="">{{ t('users.crmRoles.none') }}</option>
                   <option value="salesperson">{{ t('users.crmRoles.salesperson') }}</option>
                   <option value="sales_manager">{{ t('users.crmRoles.salesManager') }}</option>
@@ -191,25 +194,24 @@ import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../core/i18n/ten
               </div>
               <div class="fg">
                 <label class="fl">{{ t('users.fields.phone') }}</label>
-                <input class="fi" [(ngModel)]="newPhone" maxlength="40" placeholder="+48 600 100 200"
-                       name="user-phone" autocomplete="off">
+                <wt-phone-input [(ngModel)]="newPhone" />
               </div>
               <div class="fg">
-                <label class="fl">{{ t('users.fields.company') }}</label>
-                <input class="fi" [(ngModel)]="newCompany" maxlength="200"
+                <label class="fl" for="f-users-7">{{ t('users.fields.company') }}</label>
+                <input id="f-users-7" class="fi" [(ngModel)]="newCompany" maxlength="200"
                        name="user-company" autocomplete="off">
               </div>
               <div class="fg" style="grid-column:1/-1">
                 <div class="sec-title" style="margin-top:8px">{{ t('users.password.title') }}</div>
               </div>
               <div class="fg">
-                <label class="fl">{{ t('users.password.newPassword') }}</label>
-                <input class="fi" type="password" [(ngModel)]="newUserPassword"
+                <label class="fl" for="f-users-8">{{ t('users.password.newPassword') }}</label>
+                <input id="f-users-8" class="fi" type="password" [(ngModel)]="newUserPassword"
                        [placeholder]="t('users.password.placeholder')" autocomplete="new-password">
               </div>
               <div class="fg">
-                <label class="fl">{{ t('users.password.repeat') }}</label>
-                <input class="fi" type="password" [(ngModel)]="newUserPasswordConfirm"
+                <label class="fl" for="f-users-9">{{ t('users.password.repeat') }}</label>
+                <input id="f-users-9" class="fi" type="password" [(ngModel)]="newUserPasswordConfirm"
                        [placeholder]="t('users.password.placeholder')" autocomplete="new-password">
               </div>
               <div class="fg" style="grid-column:1/-1">
@@ -220,15 +222,15 @@ import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../core/i18n/ten
               </div>
               @if (hasProjectsFeature()) {
                 <div class="fg">
-                  <label class="fl">{{ t('users.fields.accountType') }}</label>
-                  <select class="fsel" [(ngModel)]="newExternal">
+                  <label class="fl" for="f-users-10">{{ t('users.fields.accountType') }}</label>
+                  <select id="f-users-10" class="fsel" [(ngModel)]="newExternal">
                     <option [ngValue]="false">{{ t('users.accountTypes.internal') }}</option>
                     <option [ngValue]="true">{{ t('users.accountTypes.external') }}</option>
                   </select>
                 </div>
                 <div class="fg">
-                  <label class="fl">{{ t('users.fields.canCreateProjects') }}</label>
-                  <select class="fsel" [(ngModel)]="newCanCreateProjects" [disabled]="newExternal">
+                  <label class="fl" for="f-users-11">{{ t('users.fields.canCreateProjects') }}</label>
+                  <select id="f-users-11" class="fsel" [(ngModel)]="newCanCreateProjects" [disabled]="newExternal">
                     <option [ngValue]="false">{{ t('users.no') }}</option>
                     <option [ngValue]="true">{{ t('users.yes') }}</option>
                   </select>
@@ -240,16 +242,16 @@ import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../core/i18n/ten
                 }
               }
               <div class="fg" style="grid-column:1/-1">
-                <label class="fl">{{ t('users.create.assignGroup') }}</label>
-                <select class="fsel" [(ngModel)]="newGroup">
+                <label class="fl" for="f-users-12">{{ t('users.create.assignGroup') }}</label>
+                <select id="f-users-12" class="fsel" [(ngModel)]="newGroup">
                   <option value="">{{ t('users.create.noGroup') }}</option>
                   @for (g of groups(); track g.id) { <option [value]="g.id">{{ g.display_name | tenantLabel:'groups' }}</option> }
                 </select>
               </div>
               @if (newGroup) {
                 <div class="fg">
-                  <label class="fl">{{ t('users.create.accessLevel') }}</label>
-                  <select class="fsel" [(ngModel)]="newGroupAccess">
+                  <label class="fl" for="f-users-13">{{ t('users.create.accessLevel') }}</label>
+                  <select id="f-users-13" class="fsel" [(ngModel)]="newGroupAccess">
                     <option value="read">{{ t('users.accessLevels.read') }}</option>
                     <option value="full">{{ t('users.accessLevels.full') }}</option>
                   </select>
@@ -289,18 +291,18 @@ import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../core/i18n/ten
               <div class="sec-title">{{ t('users.edit.accountSettings') }}</div>
               <div class="fgrid">
                 <div class="fg">
-                  <label class="fl">{{ t('users.fields.firstName') }}</label>
-                  <input class="fi" [(ngModel)]="editFirst">
+                  <label class="fl" for="f-users-14">{{ t('users.fields.firstName') }}</label>
+                  <input id="f-users-14" class="fi" [(ngModel)]="editFirst">
                 </div>
                 <div class="fg">
-                  <label class="fl">{{ t('users.fields.lastName') }}</label>
-                  <input class="fi" [(ngModel)]="editLast">
+                  <label class="fl" for="f-users-15">{{ t('users.fields.lastName') }}</label>
+                  <input id="f-users-15" class="fi" [(ngModel)]="editLast">
                 </div>
 
                 <!-- ★ Email edit -->
                 <div class="fg" style="grid-column:1/-1">
-                  <label class="fl">{{ t('users.fields.email') }}</label>
-                  <input class="fi" type="email" [(ngModel)]="editEmail"
+                  <label class="fl" for="f-users-16">{{ t('users.fields.email') }}</label>
+                  <input id="f-users-16" class="fi" type="email" [(ngModel)]="editEmail"
                          [class.fi-err]="!!emailError"
                          (ngModelChange)="emailError = ''">
                   @if (emailError) {
@@ -312,22 +314,22 @@ import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../core/i18n/ten
                 </div>
 
                 <div class="fg">
-                  <label class="fl">{{ t('users.fields.status') }}</label>
-                  <select class="fsel" [(ngModel)]="editActive">
+                  <label class="fl" for="f-users-17">{{ t('users.fields.status') }}</label>
+                  <select id="f-users-17" class="fsel" [(ngModel)]="editActive">
                     <option [ngValue]="true">{{ t('users.statuses.active') }}</option>
                     <option [ngValue]="false">{{ t('users.statuses.inactive') }}</option>
                   </select>
                 </div>
                 <div class="fg">
-                  <label class="fl">{{ t('users.fields.adminRole') }}</label>
-                  <select class="fsel" [(ngModel)]="editAdmin">
+                  <label class="fl" for="f-users-18">{{ t('users.fields.adminRole') }}</label>
+                  <select id="f-users-18" class="fsel" [(ngModel)]="editAdmin">
                     <option [ngValue]="false">{{ t('users.adminRoles.regular') }}</option>
                     <option [ngValue]="true">{{ t('users.adminRoles.admin') }}</option>
                   </select>
                 </div>
                 <div class="fg" style="grid-column:1/-1">
-                  <label class="fl">{{ t('users.fields.crmRole') }}</label>
-                  <select class="fsel" [(ngModel)]="editCrmRole">
+                  <label class="fl" for="f-users-19">{{ t('users.fields.crmRole') }}</label>
+                  <select id="f-users-19" class="fsel" [(ngModel)]="editCrmRole">
                     <option value="">{{ t('users.crmRoles.none') }}</option>
                     <option value="salesperson">{{ t('users.crmRoles.salesperson') }}</option>
                     <option value="sales_manager">{{ t('users.crmRoles.salesManager') }}</option>
@@ -338,25 +340,24 @@ import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../core/i18n/ten
                 </div>
                 <div class="fg">
                   <label class="fl">{{ t('users.fields.phone') }}</label>
-                  <input class="fi" [(ngModel)]="editPhone" maxlength="40" placeholder="+48 600 100 200"
-                         name="user-phone-edit" autocomplete="off">
+                  <wt-phone-input [(ngModel)]="editPhone" />
                 </div>
                 <div class="fg">
-                  <label class="fl">{{ t('users.fields.company') }}</label>
-                  <input class="fi" [(ngModel)]="editCompany" maxlength="200"
+                  <label class="fl" for="f-users-20">{{ t('users.fields.company') }}</label>
+                  <input id="f-users-20" class="fi" [(ngModel)]="editCompany" maxlength="200"
                          name="user-company-edit" autocomplete="off">
                 </div>
                 @if (hasProjectsFeature()) {
                   <div class="fg">
-                    <label class="fl">{{ t('users.fields.accountType') }}</label>
-                    <select class="fsel" [(ngModel)]="editExternal">
+                    <label class="fl" for="f-users-21">{{ t('users.fields.accountType') }}</label>
+                    <select id="f-users-21" class="fsel" [(ngModel)]="editExternal">
                       <option [ngValue]="false">{{ t('users.accountTypes.internal') }}</option>
                       <option [ngValue]="true">{{ t('users.accountTypes.external') }}</option>
                     </select>
                   </div>
                   <div class="fg">
-                    <label class="fl">{{ t('users.fields.canCreateProjects') }}</label>
-                    <select class="fsel" [(ngModel)]="editCanCreateProjects" [disabled]="editExternal">
+                    <label class="fl" for="f-users-22">{{ t('users.fields.canCreateProjects') }}</label>
+                    <select id="f-users-22" class="fsel" [(ngModel)]="editCanCreateProjects" [disabled]="editExternal">
                       <option [ngValue]="false">{{ t('users.no') }}</option>
                       <option [ngValue]="true">{{ t('users.yes') }}</option>
                     </select>
@@ -373,13 +374,13 @@ import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../core/i18n/ten
               <div class="sec-title" style="margin-top:32px">{{ t('users.password.title') }}</div>
               <div class="fgrid">
                 <div class="fg">
-                  <label class="fl">{{ t('users.password.new') }}</label>
-                  <input class="fi" type="password" [(ngModel)]="newPasswordVal" [placeholder]="t('users.password.placeholder')"
+                  <label class="fl" for="f-users-23">{{ t('users.password.new') }}</label>
+                  <input id="f-users-23" class="fi" type="password" [(ngModel)]="newPasswordVal" [placeholder]="t('users.password.placeholder')"
                          [class.fi-err]="passwordError">
                 </div>
                 <div class="fg">
-                  <label class="fl">{{ t('users.password.repeat') }}</label>
-                  <input class="fi" type="password" [(ngModel)]="newPasswordConfirm" [placeholder]="t('users.password.placeholder')"
+                  <label class="fl" for="f-users-24">{{ t('users.password.repeat') }}</label>
+                  <input id="f-users-24" class="fi" type="password" [(ngModel)]="newPasswordConfirm" [placeholder]="t('users.password.placeholder')"
                          [class.fi-err]="passwordError">
                 </div>
               </div>
@@ -395,14 +396,14 @@ import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../core/i18n/ten
 
               <div style="display:flex;gap:12px;margin-bottom:16px;align-items:flex-end">
                 <div class="fg" style="flex:1">
-                  <label class="fl">{{ t('users.budgets.year') }}</label>
-                  <select class="fsel" [(ngModel)]="budgetYear" (ngModelChange)="loadBudgets()">
+                  <label class="fl" for="f-users-25">{{ t('users.budgets.year') }}</label>
+                  <select id="f-users-25" class="fsel" [(ngModel)]="budgetYear" (ngModelChange)="loadBudgets()">
                     @for (y of budgetYears; track y) { <option [value]="y">{{ y }}</option> }
                   </select>
                 </div>
                 <div class="fg" style="flex:1">
-                  <label class="fl">{{ t('users.budgets.periodType') }}</label>
-                  <select class="fsel" [(ngModel)]="budgetPeriodType" (ngModelChange)="onBudgetPeriodTypeChange()">
+                  <label class="fl" for="f-users-26">{{ t('users.budgets.periodType') }}</label>
+                  <select id="f-users-26" class="fsel" [(ngModel)]="budgetPeriodType" (ngModelChange)="onBudgetPeriodTypeChange()">
                     <option value="month">{{ t('users.budgets.monthly') }}</option>
                     <option value="quarter">{{ t('users.budgets.quarterly') }}</option>
                   </select>
@@ -431,8 +432,8 @@ import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../core/i18n/ten
               <!-- Waluta + Suma roczna -->
               <div style="display:flex;gap:12px;align-items:flex-end">
                 <div class="fg" style="width:100px">
-                  <label class="fl">{{ t('users.budgets.currency') }}</label>
-                  <select class="fsel" [(ngModel)]="budgetCurrency">
+                  <label class="fl" for="f-users-27">{{ t('users.budgets.currency') }}</label>
+                  <select id="f-users-27" class="fsel" [(ngModel)]="budgetCurrency">
                     <option value="PLN">PLN</option>
                     <option value="EUR">EUR</option>
                     <option value="USD">USD</option>
@@ -473,16 +474,16 @@ import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../core/i18n/ten
               <div class="sec-title" style="margin-top:24px">{{ t('users.roles.assignTitle') }}</div>
               <div style="display:flex;gap:8px;align-items:flex-end">
                 <div class="fg" style="flex:1">
-                  <label class="fl">{{ t('users.roles.group') }}</label>
-                  <select class="fsel" [(ngModel)]="newRoleGroup" [class.fi-err]="roleSubmitted && !newRoleGroup">
+                  <label class="fl" for="f-users-28">{{ t('users.roles.group') }}</label>
+                  <select id="f-users-28" class="fsel" [(ngModel)]="newRoleGroup" [class.fi-err]="roleSubmitted && !newRoleGroup">
                     <option value="">{{ t('users.chooseGroup') }}</option>
                     @for (g of groups(); track g.id) { <option [value]="g.id">{{ g.display_name | tenantLabel:'groups' }}</option> }
                   </select>
                   @if (roleSubmitted && !newRoleGroup) { <span class="ferr" role="alert">{{ t('users.errors.chooseGroup') }}</span> }
                 </div>
                 <div class="fg" style="width:120px">
-                  <label class="fl">{{ t('users.access') }}</label>
-                  <select class="fsel" [(ngModel)]="newRoleAccess">
+                  <label class="fl" for="f-users-29">{{ t('users.access') }}</label>
+                  <select id="f-users-29" class="fsel" [(ngModel)]="newRoleAccess">
                     <option value="read">{{ t('users.accessLevels.read') }}</option>
                     <option value="full">{{ t('users.accessLevels.full') }}</option>
                   </select>
@@ -509,23 +510,23 @@ import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../core/i18n/ten
               <div class="sec-title" style="margin-top:24px">{{ t('users.grants.addTitle') }}</div>
               <div style="display:flex;gap:8px;align-items:flex-end">
                 <div class="fg" style="flex:1">
-                  <label class="fl">{{ t('users.grants.group') }}</label>
-                  <select class="fsel" [(ngModel)]="newGrantGroup" [class.fi-err]="grantSubmitted && !newGrantGroup">
+                  <label class="fl" for="f-users-30">{{ t('users.grants.group') }}</label>
+                  <select id="f-users-30" class="fsel" [(ngModel)]="newGrantGroup" [class.fi-err]="grantSubmitted && !newGrantGroup">
                     <option value="">{{ t('users.chooseGroup') }}</option>
                     @for (g of groups(); track g.id) { <option [value]="g.id">{{ g.display_name | tenantLabel:'groups' }}</option> }
                   </select>
                   @if (grantSubmitted && !newGrantGroup) { <span class="ferr" role="alert">{{ t('users.errors.chooseGroup') }}</span> }
                 </div>
                 <div class="fg" style="width:120px">
-                  <label class="fl">{{ t('users.grants.module') }}</label>
-                  <select class="fsel" [(ngModel)]="newGrantModule">
+                  <label class="fl" for="f-users-31">{{ t('users.grants.module') }}</label>
+                  <select id="f-users-31" class="fsel" [(ngModel)]="newGrantModule">
                     <option value="leads">{{ t('users.modules.leads') }}</option>
                     <option value="partners">{{ t('users.modules.partners') }}</option>
                   </select>
                 </div>
                 <div class="fg" style="width:110px">
-                  <label class="fl">{{ t('users.access') }}</label>
-                  <select class="fsel" [(ngModel)]="newGrantAccess">
+                  <label class="fl" for="f-users-32">{{ t('users.access') }}</label>
+                  <select id="f-users-32" class="fsel" [(ngModel)]="newGrantAccess">
                     <option value="read">{{ t('users.accessLevels.read') }}</option>
                     <option value="full">{{ t('users.accessLevels.full') }}</option>
                   </select>
@@ -638,6 +639,7 @@ export class UsersComponent implements OnInit {
   private userSvc     = inject(UserService);
   private groupSvc    = inject(GroupService);
   private toast       = inject(ToastService);
+  private readonly confirmDialog = inject(ConfirmService);
   private appSettings = inject(AppSettingsService);
   private crmApi      = inject(CrmApiService);
   private auth        = inject(AuthService);
@@ -1016,15 +1018,17 @@ export class UsersComponent implements OnInit {
   deleteUser(): void {
     const u = this.selected();
     if (!u) return;
-    if (!confirm(this.transloco.translate('admin.users.edit.deleteConfirm', { name: u.display_name, email: u.email }))) return;
-    this.userSvc.delete(u.id).subscribe({
-      next: () => {
-        this.users.update(list => list.filter(x => x.id !== u.id));
-        this.total.update(n => n - 1);
-        this.selected.set(null);
-        this.toast.success(this.transloco.translate('admin.users.edit.deleted'));
-      },
-      error: err => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('admin.users.edit.deleteFailed')),
+    this.confirmDialog.ask(this.transloco.translate('admin.users.edit.deleteConfirm', { name: u.display_name, email: u.email }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.userSvc.delete(u.id).subscribe({
+        next: () => {
+          this.users.update(list => list.filter(x => x.id !== u.id));
+          this.total.update(n => n - 1);
+          this.selected.set(null);
+          this.toast.success(this.transloco.translate('admin.users.edit.deleted'));
+        },
+        error: err => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('admin.users.edit.deleteFailed')),
+      });
     });
   }
 

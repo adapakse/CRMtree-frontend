@@ -5,7 +5,7 @@ export const INBOX_SHARED_STYLES = `
              background: color-mix(in srgb, #FEFCE8 var(--tint-mix), var(--surface));
              border: 1px solid color-mix(in srgb, #FDE68A var(--tint-mix), var(--surface));
              color: oklch(from #854D0E max(l, var(--text-min-l)) c h); }
-  .ib-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(0, 0, 0, .35); display: flex; justify-content: flex-end; }
+  .ib-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(0, 0, 0, .4); display: flex; justify-content: flex-end; }
   .ib-overlay.is-centered { justify-content: center; align-items: center; padding: 16px; }
   .ib-panel { width: 440px; max-width: 100vw; height: 100%; background: var(--surface); display: flex; flex-direction: column;
               box-shadow: var(--shadow-lg); }

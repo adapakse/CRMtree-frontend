@@ -455,6 +455,7 @@
     "unlinkFailed": "Povezave ni bilo mogoče odstraniti."
   },
   "email": {
+    "addAttachment": "Dodaj priloge",
     "addressTooltip": "E-pošta: {email}",
     "attachments": {
       "download": "Prenesi",

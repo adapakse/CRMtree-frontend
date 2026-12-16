@@ -5,7 +5,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { TranslocoDirective, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
+import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { environment } from '../../../../environments/environment';
 import { ToastService } from '../../../core/services/toast.service';
 import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
@@ -28,7 +28,7 @@ interface PbxUserRow {
 @Component({
   selector: 'wt-admin-pbx',
   standalone: true,
-  imports: [PhonePipe, CommonModule, FormsModule, TranslocoDirective, FormErrorSummaryComponent],
+  imports: [PhonePipe, CommonModule, FormsModule, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
   providers: [provideTranslocoScope('admin')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -93,7 +93,7 @@ interface PbxUserRow {
                 </td>
                 <td>
                   @if (u.creds_updated_at) {
-                    <span class="ap-date">{{ u.creds_updated_at | date:'dd.MM.yyyy HH:mm' }}</span>
+                    <span class="ap-date">{{ u.creds_updated_at | date:'d MMM y, HH:mm' }}</span>
                   } @else {
                     <span class="ap-none">—</span>
                   }
@@ -124,7 +124,7 @@ interface PbxUserRow {
                 <div class="ap-modal-title" id="pbx-modal-title">{{ t('pbx.modal.title', { name: editUser()!.display_name }) }}</div>
                 <div class="ap-modal-sub">{{ editUser()!.email }}</div>
               </div>
-              <button class="ap-close" (click)="closeEdit()">✕</button>
+              <button class="ap-close" (click)="closeEdit()" [attr.aria-label]="'actions.close' | transloco">✕</button>
             </div>
 
             <div class="ap-modal-body">
@@ -169,7 +169,7 @@ interface PbxUserRow {
           <div class="ap-modal ap-modal-sm" (click)="$event.stopPropagation()">
             <div class="ap-modal-header">
               <div class="ap-modal-title">{{ t('pbx.deleteModal.title') }}</div>
-              <button class="ap-close" (click)="cancelDelete()">✕</button>
+              <button class="ap-close" (click)="cancelDelete()" [attr.aria-label]="'actions.close' | transloco">✕</button>
             </div>
             <div class="ap-modal-body">
               <p>{{ t('pbx.deleteModal.body', { name: deleteUser()!.display_name }) }}</p>
@@ -221,7 +221,7 @@ interface PbxUserRow {
     .ap-uemail { font-size: 12px; color: var(--text-muted, var(--gray-500)); margin-top: 2px; }
     .ap-role   { font-size: 12px; background: var(--bg-muted, var(--gray-100));
                  padding: 2px 8px; border-radius: 10px; color: var(--text, var(--ink-strong)); }
-    .ap-phone  { font-weight: 600; color: var(--orange, oklch(from #3baa5d max(l, var(--text-min-l)) c h)); font-family: monospace; }
+    .ap-phone  { font-weight: 600; color: var(--orange, var(--orange-text)); font-family: monospace; }
     .ap-none   { color: var(--text-muted, var(--gray-500)); }
     .ap-date   { font-size: 12px; color: var(--text-muted, var(--gray-500)); }
 
@@ -232,10 +232,10 @@ interface PbxUserRow {
     .ap-actions     { white-space: nowrap; text-align: right; }
     .ap-actions-row { display: flex; gap: 8px; justify-content: flex-end; }
 
-    .ap-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 1000;
+    .ap-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 1000;
                   display: flex; align-items: center; justify-content: center; }
-    .ap-modal   { background: var(--bg-card, var(--surface)); border-radius: 16px; width: 480px;
-                  max-width: calc(100vw - 32px); box-shadow: 0 12px 39px rgba(0,0,0,0.163);
+    .ap-modal   { background: var(--bg-card, var(--surface)); border-radius: 14px; width: 480px;
+                  max-width: calc(100vw - 32px); box-shadow: var(--shadow-lg);
                   display: flex; flex-direction: column; }
     .ap-modal-sm { width: 400px; }
 
@@ -250,7 +250,7 @@ interface PbxUserRow {
     .ap-modal-footer { padding: 16px 24px; border-top: 1px solid var(--border, var(--gray-200));
                        display: flex; justify-content: flex-end; gap: 8px; }
 
-    .ap-hint { background: var(--orange-pale, color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface))); border-left: 3px solid var(--orange, #3BAA5D);
+    .ap-hint { background: var(--orange-pale, color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface))); border-left: 3px solid var(--orange, var(--orange-strong));
                padding: 10px 14px; font-size: 12px; color: var(--text, var(--ink-strong));
                border-radius: 10px; margin-bottom: 20px; line-height: 1.6; }
 

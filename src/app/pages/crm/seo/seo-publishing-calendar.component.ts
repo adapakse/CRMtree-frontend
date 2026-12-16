@@ -6,6 +6,8 @@ import { CrmSeoService, SeoCalendarConfig, SeoCalendarArticle, SeoCalendarWeek, 
 import { ToastService } from '../../../core/services/toast.service';
 import { LocaleService } from '../../../core/i18n/locale.service';
 import { mondayOf, addDays, toDateStr } from '../../../shared/utils/iso-week.util';
+import { ConfirmService } from '../../../core/services/confirm.service';
+import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
 
 const WEEKDAY_FIELDS = ['monday_count', 'tuesday_count', 'wednesday_count', 'thursday_count', 'friday_count', 'saturday_count', 'sunday_count'] as const;
 // 2024-01-01 was a Monday, so adding the index of a WEEKDAY_FIELDS entry gives a date on that weekday.
@@ -130,7 +132,7 @@ const EMPTY_CONFIG: SeoCalendarConfig = {
     .weekday-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem; margin-top: 0.9rem; }
     .weekday-cell .field-label { display: block; font-size: 0.72rem; font-weight: 600; color: var(--gray-700); margin-bottom: 0.25rem; text-align: center; }
     .count-input { width: 100%; text-align: center; }
-    .field-input { border: 1px solid var(--gray-200); border-radius: 8px; padding: 0.45rem 0.5rem; font-family: inherit; font-size: 0.85rem; }
+    .field-input { border: 1.5px solid var(--gray-200); border-radius: 10px; padding: 0.45rem 0.5rem; font-family: inherit; font-size: 0.85rem; }
     .end-date-row { display: flex; align-items: center; gap: 0.7rem; margin-top: 0.85rem; flex-wrap: wrap; }
     .end-date-checkbox { display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--gray-700); cursor: pointer; }
 
@@ -159,6 +161,7 @@ const EMPTY_CONFIG: SeoCalendarConfig = {
 })
 export class SeoPublishingCalendarComponent implements OnInit {
   private seoService = inject(CrmSeoService);
+  private readonly confirmDialog = inject(ConfirmService);
   private toast = inject(ToastService);
   private transloco = inject(TranslocoService);
   private locale = inject(LocaleService);
@@ -224,19 +227,25 @@ export class SeoPublishingCalendarComponent implements OnInit {
 
   toggleEnabled(): void {
     const next = !this.config().is_enabled;
-    if (next && !confirm(this.transloco.translate('crm.seo.publishingCalendar.enableConfirm'))) return;
-    this.savingConfig.set(true);
-    this.seoService.updateCalendarConfig({ is_enabled: next }).subscribe({
-      next: (c) => {
-        this.config.set(c);
-        this.savingConfig.set(false);
-        this.toast.success(this.transloco.translate(next ? 'crm.seo.publishingCalendar.toasts.enabled' : 'crm.seo.publishingCalendar.toasts.disabled'));
-      },
-      error: (err) => {
-        this.savingConfig.set(false);
-        this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.publishingCalendar.toasts.saveFailed'));
-      },
-    });
+    const proceed = () => {
+      this.savingConfig.set(true);
+      this.seoService.updateCalendarConfig({ is_enabled: next }).subscribe({
+        next: (c) => {
+          this.config.set(c);
+          this.savingConfig.set(false);
+          this.toast.success(this.transloco.translate(next ? 'crm.seo.publishingCalendar.toasts.enabled' : 'crm.seo.publishingCalendar.toasts.disabled'));
+        },
+        error: (err) => {
+          this.savingConfig.set(false);
+          this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.publishingCalendar.toasts.saveFailed'));
+        },
+      });
+    };
+    if (next) {
+      this.confirmDialog.ask(this.transloco.translate('crm.seo.publishingCalendar.enableConfirm')).then(ok => { if (ok) proceed(); });
+      return;
+    }
+    proceed();
   }
 
   setCount(field: (typeof WEEKDAY_FIELDS)[number], value: number): void {
@@ -255,7 +264,7 @@ export class SeoPublishingCalendarComponent implements OnInit {
       },
       error: (err) => {
         this.savingConfig.set(false);
-        this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.publishingCalendar.toasts.configSaveFailed'));
+        this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.publishingCalendar.toasts.configSaveFailed'));
       },
     });
   }
@@ -277,7 +286,7 @@ export class SeoPublishingCalendarComponent implements OnInit {
           : this.transloco.translate('crm.seo.publishingCalendar.toasts.movedToUnassigned'));
       },
       error: (err) => {
-        this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.publishingCalendar.toasts.moveFailed'));
+        this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.publishingCalendar.toasts.moveFailed'));
         transferArrayItem(event.container.data, previousContainer.data, currentIndex, previousIndex);
       },
     });

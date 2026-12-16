@@ -102,7 +102,7 @@ const CREATE_PERMISSIONS: ProjectTaskPermissions = {
                 </div>
               }
             </div>
-            <button class="mox" (click)="closed.emit()">✕</button>
+            <button class="mox" (click)="closed.emit()" [attr.aria-label]="'actions.close' | transloco">✕</button>
           </header>
 
           @if (isLoading()) {
@@ -115,8 +115,8 @@ const CREATE_PERMISSIONS: ProjectTaskPermissions = {
                     <div class="review-title">{{ permissions().can_review ? t('panel.review.waiting') : t('panel.review.waitingForPm') }}</div>
                     @if (permissions().can_review) {
                       @if (isReturning()) {
-                        <label class="fl">{{ t('panel.review.commentLabel') }} <span class="req">*</span></label>
-                        <textarea #returnBox class="fta" rows="3" maxlength="4000" [(ngModel)]="returnComment"
+                        <label class="fl" for="f-projecttaskpan-1">{{ t('panel.review.commentLabel') }} <span class="req">*</span></label>
+                        <textarea id="f-projecttaskpan-1" #returnBox class="fta" rows="3" maxlength="4000" [(ngModel)]="returnComment"
                                   [placeholder]="t('panel.review.commentPlaceholder')"
                                   [class.fi-err]="isReturnSubmitted && !returnComment.trim()"></textarea>
                         @if (isReturnSubmitted && !returnComment.trim()) {
@@ -141,7 +141,7 @@ const CREATE_PERMISSIONS: ProjectTaskPermissions = {
                       <div class="returned-line">
                         <strong>{{ saved.last_return.reviewer_name ?? t('panel.history.systemUser') }}</strong>
                         <span>{{ t('panel.review.returnedBy') }}</span>
-                        <span class="returned-time">· {{ saved.last_return.created_at | date:'dd.MM.yyyy HH:mm' }}</span>
+                        <span class="returned-time">· {{ saved.last_return.created_at | date:'d MMM y, HH:mm' }}</span>
                       </div>
                       <div class="returned-bubble">{{ saved.last_return.comment }}</div>
                       <div><span class="returned-count">{{ t('panel.review.returnedCount', { count: saved.return_count ?? 1 }) }}</span></div>
@@ -156,34 +156,34 @@ const CREATE_PERMISSIONS: ProjectTaskPermissions = {
                 }
               }
               <div class="fg">
-                <label class="fl">{{ t('panel.fields.name') }} <span class="req">*</span></label>
-                <input class="fi" [(ngModel)]="form.name" maxlength="300" [disabled]="!permissions().can_edit_content" [class.fi-err]="isSaveSubmitted && !form.name.trim()">
-                @if (isSaveSubmitted && !form.name.trim()) { <span class="ferr">{{ t('panel.errors.name') }}</span> }
+                <label class="fl" for="f-projecttaskpan-2">{{ t('panel.fields.name') }} <span class="req">*</span></label>
+                <input id="f-projecttaskpan-2" class="fi" [(ngModel)]="form.name" maxlength="300" [disabled]="!permissions().can_edit_content" [class.fi-err]="isSaveSubmitted && !form.name.trim()" [attr.aria-invalid]="!!(isSaveSubmitted && !form.name.trim())" aria-describedby="f-projecttaskpan-2-err">
+                @if (isSaveSubmitted && !form.name.trim()) { <span class="ferr" id="f-projecttaskpan-2-err" role="alert">{{ t('panel.errors.name') }}</span> }
               </div>
               <div class="fg">
-                <label class="fl">{{ t('panel.fields.description') }}</label>
-                <textarea class="fta" rows="4" [(ngModel)]="form.description" [disabled]="!permissions().can_edit_content"></textarea>
+                <label class="fl" for="f-projecttaskpan-3">{{ t('panel.fields.description') }}</label>
+                <textarea id="f-projecttaskpan-3" class="fta" rows="4" [(ngModel)]="form.description" [disabled]="!permissions().can_edit_content"></textarea>
               </div>
 
               <div class="fgrid">
                 <div class="fg">
-                  <label class="fl">{{ t('panel.fields.status') }}</label>
-                  <select class="fsel" [(ngModel)]="form.status_id" [disabled]="selectableStatuses().length < 2">
+                  <label class="fl" for="f-projecttaskpan-4">{{ t('panel.fields.status') }}</label>
+                  <select id="f-projecttaskpan-4" class="fsel" [(ngModel)]="form.status_id" [disabled]="selectableStatuses().length < 2">
                     @for (status of selectableStatuses(); track status.id) {
                       <option [ngValue]="status.id">{{ status.name | tenantLabel:'projectStatuses' }}</option>
                     }
                   </select>
                 </div>
                 <div class="fg">
-                  <label class="fl">{{ t('panel.fields.type') }}</label>
-                  <select class="fsel" [(ngModel)]="form.type_id" [disabled]="!permissions().can_edit_content">
+                  <label class="fl" for="f-projecttaskpan-5">{{ t('panel.fields.type') }}</label>
+                  <select id="f-projecttaskpan-5" class="fsel" [(ngModel)]="form.type_id" [disabled]="!permissions().can_edit_content">
                     <option [ngValue]="null">—</option>
                     @for (type of selectableTypes(); track type.id) { <option [ngValue]="type.id">{{ type.name | tenantLabel:'projectTypes' }}</option> }
                   </select>
                 </div>
                 <div class="fg">
-                  <label class="fl">{{ t('panel.fields.priority') }}</label>
-                  <select class="fsel" [(ngModel)]="form.priority_id" [disabled]="!permissions().can_edit_content">
+                  <label class="fl" for="f-projecttaskpan-6">{{ t('panel.fields.priority') }}</label>
+                  <select id="f-projecttaskpan-6" class="fsel" [(ngModel)]="form.priority_id" [disabled]="!permissions().can_edit_content">
                     <option [ngValue]="null">—</option>
                     @for (priority of selectablePriorities(); track priority.id) {
                       <option [ngValue]="priority.id">{{ priority.name | tenantLabel:'projectPriorities' }}</option>
@@ -191,8 +191,8 @@ const CREATE_PERMISSIONS: ProjectTaskPermissions = {
                   </select>
                 </div>
                 <div class="fg">
-                  <label class="fl">{{ t('panel.fields.parentTask') }}</label>
-                  <select class="fsel" [(ngModel)]="form.parent_task_id" [disabled]="!permissions().can_edit_structure">
+                  <label class="fl" for="f-projecttaskpan-7">{{ t('panel.fields.parentTask') }}</label>
+                  <select id="f-projecttaskpan-7" class="fsel" [(ngModel)]="form.parent_task_id" [disabled]="!permissions().can_edit_structure">
                     <option [ngValue]="null">{{ t('panel.fields.noParent') }}</option>
                     @for (candidate of parentCandidates(); track candidate.id) {
                       <option [ngValue]="candidate.id">{{ projectKey() }}-{{ candidate.task_number }} {{ candidate.name }}</option>
@@ -200,23 +200,23 @@ const CREATE_PERMISSIONS: ProjectTaskPermissions = {
                   </select>
                 </div>
                 <div class="fg">
-                  <label class="fl">{{ t('panel.fields.startDate') }}</label>
-                  <input class="fi" type="date" [(ngModel)]="form.start_date" [disabled]="!permissions().can_edit_content">
+                  <label class="fl" for="f-projecttaskpan-8">{{ t('panel.fields.startDate') }}</label>
+                  <input id="f-projecttaskpan-8" class="fi" type="date" [(ngModel)]="form.start_date" [disabled]="!permissions().can_edit_content">
                 </div>
                 <div class="fg">
-                  <label class="fl">{{ t('panel.fields.endDate') }}</label>
-                  <input class="fi" type="date" [(ngModel)]="form.end_date" [disabled]="!permissions().can_edit_content">
+                  <label class="fl" for="f-projecttaskpan-9">{{ t('panel.fields.endDate') }}</label>
+                  <input id="f-projecttaskpan-9" class="fi" type="date" [(ngModel)]="form.end_date" [disabled]="!permissions().can_edit_content">
                 </div>
                 <div class="fg">
-                  <label class="fl">{{ t('panel.fields.endTime') }}</label>
-                  <input class="fi" type="time" [(ngModel)]="form.end_time"
+                  <label class="fl" for="f-projecttaskpan-10">{{ t('panel.fields.endTime') }}</label>
+                  <input id="f-projecttaskpan-10" class="fi" type="time" [(ngModel)]="form.end_time"
                          [disabled]="!permissions().can_edit_content || !form.end_date">
                   <span class="field-hint">{{ t('panel.fields.endTimeHint') }}</span>
                 </div>
                 @if (isEndDateChanged()) {
                   <div class="fg full">
-                    <label class="fl">{{ t('panel.endDateChange.reason') }}</label>
-                    <input class="fi" [(ngModel)]="endDateChangeReason" maxlength="500"
+                    <label class="fl" for="f-projecttaskpan-11">{{ t('panel.endDateChange.reason') }}</label>
+                    <input id="f-projecttaskpan-11" class="fi" [(ngModel)]="endDateChangeReason" maxlength="500"
                            [placeholder]="t('panel.endDateChange.placeholder')">
                     <span class="field-hint">{{ t('panel.endDateChange.hint') }}</span>
                   </div>
@@ -225,8 +225,8 @@ const CREATE_PERMISSIONS: ProjectTaskPermissions = {
 
               <div class="fgrid">
                 <div class="fg">
-                  <label class="fl">{{ t('panel.reminder.label') }}</label>
-                  <select class="fsel" [(ngModel)]="form.reminder_type" [disabled]="!permissions().can_edit_content">
+                  <label class="fl" for="f-projecttaskpan-12">{{ t('panel.reminder.label') }}</label>
+                  <select id="f-projecttaskpan-12" class="fsel" [(ngModel)]="form.reminder_type" [disabled]="!permissions().can_edit_content">
                     <option [ngValue]="null">{{ t('panel.reminder.none') }}</option>
                     @for (option of reminderOptions; track option.value) {
                       <option [ngValue]="option.value">{{ t(option.labelKey) }}</option>
@@ -235,8 +235,8 @@ const CREATE_PERMISSIONS: ProjectTaskPermissions = {
                 </div>
                 @if (form.reminder_type === 'custom') {
                   <div class="fg">
-                    <label class="fl">{{ t('panel.reminder.customDate') }}</label>
-                    <input class="fi" type="datetime-local" [(ngModel)]="form.reminder_at" [disabled]="!permissions().can_edit_content">
+                    <label class="fl" for="f-projecttaskpan-13">{{ t('panel.reminder.customDate') }}</label>
+                    <input id="f-projecttaskpan-13" class="fi" type="datetime-local" [(ngModel)]="form.reminder_at" [disabled]="!permissions().can_edit_content">
                   </div>
                 }
               </div>
@@ -339,7 +339,7 @@ const CREATE_PERMISSIONS: ProjectTaskPermissions = {
                   <ul class="history">
                     @for (entry of history(); track entry.id) {
                       <li>
-                        <span class="muted">{{ entry.created_at | date:'dd.MM.yyyy HH:mm' }}</span>
+                        <span class="muted">{{ entry.created_at | date:'d MMM y, HH:mm' }}</span>
                         <strong>{{ entry.user_name ?? t('panel.history.systemUser') }}</strong>
                         {{ describeHistoryEntry(entry) }}
                         @if (entry.review_comment; as comment) {

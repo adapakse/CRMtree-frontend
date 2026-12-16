@@ -2,6 +2,8 @@
   "actions": {
     "cancel": "Annuler",
     "close": "Fermer",
+    "confirm": "Confirmer",
+    "remove": "Retirer",
     "save": "Enregistrer"
   },
   "addToCalendar": {

@@ -455,6 +455,7 @@
     "unlinkFailed": "Uklanjanje veze nije uspjelo."
   },
   "email": {
+    "addAttachment": "Dodaj privitke",
     "addressTooltip": "E-pošta: {email}",
     "attachments": {
       "download": "Preuzmi",

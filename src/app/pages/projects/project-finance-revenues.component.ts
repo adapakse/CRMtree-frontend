@@ -10,6 +10,7 @@ import { PROJECTS_SHARED_STYLES } from './projects-shared.styles';
 import { PROJECT_FINANCE_STYLES } from './project-finance.styles';
 import { localizedApiErrorMessage } from '../../core/services/api-error.util';
 import { FormErrorSummaryComponent } from '../../shared/forms/form-error-summary.component';
+import { ConfirmService } from '../../core/services/confirm.service';
 
 const REVENUE_STATUSES: ProjectRevenueStatus[] = ['planned', 'invoiced', 'paid'];
 
@@ -75,24 +76,24 @@ interface RevenueForm {
           <div class="mo" (click)="$event.stopPropagation()">
             <div class="moh">
               <div class="mot">{{ t(editedItem() ? 'finance.revenues.editTitle' : 'finance.revenues.addTitle') }}</div>
-              <button class="mox" (click)="isFormOpen.set(false)">✕</button>
+              <button class="mox" (click)="isFormOpen.set(false)" [attr.aria-label]="'actions.close' | transloco">✕</button>
             </div>
             <div class="mob">
               <div class="fgrid">
                 <div class="fg">
-                  <label class="fl">{{ t('finance.revenues.columns.date') }} <span class="req">*</span></label>
-                  <input class="fi" type="date" [(ngModel)]="form.date" [class.fi-err]="submitted && !form.date">
-                  @if (submitted && !form.date) { <span class="ferr">{{ t('finance.errors.date') }}</span> }
+                  <label class="fl" for="f-projectfinance-1">{{ t('finance.revenues.columns.date') }} <span class="req">*</span></label>
+                  <input id="f-projectfinance-1" class="fi" type="date" [(ngModel)]="form.date" [class.fi-err]="submitted && !form.date" [attr.aria-invalid]="!!(submitted && !form.date)" aria-describedby="f-projectfinance-1-err">
+                  @if (submitted && !form.date) { <span class="ferr" id="f-projectfinance-1-err" role="alert">{{ t('finance.errors.date') }}</span> }
                 </div>
                 <div class="fg">
-                  <label class="fl">{{ t('finance.revenues.amountIn', { currency: currency() }) }} <span class="req">*</span></label>
-                  <input class="fi" type="number" min="0.01" step="0.01" [(ngModel)]="form.amount" [class.fi-err]="submitted && !isAmountValid()">
-                  @if (submitted && !isAmountValid()) { <span class="ferr">{{ t('finance.errors.amount') }}</span> }
+                  <label class="fl" for="f-projectfinance-2">{{ t('finance.revenues.amountIn', { currency: currency() }) }} <span class="req">*</span></label>
+                  <input id="f-projectfinance-2" class="fi" type="number" min="0.01" step="0.01" [(ngModel)]="form.amount" [class.fi-err]="submitted && !isAmountValid()" [attr.aria-invalid]="!!(submitted && !isAmountValid())" aria-describedby="f-projectfinance-2-err">
+                  @if (submitted && !isAmountValid()) { <span class="ferr" id="f-projectfinance-2-err" role="alert">{{ t('finance.errors.amount') }}</span> }
                 </div>
               </div>
               <div class="fg">
-                <label class="fl">{{ t('finance.revenues.columns.status') }}</label>
-                <select class="fsel" [(ngModel)]="form.status">
+                <label class="fl" for="f-projectfinance-3">{{ t('finance.revenues.columns.status') }}</label>
+                <select id="f-projectfinance-3" class="fsel" [(ngModel)]="form.status">
                   @for (status of statuses; track status) {
                     <option [ngValue]="status">{{ t('finance.revenueStatuses.' + status) }}</option>
                   }
@@ -100,8 +101,8 @@ interface RevenueForm {
                 <p class="hint">{{ t('finance.revenues.statusHint') }}</p>
               </div>
               <div class="fg">
-                <label class="fl">{{ t('finance.revenues.columns.description') }}</label>
-                <textarea class="fta" rows="3" [(ngModel)]="form.description" maxlength="2000"></textarea>
+                <label class="fl" for="f-projectfinance-4">{{ t('finance.revenues.columns.description') }}</label>
+                <textarea id="f-projectfinance-4" class="fta" rows="3" [(ngModel)]="form.description" maxlength="2000"></textarea>
               </div>
             </div>
             <div class="mof">
@@ -122,6 +123,7 @@ interface RevenueForm {
 })
 export class ProjectFinanceRevenuesComponent {
   private readonly api = inject(ProjectFinanceApiService);
+  private readonly confirmDialog = inject(ConfirmService);
   private readonly toast = inject(ToastService);
   private readonly transloco = inject(TranslocoService);
   readonly format = inject(ProjectFinanceFormatService);
@@ -187,10 +189,12 @@ export class ProjectFinanceRevenuesComponent {
 
   remove(item: ProjectRevenueItem): void {
     const label = `${this.format.date(item.date)}, ${this.format.money(item.amount, this.currency())}`;
-    if (!confirm(this.transloco.translate('projects.finance.revenues.deleteConfirm', { item: label }))) return;
-    this.api.deleteRevenue(this.projectId(), item.id).subscribe({
-      next: () => this.changed.emit(),
-      error: err => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('projects.finance.revenues.deleteFailed')),
+    this.confirmDialog.ask(this.transloco.translate('projects.finance.revenues.deleteConfirm', { item: label }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.api.deleteRevenue(this.projectId(), item.id).subscribe({
+        next: () => this.changed.emit(),
+        error: err => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('projects.finance.revenues.deleteFailed')),
+      });
     });
   }
 

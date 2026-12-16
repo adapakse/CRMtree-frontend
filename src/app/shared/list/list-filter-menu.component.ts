@@ -75,11 +75,11 @@ export type PickedFilterValue = { text: string; from?: never; to?: never } | { t
     /* Brand green dark enough for AA text on white and on the pale green; light enough on the dark theme. */
     :host { display:inline-flex; max-width:100%; min-width:0; --green-text-aa:oklch(from var(--orange) max(min(l, 0.52), var(--text-min-l)) c h); }
     /* In a filter bar: a white pill with the depth and hover of a secondary button; a chosen filter turns green and shows what was picked. */
-    .trigger { display:inline-flex; align-items:center; gap:2px; height:32px; max-width:100%; min-width:0; border:1px solid var(--control-border); background:var(--control-bg); border-radius:16px; padding:0 8px 0 12px; font-size:12px; font-weight:500; color:var(--gray-700); cursor:pointer; font-family:inherit; white-space:nowrap; box-shadow:0 5px 14px rgba(0,0,0,.081); transition:border-color .15s, box-shadow .15s, color .15s; }
+    .trigger { display:inline-flex; align-items:center; gap:2px; height:32px; max-width:100%; min-width:0; border:1px solid var(--control-border); background:var(--control-bg); border-radius:16px; padding:0 8px 0 12px; font-size:12px; font-weight:500; color:var(--gray-700); cursor:pointer; font-family:inherit; white-space:nowrap; box-shadow:var(--shadow-sm); transition:border-color .15s, box-shadow .15s, color .15s; }
     .trigger svg { width:12px; height:12px; flex-shrink:0; }
-    .trigger:hover { border-color:var(--orange); color:var(--green-text-aa); box-shadow:0 5px 14px rgba(0,0,0,.081), 0 0 0 3px rgba(59,170,93,.12); }
+    .trigger:hover { border-color:var(--orange); color:var(--green-text-aa); box-shadow:var(--shadow-sm), var(--ring-field); }
     .trigger:hover .chevron { color:inherit; }
-    .trigger:focus-visible { outline:none; border-color:var(--orange); box-shadow:0 5px 14px rgba(0,0,0,.081), var(--ring-field); }
+    .trigger:focus-visible { outline:none; border-color:var(--orange); box-shadow:var(--shadow-sm), var(--ring-field); }
     .trigger.active { border-color:var(--orange); color:var(--gray-900); background:var(--orange-pale); }
     .trigger.active .name::after { content:':'; }
     .picked { margin-left:2px; font-weight:600; overflow:hidden; text-overflow:ellipsis; max-width:180px; }

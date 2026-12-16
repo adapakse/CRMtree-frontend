@@ -9,6 +9,7 @@ import {
 import { ToastService } from '../../../core/services/toast.service';
 import { describeHttpError } from '../../../core/services/http-error-message';
 import { INBOX_SHARED_STYLES } from './inbox.styles';
+import { PhoneInputComponent } from '../../../shared/components/phone-input/phone-input.component';
 
 interface LeadForm {
   company: string;
@@ -30,7 +31,7 @@ const EMPTY_FORM: LeadForm = { company: '', contact_name: '', email: '', phone: 
 @Component({
   selector: 'wt-crm-inbox-create-lead',
   standalone: true,
-  imports: [FormsModule, TranslocoDirective],
+  imports: [PhoneInputComponent, FormsModule, TranslocoDirective],
   providers: [provideTranslocoScope('inbox')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -71,8 +72,8 @@ const EMPTY_FORM: LeadForm = { company: '', contact_name: '', email: '', phone: 
           <input id="ib-email" class="fi" type="email" maxlength="320" [(ngModel)]="form.email">
         </div>
         <div class="fg">
-          <label class="fl" for="ib-phone">{{ t('createLead.phone') }}</label>
-          <input id="ib-phone" class="fi" type="tel" maxlength="40" [(ngModel)]="form.phone">
+          <label class="fl">{{ t('createLead.phone') }}</label>
+          <wt-phone-input [(ngModel)]="form.phone" />
         </div>
         <div class="fg">
           <label class="fl" for="ib-website">{{ t('createLead.website') }}</label>

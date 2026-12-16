@@ -71,7 +71,7 @@ import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoSc
       <tbody>
         <ng-container *ngFor="let txn of transactions">
           <tr class="txn-row" [class.expanded]="expandedId === txn.id">
-            <td class="muted">{{txn.transaction_date | date:'dd.MM.yyyy'}}</td>
+            <td class="muted">{{txn.transaction_date | date:'d MMM y'}}</td>
             <td><code>{{txn.booking_ref || txn.external_id}}</code></td>
             <td>{{txn.partner_company || '—'}}</td>
             <td>
@@ -114,8 +114,8 @@ import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoSc
                       <div class="row-sub" *ngIf="p.pickup_location">{{p.pickup_location}}</div>
                     </td>
                     <td class="muted">
-                      <span *ngIf="p.departure_at">{{p.departure_at | date:'dd.MM HH:mm'}}</span>
-                      <span *ngIf="p.check_in">{{p.check_in | date:'dd.MM'}} – {{p.check_out | date:'dd.MM'}}</span>
+                      <span *ngIf="p.departure_at">{{p.departure_at | date:'d MMM, HH:mm'}}</span>
+                      <span *ngIf="p.check_in">{{p.check_in | date:'d MMM'}} – {{p.check_out | date:'d MMM'}}</span>
                     </td>
                     <td class="num">{{p.net_cost | number:'1.0-0'}}</td>
                     <td class="num">{{p.gross_cost | number:'1.0-0'}}</td>
@@ -153,13 +153,13 @@ import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoSc
     .kpi { }
     .kpi-val { font-size:18px; font-weight:800; }
     .kpi-lbl { font-size:10px; color:var(--gray-400); text-transform:uppercase; }
-    .kpi.accent .kpi-val { color:oklch(from #f97316 max(l, var(--text-min-l)) c h); }
+    .kpi.accent .kpi-val { color:var(--orange-text); }
     .kpi.green .kpi-val { color:oklch(from #16a34a max(l, var(--text-min-l)) c h); }
     .product-mix { display:flex; gap:6px; flex-wrap:wrap; }
     .mix-chip { background:var(--gray-100); border-radius:8px; padding:4px 10px; font-size:12px; font-weight:600; border:var(--pill-border); }
     .txn-filters { display:flex; gap:10px; padding:10px 20px; border-bottom:1px solid var(--gray-100); align-items:center; flex-wrap:wrap; }
-    .filter-input { border:1px solid var(--gray-300); border-radius:8px; padding:6px 10px; font-size:12px; outline:none; }
-    .filter-input:focus { border-color:#f97316; }
+    .filter-input { border: 1.5px solid var(--gray-200); border-radius: 10px; padding:6px 10px; font-size:12px; outline:none; }
+    .filter-input:focus { border-color:var(--orange); }
     .result-count { font-size:12px; color:var(--gray-400); margin-left:auto; }
     .loading { padding:40px; text-align:center; color:var(--gray-400); }
     .txn-table-wrap { flex:1; overflow:auto; }

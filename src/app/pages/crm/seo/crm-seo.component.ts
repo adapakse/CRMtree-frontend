@@ -12,6 +12,8 @@ import { SeoAuthorsPanelComponent } from './seo-authors-panel.component';
 import { SeoPublishingCalendarComponent } from './seo-publishing-calendar.component';
 import { SeoScreenshotsPanelComponent } from './seo-screenshots-panel.component';
 import { SeoContentSlotsComponent } from './seo-content-slots.component';
+import { ConfirmService } from '../../../core/services/confirm.service';
+import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
 
 const STATUS_LABEL_KEYS: Record<SeoContentStatus, string> = {
   draft: 'crm.seo.main.statuses.draft',
@@ -423,17 +425,17 @@ const SOCIAL_STATUS_LABEL_KEYS: Record<SocialPost['status'], string> = {
     }
     .metrics-note { font-weight: 400; color: var(--gray-500); font-size: 0.72rem; }
     .image-controls { display: flex; gap: 0.5rem; margin-bottom: 0.9rem; }
-    .image-url-input { flex: 1; border: 1px solid var(--gray-200); border-radius: 8px; padding: 0.5rem 0.6rem; font-family: inherit; font-size: 0.85rem; }
+    .image-url-input { flex: 1; border: 1.5px solid var(--gray-200); border-radius: 10px; padding: 0.5rem 0.6rem; font-family: inherit; font-size: 0.85rem; }
     .title-input { width: 100%; font-size: 1.1rem; font-weight: 700; border: none; padding: 0; }
     .author-row { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.6rem; font-size: 0.85rem; color: var(--gray-700); }
-    .author-row select { border: 1px solid var(--gray-200); border-radius: 8px; padding: 0.4rem 0.6rem; font-family: inherit; font-size: 0.85rem; }
+    .author-row select { border: 1.5px solid var(--gray-200); border-radius: 10px; padding: 0.4rem 0.6rem; font-family: inherit; font-size: 0.85rem; }
     .author-missing-note { font-size: 0.75rem; color: oklch(from #92400e max(l, var(--text-min-l)) c h); background: color-mix(in srgb, #fef3c7 var(--tint-mix), var(--surface)); border-radius: 999px; padding: 0.15rem 0.6rem; }
-    .meta-input, .body-input { width: 100%; border: 1px solid var(--gray-200); border-radius: 8px; padding: 0.6rem; margin-top: 0.6rem; font-family: inherit; }
+    .meta-input, .body-input { width: 100%; border: 1.5px solid var(--gray-200); border-radius: 10px; padding: 0.6rem; margin-top: 0.6rem; font-family: inherit; }
     .internal-links-row { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.75rem; }
     .internal-links-label { font-size: 0.78rem; color: var(--gray-500); }
     .internal-link-chip { font-size: 0.75rem; background: var(--gray-100); color: var(--gray-700); border-radius: 999px; padding: 0.15rem 0.6rem; border:var(--pill-border); }
     .schedule-row { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.9rem; font-size: 0.85rem; color: var(--gray-700); }
-    .schedule-row input { border: 1px solid var(--gray-200); border-radius: 8px; padding: 0.4rem 0.6rem; font-family: inherit; font-size: 0.85rem; }
+    .schedule-row input { border: 1.5px solid var(--gray-200); border-radius: 10px; padding: 0.4rem 0.6rem; font-family: inherit; font-size: 0.85rem; }
     .schedule-note { font-size: 0.82rem; color: var(--orange-dark); background: var(--orange-pale); border-radius: 8px; padding: 0.5rem 0.75rem; margin-top: 0.9rem; }
     .social-box { border-top: 1px solid var(--gray-200); margin-top: 1.25rem; padding-top: 1rem; }
     .social-box h3 { font-size: 0.9rem; margin: 0 0 0.9rem; color: var(--gray-800); }
@@ -450,7 +452,7 @@ const SOCIAL_STATUS_LABEL_KEYS: Record<SocialPost['status'], string> = {
     .social-status[data-status="queued"] { background: color-mix(in srgb, #fef3c7 var(--tint-mix), var(--surface)); color: oklch(from #92400e max(l, var(--text-min-l)) c h); }
     .social-view-link { font-size: 0.78rem; color: var(--orange-dark); margin-left: auto; }
     .social-error { font-size: 0.78rem; color: oklch(from #991b1b max(l, var(--text-min-l)) c h); margin: 0 0 0.5rem; }
-    .social-textarea { width: 100%; border: 1px solid var(--gray-200); border-radius: 8px; padding: 0.6rem; font-family: inherit; font-size: 0.85rem; background: var(--surface); }
+    .social-textarea { width: 100%; border: 1.5px solid var(--gray-200); border-radius: 10px; padding: 0.6rem; font-family: inherit; font-size: 0.85rem; background: var(--surface); }
     .social-actions { display: flex; gap: 0.5rem; margin-top: 0.6rem; }
     .detail-actions { display: flex; gap: 0.6rem; margin-top: 1rem; }
     .empty { color: var(--gray-500); padding: 1rem 0; }
@@ -458,6 +460,7 @@ const SOCIAL_STATUS_LABEL_KEYS: Record<SocialPost['status'], string> = {
 })
 export class CrmSeoComponent implements OnInit {
   private seoService = inject(CrmSeoService);
+  private readonly confirmDialog = inject(ConfirmService);
   private toast = inject(ToastService);
   private transloco = inject(TranslocoService);
 
@@ -611,29 +614,31 @@ export class CrmSeoComponent implements OnInit {
   requestRefresh(id: number): void {
     this.seoService.requestRefresh(id).subscribe({
       next: () => { this.toast.success(this.transloco.translate('crm.seo.main.toasts.refreshMarked')); this.select(id); this.loadList(); },
-      error: (err) => this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.main.toasts.refreshMarkFailed')),
+      error: (err) => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.main.toasts.refreshMarkFailed')),
     });
   }
 
   generateRefresh(id: number): void {
     this.seoService.generateRefresh(id).subscribe({
       next: () => { this.toast.success(this.transloco.translate('crm.seo.main.toasts.refreshGenerating')); this.select(id); },
-      error: (err) => this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.main.toasts.generationStartFailed')),
+      error: (err) => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.main.toasts.generationStartFailed')),
     });
   }
 
   applyRefresh(id: number): void {
-    if (!confirm(this.transloco.translate('crm.seo.main.refresh.applyConfirm'))) return;
-    this.seoService.applyRefresh(id).subscribe({
-      next: () => { this.toast.success(this.transloco.translate('crm.seo.main.toasts.refreshApplied')); this.select(id); this.loadList(); },
-      error: (err) => this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.main.toasts.refreshApplyFailed')),
+    this.confirmDialog.ask(this.transloco.translate('crm.seo.main.refresh.applyConfirm')).then(ok => {
+      if (!ok) return;
+      this.seoService.applyRefresh(id).subscribe({
+        next: () => { this.toast.success(this.transloco.translate('crm.seo.main.toasts.refreshApplied')); this.select(id); this.loadList(); },
+        error: (err) => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.main.toasts.refreshApplyFailed')),
+      });
     });
   }
 
   dismissRefresh(id: number): void {
     this.seoService.dismissRefresh(id).subscribe({
       next: () => { this.toast.success(this.transloco.translate('crm.seo.main.toasts.refreshDismissed')); this.select(id); this.loadList(); },
-      error: (err) => this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.main.toasts.refreshDismissFailed')),
+      error: (err) => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.main.toasts.refreshDismissFailed')),
     });
   }
 
@@ -711,7 +716,7 @@ export class CrmSeoComponent implements OnInit {
   saveAuthor(id: number): void {
     this.seoService.update(id, { author_id: this.editAuthorId }).subscribe({
       next: (d) => { this.toast.success(this.transloco.translate('crm.seo.main.toasts.authorSaved')); this.detail.set(d); this.loadList(); },
-      error: (err) => { this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.main.toasts.authorSaveFailed')); },
+      error: (err) => { this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.main.toasts.authorSaveFailed')); },
     });
   }
 
@@ -738,7 +743,7 @@ export class CrmSeoComponent implements OnInit {
         this.editImageUrl = d.header_image_url ?? '';
         this.rerolling.set(false);
       },
-      error: (err) => { this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.main.toasts.imageRerollFailed')); this.rerolling.set(false); },
+      error: (err) => { this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.main.toasts.imageRerollFailed')); this.rerolling.set(false); },
     });
   }
 
@@ -753,7 +758,7 @@ export class CrmSeoComponent implements OnInit {
         this.detail.set(null);
         this.loadList();
       },
-      error: (err) => this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.main.toasts.approveFailed')),
+      error: (err) => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.main.toasts.approveFailed')),
     });
   }
 
@@ -779,7 +784,7 @@ export class CrmSeoComponent implements OnInit {
         this.trackGenerationJob(job);
       },
       error: (err) => {
-        this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.main.toasts.generationStartFailed'));
+        this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.main.toasts.generationStartFailed'));
         // 409 = a job is already running (e.g. started in another tab) — follow that one.
         if (err?.error?.job) this.trackGenerationJob(err.error.job);
       },
@@ -841,7 +846,7 @@ export class CrmSeoComponent implements OnInit {
         this.loadList();
         if (this.detail()) this.select(this.detail()!.id);
       },
-      error: (err) => { this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.main.toasts.gscSyncFailed')); this.syncingGsc.set(false); },
+      error: (err) => { this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.main.toasts.gscSyncFailed')); this.syncingGsc.set(false); },
     });
   }
 

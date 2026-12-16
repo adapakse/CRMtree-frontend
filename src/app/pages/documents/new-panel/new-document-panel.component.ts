@@ -55,14 +55,14 @@ interface SelectOption { value: string; label: string; }
           <div class="fgrid">
 
             <div class="fg full">
-              <label class="fl">{{ t('labels.fields.documentName') }} <span class="req">*</span></label>
-              <input class="fi" [placeholder]="t('newDocument.namePlaceholder')" [(ngModel)]="form.name" [class.fi-err]="missing('name')">
-              @if (missing('name')) { <span class="ferr">{{ t('newDocument.errors.name') }}</span> }
+              <label class="fl" for="f-newdocumentpan-1">{{ t('labels.fields.documentName') }} <span class="req">*</span></label>
+              <input id="f-newdocumentpan-1" class="fi" [placeholder]="t('newDocument.namePlaceholder')" [(ngModel)]="form.name" [class.fi-err]="missing('name')" [attr.aria-invalid]="!!(missing('name'))" aria-describedby="f-newdocumentpan-1-err">
+              @if (missing('name')) { <span class="ferr" id="f-newdocumentpan-1-err" role="alert">{{ t('newDocument.errors.name') }}</span> }
             </div>
 
             <div class="fg">
-              <label class="fl">{{ t('labels.fields.documentType') }} <span class="req">*</span></label>
-              <select class="fsel" [(ngModel)]="form.doc_type" [class.fi-err]="missing('doc_type')">
+              <label class="fl" for="f-newdocumentpan-2">{{ t('labels.fields.documentType') }} <span class="req">*</span></label>
+              <select id="f-newdocumentpan-2" class="fsel" [(ngModel)]="form.doc_type" [class.fi-err]="missing('doc_type')">
                 <option value="">{{ t('newDocument.chooseType') }}</option>
                 @for (option of docTypeOptions; track option.value) {
                   <option [value]="option.value">{{ option.label }}</option>
@@ -72,8 +72,8 @@ interface SelectOption { value: string; label: string; }
             </div>
 
             <div class="fg">
-              <label class="fl">{{ t('labels.fields.gdprClassification') }} <span class="req">*</span></label>
-              <select class="fsel" [(ngModel)]="form.gdpr_type" [class.fi-err]="missing('gdpr_type')">
+              <label class="fl" for="f-newdocumentpan-3">{{ t('labels.fields.gdprClassification') }} <span class="req">*</span></label>
+              <select id="f-newdocumentpan-3" class="fsel" [(ngModel)]="form.gdpr_type" [class.fi-err]="missing('gdpr_type')">
                 <option value="">{{ t('newDocument.chooseGdpr') }}</option>
                 @for (option of gdprTypeOptions; track option.value) {
                   <option [value]="option.value">{{ option.label }}</option>
@@ -83,8 +83,8 @@ interface SelectOption { value: string; label: string; }
             </div>
 
             <div class="fg">
-              <label class="fl">{{ t('labels.fields.group') }} <span class="req">*</span></label>
-              <select class="fsel" [(ngModel)]="form.group_id" [class.fi-err]="missing('group_id')">
+              <label class="fl" for="f-newdocumentpan-4">{{ t('labels.fields.group') }} <span class="req">*</span></label>
+              <select id="f-newdocumentpan-4" class="fsel" [(ngModel)]="form.group_id" [class.fi-err]="missing('group_id')">
                 <option value="">{{ t('newDocument.chooseGroup') }}</option>
                 @for (g of groups; track g.id) {
                   <option [value]="g.id">{{ g.display_name | tenantLabel:'groups' }}</option>
@@ -95,8 +95,8 @@ interface SelectOption { value: string; label: string; }
 
             <!-- Owner -->
             <div class="fg">
-              <label class="fl">{{ t('labels.fields.owner') }}</label>
-              <select class="fsel" [(ngModel)]="ownerId">
+              <label class="fl" for="f-newdocumentpan-5">{{ t('labels.fields.owner') }}</label>
+              <select id="f-newdocumentpan-5" class="fsel" [(ngModel)]="ownerId">
                 <option value="">{{ t('labels.options.unassigned') }}</option>
                 @for (u of users(); track u.id) {
                   <option [value]="u.id">{{ u.display_name }}</option>
@@ -105,16 +105,16 @@ interface SelectOption { value: string; label: string; }
             </div>
 
             <div class="fg">
-              <label class="fl">{{ t(isInvoice ? 'labels.fields.issueDate' : 'labels.fields.signingDate') }}</label>
-              <input class="fi" type="date" [(ngModel)]="form.signing_date">
+              <label class="fl" for="f-newdocumentpan-6">{{ t(isInvoice ? 'labels.fields.issueDate' : 'labels.fields.signingDate') }}</label>
+              <input id="f-newdocumentpan-6" class="fi" type="date" [(ngModel)]="form.signing_date">
             </div>
             <div class="fg">
               @if (isInvoice) {
-                <label class="fl">{{ t('labels.fields.paymentDueDate') }}</label>
-                <input class="fi" type="date" [(ngModel)]="form.expiration_date">
+                <label class="fl" for="f-newdocumentpan-7">{{ t('labels.fields.paymentDueDate') }}</label>
+                <input id="f-newdocumentpan-7" class="fi" type="date" [(ngModel)]="form.expiration_date">
               } @else {
-                <label class="fl">{{ t('labels.fields.expirationDate') }}</label>
-                <select class="fsel" [(ngModel)]="form.expiration_date_mode" (ngModelChange)="onExpDateModeChange()">
+                <label class="fl" for="f-newdocumentpan-8">{{ t('labels.fields.expirationDate') }}</label>
+                <select id="f-newdocumentpan-8" class="fsel" [(ngModel)]="form.expiration_date_mode" (ngModelChange)="onExpDateModeChange()">
                   <option value="indefinite">{{ t('labels.options.indefinite') }}</option>
                   <option value="fixed">{{ t('labels.options.fixedDate') }}</option>
                 </select>
@@ -124,8 +124,8 @@ interface SelectOption { value: string; label: string; }
 
             @if (!isInvoice) {
               <div class="fg">
-                <label class="fl">{{ t('labels.fields.contractSubject') }} <span class="req">*</span></label>
-                <select class="fsel" [(ngModel)]="form.contract_subject" [class.fi-err]="missing('contract_subject')">
+                <label class="fl" for="f-newdocumentpan-9">{{ t('labels.fields.contractSubject') }} <span class="req">*</span></label>
+                <select id="f-newdocumentpan-9" class="fsel" [(ngModel)]="form.contract_subject" [class.fi-err]="missing('contract_subject')">
                   <option value="">{{ t('labels.options.choose') }}</option>
                   @for (subject of contractSubjectOptions; track subject.value) {
                     <option [value]="subject.value">{{ subject.label }}</option>
@@ -150,17 +150,17 @@ interface SelectOption { value: string; label: string; }
               @if (missing('entity1')) { <span class="ferr">{{ t(isInvoice ? 'newDocument.errors.buyer' : 'newDocument.errors.entity1') }}</span> }
             </div>
             <div class="fg">
-              <label class="fl">{{ t(isInvoice ? 'labels.fields.seller' : 'labels.fields.entity2') }}</label>
-              <input class="fi" [placeholder]="t('labels.placeholders.entity2')" [(ngModel)]="entity2">
+              <label class="fl" for="f-newdocumentpan-10">{{ t(isInvoice ? 'labels.fields.seller' : 'labels.fields.entity2') }}</label>
+              <input id="f-newdocumentpan-10" class="fi" [placeholder]="t('labels.placeholders.entity2')" [(ngModel)]="entity2">
             </div>
             <div class="fg">
-              <label class="fl">{{ t(isInvoice ? 'labels.fields.sellerTaxId' : 'labels.fields.counterpartyTaxId') }} <span class="req">*</span></label>
-              <input class="fi" [placeholder]="t('labels.placeholders.taxId')" maxlength="15" [(ngModel)]="form.nip" [class.fi-err]="missing('nip')">
-              @if (missing('nip')) { <span class="ferr">{{ t('newDocument.errors.nip') }}</span> }
+              <label class="fl" for="f-newdocumentpan-11">{{ t(isInvoice ? 'labels.fields.sellerTaxId' : 'labels.fields.counterpartyTaxId') }} <span class="req">*</span></label>
+              <input id="f-newdocumentpan-11" class="fi" [placeholder]="t('labels.placeholders.taxId')" maxlength="15" [(ngModel)]="form.nip" [class.fi-err]="missing('nip')" [attr.aria-invalid]="!!(missing('nip'))" aria-describedby="f-newdocumentpan-11-err">
+              @if (missing('nip')) { <span class="ferr" id="f-newdocumentpan-11-err" role="alert">{{ t('newDocument.errors.nip') }}</span> }
             </div>
             <div class="fg">
-              <label class="fl">{{ t('labels.fields.counterpartyCountry') }} <span class="req">*</span></label>
-              <select class="fsel" [(ngModel)]="form.country" [class.fi-err]="missing('country')">
+              <label class="fl" for="f-newdocumentpan-12">{{ t('labels.fields.counterpartyCountry') }} <span class="req">*</span></label>
+              <select id="f-newdocumentpan-12" class="fsel" [(ngModel)]="form.country" [class.fi-err]="missing('country')">
                 <option value="">{{ t('labels.options.chooseCountry') }}</option>
                 @for (country of countryOptions; track country.value) {
                   <option [value]="country.value">{{ country.label }}</option>
@@ -177,16 +177,16 @@ interface SelectOption { value: string; label: string; }
           <div class="sec-title" style="margin-top:24px">{{ t('labels.fields.contactSection') }}</div>
           <div class="fgrid">
             <div class="fg full">
-              <label class="fl">{{ t('labels.fields.contactName') }}</label>
-              <input class="fi" [placeholder]="t('labels.placeholders.contactName')" [(ngModel)]="form.contact_name">
+              <label class="fl" for="f-newdocumentpan-13">{{ t('labels.fields.contactName') }}</label>
+              <input id="f-newdocumentpan-13" class="fi" [placeholder]="t('labels.placeholders.contactName')" [(ngModel)]="form.contact_name">
             </div>
             <div class="fg">
-              <label class="fl">{{ t('labels.fields.email') }}</label>
-              <input class="fi" type="email" [placeholder]="t('labels.placeholders.contactEmail')" [(ngModel)]="form.contact_email">
+              <label class="fl" for="f-newdocumentpan-14">{{ t('labels.fields.email') }}</label>
+              <input id="f-newdocumentpan-14" class="fi" type="email" [placeholder]="t('labels.placeholders.contactEmail')" [(ngModel)]="form.contact_email">
             </div>
             <div class="fg">
-              <label class="fl">{{ t('labels.fields.phone') }}</label>
-              <input class="fi" [placeholder]="t('labels.placeholders.contactPhone')" [(ngModel)]="form.contact_phone">
+              <label class="fl" for="f-newdocumentpan-15">{{ t('labels.fields.phone') }}</label>
+              <input id="f-newdocumentpan-15" class="fi" [placeholder]="t('labels.placeholders.contactPhone')" [(ngModel)]="form.contact_phone">
             </div>
           </div>
 
@@ -195,7 +195,7 @@ interface SelectOption { value: string; label: string; }
           @for (tag of form.tags; track $index) {
             <div style="display:flex;gap:8px;margin-bottom:8px;align-items:center">
               <input class="fi" style="flex:1" [placeholder]="t('newDocument.tags.keyPlaceholder')" [(ngModel)]="tag.key">
-              <button class="btn btn-d" (click)="removeTag($index)">✕</button>
+              <button class="btn btn-d" (click)="removeTag($index)" [attr.aria-label]="'actions.remove' | transloco">✕</button>
             </div>
           }
           <button class="btn btn-g" (click)="addTag()" style="margin-bottom:24px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> {{ t('labels.addTag') }}</button>

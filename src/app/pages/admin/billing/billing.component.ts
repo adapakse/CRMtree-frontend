@@ -140,7 +140,7 @@ import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summ
                   </td>
                   <td>
                     <div class="td-actions">
-                      <button class="btn-icon" title="Pobierz PDF" (click)="downloadPdf(inv)">
+                      <button class="btn-icon" title="Pobierz PDF" (click)="downloadPdf(inv)" aria-label="Pobierz PDF">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                           <polyline points="7,10 12,15 17,10"/>
@@ -148,7 +148,7 @@ import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summ
                         </svg>
                       </button>
                       @if (inv.status === 'issued') {
-                        <button class="btn-icon btn-danger-icon" title="Anuluj fakturę (void)" (click)="openVoidModal(inv)">
+                        <button class="btn-icon btn-danger-icon" title="Anuluj fakturę (void)" (click)="openVoidModal(inv)" aria-label="Anuluj fakturę (void)">
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <circle cx="12" cy="12" r="10"/>
                             <line x1="8" y1="8" x2="16" y2="16"/>
@@ -282,10 +282,10 @@ import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summ
 
     /* Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,.45);
+      position: fixed; inset: 0; background: rgba(0,0,0,.4);
       display: flex; align-items: center; justify-content: center; z-index: 1000;
     }
-    .modal { background: var(--surface); border-radius: 16px; width: 480px; max-width: 95vw; box-shadow: 0 12px 39px rgba(0,0,0,0.163); }
+    .modal { background: var(--surface); border-radius: 14px; width: 480px; max-width: 95vw; box-shadow: var(--shadow-lg); }
     .modal-sm { width: 360px; }
     .modal-header {
       display: flex; align-items: center; justify-content: space-between;

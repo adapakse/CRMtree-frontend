@@ -1501,7 +1501,7 @@
         "fetchFailed": "Konfiguracije ICP ni bilo mogoče pridobiti (napaka {status}).",
         "forbidden": "Nimate pravic za konfiguracijo ICP te organizacije.",
         "loadFailed": "Napaka pri nalaganju konfiguracije ICP",
-        "noConnection": "Ni povezave s strežnikom — preverite, ali backend deluje, in poskusite znova.",
+        "noConnection": "Ni povezave s strežnikom — poskusite znova čez trenutek. Če se težava ponavlja, se obrnite na skrbnika.",
         "noTenant": "Vaš račun ni dodeljen nobeni organizaciji, zato ni konfiguracije ICP za prikaz.",
         "noTenantToast": "Ni dodeljene organizacije",
         "notFound": "Konfiguracija ICP v tej različici backenda ni na voljo (404).",

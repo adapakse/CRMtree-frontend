@@ -49,22 +49,22 @@ export function describeKsefAdminError(err: ApiError, transloco: TranslocoServic
       <div class="mo">
         <div class="moh">
           <div class="mot">{{ t(company() ? 'ksef.settings.companyForm.editTitle' : 'ksef.settings.companyForm.addTitle') }}</div>
-          <button class="mox" (click)="closed.emit()">✕</button>
+          <button class="mox" (click)="closed.emit()" [attr.aria-label]="'actions.close' | transloco">✕</button>
         </div>
         <div class="mob">
           <div class="fg">
-            <label class="fl">{{ t('ksef.nip') }} @if (!company()) { <span class="req">*</span> }</label>
-            <input class="fi" [(ngModel)]="nip" [disabled]="company() !== null" maxlength="13" inputmode="numeric" autocomplete="off" [class.fi-err]="submitted && isNipInvalid()">
-            @if (submitted && isNipInvalid()) { <span class="ferr">{{ t('ksef.settings.companyForm.errors.nip') }}</span> }
+            <label class="fl" for="f-projectksefcom-1">{{ t('ksef.nip') }} @if (!company()) { <span class="req">*</span> }</label>
+            <input id="f-projectksefcom-1" class="fi" [(ngModel)]="nip" [disabled]="company() !== null" maxlength="13" inputmode="numeric" autocomplete="off" [class.fi-err]="submitted && isNipInvalid()" [attr.aria-invalid]="!!(submitted && isNipInvalid())" aria-describedby="f-projectksefcom-1-err">
+            @if (submitted && isNipInvalid()) { <span class="ferr" id="f-projectksefcom-1-err" role="alert">{{ t('ksef.settings.companyForm.errors.nip') }}</span> }
           </div>
           <div class="fg">
-            <label class="fl">{{ t('ksef.settings.companyForm.name') }}</label>
-            <input class="fi" [(ngModel)]="name" maxlength="200" autocomplete="off">
+            <label class="fl" for="f-projectksefcom-2">{{ t('ksef.settings.companyForm.name') }}</label>
+            <input id="f-projectksefcom-2" class="fi" [(ngModel)]="name" maxlength="200" autocomplete="off">
           </div>
           <div class="fg">
-            <label class="fl">{{ t('ksef.settings.companyForm.token') }} @if (!company()) { <span class="req">*</span> }</label>
-            <input class="fi" type="password" [(ngModel)]="token" autocomplete="new-password" [class.fi-err]="submitted && isTokenMissing()">
-            @if (submitted && isTokenMissing()) { <span class="ferr">{{ t('ksef.settings.companyForm.errors.token') }}</span> }
+            <label class="fl" for="f-projectksefcom-3">{{ t('ksef.settings.companyForm.token') }} @if (!company()) { <span class="req">*</span> }</label>
+            <input id="f-projectksefcom-3" class="fi" type="password" [(ngModel)]="token" autocomplete="new-password" [class.fi-err]="submitted && isTokenMissing()" [attr.aria-invalid]="!!(submitted && isTokenMissing())" aria-describedby="f-projectksefcom-3-err">
+            @if (submitted && isTokenMissing()) { <span class="ferr" id="f-projectksefcom-3-err" role="alert">{{ t('ksef.settings.companyForm.errors.token') }}</span> }
             <div class="hint">
               {{ company()
                 ? t('ksef.settings.companyForm.tokenHintEdit', { hint: '••••' + company()!.token_hint })

@@ -19,6 +19,8 @@ import { LocaleService } from '../../../core/i18n/locale.service';
 import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
 import { LeadStagesService } from '../../../core/services/lead-stages.service';
 import { withdrawOnboardingErrorMessage } from './withdraw-onboarding-error.util';
+import { ConfirmService } from '../../../core/services/confirm.service';
+import { ActivateDirective } from '../../../shared/utils/activate.directive';
 
 // Translation keys relative to the `crm` scope.
 const STEP_LABELS = [
@@ -43,7 +45,7 @@ const TYPE_LABELS: Record<string, string> = {
   selector: 'wt-crm-onboarding',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, FormsModule, RouterModule, AddToCalendarComponent, TranslocoDirective, TranslocoPipe],
+  imports: [ActivateDirective, CommonModule, FormsModule, RouterModule, AddToCalendarComponent, TranslocoDirective, TranslocoPipe],
   providers: [provideTranslocoScope('crm')],
   template: `
 <ng-container *transloco="let t; prefix: 'crm'">
@@ -83,10 +85,10 @@ const TYPE_LABELS: Record<string, string> = {
         <div style="font-weight:700;color:oklch(from #166534 max(l, var(--text-min-l)) c h);font-size:14px">{{ t('onboardingBoard.launch.successTitle', { company: launchResult()!.company }) }}</div>
         <div style="font-size:12px;color:oklch(from #4ade80 max(l, var(--text-min-l)) c h);margin-top:2px">{{ t('onboardingBoard.launch.successHint') }}</div>
       </div>
-      <a [routerLink]="['/crm/partners', launchResult()!.id]" style="background:#3BAA5D;color:white;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:600;text-decoration:none">
+      <a [routerLink]="['/crm/partners', launchResult()!.id]" style="background:var(--orange-strong);color:white;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:600;text-decoration:none">
         → {{ t('onboardingBoard.launch.partnerProfile') }}
       </a>
-      <button (click)="launchResult.set(null)" style="background:none;border:none;color:oklch(from #166534 max(l, var(--text-min-l)) c h);font-size:18px;cursor:pointer;line-height:1">✕</button>
+      <button (click)="launchResult.set(null)" style="background:none;border:none;color:oklch(from #166534 max(l, var(--text-min-l)) c h);font-size:18px;cursor:pointer;line-height:1" [attr.aria-label]="'actions.close' | transloco">✕</button>
     </div>
   }
 
@@ -110,7 +112,7 @@ const TYPE_LABELS: Record<string, string> = {
     } @else if (partnersView === 'cards') {
       <div class="partners-grid">
         @for (p of filteredPartners(); track p.id) {
-          <div class="partner-card" (click)="selectPartner(p)">
+          <div class="partner-card" (click)="selectPartner(p)" wtActivate>
             <div class="pc-header">
               <div class="pc-icon">🤝</div>
               <div style="flex:1;min-width:0">
@@ -193,14 +195,14 @@ const TYPE_LABELS: Record<string, string> = {
             <!-- Handlowiec -->
             <div class="pt-td">{{ p.manager_name || '—' }}</div>
             <!-- Dodano -->
-            <div class="pt-td pt-date">{{ p.created_at | date:'dd.MM.yy' }}</div>
+            <div class="pt-td pt-date">{{ p.created_at | date:'d MMM y' }}</div>
             <!-- Akcja -->
             <div class="pt-td pt-act" (click)="$event.stopPropagation()">
               @if (p.lead_id) {
                 <a class="btn btn-sm btn-g" style="text-decoration:none" [routerLink]="['/crm/leads', p.lead_id]" [title]="t('onboardingBoard.partners.leadData')">🎯</a>
               }
               @if (isManager && p.lead_id) {
-                <button class="btn btn-sm btn-d" (click)="openWithdraw(p)" [title]="t('onboardingBoard.withdraw.hint')">🔄</button>
+                <button class="btn btn-sm btn-d" (click)="openWithdraw(p)" [title]="t('onboardingBoard.withdraw.hint')" [attr.aria-label]="t('onboardingBoard.withdraw.hint')">🔄</button>
               }
               <button class="btn btn-sm"
                       [class.btn-p]="p.done_count >= p.task_count" [class.btn-g]="p.done_count < p.task_count"
@@ -233,7 +235,7 @@ const TYPE_LABELS: Record<string, string> = {
             </div>
             <div class="kb-cards">
               @for (task of tasksForStep(step); track task.id) {
-                <div class="kb-card" [class.done]="task.done" (click)="openTask(task)">
+                <div class="kb-card" [class.done]="task.done" (click)="openTask(task)" wtActivate>
                   <div class="kb-card-top">
                     <span class="type-icon">{{ TYPE_ICONS[task.type] }}</span>
                     <span class="kb-partner">{{ task.partner_name }}</span>
@@ -242,7 +244,7 @@ const TYPE_LABELS: Record<string, string> = {
                   <div class="kb-card-title">{{ task.title }}</div>
                   @if (task.due_date) {
                     <div class="kb-due" [class.overdue]="isOverdue(task)">
-                      📅 {{ task.due_date | date:'dd.MM' }}
+                      📅 {{ task.due_date | date:'d MMM' }}
                       @if (task.due_time) { {{ task.due_time.slice(0,5) }} }
                       @else { 09:00 }
                       <wt-add-to-calendar [entry]="calendarEntryOf(task)" (click)="$event.stopPropagation()" />
@@ -253,7 +255,7 @@ const TYPE_LABELS: Record<string, string> = {
                   }
                   <div class="kb-card-actions">
                     <button class="kb-del-btn" (click)="$event.stopPropagation(); quickDeleteTask(task)"
-                            [title]="t('onboardingBoard.tasks.delete')">🗑</button>
+                            [title]="t('onboardingBoard.tasks.delete')" [attr.aria-label]="t('onboardingBoard.tasks.delete')">🗑</button>
                   </div>
                 </div>
               }
@@ -291,7 +293,7 @@ const TYPE_LABELS: Record<string, string> = {
               @if (g.isToday) { <span class="today-tag">{{ t('leadsList.timeline.todayTag') }}</span> }
             </div>
             @for (task of g.tasks; track task.id) {
-              <div class="tl-item" [class.tl-done]="task.done" (click)="openTask(task)">
+              <div class="tl-item" [class.tl-done]="task.done" (click)="openTask(task)" wtActivate>
                 <div class="tl-time">
                   {{ task.due_time ? task.due_time.slice(0,5) : '09:00' }}
                 </div>
@@ -363,21 +365,21 @@ const TYPE_LABELS: Record<string, string> = {
             <div style="font-size:12px;color:var(--gray-400)">🤝 {{ editingTask!.partner_name }} · {{ t(STEP_LABELS[editingTask!.step]) }}</div>
           }
         </div>
-        <button class="dp-close" (click)="closeTaskModal()">✕</button>
+        <button class="dp-close" (click)="closeTaskModal()" [attr.aria-label]="'actions.close' | transloco">✕</button>
       </div>
       <div class="modal-body">
         <div class="fgrid2">
           <!-- Tytuł -->
           <div class="fg full">
-            <label class="fl">{{ t('onboardingBoard.taskForm.title') }} <span class="req">*</span></label>
-            <input class="fi" [(ngModel)]="taskForm.title" [placeholder]="t('onboardingBoard.taskForm.titlePlaceholder')"
+            <label class="fl" for="f-crmonboarding-1">{{ t('onboardingBoard.taskForm.title') }} <span class="req">*</span></label>
+            <input id="f-crmonboarding-1" class="fi" [(ngModel)]="taskForm.title" [placeholder]="t('onboardingBoard.taskForm.titlePlaceholder')"
                    [class.fi-err]="taskSubmitted && !taskForm.title?.trim()">
             @if (taskSubmitted && !taskForm.title?.trim()) { <span class="ferr">{{ t('onboardingBoard.taskForm.titleRequired') }}</span> }
           </div>
           <!-- Typ -->
           <div class="fg">
-            <label class="fl">{{ t('activity.modal.type') }}</label>
-            <select class="fsel" [(ngModel)]="taskForm.type">
+            <label class="fl" for="f-crmonboarding-2">{{ t('activity.modal.type') }}</label>
+            <select id="f-crmonboarding-2" class="fsel" [(ngModel)]="taskForm.type">
               @for (taskType of taskTypes; track taskType.value) {
                 <option [value]="taskType.value">{{ taskType.icon }} {{ t(taskType.label) }}</option>
               }
@@ -385,8 +387,8 @@ const TYPE_LABELS: Record<string, string> = {
           </div>
           <!-- Krok -->
           <div class="fg">
-            <label class="fl">{{ t('onboardingBoard.taskForm.step') }}</label>
-            <select class="fsel" [(ngModel)]="taskForm.step">
+            <label class="fl" for="f-crmonboarding-3">{{ t('onboardingBoard.taskForm.step') }}</label>
+            <select id="f-crmonboarding-3" class="fsel" [(ngModel)]="taskForm.step">
               @for (s of [0,1,2,3]; track s) {
                 <option [value]="s">{{ STEP_ICONS[s] }} {{ t(STEP_LABELS[s]) }}</option>
               }
@@ -394,17 +396,17 @@ const TYPE_LABELS: Record<string, string> = {
           </div>
           <!-- Data + godzina -->
           <div class="fg">
-            <label class="fl">{{ t('onboardingBoard.taskForm.dueDate') }}</label>
-            <input class="fi" type="date" [(ngModel)]="taskForm.due_date">
+            <label class="fl" for="f-crmonboarding-4">{{ t('onboardingBoard.taskForm.dueDate') }}</label>
+            <input id="f-crmonboarding-4" class="fi" type="date" [(ngModel)]="taskForm.due_date">
           </div>
           <div class="fg">
-            <label class="fl">{{ t('onboardingBoard.taskForm.time') }} <span style="color:var(--gray-400);font-size:10px">{{ t('onboardingBoard.taskForm.timeHint') }}</span></label>
-            <input class="fi" type="time" [(ngModel)]="taskForm.due_time">
+            <label class="fl" for="f-crmonboarding-5">{{ t('onboardingBoard.taskForm.time') }} <span style="color:var(--gray-400);font-size:10px">{{ t('onboardingBoard.taskForm.timeHint') }}</span></label>
+            <input id="f-crmonboarding-5" class="fi" type="time" [(ngModel)]="taskForm.due_time">
           </div>
           <!-- Przypisany -->
           <div class="fg full">
-            <label class="fl">{{ t('onboardingBoard.taskForm.assignedTo') }}</label>
-            <select class="fsel" [(ngModel)]="taskForm.assigned_to">
+            <label class="fl" for="f-crmonboarding-6">{{ t('onboardingBoard.taskForm.assignedTo') }}</label>
+            <select id="f-crmonboarding-6" class="fsel" [(ngModel)]="taskForm.assigned_to">
               <option value="">{{ t('onboardingBoard.taskForm.choosePerson') }}</option>
               @for (u of crmUsers; track u.id) {
                 <option [value]="u.id">{{ u.display_name }}</option>
@@ -413,8 +415,8 @@ const TYPE_LABELS: Record<string, string> = {
           </div>
           <!-- Notatka -->
           <div class="fg full">
-            <label class="fl">{{ t('onboardingBoard.taskForm.note') }}</label>
-            <textarea class="fta" [(ngModel)]="taskForm.body" rows="2" [placeholder]="t('onboardingBoard.taskForm.notePlaceholder')"></textarea>
+            <label class="fl" for="f-crmonboarding-7">{{ t('onboardingBoard.taskForm.note') }}</label>
+            <textarea id="f-crmonboarding-7" class="fta" [(ngModel)]="taskForm.body" rows="2" [placeholder]="t('onboardingBoard.taskForm.notePlaceholder')"></textarea>
           </div>
           <!-- Status -->
           @if (editingTask) {
@@ -448,15 +450,15 @@ const TYPE_LABELS: Record<string, string> = {
     <div class="modal" (click)="$event.stopPropagation()" style="max-width:420px">
       <div class="modal-head">
         <div class="modal-title">🔄 {{ t('onboardingBoard.withdraw.title') }}</div>
-        <button class="dp-close" (click)="closeWithdraw()">✕</button>
+        <button class="dp-close" (click)="closeWithdraw()" [attr.aria-label]="'actions.close' | transloco">✕</button>
       </div>
       <div class="modal-body">
         <div style="font-size:13px;color:var(--gray-600);margin-bottom:12px">
           {{ t('onboardingBoard.withdraw.intro', { company: withdrawTarget.company }) }}
         </div>
         <div class="fg full">
-          <label class="fl">{{ t('onboardingBoard.withdraw.stageLabel') }} <span class="req">*</span></label>
-          <select class="fsel" [(ngModel)]="withdrawTargetStage" [class.fi-err]="withdrawSubmitted && !withdrawTargetStage">
+          <label class="fl" for="f-crmonboarding-8">{{ t('onboardingBoard.withdraw.stageLabel') }} <span class="req">*</span></label>
+          <select id="f-crmonboarding-8" class="fsel" [(ngModel)]="withdrawTargetStage" [class.fi-err]="withdrawSubmitted && !withdrawTargetStage">
             <option value="">{{ t('onboardingBoard.withdraw.stagePlaceholder') }}</option>
             @for (s of leadStages.selectable(); track s.key) {
               <option [value]="s.key">{{ leadStages.label(s.key) }}</option>
@@ -603,8 +605,8 @@ const TYPE_LABELS: Record<string, string> = {
     .cal-step-3 { background:color-mix(in srgb, #ffedd5 var(--tint-mix), var(--surface));color:oklch(from #9a3412 max(l, var(--text-min-l)) c h) }
 
     /* Modal */
-    .overlay { position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:200;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(2px) }
-    .modal { background:var(--surface);border-radius:14px;width:520px;max-height:85vh;overflow-y:auto;box-shadow:0 12px 39px rgba(0,0,0,0.13) }
+    .overlay { position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(2px) }
+    .modal { background:var(--surface);border-radius:14px;width:520px;max-height:85vh;overflow-y:auto;box-shadow:var(--shadow-lg) }
     .modal-head { display:flex;align-items:flex-start;gap:12px;padding:18px 20px;border-bottom:1px solid var(--gray-200) }
     .modal-title { font-size:16px;font-weight:700 }
     .dp-close { background:none;border:none;font-size:18px;color:var(--gray-400);cursor:pointer;margin-left:auto;line-height:1 }
@@ -618,6 +620,7 @@ const TYPE_LABELS: Record<string, string> = {
 })
 export class CrmOnboardingComponent implements OnInit {
   private api      = inject(CrmApiService);
+  private readonly confirmDialog = inject(ConfirmService);
   private settings = inject(AppSettingsService);
   private auth     = inject(AuthService);
   private toast    = inject(ToastService);
@@ -976,7 +979,7 @@ export class CrmOnboardingComponent implements OnInit {
       }),
       error: (err: any) => this.zone.run(() => {
         this.saving.set(false);
-        this.toast.error(err?.error?.error || this.transloco.translate('crm.onboardingBoard.toasts.taskSaveFailed'));
+        this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) || this.transloco.translate('crm.onboardingBoard.toasts.taskSaveFailed'));
         this.cdr.markForCheck();
       }),
     });
@@ -992,20 +995,22 @@ export class CrmOnboardingComponent implements OnInit {
       this.toast.error(this.transloco.translate('crm.onboardingBoard.launch.remainingTasks', { count: p.task_count - p.done_count }));
       return;
     }
-    if (!confirm(this.transloco.translate('crm.onboardingBoard.launch.confirm', { company: p.company }))) return;
-    this.launching.set(p.id);
-    this.api.updatePartner(p.id, { status: 'active' } as any).subscribe({
-      next: () => this.zone.run(() => {
-        this.launching.set(null);
-        this.launchResult.set({ company: p.company, id: p.id });
-        this.loadPartners();
-        this.loadTasks();
-      }),
-      error: (err: any) => this.zone.run(() => {
-        this.launching.set(null);
-        this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.onboardingBoard.launch.failed'));
-        this.cdr.markForCheck();
-      }),
+    this.confirmDialog.ask(this.transloco.translate('crm.onboardingBoard.launch.confirm', { company: p.company })).then(ok => {
+      if (!ok) return;
+      this.launching.set(p.id);
+      this.api.updatePartner(p.id, { status: 'active' } as any).subscribe({
+        next: () => this.zone.run(() => {
+          this.launching.set(null);
+          this.launchResult.set({ company: p.company, id: p.id });
+          this.loadPartners();
+          this.loadTasks();
+        }),
+        error: (err: any) => this.zone.run(() => {
+          this.launching.set(null);
+          this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.onboardingBoard.launch.failed'));
+          this.cdr.markForCheck();
+        }),
+      });
     });
   }
 
@@ -1033,33 +1038,37 @@ export class CrmOnboardingComponent implements OnInit {
       return;
     }
     const stage = this.leadStages.label(this.withdrawTargetStage);
-    if (!confirm(this.transloco.translate('crm.onboardingBoard.withdraw.confirmPrompt', { company: p.company, stage }))) return;
-    this.withdrawing.set(true);
-    this.api.withdrawPartnerOnboarding(p.id, this.withdrawTargetStage).subscribe({
-      next: () => this.zone.run(() => {
-        this.withdrawing.set(false);
-        this.closeWithdraw();
-        this.toast.success(this.transloco.translate('crm.onboardingBoard.withdraw.success', { company: p.company }));
-        this.loadPartners();
-        this.loadTasks();
-      }),
-      error: (err: unknown) => this.zone.run(() => {
-        this.withdrawing.set(false);
-        this.toast.error(withdrawOnboardingErrorMessage(err, this.transloco));
-        this.cdr.markForCheck();
-      }),
+    this.confirmDialog.ask(this.transloco.translate('crm.onboardingBoard.withdraw.confirmPrompt', { company: p.company, stage }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.withdrawing.set(true);
+      this.api.withdrawPartnerOnboarding(p.id, this.withdrawTargetStage).subscribe({
+        next: () => this.zone.run(() => {
+          this.withdrawing.set(false);
+          this.closeWithdraw();
+          this.toast.success(this.transloco.translate('crm.onboardingBoard.withdraw.success', { company: p.company }));
+          this.loadPartners();
+          this.loadTasks();
+        }),
+        error: (err: unknown) => this.zone.run(() => {
+          this.withdrawing.set(false);
+          this.toast.error(withdrawOnboardingErrorMessage(err, this.transloco));
+          this.cdr.markForCheck();
+        }),
+      });
     });
   }
 
   quickDeleteTask(t: OnboardingTask, onDone?: () => void): void {
-    if (!confirm(this.transloco.translate('crm.partnerDetail.onboarding.deleteTaskConfirm', { title: t.title }))) return;
-    this.api.deleteOnboardingTask(t.partner_id, t.id).subscribe({
-      next: () => this.zone.run(() => {
-        if (onDone) onDone();
-        this.loadTasks();
-        this.toast.success(this.transloco.translate('crm.onboardingBoard.toasts.taskDeleted'));
-      }),
-      error: () => this.toast.error(this.transloco.translate('crm.onboardingBoard.toasts.taskDeleteFailed')),
+    this.confirmDialog.ask(this.transloco.translate('crm.partnerDetail.onboarding.deleteTaskConfirm', { title: t.title }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.api.deleteOnboardingTask(t.partner_id, t.id).subscribe({
+        next: () => this.zone.run(() => {
+          if (onDone) onDone();
+          this.loadTasks();
+          this.toast.success(this.transloco.translate('crm.onboardingBoard.toasts.taskDeleted'));
+        }),
+        error: () => this.toast.error(this.transloco.translate('crm.onboardingBoard.toasts.taskDeleteFailed')),
+      });
     });
   }
 

@@ -60,7 +60,7 @@ const ALL = 0;
       <label for="ecrCampaign">{{ t('results.campaign') }}</label>
       <select id="ecrCampaign" class="sel" [ngModel]="selectedId()" (ngModelChange)="select(+$event)">
         <option [ngValue]="0">{{ t('results.allCampaigns', { count: campaigns().length }) }}</option>
-        @for (campaign of campaigns(); track campaign.id) { <option [ngValue]="campaign.id">{{ campaign.name }} · {{ campaign.sentAt | date:'d.MM.yyyy' }}</option> }
+        @for (campaign of campaigns(); track campaign.id) { <option [ngValue]="campaign.id">{{ campaign.name }} · {{ campaign.sentAt | date:'d MMM y' }}</option> }
       </select>
     </div>
 
@@ -147,7 +147,7 @@ const ALL = 0;
                 <td>{{ clicker.person }}</td>
                 @if (selectedId() === 0) { <td>{{ clicker.campaign || '—' }}</td> }
                 <td class="ecr-url">{{ clicker.link }}</td>
-                <td class="ec-nowrap">{{ clicker.when | date:'d.MM, HH:mm' }}</td>
+                <td class="ec-nowrap">{{ clicker.when | date:'d MMM, HH:mm' }}</td>
                 <td>{{ clicker.owner }}</td>
               </tr>
             } @empty {
@@ -180,7 +180,7 @@ const ALL = 0;
             @for (row of campaigns(); track row.id) {
               <tr [class.on]="row.id === selectedId()" (click)="select(row.id)">
                 <td><b>{{ row.name }}</b><div class="ec-muted">{{ row.template }}</div></td>
-                <td class="ec-nowrap">{{ row.sentAt | date:'d.MM.yyyy' }}</td>
+                <td class="ec-nowrap">{{ row.sentAt | date:'d MMM y' }}</td>
                 <td class="num">{{ row.sent | number }}</td>
                 <td class="num">{{ percent(row.delivered, row.sent) }}</td>
                 <td class="num">{{ percent(row.opened, row.delivered) }}</td>

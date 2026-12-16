@@ -109,7 +109,7 @@ const SCREEN_PARAMS = ['message'];
                         (click)="open(message.id)">
                   <span class="ib-row-top">
                     <span class="ib-from">{{ message.from_name || message.from_email }}</span>
-                    <span class="ib-date">{{ message.received_at | date:'d.MM.yyyy HH:mm' }}</span>
+                    <span class="ib-date">{{ message.received_at | date:'d MMM y, HH:mm' }}</span>
                   </span>
                   <span class="ib-subject">{{ message.subject || t('list.noSubject') }}</span>
                   <span class="ib-snippet">{{ message.snippet }}</span>
@@ -146,7 +146,7 @@ const SCREEN_PARAMS = ['message'];
                 <div class="ib-meta">
                   <b>{{ message.from_name || message.from_email }}</b>
                   @if (message.from_name) { <span class="ib-muted">{{ message.from_email }}</span> }
-                  <span class="ib-muted">{{ message.received_at | date:'d.MM.yyyy HH:mm' }}</span>
+                  <span class="ib-muted">{{ message.received_at | date:'d MMM y, HH:mm' }}</span>
                 </div>
 
                 <div class="ib-sender">
@@ -367,7 +367,10 @@ export class CrmInboxComponent implements OnInit {
   ngOnInit(): void {
     this.loadStatus();
     this.oauthListener.result$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(status => {
-      if (status === 'connected') this.loadStatus();
+      // 'recheck' = back on this tab after the OAuth popup (its signal may not arrive across subdomains).
+      // Once the mailbox is connected, stop rechecking and do not reload the open message.
+      if (status === 'recheck' && this.isConnected()) { this.oauthListener.disarm(); return; }
+      if (status === 'connected' || status === 'recheck') this.loadStatus();
     });
   }
 
@@ -394,7 +397,7 @@ export class CrmInboxComponent implements OnInit {
 
   connectMailbox(): void {
     this.crmApi.getMyEmailOauthUrl().subscribe({
-      next: ({ url }) => window.open(url, 'mailbox-oauth', 'width=520,height=650'),
+      next: ({ url }) => { this.oauthListener.arm(); window.open(url, 'mailbox-oauth', 'width=520,height=650'); },
       error: error => this.toast.error(describeHttpError(error, this.transloco)),
     });
   }

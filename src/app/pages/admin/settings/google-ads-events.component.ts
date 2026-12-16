@@ -44,7 +44,7 @@ const RESULTS: GoogleAdsEventResult[] = ['created', 'merged', 'test'];
           <tbody>
             @for (event of events(); track event.id) {
               <tr>
-                <td>{{ event.created_at | date:'dd.MM.yyyy HH:mm' }}</td>
+                <td>{{ event.created_at | date:'d MMM y, HH:mm' }}</td>
                 <td><span [class]="'gade-chip gade-' + event.result">{{ t('results.' + event.result) }}</span></td>
                 <td>{{ personOf(event) }}</td>
                 <td>

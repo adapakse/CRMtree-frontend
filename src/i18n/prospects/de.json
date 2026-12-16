@@ -265,6 +265,7 @@
       "changed": "geändert",
       "create": "→ Lead anlegen",
       "createAnyway": "→ Trotzdem anlegen",
+      "created": "Lead angelegt: {name}",
       "creating": "Wird angelegt…",
       "duplicateWarning": "Eine Firma mit ähnlichem Namen existiert im CRM bereits als",
       "heading": "Lead im CRM anlegen",

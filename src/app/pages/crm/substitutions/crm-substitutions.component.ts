@@ -7,6 +7,7 @@ import {
   SubstitutionsService, Absence, AbsenceReason, CrmUserOption, CrmGroupOption,
 } from '../../../core/services/substitutions.service';
 import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
+import { ConfirmService } from '../../../core/services/confirm.service';
 
 interface AbsenceForm {
   absent_user_id: string;
@@ -286,7 +287,7 @@ const REASON_LABEL: Record<AbsenceReason, string> = {
       padding:8px 12px; border:1px solid var(--gray-200); border-radius:10px; color:var(--gray-800); outline:none; box-sizing:border-box; background:var(--surface); }
     .form-grid input { height:36px; }
     .form-grid select { text-transform:none; letter-spacing:0; height:36px; box-sizing:border-box; }
-    .form-grid input:focus, .form-grid textarea:focus { border-color:#3BAA5D; }
+    .form-grid input:focus, .form-grid textarea:focus { border-color:var(--orange-strong); }
     /* salesperson: „Osoba nieobecna" to on sam — pole tylko do odczytu, lekko wyszarzone */
     .form-grid input:disabled { background:var(--gray-100); color:var(--gray-500); cursor:not-allowed; }
     .form-grid .invalid { border-color:#dc2626; }
@@ -317,7 +318,7 @@ const REASON_LABEL: Record<AbsenceReason, string> = {
     .subs-table .dash { color:var(--gray-400); }
     .note-text { white-space:pre-wrap; }
     .note-toggle { margin-left:6px; background:none; border:none; padding:0; cursor:pointer;
-      color:oklch(from #3baa5d max(l, var(--text-min-l)) c h); font-size:12px; font-weight:600; }
+      color:var(--orange-text); font-size:12px; font-weight:600; }
 
     .history { margin-top:16px; }
     .history-toggle { background:none; border:none; padding:4px 0; cursor:pointer;
@@ -329,7 +330,7 @@ const REASON_LABEL: Record<AbsenceReason, string> = {
       min-width:32px; height:32px; padding:0 8px; border:1px solid var(--gray-200); border-radius:999px;
       background:var(--surface); color:var(--gray-700); font-size:12px; font-weight:600; cursor:pointer; }
     .pager-btn:disabled { opacity:.4; cursor:not-allowed; }
-    .pager-num.active { background:#3BAA5D; color:white; border-color:#3BAA5D; }
+    .pager-num.active { background:var(--orange-strong); color:white; border-color:var(--orange-strong); }
     .pager-btn:hover:not(:disabled), .pager-num:hover:not(.active) { background:var(--gray-50); }
 
     .badge { display:inline-block; padding:2px 8px; border-radius:12px; font-size:12px; font-weight:600; white-space:nowrap; }
@@ -345,6 +346,7 @@ const REASON_LABEL: Record<AbsenceReason, string> = {
 })
 export class CrmSubstitutionsComponent implements OnInit {
   private svc  = inject(SubstitutionsService);
+  private readonly confirmDialog = inject(ConfirmService);
   private auth = inject(AuthService);
   private transloco = inject(TranslocoService);
 
@@ -565,18 +567,20 @@ export class CrmSubstitutionsComponent implements OnInit {
 
   cancel(a: Absence): void {
     if (this.cancellingId()) return;
-    if (!confirm(this.transloco.translate('crm.substitutions.cancel.confirm'))) return;
-    this.cancellingId.set(a.id);
-    this.cancelError.set('');
-    this.svc.cancel(a.id).subscribe({
-      next: () => {
-        this.cancellingId.set(null);
-        this.reload(); // state from the backend — do not fake the cancel locally
-      },
-      error: err => {
-        this.cancellingId.set(null);
-        this.cancelError.set(localizedApiErrorMessage(err.error?.error, this.transloco) ?? this.transloco.translate('crm.substitutions.cancel.failed'));
-      },
+    this.confirmDialog.ask(this.transloco.translate('crm.substitutions.cancel.confirm'), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.cancellingId.set(a.id);
+      this.cancelError.set('');
+      this.svc.cancel(a.id).subscribe({
+        next: () => {
+          this.cancellingId.set(null);
+          this.reload(); // state from the backend — do not fake the cancel locally
+        },
+        error: err => {
+          this.cancellingId.set(null);
+          this.cancelError.set(localizedApiErrorMessage(err.error?.error, this.transloco) ?? this.transloco.translate('crm.substitutions.cancel.failed'));
+        },
+      });
     });
   }
 

@@ -73,7 +73,7 @@ const MAX_CSV_BYTES = 5 * 1024 * 1024;
       @switch (status()) {
         @case ('sending') { <span><b>{{ t('editor.locked.sendingTitle') }}</b> {{ t('editor.locked.sendingBody') }}</span> }
         @case ('failed') { <span><b>{{ t('editor.locked.failedTitle') }}</b> {{ sendError() || '' }}</span> }
-        @default { <span><b>{{ t('editor.locked.sentTitle', { date: (sentAt() | date:'d.MM.yyyy, HH:mm') }) }}</b> {{ t('editor.locked.sentBody') }}</span> }
+        @default { <span><b>{{ t('editor.locked.sentTitle', { date: (sentAt() | date:'d MMM y, HH:mm') }) }}</b> {{ t('editor.locked.sentBody') }}</span> }
       }
       <a routerLink="/crm/email-campaigns" [queryParams]="{ tab: 'results', campaign: id }">{{ t('editor.locked.results') }}</a>
     </div>

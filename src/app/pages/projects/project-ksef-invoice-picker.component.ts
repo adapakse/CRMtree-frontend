@@ -46,7 +46,7 @@ interface InvoiceFilters {
       <div class="mo">
         <div class="moh">
           <div class="mot">{{ t(attachTo() ? 'ksef.picker.attachTitle' : 'ksef.picker.title') }}</div>
-          <button class="mox" (click)="closed.emit()">✕</button>
+          <button class="mox" (click)="closed.emit()" [attr.aria-label]="'actions.close' | transloco">✕</button>
         </div>
 
         @if (selectedInvoice(); as invoice) {
@@ -66,28 +66,28 @@ interface InvoiceFilters {
 
             <div class="filters">
               <div class="fg">
-                <label class="fl">{{ t('ksef.picker.filters.dateFrom') }}</label>
-                <input class="fi" type="date" [(ngModel)]="filters.date_from">
+                <label class="fl" for="f-projectksefinv-1">{{ t('ksef.picker.filters.dateFrom') }}</label>
+                <input id="f-projectksefinv-1" class="fi" type="date" [(ngModel)]="filters.date_from">
               </div>
               <div class="fg">
-                <label class="fl">{{ t('ksef.picker.filters.dateTo') }}</label>
-                <input class="fi" type="date" [(ngModel)]="filters.date_to">
+                <label class="fl" for="f-projectksefinv-2">{{ t('ksef.picker.filters.dateTo') }}</label>
+                <input id="f-projectksefinv-2" class="fi" type="date" [(ngModel)]="filters.date_to">
               </div>
               <div class="fg wide">
-                <label class="fl">{{ t('ksef.picker.filters.seller') }}</label>
-                <input class="fi" [(ngModel)]="filters.seller" (keyup.enter)="search()">
+                <label class="fl" for="f-projectksefinv-3">{{ t('ksef.picker.filters.seller') }}</label>
+                <input id="f-projectksefinv-3" class="fi" [(ngModel)]="filters.seller" (keyup.enter)="search()">
               </div>
               <div class="fg">
-                <label class="fl">{{ t('ksef.picker.filters.invoiceNumber') }}</label>
-                <input class="fi" [(ngModel)]="filters.invoice_number" (keyup.enter)="search()">
+                <label class="fl" for="f-projectksefinv-4">{{ t('ksef.picker.filters.invoiceNumber') }}</label>
+                <input id="f-projectksefinv-4" class="fi" [(ngModel)]="filters.invoice_number" (keyup.enter)="search()">
               </div>
               <div class="fg">
-                <label class="fl">{{ t('ksef.picker.filters.netMin') }}</label>
-                <input class="fi" type="number" step="0.01" [(ngModel)]="filters.net_min" (keyup.enter)="search()">
+                <label class="fl" for="f-projectksefinv-5">{{ t('ksef.picker.filters.netMin') }}</label>
+                <input id="f-projectksefinv-5" class="fi" type="number" step="0.01" [(ngModel)]="filters.net_min" (keyup.enter)="search()">
               </div>
               <div class="fg">
-                <label class="fl">{{ t('ksef.picker.filters.netMax') }}</label>
-                <input class="fi" type="number" step="0.01" [(ngModel)]="filters.net_max" (keyup.enter)="search()">
+                <label class="fl" for="f-projectksefinv-6">{{ t('ksef.picker.filters.netMax') }}</label>
+                <input id="f-projectksefinv-6" class="fi" type="number" step="0.01" [(ngModel)]="filters.net_max" (keyup.enter)="search()">
               </div>
               <button class="btn btn-p" [disabled]="isLoading()" (click)="search()">{{ t('ksef.picker.search') }}</button>
             </div>

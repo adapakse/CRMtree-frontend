@@ -6,6 +6,8 @@ import {
 } from '../../../core/services/crm-seo.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summary.component';
+import { ConfirmService } from '../../../core/services/confirm.service';
+import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
 
 const SLOT_TYPE_LABELS: Record<SeoSlotType, string> = {
   expert_comment: 'crm.seo.contentSlots.types.expert_comment',
@@ -146,7 +148,7 @@ const SLOT_TYPE_LABELS: Record<SeoSlotType, string> = {
     .slot-status.removed { background: var(--gray-100); color: var(--gray-600); }
     .slot-brief { font-size: 0.85rem; color: var(--gray-800); margin: 0.3rem 0 0; }
     .field-label { display: block; font-size: 0.72rem; font-weight: 600; color: var(--gray-700); margin: 0.55rem 0 0.2rem; }
-    .field-input { width: 100%; border: 1px solid var(--gray-200); border-radius: 8px; padding: 0.45rem 0.6rem; font-family: inherit; font-size: 0.82rem; }
+    .field-input { width: 100%; border: 1.5px solid var(--gray-200); border-radius: 10px; padding: 0.45rem 0.6rem; font-family: inherit; font-size: 0.82rem; }
     .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
     @media (max-width: 640px) { .field-row { grid-template-columns: 1fr; } }
     .suggestion { border-left: 3px solid var(--orange); background: var(--orange-pale); padding: 0.55rem 0.7rem; border-radius: 0 6px 6px 0; margin-top: 0.55rem; }
@@ -171,6 +173,7 @@ export class SeoContentSlotsComponent {
   readonly screenshotAdded = output<void>();
 
   readonly seoService = inject(CrmSeoService);
+  private readonly confirmDialog = inject(ConfirmService);
   private toast = inject(ToastService);
   private transloco = inject(TranslocoService);
 
@@ -236,7 +239,7 @@ export class SeoContentSlotsComponent {
         this.screenshotAdded.emit();
         this.toast.success(this.transloco.translate('crm.seo.contentSlots.toasts.screenshotUploaded'));
       },
-      error: (err) => { this.busy.set(false); this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.contentSlots.toasts.screenshotUploadFailed')); },
+      error: (err) => { this.busy.set(false); this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.contentSlots.toasts.screenshotUploadFailed')); },
     });
   }
 
@@ -255,17 +258,19 @@ export class SeoContentSlotsComponent {
         this.busy.set(false);
         this.toast.error(err?.error?.details?.[0]?.field
           ? this.transloco.translate('crm.seo.contentSlots.toasts.checkField', { field: err.error.details[0].field })
-          : err?.error?.error ?? this.transloco.translate('crm.seo.contentSlots.toasts.insertFailed'));
+          : localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.contentSlots.toasts.insertFailed'));
       },
     });
   }
 
   remove(slot: SeoEnrichmentSlot): void {
-    if (!confirm(this.transloco.translate('crm.seo.contentSlots.removeConfirm'))) return;
-    this.busy.set(true);
-    this.seoService.removeSlot(this.content().id, slot.id).subscribe({
-      next: (updated) => { this.busy.set(false); this.contentChanged.emit(updated); },
-      error: (err) => { this.busy.set(false); this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.contentSlots.toasts.removeFailed')); },
+    this.confirmDialog.ask(this.transloco.translate('crm.seo.contentSlots.removeConfirm'), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.busy.set(true);
+      this.seoService.removeSlot(this.content().id, slot.id).subscribe({
+        next: (updated) => { this.busy.set(false); this.contentChanged.emit(updated); },
+        error: (err) => { this.busy.set(false); this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.contentSlots.toasts.removeFailed')); },
+      });
     });
   }
 

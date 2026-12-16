@@ -13,6 +13,7 @@ import {
 import { AuthService } from '../../../core/auth/auth.service';
 import { TooltipComponent } from '../../../shared/components/tooltip/tooltip.component';
 import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
+import { ActivateDirective } from '../../../shared/utils/activate.directive';
 
 const CHURN_RISK_LEVELS = ['critical', 'high', 'medium', 'low'];
 
@@ -55,7 +56,7 @@ function healthColor(engagement: number): string {
   selector: 'wt-crm-reports-partners',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, FormsModule, RouterModule, TooltipComponent, TranslocoDirective, TranslocoPipe],
+  imports: [ActivateDirective, CommonModule, FormsModule, RouterModule, TooltipComponent, TranslocoDirective, TranslocoPipe],
   providers: [provideTranslocoScope('crm')],
   template: `
 <ng-container *transloco="let t; prefix: 'crm'">
@@ -104,7 +105,7 @@ function healthColor(engagement: number): string {
     </button>
   </div>
 
-  <div *ngIf="loading" style="height:3px;background:linear-gradient(90deg,#3BAA5D,#4DC671);border-radius:2px"></div>
+  <div *ngIf="loading" style="height:3px;background:linear-gradient(90deg,var(--orange-strong),#4DC671);border-radius:2px"></div>
 
   <div *ngIf="!loading && !kpi" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;color:var(--gray-400)">
     <div class="ico-tile ico-tile--lg" style="margin:0 auto 12px"><i class="ei ei-trending-up"></i></div>
@@ -116,29 +117,29 @@ function healthColor(engagement: number): string {
 
   <!-- KPI ROW -->
   <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px">
-    <div class="stat-card stat-clickable" (click)="goToPartners()" [title]="t('reports.partners.kpi.showPartnersTooltip')">
-      <div class="stat-val" style="color:oklch(from #3baa5d max(l, var(--text-min-l)) c h);font-size:20px">{{ kpi.gross_turnover_pln | number:'1.0-0' }}</div>
+    <div class="stat-card stat-clickable" (click)="goToPartners()" [title]="t('reports.partners.kpi.showPartnersTooltip')" wtActivate>
+      <div class="stat-val" style="color:var(--orange-text);font-size:20px">{{ kpi.gross_turnover_pln | number:'1.0-0' }}</div>
       <div class="stat-lbl">{{ t('reports.partners.grossTurnoverPln') }}<wt-tooltip key="crm.partners.kpi.gross_turnover"></wt-tooltip></div>
       <div class="stat-trend" *ngIf="prevKpi" [style.color]="kpi.gross_turnover_pln >= prevKpi.gross_turnover_pln ? 'oklch(from #16a34a max(l, var(--text-min-l)) c h)' : 'oklch(from #dc2626 max(l, var(--text-min-l)) c h)'">
         {{ kpi.gross_turnover_pln >= (prevKpi?.gross_turnover_pln||0) ? '↑' : '↓' }} {{ t('reports.partners.kpi.vsPrevious', { delta: deltaLabel(kpi.gross_turnover_pln, prevKpi?.gross_turnover_pln||0) }) }}
       </div>
     </div>
-    <div class="stat-card stat-clickable" (click)="goToPartners()" [title]="t('reports.partners.kpi.showPartnersTooltip')">
+    <div class="stat-card stat-clickable" (click)="goToPartners()" [title]="t('reports.partners.kpi.showPartnersTooltip')" wtActivate>
       <div class="stat-val" style="color:oklch(from #22c55e max(l, var(--text-min-l)) c h);font-size:20px">{{ kpi.revenue_pln | number:'1.0-0' }}</div>
       <div class="stat-lbl">{{ t('reports.partners.kpi.revenueMarginPln') }}<wt-tooltip key="crm.partners.kpi.revenue"></wt-tooltip></div>
       <div class="stat-trend" style="color:var(--gray-400)">{{ t('reports.partners.marginShare', { percent: (kpi.margin_pct | number:'1.0-1') }) }}</div>
     </div>
-    <div class="stat-card stat-clickable" (click)="goToPartners()" [title]="t('reports.partners.kpi.showPartnersTooltip')">
+    <div class="stat-card stat-clickable" (click)="goToPartners()" [title]="t('reports.partners.kpi.showPartnersTooltip')" wtActivate>
       <div class="stat-val" style="color:oklch(from #3b82f6 max(l, var(--text-min-l)) c h);font-size:20px">{{ kpi.fees_pln | number:'1.0-0' }}</div>
       <div class="stat-lbl">{{ t('reports.partners.kpi.feesPln') }}<wt-tooltip key="crm.partners.kpi.fees"></wt-tooltip></div>
       <div class="stat-trend" style="color:var(--gray-400)">{{ t('reports.partners.kpi.feeRateShare', { percent: (kpi.fee_rate_pct | number:'1.0-1') }) }}</div>
     </div>
-    <div class="stat-card stat-clickable" (click)="goToPartners()" [title]="t('reports.partners.kpi.showPartnersTooltip')">
+    <div class="stat-card stat-clickable" (click)="goToPartners()" [title]="t('reports.partners.kpi.showPartnersTooltip')" wtActivate>
       <div class="stat-val" style="color:#A855F7;font-size:20px">{{ kpi.transactions_count | number }}</div>
       <div class="stat-lbl">{{ t('partnerDetail.sales.kpi.transactions') }}<wt-tooltip key="crm.partners.kpi.transactions"></wt-tooltip></div>
       <div class="stat-trend" style="color:var(--gray-400)">{{ t('reports.partners.kpi.productsCount', { count: (kpi.pax_count | number) }) }}</div>
     </div>
-    <div class="stat-card stat-clickable" (click)="goToPartners()" [title]="t('reports.partners.kpi.showPartnersTooltip')">
+    <div class="stat-card stat-clickable" (click)="goToPartners()" [title]="t('reports.partners.kpi.showPartnersTooltip')" wtActivate>
       <div class="stat-val" style="color:oklch(from #f59e0b max(l, var(--text-min-l)) c h);font-size:20px">{{ kpi.partners_count }}</div>
       <div class="stat-lbl">{{ t('reports.partners.kpi.activePartners') }}<wt-tooltip key="crm.partners.kpi.active_partners"></wt-tooltip></div>
       <div class="stat-trend" *ngIf="prevKpi" [style.color]="kpi.gross_turnover_pln >= (prevKpi?.gross_turnover_pln||0) ? 'oklch(from #16a34a max(l, var(--text-min-l)) c h)' : 'oklch(from #dc2626 max(l, var(--text-min-l)) c h)'">
@@ -189,7 +190,7 @@ function healthColor(engagement: number): string {
                 </div>
               </td>
               <td *ngIf="isManager" style="padding:10px;text-align:center;font-size:12px;color:var(--gray-500)">{{ p.salesperson_name || '—' }}</td>
-              <td style="padding:10px;text-align:center;font-family:'Sora',sans-serif;font-weight:700;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h)">{{ p.gross_turnover_pln | number:'1.0-0' }}</td>
+              <td style="padding:10px;text-align:center;font-family:'Sora',sans-serif;font-weight:700;color:var(--orange-text)">{{ p.gross_turnover_pln | number:'1.0-0' }}</td>
               <td style="padding:10px;text-align:center">
                 <div style="height:6px;background:var(--gray-100);border-radius:3px;overflow:hidden;width:60px;margin:0 auto">
                   <div [style.width.%]="marginPct(p.gross_turnover_pln, p.revenue_pln)" [style.background]="marginColor(p.gross_turnover_pln, p.revenue_pln)" style="height:100%;border-radius:3px"></div>
@@ -222,7 +223,7 @@ function healthColor(engagement: number): string {
         <div *ngFor="let p of byProduct; let i = index">
           <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px">
             <span style="color:var(--gray-700)"><i class="ei ei-{{ productIcon(p.product_type) }}"></i> {{ productLabel(p.product_type) }}</span>
-            <span style="font-weight:700;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h)">{{ (p.gross_turnover_pln/1000).toFixed(0) }}k PLN</span>
+            <span style="font-weight:700;color:var(--orange-text)">{{ (p.gross_turnover_pln/1000).toFixed(0) }}k PLN</span>
           </div>
           <div style="height:6px;background:var(--gray-100);border-radius:3px;overflow:hidden">
             <div [style.width.%]="barPct(p.gross_turnover_pln, byProduct[0]?.gross_turnover_pln)" [style.background]="PROD_COLORS[i % PROD_COLORS.length]" style="height:100%;border-radius:3px;opacity:.85"></div>
@@ -245,7 +246,7 @@ function healthColor(engagement: number): string {
       <div #revLabels style="display:flex;gap:4px;margin-top:4px"></div>
       <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--gray-100);display:flex;justify-content:space-between;font-size:12px">
         <span style="color:var(--gray-500)">{{ t('reports.partners.trend.totalTurnover') }}</span>
-        <span style="font-weight:700;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h);font-family:'Sora',sans-serif">{{ kpi.gross_turnover_pln | number:'1.0-0' }} PLN</span>
+        <span style="font-weight:700;color:var(--orange-text);font-family:'Sora',sans-serif">{{ kpi.gross_turnover_pln | number:'1.0-0' }} PLN</span>
       </div>
     </div>
 
@@ -264,12 +265,12 @@ function healthColor(engagement: number): string {
             <div style="font-size:10px;color:var(--gray-400)">{{ t('reports.partners.partnersCount', { count: +r.partners_count }) }}</div>
           </div>
           <div style="text-align:right">
-            <div style="font-size:12px;font-weight:700;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h)">{{ (r.gross_turnover_pln/1000).toFixed(0) }}k</div>
+            <div style="font-size:12px;font-weight:700;color:var(--orange-text)">{{ (r.gross_turnover_pln/1000).toFixed(0) }}k</div>
             <div style="font-size:10px;color:oklch(from #22c55e max(l, var(--text-min-l)) c h)">{{ t('reports.partners.marginShare', { percent: calcMargin(r.gross_turnover_pln, r.revenue_pln) }) }}</div>
           </div>
         </div>
         <div style="height:5px;background:var(--gray-100);border-radius:3px;overflow:hidden">
-          <div [style.width.%]="barPct(r.gross_turnover_pln, byRep[0]?.gross_turnover_pln)" style="height:100%;background:#3BAA5D;border-radius:3px"></div>
+          <div [style.width.%]="barPct(r.gross_turnover_pln, byRep[0]?.gross_turnover_pln)" style="height:100%;background:var(--orange-strong);border-radius:3px"></div>
         </div>
       </div>
       <div *ngIf="!byRep.length" style="color:var(--gray-400);font-size:12px;text-align:center;padding:20px">{{ t('reports.partners.noData') }}</div>
@@ -281,7 +282,7 @@ function healthColor(engagement: number): string {
       <div style="display:flex;flex-direction:column;gap:10px">
         <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--gray-50);border:1px solid color-mix(in srgb, #bbf7d0 var(--tint-mix), var(--surface));border-radius:12px">
           <span style="font-size:12px;color:oklch(from #166534 max(l, var(--text-min-l)) c h)">{{ t('reports.partners.columns.grossTurnover') }}</span>
-          <span style="font-family:'Sora',sans-serif;font-weight:700;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h)">{{ kpi.gross_turnover_pln | number:'1.0-0' }}</span>
+          <span style="font-family:'Sora',sans-serif;font-weight:700;color:var(--orange-text)">{{ kpi.gross_turnover_pln | number:'1.0-0' }}</span>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--gray-50);border:1px solid color-mix(in srgb, #bbf7d0 var(--tint-mix), var(--surface));border-radius:12px">
           <span style="font-size:12px;color:oklch(from #166534 max(l, var(--text-min-l)) c h)">{{ t('reports.partners.summary.revenueMargin') }}</span>
@@ -330,7 +331,7 @@ function healthColor(engagement: number): string {
       </div>
     </div>
     <a routerLink="/crm/dashboard" [queryParams]="{tab: 'churn'}"
-       style="display:block;margin-top:14px;font-size:12px;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h);font-weight:600;text-decoration:none"
+       style="display:block;margin-top:14px;font-size:12px;color:var(--orange-text);font-weight:600;text-decoration:none"
        (mouseenter)="$any($event.currentTarget).style.textDecoration='underline'"
        (mouseleave)="$any($event.currentTarget).style.textDecoration='none'">
       {{ t('reports.partners.churn.showAll') }} →
@@ -366,11 +367,11 @@ function healthColor(engagement: number): string {
               (mouseleave)="$any($event.currentTarget).style.background=''"
               [title]="p.partner_id ? t('reports.partners.openPartnerTooltip') : ''">
             <td style="padding:8px 14px">
-              <span *ngIf="p.partner_id" style="font-weight:600;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h)">{{ p.partner_name }}</span>
+              <span *ngIf="p.partner_id" style="font-weight:600;color:var(--orange-text)">{{ p.partner_name }}</span>
               <span *ngIf="!p.partner_id" style="color:var(--gray-500)">{{ p.partner_name }}</span>
             </td>
             <td *ngIf="isManager" style="padding:8px 10px;color:var(--gray-400);font-size:12px">{{ p.salesperson_name || '—' }}</td>
-            <td style="padding:8px 10px;text-align:right;font-weight:700;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h);font-family:'Sora',sans-serif">{{ p.gross_turnover_pln | number:'1.0-0' }}</td>
+            <td style="padding:8px 10px;text-align:right;font-weight:700;color:var(--orange-text);font-family:'Sora',sans-serif">{{ p.gross_turnover_pln | number:'1.0-0' }}</td>
             <td style="padding:8px 10px;text-align:right;color:var(--gray-700)">{{ p.net_turnover_pln | number:'1.0-0' }}</td>
             <td style="padding:8px 10px;text-align:right;color:oklch(from #3b82f6 max(l, var(--text-min-l)) c h)">{{ p.fees_pln | number:'1.0-0' }}</td>
             <td style="padding:8px 10px;text-align:right;color:oklch(from #22c55e max(l, var(--text-min-l)) c h);font-weight:600">{{ p.revenue_pln | number:'1.0-0' }}</td>
@@ -394,7 +395,7 @@ function healthColor(engagement: number): string {
           <tr style="background:var(--gray-50);border-top:2px solid var(--gray-200);font-weight:700">
             <td style="padding:8px 14px">{{ t('reports.partners.allPartners.total') }}</td>
             <td *ngIf="isManager"></td>
-            <td style="padding:8px 10px;text-align:right;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h);font-family:'Sora',sans-serif">{{ kpi.gross_turnover_pln | number:'1.0-0' }}</td>
+            <td style="padding:8px 10px;text-align:right;color:var(--orange-text);font-family:'Sora',sans-serif">{{ kpi.gross_turnover_pln | number:'1.0-0' }}</td>
             <td style="padding:8px 10px;text-align:right">{{ kpi.net_turnover_pln | number:'1.0-0' }}</td>
             <td style="padding:8px 10px;text-align:right;color:oklch(from #3b82f6 max(l, var(--text-min-l)) c h)">{{ kpi.fees_pln | number:'1.0-0' }}</td>
             <td style="padding:8px 10px;text-align:right;color:oklch(from #22c55e max(l, var(--text-min-l)) c h)">{{ kpi.revenue_pln | number:'1.0-0' }}</td>
@@ -588,7 +589,7 @@ export class CrmReportsPartnersComponent implements OnInit, AfterViewInit {
       const col = document.createElement('div');
       col.style.cssText = 'flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px';
       col.innerHTML = `
-        <div style="font-size:10px;font-weight:700;color:${isLast?'oklch(from #3baa5d max(l, var(--text-min-l)) c h)':'var(--gray-400)'}">${d.gross_turnover_pln>0?(d.gross_turnover_pln/1000).toFixed(0)+'k':''}</div>
+        <div style="font-size:10px;font-weight:700;color:${isLast?'var(--orange-text)':'var(--gray-400)'}">${d.gross_turnover_pln>0?(d.gross_turnover_pln/1000).toFixed(0)+'k':''}</div>
         <div style="width:100%;height:${h}px;background:${isLast?'#3BAA5D':'color-mix(in srgb, #bbf7d0 var(--tint-mix), var(--surface))'};border-radius:3px 3px 0 0"></div>`;
       el.appendChild(col);
       const lbl = document.createElement('div');

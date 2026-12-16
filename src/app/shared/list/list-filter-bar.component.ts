@@ -63,7 +63,7 @@ import { ListFilter, ListQueryState, ListSortOption, ListSortOrder } from './lis
     /* The same white filter card as on Leads: fields and the sort order on top, one pill per filter below.
        Pills are filters; fields and actions keep rounded corners. Every control has the depth of a secondary button. */
     :host { display:flex; flex-direction:column; gap:12px; padding:12px 16px; background:var(--surface); border-radius:var(--radius); box-shadow:var(--shadow-filter);
-            --bar-shadow:0 5px 14px rgba(0,0,0,.081); --bar-ring:0 0 0 3px rgba(59,170,93,.12);
+            --bar-shadow:0 5px 14px rgba(0,0,0,.081); --bar-ring:var(--ring-field);
             /* Brand green dark enough for AA text on white and on the pale green; light enough on the dark theme. */
             --bar-green-text:oklch(from var(--orange) max(min(l, 0.52), var(--text-min-l)) c h); }
     .search-row, .chip-row { display:flex; flex-wrap:wrap; align-items:center; min-width:0; }

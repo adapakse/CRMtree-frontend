@@ -10,6 +10,7 @@ import { ListColumnHeaderComponent } from '../../list/list-column-header.compone
 import { ListPagerComponent } from '../../list/list-pager.component';
 import { ListQueryState, createListLoader } from '../../list/list-query';
 import { ATTACHMENT_ACCEPTED_EXTENSIONS, ATTACHMENT_MAX_SIZE_MB, formatAttachmentSize } from './attachment-files';
+import { ConfirmService } from '../../../core/services/confirm.service';
 
 @Component({
   selector: 'wt-entity-attachments',
@@ -25,7 +26,7 @@ import { ATTACHMENT_ACCEPTED_EXTENSIONS, ATTACHMENT_MAX_SIZE_MB, formatAttachmen
               @for (file of list.result()?.items ?? []; track file.id) {
                 <span class="chip" [class.busy]="busyIds().includes(file.id)">
                   <span class="file-kind" aria-hidden="true">{{ fileExtension(file.filename) }}</span>
-                  <button type="button" class="chip-name" (click)="download(file)" [disabled]="busyIds().includes(file.id)" [attr.title]="file.filename + ' · ' + (file.author_name || '—') + ' · ' + (file.created_at | date:'dd.MM.yyyy HH:mm')">{{ file.filename }}</button>
+                  <button type="button" class="chip-name" (click)="download(file)" [disabled]="busyIds().includes(file.id)" [attr.title]="file.filename + ' · ' + (file.author_name || '—') + ' · ' + (file.created_at | date:'d MMM y, HH:mm')">{{ file.filename }}</button>
                   <span class="chip-size">{{ formatSize(file.file_size) }}</span>
                   @if (list.result()?.can_write && canUpload()) {
                     <button type="button" class="chip-remove" (click)="remove(file)" [disabled]="busyIds().includes(file.id)" [attr.aria-label]="t('delete') + ': ' + file.filename" [attr.title]="t('delete')">×</button>
@@ -129,7 +130,7 @@ import { ATTACHMENT_ACCEPTED_EXTENSIONS, ATTACHMENT_MAX_SIZE_MB, formatAttachmen
                     </td>
                     }
                     <td>{{ file.author_name || '—' }}</td>
-                    <td>{{ file.created_at | date:'dd.MM.yyyy HH:mm' }}</td>
+                    <td>{{ file.created_at | date:'d MMM y, HH:mm' }}</td>
                     <td class="actions">
                       <button type="button" class="btn btn-g btn-sm" (click)="download(file)" [disabled]="busyIds().includes(file.id)">{{ t('download') }}</button>
                       @if (file.source_type === sourceType() && file.source_id === '' + sourceId() && canUpload() && list.result()?.can_write) {
@@ -150,25 +151,25 @@ import { ATTACHMENT_ACCEPTED_EXTENSIONS, ATTACHMENT_MAX_SIZE_MB, formatAttachmen
     :host{display:block;min-width:0;flex-shrink:0}section{padding:12px;min-width:0;color:var(--gray-700,var(--gray-700));font-size:12px}section.compact{padding:6px 0 0}
     .toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
     .search-wrap{position:relative;display:flex;align-items:center}.search-wrap svg{position:absolute;left:10px;width:15px;height:15px;color:var(--gray-400,var(--gray-400));pointer-events:none}
-    .search{background:var(--gray-100,var(--gray-100));border:1px solid var(--gray-200,color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface)));border-radius:8px;padding:8px 14px 8px 34px;font-size:14px;width:220px;outline:none;font-family:inherit}.search:focus{border-color:var(--orange,#3BAA5D);background:var(--surface)}
-    .sel{appearance:none;-webkit-appearance:none;background:var(--gray-100,var(--gray-100)) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>") no-repeat right 10px center;border:1px solid var(--gray-200,color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface)));border-radius:8px;padding:6px 30px 6px 10px;font-size:12px;color:var(--gray-700,var(--gray-700));outline:none;font-family:inherit;cursor:pointer;max-width:240px}.sel:focus{border-color:var(--orange,#3BAA5D)}
+    .search{background:var(--gray-100,var(--gray-100));border:1px solid var(--gray-200,color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface)));border-radius:8px;padding:8px 14px 8px 34px;font-size:14px;width:220px;outline:none;font-family:inherit}.search:focus{border-color:var(--orange,var(--orange-strong));background:var(--surface)}
+    .sel{appearance:none;-webkit-appearance:none;background:var(--gray-100,var(--gray-100)) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>") no-repeat right 10px center;border:1px solid var(--gray-200,color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface)));border-radius:8px;padding:6px 30px 6px 10px;font-size:12px;color:var(--gray-700,var(--gray-700));outline:none;font-family:inherit;cursor:pointer;max-width:240px}.sel:focus{border-color:var(--orange,var(--orange-strong))}
     .toolbar :is(.sel,.search){height:30px !important;min-height:30px !important;padding-top:0 !important;padding-bottom:0 !important;font-size:12px !important;border-radius:8px !important;box-sizing:border-box}
     .toolbar .search{width:200px}
     .toolbar .date-range input.sel[type=date]{width:128px;padding:0 10px !important;font-weight:500}
-    .date-range{display:inline-flex;align-items:center;gap:4px}.date-range .sel{padding:4px 6px;width:128px;background-image:none}.date-range.on .sel{border-color:var(--orange,#3BAA5D)}
+    .date-range{display:inline-flex;align-items:center;gap:4px}.date-range .sel{padding:4px 6px;width:128px;background-image:none}.date-range.on .sel{border-color:var(--orange,var(--orange-strong))}
     .date-range-lbl,.date-range-endpoint{font-size:12px;font-weight:500;color:var(--gray-500,var(--gray-500));white-space:nowrap}
-    .date-range-x{font:inherit;border:0;background:none;cursor:pointer;font-size:16px;line-height:1;color:var(--gray-400,var(--gray-400));padding:0 2px}.date-range-x:hover{color:var(--orange,oklch(from #3baa5d max(l, var(--text-min-l)) c h))}
+    .date-range-x{font:inherit;border:0;background:none;cursor:pointer;font-size:16px;line-height:1;color:var(--gray-400,var(--gray-400));padding:0 2px}.date-range-x:hover{color:var(--orange,var(--orange-text))}
     .attachment-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}h3{font-size:14px;margin:0;flex:1}h3 span{color:var(--gray-500);font-weight:400}
     .hint{color:var(--gray-500);margin:0 0 12px;line-height:1.5}.table-scroll{overflow:auto;margin:12px 0}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:8px 8px;border-bottom:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));vertical-align:top}th{font-size:12px;white-space:nowrap;background:var(--gray-50)}
     .file{min-width:140px;max-width:220px}.file .file-link{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}small{display:block;color:var(--gray-500);margin-top:4px}.file-link,a{color:var(--orange-dark,oklch(from #15803d max(l, var(--text-min-l)) c h));text-decoration:none}.file-link{font:inherit;border:0;background:none;cursor:pointer;text-align:left;padding:0;overflow-wrap:anywhere}
-    .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-radius:8px;border:1px dashed transparent}.chips.drop-active{border-color:var(--orange,#3BAA5D);background:var(--orange-pale,color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface)));padding:6px}
-    .chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-width:0;height:30px;padding:0 4px 0 10px;border:1px solid var(--gray-200,color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface)));border-radius:999px;background:var(--gray-50,var(--gray-50));font-size:12px;box-shadow:0 2px 6px rgba(0,0,0,.06);transition:border-color .15s,box-shadow .15s}.chip:hover{border-color:var(--orange,#3BAA5D);box-shadow:0 1px 2px rgba(0,0,0,.06)}.chip.busy{opacity:.6}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-radius:8px;border:1px dashed transparent}.chips.drop-active{border-color:var(--orange,var(--orange-strong));background:var(--orange-pale,color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface)));padding:6px}
+    .chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-width:0;height:30px;padding:0 4px 0 10px;border:1px solid var(--gray-200,color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface)));border-radius:999px;background:var(--gray-50,var(--gray-50));font-size:12px;box-shadow:0 2px 6px rgba(0,0,0,.06);transition:border-color .15s,box-shadow .15s}.chip:hover{border-color:var(--orange,var(--orange-strong));box-shadow:0 1px 2px rgba(0,0,0,.06)}.chip.busy{opacity:.6}
     .chip-name{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:var(--gray-800,var(--gray-800));font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}.chip-name:hover{color:var(--orange-dark,oklch(from #2f8f4d max(l, var(--text-min-l)) c h));text-decoration:underline}
     .chip-size{color:var(--gray-400);font-size:12px;white-space:nowrap}.chip-remove{font:inherit;border:0;background:none;color:var(--gray-400);cursor:pointer;width:20px;height:20px;border-radius:50%;line-height:1;font-size:16px;padding:0}.chip-remove:hover{background:color-mix(in srgb, #fee2e2 var(--tint-mix), var(--surface));color:oklch(from #b91c1c max(l, var(--text-min-l)) c h)}
     .file-kind{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:oklch(from #dc2626 max(l, var(--text-min-l)) c h)}
-    .chip.add{font:inherit;font-size:12px;font-weight:500;color:var(--orange-dark,oklch(from #2f8f4d max(l, var(--text-min-l)) c h));border:1px dashed var(--orange,#3BAA5D);background:var(--orange-pale,var(--gray-200));box-shadow:none;padding:0 12px;cursor:pointer;position:relative;overflow:hidden}.chip.add:hover{background:color-mix(in srgb, #d5eedd var(--tint-mix), var(--surface))}.chip.add input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.chip.add:focus-within,.chip.add:focus-visible{outline:2px solid var(--orange,#3BAA5D);outline-offset:2px}
+    .chip.add{font:inherit;font-size:12px;font-weight:500;color:var(--orange-dark,oklch(from #2f8f4d max(l, var(--text-min-l)) c h));border:1px dashed var(--orange,var(--orange-strong));background:var(--orange-pale,var(--gray-200));box-shadow:none;padding:0 12px;cursor:pointer;position:relative;overflow:hidden}.chip.add:hover{background:color-mix(in srgb, #d5eedd var(--tint-mix), var(--surface))}.chip.add input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.chip.add:focus-within,.chip.add:focus-visible{outline:2px solid var(--orange,var(--orange-strong));outline-offset:2px}
     .chip-state{font:inherit;border:0;background:none;color:var(--gray-500);font-size:12px;padding:0 4px}
-    .upload{position:relative;overflow:hidden;cursor:pointer}.upload input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.upload:focus-within{outline:2px solid var(--orange,#3BAA5D);outline-offset:2px}.disabled,button:disabled{opacity:.5;cursor:default}.danger{color:oklch(from #b91c1c max(l, var(--text-min-l)) c h)}.actions{white-space:nowrap}.actions button+button{margin-left:4px}.state{text-align:center;padding:20px;color:var(--gray-500)}.badge{background:var(--gray-100);border-radius:4px;padding:4px 6px;white-space:nowrap; border:var(--pill-border); }.group td{background:var(--orange-pale,color-mix(in srgb, #f0fdf4 var(--tint-mix), var(--surface)));font-weight:600;color:var(--orange-dark,oklch(from #15803d max(l, var(--text-min-l)) c h))}
+    .upload{position:relative;overflow:hidden;cursor:pointer}.upload input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.upload:focus-within{outline:2px solid var(--orange,var(--orange-strong));outline-offset:2px}.disabled,button:disabled{opacity:.5;cursor:default}.danger{color:oklch(from #b91c1c max(l, var(--text-min-l)) c h)}.actions{white-space:nowrap}.actions button+button{margin-left:4px}.state{text-align:center;padding:20px;color:var(--gray-500)}.badge{background:var(--gray-100);border-radius:4px;padding:4px 6px;white-space:nowrap; border:var(--pill-border); }.group td{background:var(--orange-pale,color-mix(in srgb, #f0fdf4 var(--tint-mix), var(--surface)));font-weight:600;color:var(--orange-dark,oklch(from #15803d max(l, var(--text-min-l)) c h))}
   `],
 })
 export class EntityAttachmentsComponent {
@@ -189,6 +190,7 @@ export class EntityAttachmentsComponent {
   readonly busyIds = signal<string[]>([]);
   readonly query = new ListQueryState();
   private readonly api = inject(EntityAttachmentsApiService);
+  private readonly confirmDialog = inject(ConfirmService);
   private readonly toast = inject(ToastService);
   private readonly transloco = inject(TranslocoService);
   private readonly route = inject(ActivatedRoute);
@@ -321,10 +323,12 @@ export class EntityAttachmentsComponent {
   }
 
   remove(file: EntityAttachment): void {
-    if (!confirm(this.transloco.translate('attachments.deleteConfirm', { name: file.filename }))) return;
-    this.busyIds.update(ids => [...ids, file.id]);
-    this.api.delete(file).pipe(finalize(() => this.busyIds.update(ids => ids.filter(id => id !== file.id)))).subscribe({
-      next: () => this.list.reload(), error: () => this.toast.error(this.text('deleteFailed')),
+    this.confirmDialog.ask(this.transloco.translate('attachments.deleteConfirm', { name: file.filename }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.busyIds.update(ids => [...ids, file.id]);
+      this.api.delete(file).pipe(finalize(() => this.busyIds.update(ids => ids.filter(id => id !== file.id)))).subscribe({
+        next: () => this.list.reload(), error: () => this.toast.error(this.text('deleteFailed')),
+      });
     });
   }
 }

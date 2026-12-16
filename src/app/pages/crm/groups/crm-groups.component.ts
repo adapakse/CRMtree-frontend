@@ -8,11 +8,13 @@ import { AuthService } from '../../../core/auth/auth.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summary.component';
+import { ConfirmService } from '../../../core/services/confirm.service';
+import { ActivateDirective } from '../../../shared/utils/activate.directive';
 
 @Component({
   selector: 'wt-crm-groups',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
+  imports: [ActivateDirective, CommonModule, RouterModule, FormsModule, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
   providers: [provideTranslocoScope('crm')],
   template: `
 <ng-container *transloco="let t; prefix: 'crm'">
@@ -27,7 +29,7 @@ import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summ
   <div *ngIf="!loading" class="groups-grid">
     <div *ngFor="let g of groups" class="group-card"
          [class.highlighted]="g.id === highlightedId"
-         (click)="viewGroup(g)">
+         (click)="viewGroup(g)" wtActivate>
       <div class="gc-header">
         <div class="ico-tile"><i class="ei ei-building"></i></div>
         <div class="gc-title">
@@ -67,7 +69,7 @@ import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summ
         <div class="vp-header-actions">
           <span *ngIf="viewingGroup.source==='dwh'" class="dwh-tag">DWH</span>
           <button class="icon-btn" *ngIf="isManager && viewingGroup.source !== 'dwh'" (click)="editGroup(viewingGroup)"><i class="ei ei-pencil"></i></button>
-          <button class="close-btn" (click)="closeViewPanel()">✕</button>
+          <button class="close-btn" (click)="closeViewPanel()" [attr.aria-label]="'actions.close' | transloco">✕</button>
         </div>
       </div>
 
@@ -185,6 +187,7 @@ import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summ
 })
 export class CrmGroupsComponent implements OnInit {
   private api   = inject(CrmApiService);
+  private readonly confirmDialog = inject(ConfirmService);
   private zone  = inject(NgZone);
   private cdr   = inject(ChangeDetectorRef);
   private auth  = inject(AuthService);
@@ -281,8 +284,10 @@ export class CrmGroupsComponent implements OnInit {
 
   deleteGroup() {
     if (!this.editingGroup) return;
-    if (!confirm(this.transloco.translate('crm.partnerGroups.messages.deleteConfirm', { name: this.editingGroup.name }))) return;
-    this.saving = true;
-    this.api.deleteGroup(this.editingGroup.id!).subscribe({ next: () => { this.saving = false; this.closePanel(); this.loadGroups(); }, error: () => { this.saving = false; this.toast.error(this.transloco.translate('crm.partnerGroups.messages.deleteFailed')); } });
+    this.confirmDialog.ask(this.transloco.translate('crm.partnerGroups.messages.deleteConfirm', { name: this.editingGroup.name }), { danger: true }).then(ok => {
+      if (!ok || !this.editingGroup) return;
+      this.saving = true;
+      this.api.deleteGroup(this.editingGroup.id!).subscribe({ next: () => { this.saving = false; this.closePanel(); this.loadGroups(); }, error: () => { this.saving = false; this.toast.error(this.transloco.translate('crm.partnerGroups.messages.deleteFailed')); } });
+    });
   }
 }

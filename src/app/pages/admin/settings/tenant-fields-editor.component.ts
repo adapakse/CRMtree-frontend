@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslocoService } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Observable } from 'rxjs';
 import { ToastService } from '../../../core/services/toast.service';
 import {
@@ -8,6 +8,7 @@ import {
   TenantFieldsService,
 } from '../../../core/services/tenant-fields.service';
 import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
+import { ConfirmService } from '../../../core/services/confirm.service';
 
 const FIELD_TYPE_OPTIONS: { value: TenantFieldType; labelKey: string }[] = [
   { value: 'text', labelKey: 'text' },
@@ -32,7 +33,7 @@ function parseOptions(text: string): string[] {
 @Component({
   selector: 'app-tenant-fields-editor',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="tfe">
@@ -58,7 +59,7 @@ function parseOptions(text: string): string[] {
           </label>
           <button class="del" type="button" [disabled]="saving"
                   [title]="t('settings.customFields.deleteTooltip')"
-                  (click)="remove(definition)">✕</button>
+                  (click)="remove(definition)" [attr.aria-label]="'actions.remove' | transloco">✕</button>
         </div>
       } @empty {
         <p class="muted">{{ t('settings.customFields.empty') }}</p>
@@ -128,6 +129,7 @@ function parseOptions(text: string): string[] {
 })
 export class TenantFieldsEditorComponent {
   private readonly api = inject(TenantFieldsService);
+  private readonly confirmDialog = inject(ConfirmService);
   private readonly toast = inject(ToastService);
   private readonly transloco = inject(TranslocoService);
 
@@ -188,8 +190,10 @@ export class TenantFieldsEditorComponent {
    */
   remove(definition: TenantFieldDefinition): void {
     const question = this.t('settings.customFields.deleteConfirm', { name: definition.name });
-    if (!confirm(question)) return;
-    this.save(this.api.remove(definition.id));
+    this.confirmDialog.ask(question, { danger: true }).then(ok => {
+      if (!ok) return;
+      this.save(this.api.remove(definition.id));
+    });
   }
 
   add(): void {

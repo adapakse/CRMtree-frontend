@@ -6,6 +6,7 @@ import { CrmSeoService, SeoAuthor } from '../../../core/services/crm-seo.service
 import { ToastService } from '../../../core/services/toast.service';
 import { normalizeLinkedinUrl } from '../../../shared/utils/linkedin-url.util';
 import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summary.component';
+import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
 
 @Component({
   selector: 'wt-seo-authors-panel',
@@ -123,7 +124,7 @@ import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summ
     .author-edit-actions { display: flex; gap: 0.5rem; margin-top: 0.6rem; }
     .author-card .field-label { display: block; font-size: 0.72rem; font-weight: 600; color: var(--gray-700); margin: 0.45rem 0 0.2rem; }
     .author-card .field-label:first-child { margin-top: 0; }
-    .author-card .field-input { width: 100%; border: 1px solid var(--gray-200); border-radius: 8px; padding: 0.4rem 0.55rem; font-family: inherit; font-size: 0.8rem; }
+    .author-card .field-input { width: 100%; border: 1.5px solid var(--gray-200); border-radius: 10px; padding: 0.4rem 0.55rem; font-family: inherit; font-size: 0.8rem; }
     .required-star { color: oklch(from #dc2626 max(l, var(--text-min-l)) c h); }
     .author-card-new { display: flex; flex-direction: column; justify-content: center; border-style: dashed; }
     .btn-add-author {
@@ -209,7 +210,7 @@ export class SeoAuthorsPanelComponent implements OnInit {
       error: (err) => {
         this.uploadingPhoto.set(false);
         input.value = '';
-        this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.authors.toasts.photoUploadFailed'));
+        this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.authors.toasts.photoUploadFailed'));
       },
     });
   }
@@ -236,7 +237,7 @@ export class SeoAuthorsPanelComponent implements OnInit {
       },
       error: (err) => {
         this.savingEdit.set(false);
-        this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.authors.toasts.saveFailed'));
+        this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.authors.toasts.saveFailed'));
       },
     });
   }
@@ -244,14 +245,14 @@ export class SeoAuthorsPanelComponent implements OnInit {
   toggleActive(a: SeoAuthor): void {
     this.seoService.updateAuthor(a.id, { is_active: !a.is_active }).subscribe({
       next: () => { this.load(); this.authorsChanged.emit(); },
-      error: (err) => this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.authors.toasts.statusChangeFailed')),
+      error: (err) => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.authors.toasts.statusChangeFailed')),
     });
   }
 
   remove(id: number): void {
     this.seoService.deleteAuthor(id).subscribe({
       next: () => { this.toast.info(this.transloco.translate('crm.seo.authors.toasts.deleted')); this.load(); this.authorsChanged.emit(); },
-      error: (err) => this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.authors.toasts.deleteFailed')),
+      error: (err) => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.authors.toasts.deleteFailed')),
     });
   }
 
@@ -287,7 +288,7 @@ export class SeoAuthorsPanelComponent implements OnInit {
       },
       error: (err) => {
         this.savingNew.set(false);
-        this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.authors.toasts.addFailed'));
+        this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.authors.toasts.addFailed'));
       },
     });
   }

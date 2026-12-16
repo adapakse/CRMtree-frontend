@@ -265,6 +265,7 @@
       "changed": "modificat",
       "create": "→ Creează leadul",
       "createAnyway": "→ Creează oricum",
+      "created": "Lead creat: {name}",
       "creating": "Se creează…",
       "duplicateWarning": "O firmă cu nume asemănător există deja în CRM ca",
       "heading": "Creează un lead în CRM",

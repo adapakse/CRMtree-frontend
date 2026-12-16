@@ -3,7 +3,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TranslocoDirective, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
+import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import {
   CrmApiService,
   ProspectDashLeadRow, ProspectDashScoreRow, ProspectDashAiTagRow,
@@ -84,7 +84,7 @@ function maxOf(rows: BarRow[]): number {
 @Component({
   selector: 'wt-crm-prospects-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslocoDirective],
+  imports: [CommonModule, FormsModule, TranslocoDirective, TranslocoPipe],
   providers: [provideTranslocoScope('prospects')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -132,9 +132,9 @@ function maxOf(rows: BarRow[]): number {
       <!-- Słupki per handlowiec -->
       <div class="pd-bars">
         <div class="pd-bar-row" *ngFor="let row of chart1Rows">
-          <span class="pd-bar-label">{{ row.label }}</span>
+          <span class="pd-bar-label" [title]="row.label">{{ row.label }}</span>
           <div class="pd-bar-track">
-            <div class="pd-bar-stacked" [style.width.%]="(row.total / chart1Max) * 100">
+            <div class="pd-bar-stacked" role="img" [attr.aria-label]="row.label + ': ' + row.total" [style.width.%]="(row.total / chart1Max) * 100">
               <div
                 *ngFor="let seg of row.segments"
                 class="pd-seg"
@@ -217,9 +217,9 @@ function maxOf(rows: BarRow[]): number {
 
     <div *ngIf="!loading2 && chart2Bars.length > 0" class="pd-bars">
       <div class="pd-bar-row" *ngFor="let row of chart2Bars">
-        <span class="pd-bar-label">{{ statusLabel(row.label) }}</span>
+        <span class="pd-bar-label" [title]="statusLabel(row.label)">{{ statusLabel(row.label) }}</span>
         <div class="pd-bar-track">
-          <div class="pd-bar-stacked" [style.width.%]="(row.total / chart2Max) * 100">
+          <div class="pd-bar-stacked" role="img" [attr.aria-label]="statusLabel(row.label) + ': ' + row.total" [style.width.%]="(row.total / chart2Max) * 100">
             <div
               *ngFor="let seg of row.segments"
               class="pd-seg"
@@ -264,9 +264,9 @@ function maxOf(rows: BarRow[]): number {
     <div *ngIf="!loading3 && chart3Rows.length > 0">
       <div class="pd-bars">
         <div class="pd-bar-row" *ngFor="let row of chart3Rows">
-          <span class="pd-bar-label pd-bar-label-tag" [style.color]="aiTagColor(row.label)">{{ aiTagLabel(row.label) }}</span>
+          <span class="pd-bar-label pd-bar-label-tag" [style.color]="aiTagColor(row.label)" [title]="aiTagLabel(row.label)">{{ aiTagLabel(row.label) }}</span>
           <div class="pd-bar-track">
-            <div class="pd-bar-stacked" [style.width.%]="(row.total / chart3Max) * 100">
+            <div class="pd-bar-stacked" role="img" [attr.aria-label]="aiTagLabel(row.label) + ': ' + row.total" [style.width.%]="(row.total / chart3Max) * 100">
               <div
                 *ngFor="let seg of row.segments"
                 class="pd-seg"
@@ -307,7 +307,7 @@ function maxOf(rows: BarRow[]): number {
             [(ngModel)]="filter4DbSearch"
             [placeholder]="t('dashboard.searchDatabase')"
             (ngModelChange)="cdr.markForCheck()">
-          <button *ngIf="filter4DbSearch" type="button" class="pd-search-clear" (click)="filter4DbSearch=''">✕</button>
+          <button *ngIf="filter4DbSearch" type="button" class="pd-search-clear" (click)="filter4DbSearch=''" [attr.aria-label]="'actions.remove' | transloco">✕</button>
         </div>
       </div>
     </div>
@@ -318,9 +318,9 @@ function maxOf(rows: BarRow[]): number {
 
     <div *ngIf="!loading4 && displayedChart4Bars.length > 0" class="pd-bars">
       <div class="pd-bar-row" *ngFor="let row of displayedChart4Bars">
-        <span class="pd-bar-label">{{ row.label }}</span>
+        <span class="pd-bar-label" [title]="row.label">{{ row.label }}</span>
         <div class="pd-bar-track">
-          <div class="pd-bar-stacked" [style.width.%]="(row.total / chart4MaxFiltered) * 100">
+          <div class="pd-bar-stacked" role="img" [attr.aria-label]="row.label + ': ' + row.total" [style.width.%]="(row.total / chart4MaxFiltered) * 100">
             <div
               *ngFor="let seg of row.segments"
               class="pd-seg"
@@ -381,9 +381,9 @@ function maxOf(rows: BarRow[]): number {
 
     <div *ngIf="!loading5 && chart5Rows.length > 0" class="pd-bars">
       <div class="pd-bar-row" *ngFor="let row of chart5Rows">
-        <span class="pd-bar-label">{{ row.label }}</span>
+        <span class="pd-bar-label" [title]="row.label">{{ row.label }}</span>
         <div class="pd-bar-track">
-          <div class="pd-bar-stacked" [style.width.%]="(row.total / chart5Max) * 100">
+          <div class="pd-bar-stacked" role="img" [attr.aria-label]="row.label + ': ' + row.total" [style.width.%]="(row.total / chart5Max) * 100">
             <div
               *ngFor="let seg of row.segments"
               class="pd-seg"
@@ -461,7 +461,7 @@ function maxOf(rows: BarRow[]): number {
     .pd-ms-trigger span {
       overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; text-align: left;
     }
-    .pd-ms-trigger:hover { border-color: var(--orange, #3BAA5D); }
+    .pd-ms-trigger:hover { border-color: var(--orange, var(--orange-strong)); }
     .pd-ms-trigger svg { flex-shrink: 0; color: var(--gray-500, var(--gray-500)); }
     /* Otwiera się w LEWĄ stronę — nie wychodzi poza prawą krawędź */
     .pd-ms-dropdown {
@@ -476,7 +476,7 @@ function maxOf(rows: BarRow[]): number {
       border: 1px solid var(--gray-200, color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface)));
       background: var(--surface); color: var(--gray-700, var(--gray-700)); outline: none;
     }
-    .pd-ms-search:focus { border-color: var(--orange, #3BAA5D); }
+    .pd-ms-search:focus { border-color: var(--orange, var(--orange-strong)); }
     .pd-ms-actions {
       display: flex; gap: 4px; padding: 0 8px 6px;
       border-bottom: 1px solid var(--gray-100, var(--gray-100));
@@ -511,7 +511,7 @@ function maxOf(rows: BarRow[]): number {
       color: var(--gray-600, var(--gray-600)); white-space: nowrap; font-family: inherit; font-weight: 500;
     }
     .pd-ptab.active {
-      background: rgba(59,170,93,.18); color: var(--orange-dark, oklch(from #2f8f4d max(l, var(--text-min-l)) c h)); border-color: rgba(59,170,93,.45);
+      background: color-mix(in srgb, var(--orange-strong) 18%, transparent); color: var(--orange-dark, oklch(from #2f8f4d max(l, var(--text-min-l)) c h)); border-color: color-mix(in srgb, var(--orange-strong) 45%, transparent);
     }
 
     /* ── Słupki ────────────────────────────────────────────────── */
@@ -565,11 +565,11 @@ function maxOf(rows: BarRow[]): number {
     .pd-search-input {
       box-sizing: border-box; height: 36px; font-size: 12px; font-family: inherit;
       padding: 0 32px 0 34px; border-radius: 12px;
-      border: 1px solid var(--gray-200, color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface))); box-shadow: 0 5px 16px rgba(0,0,0,0.099);
+      border: 1px solid var(--gray-200, color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface))); box-shadow: var(--shadow-field);
       background: var(--surface); color: var(--gray-800, var(--gray-800));
       width: 220px; outline: none;
     }
-    .pd-search-input:focus { border-color: var(--orange, #3BAA5D); box-shadow: 0 5px 16px rgba(0,0,0,0.099), 0 0 2px 4px rgba(59,170,93,.2); }
+    .pd-search-input:focus { border-color: var(--orange, var(--orange-strong)); box-shadow: var(--shadow-field), 0 0 2px 4px color-mix(in srgb, var(--orange-strong) 20%, transparent); }
     .pd-search-clear {
       position: absolute; right: 12px; background: none; border: none; display: inline-flex;
       font-size: 12px; color: var(--gray-400, var(--gray-400)); cursor: pointer; line-height: 1; padding: 0;

@@ -1501,7 +1501,7 @@
         "fetchFailed": "Configurația ICP nu a putut fi preluată (eroare {status}).",
         "forbidden": "Nu aveți permisiuni pentru configurația ICP a acestei organizații.",
         "loadFailed": "Eroare la încărcarea configurației ICP",
-        "noConnection": "Fără conexiune la server — verificați dacă backendul funcționează și încercați din nou.",
+        "noConnection": "Fără conexiune la server — încercați din nou peste câteva clipe. Dacă problema persistă, contactați administratorul.",
         "noTenant": "Contul dvs. nu este atribuit niciunei organizații, deci nu există o configurație ICP de afișat.",
         "noTenantToast": "Nicio organizație atribuită",
         "notFound": "Configurația ICP nu este disponibilă în această versiune de backend (404).",

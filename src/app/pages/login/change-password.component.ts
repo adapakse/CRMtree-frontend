@@ -60,7 +60,7 @@ import { localizedApiErrorMessage } from '../../core/services/api-error.util';
     .field { display:flex; flex-direction:column; gap:6px; margin-bottom:16px; position:relative; }
     .field label { font-size:12px; font-weight:500; color:var(--gray-600); }
     .field input { padding:12px 14px; border:1px solid var(--gray-200); border-radius:12px; font-size:14px; outline:none; background:var(--surface); transition:border-color .12s, box-shadow .12s; }
-    .field input:focus { border-color:var(--orange); box-shadow:0 0 0 3px rgba(59,170,93,.15); }
+    .field input:focus { border-color:var(--orange); box-shadow:var(--ring-field); }
     .pw-wrap { position:relative; }
     .pw-wrap input { width:100%; box-sizing:border-box; padding-right:44px !important; }
     .pw-eye { position:absolute; right:4px; top:50%; transform:translateY(-50%); width:32px; height:32px; padding:0; border:none; border-radius:50%; background:none; display:flex; align-items:center; justify-content:center; color:var(--gray-400); cursor:pointer; transition:background .15s, color .15s; }

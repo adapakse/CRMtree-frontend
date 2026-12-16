@@ -265,6 +265,7 @@
       "changed": "zmieniony",
       "create": "→ Utwórz lead",
       "createAnyway": "→ Utwórz mimo to",
+      "created": "Lead utworzony: {name}",
       "creating": "Tworzenie…",
       "duplicateWarning": "Firma o podobnej nazwie już istnieje w CRM jako",
       "heading": "Utwórz lead w CRM",

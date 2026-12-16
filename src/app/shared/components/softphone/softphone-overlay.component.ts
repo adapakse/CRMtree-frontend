@@ -71,7 +71,7 @@ function fmtDuration(sec: number): string {
     <button *ngIf="!call.contextLoading && call.context.entityType"
             (click)="goToEntity()"
             style="display:block;width:100%;text-align:left;background:#374151;
-                   border:1px solid #3BAA5D;border-radius:6px;padding:8px 10px;
+                   border:1px solid var(--orange-strong);border-radius:6px;padding:8px 10px;
                    margin-top:6px;cursor:pointer;color:oklch(from #4ade80 max(l, var(--text-min-l)) c h);font-size:12px;
                    font-weight:600;font-family:inherit">
       <i class="ei ei-link"></i> {{ t(call.context.entityType === 'lead' ? 'labels.sourceTypes.lead' : 'labels.sourceTypes.partner') }}: {{ call.context.companyName || call.displayName }}
@@ -112,7 +112,7 @@ function fmtDuration(sec: number): string {
     <button *ngIf="!call.contextLoading && call.context.entityType"
             (click)="goToEntity()"
             style="display:block;width:100%;text-align:left;background:#374151;
-                   border:1px solid #3BAA5D;border-radius:6px;padding:8px 10px;
+                   border:1px solid var(--orange-strong);border-radius:6px;padding:8px 10px;
                    margin-top:6px;cursor:pointer;color:oklch(from #4ade80 max(l, var(--text-min-l)) c h);font-size:12px;
                    font-weight:600;font-family:inherit">
       <i class="ei ei-link"></i> {{ t(call.context.entityType === 'lead' ? 'labels.sourceTypes.lead' : 'labels.sourceTypes.partner') }}: {{ call.context.companyName || call.displayName }}
@@ -198,7 +198,7 @@ function fmtDuration(sec: number): string {
   border: 1.5px solid var(--gray-300); border-radius: 8px;
   padding: 8px 12px; font-size: 16px; outline: none;
 }
-.sp-number-input:focus { border-color: #3BAA5D; }
+.sp-number-input:focus { border-color: var(--orange-strong); }
 
 .sp-widget {
   position: fixed; bottom: 24px; right: 24px; z-index: 9998;
@@ -235,8 +235,8 @@ function fmtDuration(sec: number): string {
 .sp-btn-hangup { background: #ef4444; color: #fff; }
 .sp-btn-cancel { background: #4b5563; color: #f9fafb; }
 .sp-btn-mute   { background: #374151; color: #f9fafb; }
-.sp-btn-mute.muted { background: #3BAA5D; color: #fff; }
-.sp-btn-save   { background: #3BAA5D; color: #fff; flex: 2; }
+.sp-btn-mute.muted { background: var(--orange-strong); color: #fff; }
+.sp-btn-save   { background: var(--orange-strong); color: #fff; flex: 2; }
 .sp-note {
   width: 100%; box-sizing: border-box; margin-top: 10px;
   background: #374151; color: #f9fafb; border: 1.5px solid #4b5563;
@@ -244,7 +244,7 @@ function fmtDuration(sec: number): string {
   resize: vertical; outline: none; font-family: inherit; line-height: 1.5;
 }
 .sp-note::placeholder { color: var(--gray-500); }
-.sp-note:focus { border-color: #3BAA5D; }
+.sp-note:focus { border-color: var(--orange-strong); }
 .sp-note:disabled { opacity: .6; cursor: wait; }
 .sp-error {
   font-size: 12px; color: #f87171; margin-top: 6px;
@@ -274,7 +274,7 @@ function fmtDuration(sec: number): string {
   transition: background .1s;
 }
 .sp-dtmf-key:hover  { background: #4b5563; }
-.sp-dtmf-key:active { background: #3BAA5D; color: #fff; }
+.sp-dtmf-key:active { background: var(--orange-strong); color: #fff; }
   `],
 })
 export class SoftphoneOverlayComponent implements OnInit, OnDestroy {

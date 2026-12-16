@@ -1499,12 +1499,12 @@
       "errors": {
         "conflict": "Ktoś inny zmienił konfigurację ICP w międzyczasie — odświeżam",
         "fetchFailed": "Nie udało się pobrać konfiguracji ICP (błąd {status}).",
-        "forbidden": "Brak uprawnień do konfiguracji ICP tego tenanta.",
+        "forbidden": "Brak uprawnień do konfiguracji ICP tej organizacji.",
         "loadFailed": "Błąd ładowania konfiguracji ICP",
-        "noConnection": "Brak połączenia z serwerem — sprawdź, czy backend działa, i spróbuj ponownie.",
-        "noTenant": "Twoje konto nie jest przypisane do żadnego tenanta, więc nie ma konfiguracji ICP do pokazania.",
-        "noTenantToast": "Brak przypisanego tenanta",
-        "notFound": "Konfiguracja ICP nie jest dostępna w tej wersji backendu (404).",
+        "noConnection": "Brak połączenia z serwerem — spróbuj ponownie za chwilę. Jeśli problem się powtarza, skontaktuj się z administratorem.",
+        "noTenant": "Twoje konto nie jest przypisane do żadnej organizacji, więc nie ma konfiguracji ICP do pokazania.",
+        "noTenantToast": "Brak przypisanej organizacji",
+        "notFound": "Konfiguracja ICP nie jest dostępna w tej wersji aplikacji (404).",
         "sessionExpired": "Sesja wygasła. Zaloguj się ponownie.",
         "unknownStatus": "nieznany"
       },

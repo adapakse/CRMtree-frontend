@@ -15,6 +15,7 @@ import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoSc
 import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summary.component';
 import { LocaleService } from '../../../core/i18n/locale.service';
 import { LeadStagesService } from '../../../core/services/lead-stages.service';
+import { ActivateDirective } from '../../../shared/utils/activate.directive';
 
 const CHURN_RISK_LEVELS = ['critical', 'high', 'medium', 'low'];
 // This dashboard words some stages differently than the shared CRM labels (e.g. "Lead", "Wygrane").
@@ -51,7 +52,7 @@ const TODAY_CALLS_GOAL = 37;
 @Component({
   selector: 'wt-crm-sales-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, TooltipComponent, AddToCalendarComponent, PeriodFilterComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
+  imports: [ActivateDirective, CommonModule, RouterModule, FormsModule, TooltipComponent, AddToCalendarComponent, PeriodFilterComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
   providers: [provideTranslocoScope('crm')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -117,7 +118,7 @@ const TODAY_CALLS_GOAL = 37;
           <polyline points="20,6 9,17 4,12"/>
         </svg>
         {{ t('salesDashboard.churn.generateResult', { created: churnGenResult.created, skipped: churnGenResult.skipped }) }}
-        <button class="churn-gen-close" (click)="churnGenResult = null">✕</button>
+        <button class="churn-gen-close" (click)="churnGenResult = null" [attr.aria-label]="'actions.close' | transloco">✕</button>
       </div>
 
       <!-- Lista -->
@@ -126,7 +127,7 @@ const TODAY_CALLS_GOAL = 37;
           {{ t('salesDashboard.churn.empty') }}
         </div>
 
-        <div class="churn-item" *ngFor="let p of churnFiltered" (click)="goToPartner(p.partner_id)">
+        <div class="churn-item" *ngFor="let p of churnFiltered" (click)="goToPartner(p.partner_id)" wtActivate>
           <div class="churn-risk-bar" [class]="'risk-' + p.risk_level"></div>
 
           <div class="churn-main">
@@ -216,7 +217,7 @@ const TODAY_CALLS_GOAL = 37;
   <!-- ── KPI ── -->
   <div class="kpi-row">
 
-    <div class="kpi-card clickable" (click)="goToLeads({ created_from: weekNavStart, created_to: weekNavEnd, label: t('salesDashboard.kpi.filters.newLeadsThisWeek') })">
+    <div class="kpi-card clickable" (click)="goToLeads({ created_from: weekNavStart, created_to: weekNavEnd, label: t('salesDashboard.kpi.filters.newLeadsThisWeek') })" wtActivate>
       <div class="kpi-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
           <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
@@ -236,7 +237,7 @@ const TODAY_CALLS_GOAL = 37;
       </div>
     </div>
 
-    <div class="kpi-card clickable" (click)="goToLeads({ created_from: weekNavStart, created_to: weekNavEnd, label: t('salesDashboard.kpi.filters.newLeadsValueThisWeek') })">
+    <div class="kpi-card clickable" (click)="goToLeads({ created_from: weekNavStart, created_to: weekNavEnd, label: t('salesDashboard.kpi.filters.newLeadsValueThisWeek') })" wtActivate>
       <div class="kpi-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
           <line x1="12" y1="1" x2="12" y2="23"/>
@@ -254,7 +255,7 @@ const TODAY_CALLS_GOAL = 37;
       </div>
     </div>
 
-    <div class="kpi-card clickable" (click)="goToLeads({ label: t('salesDashboard.kpi.filters.activeOpportunities') })">
+    <div class="kpi-card clickable" (click)="goToLeads({ label: t('salesDashboard.kpi.filters.activeOpportunities') })" wtActivate>
       <div class="kpi-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
           <line x1="12" y1="1" x2="12" y2="23"/>
@@ -270,7 +271,7 @@ const TODAY_CALLS_GOAL = 37;
       </div>
     </div>
 
-    <div class="kpi-card clickable" (click)="goToLeads({ label: t('salesDashboard.kpi.filters.pipelineValue') })">
+    <div class="kpi-card clickable" (click)="goToLeads({ label: t('salesDashboard.kpi.filters.pipelineValue') })" wtActivate>
       <div class="kpi-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
           <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26 12,2"/>
@@ -287,7 +288,7 @@ const TODAY_CALLS_GOAL = 37;
 
     <!-- Kafelek wygranych ma sens tylko u tenanta, który ma etap wygranej -->
     <div class="kpi-card clickable" *ngIf="stages.wonKey() as wonKey"
-         (click)="goToLeads({ stage: wonKey, label: t('salesDashboard.kpi.wonOpportunities') })">
+         (click)="goToLeads({ stage: wonKey, label: t('salesDashboard.kpi.wonOpportunities') })" wtActivate>
       <div class="kpi-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
           <polyline points="22,7 13.5,15.5 8.5,10.5 2,17"/>
@@ -486,7 +487,7 @@ const TODAY_CALLS_GOAL = 37;
               </span>
             </td>
             <td class="text-muted">
-              {{ lead.close_date ? (lead.close_date | date:'dd.MM.yyyy') : '—' }}
+              {{ lead.close_date ? (lead.close_date | date:'d MMM y') : '—' }}
             </td>
             <td>
               <div class="prob-wrap" *ngIf="lead.probability !== null && lead.probability !== undefined">
@@ -513,12 +514,12 @@ const TODAY_CALLS_GOAL = 37;
     <div class="panel">
       <div class="panel-head">
         <span class="panel-title">{{ t('salesDashboard.activity.title') }} <wt-tooltip key="crm.sales.activity"></wt-tooltip></span>
-        <button class="panel-refresh-btn" (click)="refreshActivities()" [title]="t('salesDashboard.activity.refresh')"><svg class="ic" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button>
+        <button class="panel-refresh-btn" (click)="refreshActivities()" [title]="t('salesDashboard.activity.refresh')" [attr.aria-label]="t('salesDashboard.activity.refresh')"><svg class="ic" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button>
       </div>
 
       <div class="activity-feed" *ngIf="recentActivities.length; else emptyAct"
            (scroll)="onActivityScroll($event)">
-        <div class="act-item clickable" *ngFor="let a of recentActivities" (click)="goToSource(a)">
+        <div class="act-item clickable" *ngFor="let a of recentActivities" (click)="goToSource(a)" wtActivate>
           <div class="act-icon-wrap">
             <ng-container [ngSwitch]="a.type">
               <svg *ngSwitchCase="'task'" class="ic" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
@@ -665,7 +666,7 @@ const TODAY_CALLS_GOAL = 37;
     .kpi-value-sm { font-size: 20px; }
     /* "↑ 140%" stays together; "vs poprzedni miesiąc" sits next to it or moves whole to the next line. */
     .kpi-trend { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 4px; margin-top: 4px; font-size: 12px; font-weight: 600; white-space: nowrap; }
-    .kpi-trend.pos { color: oklch(from #3baa5d max(l, var(--text-min-l)) c h); }
+    .kpi-trend.pos { color: var(--orange-text); }
     .kpi-trend.neg { color: oklch(from #ef4444 max(l, var(--text-min-l)) c h); }
     .kpi-trend span { font-weight: 400; color: var(--gray-400); }
     @media (max-width: 767px) {
@@ -686,9 +687,9 @@ const TODAY_CALLS_GOAL = 37;
     .panel-refresh-btn:hover { color: var(--orange-dark); border-color: var(--orange); }
     .count-badge { background: var(--orange-strong); color: white; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 8px; }
     .icon-btn { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 1px solid var(--gray-200); border-radius: 50%; color: var(--gray-500); text-decoration: none; background: var(--surface); }
-    .icon-btn:hover { background: var(--gray-50); color: var(--orange, oklch(from #3baa5d max(l, var(--text-min-l)) c h)); }
+    .icon-btn:hover { background: var(--gray-50); color: var(--orange, var(--orange-text)); }
     .empty-msg { color: var(--gray-400); font-size: 14px; padding: 16px 0; text-align: center; flex: 1; }
-    .panel-link { display: block; margin-top: auto; padding-top: 14px; font-size: 12px; color: var(--orange, oklch(from #3baa5d max(l, var(--text-min-l)) c h)); text-decoration: none; font-weight: 600; }
+    .panel-link { display: block; margin-top: auto; padding-top: 14px; font-size: 12px; color: var(--orange, var(--orange-text)); text-decoration: none; font-weight: 600; }
     .panel-link:hover { text-decoration: underline; }
 
     /* Pipeline */
@@ -708,7 +709,7 @@ const TODAY_CALLS_GOAL = 37;
     .chart-summary { margin-bottom: 10px; }
     .chart-main-val { font-size: 24px; font-weight: 600; color: var(--gray-900); font-variant-numeric: tabular-nums; }
     .chart-change { font-size: 14px; font-weight: 600; margin-top: 4px; }
-    .chart-change.pos { color: oklch(from #3baa5d max(l, var(--text-min-l)) c h); }
+    .chart-change.pos { color: var(--orange-text); }
     .chart-change.neg { color: oklch(from #ef4444 max(l, var(--text-min-l)) c h); }
     .chart-change-label { font-weight: 400; color: var(--gray-400); margin-left: 4px; }
     .chart-svg { width: 100%; height: 120px; display: block; flex: 1; }
@@ -736,10 +737,10 @@ const TODAY_CALLS_GOAL = 37;
       transition: background .15s, color .15s, border-color .15s;
     }
     /* Neutral until hovered, so it reads as an action and not as a "done" status. */
-    .task-close-pill:hover { border-color: var(--orange, #3BAA5D); color: var(--orange-dark, oklch(from #2f8f4d max(l, var(--text-min-l)) c h)); background: rgba(59,170,93,.06); }
+    .task-close-pill:hover { border-color: var(--orange, var(--orange-strong)); color: var(--orange-dark, oklch(from #2f8f4d max(l, var(--text-min-l)) c h)); background: color-mix(in srgb, var(--orange-strong) 6%, transparent); }
     .task-close-pill svg { width: 13px; height: 13px; }
     @media (pointer: coarse), (max-width: 767px) { .task-close-pill { min-height: 40px; } }
-    .task-close-pill.done { padding: 4px 6px; background: var(--orange, #3BAA5D); color: #FFFFFF; }
+    .task-close-pill.done { padding: 4px 6px; background: var(--orange, var(--orange-strong)); color: #FFFFFF; }
     .task-body { flex: 1; min-width: 0; }
     .task-title { font-size: 12px; font-weight: 600; color: var(--gray-800); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .task-sub { font-size: 12px; color: var(--gray-400); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -754,7 +755,7 @@ const TODAY_CALLS_GOAL = 37;
     .leads-table td { padding: 10px 10px; border-bottom: 1px solid var(--gray-50); vertical-align: middle; }
     .leads-table tr:last-child td { border-bottom: none; }
     .lead-link { color: var(--gray-800); font-weight: 600; text-decoration: none; }
-    .lead-link:hover { color: var(--orange, oklch(from #3baa5d max(l, var(--text-min-l)) c h)); }
+    .lead-link:hover { color: var(--orange, var(--orange-text)); }
     .text-muted { color: var(--gray-400); }
 
     /* Stage badges */
@@ -765,7 +766,7 @@ const TODAY_CALLS_GOAL = 37;
     .prob-wrap { display: flex; align-items: center; gap: 8px; }
     .prob-bar { flex: 1; height: 6px; background: var(--gray-100); border-radius: 3px; overflow: hidden; min-width: 50px; }
     .prob-fill { height: 100%; background: var(--gray-300); border-radius: 3px; }
-    .prob-fill.high { background: #3BAA5D; }
+    .prob-fill.high { background: var(--orange-strong); }
     .prob-fill.med  { background: #F59E0B; }
     .prob-label { font-size: 12px; color: var(--gray-500); min-width: 30px; }
 
@@ -782,23 +783,23 @@ const TODAY_CALLS_GOAL = 37;
     .act-sub { font-size: 12px; color: var(--gray-400); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .act-time { font-size: 12px; color: var(--gray-400); flex-shrink: 0; }
     .act-loading { display: flex; justify-content: center; padding: 10px 0; flex-shrink: 0; }
-    .act-spinner { width: 16px; height: 16px; border: 2px solid color-mix(in srgb, #E5E7EB var(--tint-mix), var(--surface)); border-top-color: #3BAA5D; border-radius: 50%; animation: spin .7s linear infinite; }
+    .act-spinner { width: 16px; height: 16px; border: 2px solid color-mix(in srgb, #E5E7EB var(--tint-mix), var(--surface)); border-top-color: var(--orange-strong); border-radius: 50%; animation: spin .7s linear infinite; }
     .act-end { font-size: 12px; color: #D1D5DB; text-align: center; padding: 8px 0; flex-shrink: 0; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     /* Clickable */
     .clickable { cursor: pointer; }
-    .kpi-card.clickable:hover { border-color: var(--orange, #3BAA5D); box-shadow: 0 2px 12px rgba(59,170,93,.12); transform: translateY(-1px); transition: all .15s; }
+    .kpi-card.clickable:hover { border-color: var(--orange, var(--orange-strong)); box-shadow: 0 2px 12px color-mix(in srgb, var(--orange-strong) 12%, transparent); transform: translateY(-1px); transition: all .15s; }
     .pipe-row.clickable:hover { background: var(--gray-50); border-radius: 8px; margin: 0 -6px; padding: 0 6px; }
     .act-item.clickable:hover { background: var(--gray-50); border-radius: 8px; margin: 0 -8px; padding: 4px 8px; }
-    .task-body.clickable:hover .task-title { color: var(--orange, oklch(from #3baa5d max(l, var(--text-min-l)) c h)); }
+    .task-body.clickable:hover .task-title { color: var(--orange, var(--orange-text)); }
     .leads-table tr.clickable:hover td { background: var(--gray-50); }
-    .leads-table tr.clickable:hover .lead-link { color: var(--orange, oklch(from #3baa5d max(l, var(--text-min-l)) c h)); }
+    .leads-table tr.clickable:hover .lead-link { color: var(--orange, var(--orange-text)); }
 
     /* Task close form */
     .task-close-form { padding: 6px 0 8px 28px; display: flex; flex-direction: column; gap: 6px; }
     .task-close-ta { width: 100%; border: 1px solid var(--gray-300); border-radius: 6px; padding: 6px 10px; font-size: 12px; font-family: inherit; resize: vertical; box-sizing: border-box; outline: none; }
-    .task-close-ta:focus { border-color: var(--orange, #3BAA5D); box-shadow: 0 0 0 2px rgba(59,170,93,.1); }
+    .task-close-ta:focus { border-color: var(--orange, var(--orange-strong)); box-shadow: var(--ring-field); }
     .task-close-btns { display: flex; gap: 6px; justify-content: flex-end; }
 
     /* Loading */

@@ -9,13 +9,14 @@ import { scrollToFirstError } from '../../../shared/forms/form-errors';
 import { CrmApiService, Partner, PartnerStatus, PARTNER_STATUS_LABELS, CrmUser, PartnersReportPartner } from '../../../core/services/crm-api.service';
 import { AuthService } from '../../../core/auth/auth.service';
 import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
+import { ActivateDirective } from '../../../shared/utils/activate.directive';
 
 type SortDir = 'asc' | 'desc';
 
 @Component({
   selector: 'wt-crm-partners-list',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
+  imports: [ActivateDirective, CommonModule, RouterModule, FormsModule, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
   providers: [provideTranslocoScope('crm')],
   template: `
 <ng-container *transloco="let t; prefix: 'crm'">
@@ -70,16 +71,16 @@ type SortDir = 'asc' | 'desc';
     <button (click)="clearFilters()" style="background:none;border:none;cursor:pointer;color:var(--orange-dark);font-size:12px;margin-left:4px">✕ {{ t('partnersList.reportFilter.clear') }}</button>
   </div>
 
-  <div *ngIf="loading" style="height:3px;background:linear-gradient(90deg,#3BAA5D,#86efac)"></div>
+  <div *ngIf="loading" style="height:3px;background:linear-gradient(90deg,var(--orange-strong),#86efac)"></div>
 
   <!-- ══ KARTY ══ -->
   <div *ngIf="!loading && viewMode==='cards'" class="cards-grid">
-    <div *ngFor="let p of partners" class="partner-card" (click)="goPartner(p.id, p.crm_uuid)">
+    <div *ngFor="let p of partners" class="partner-card" (click)="goPartner(p.id, p.crm_uuid)" wtActivate>
       <div class="pc-top">
         <div class="pc-company">
           {{p.dwh_company_name || p.company}}
           <span *ngIf="p.dwh_partner_id" style="background:color-mix(in srgb, #ede9fe var(--tint-mix), var(--surface));color:oklch(from #7c3aed max(l, var(--text-min-l)) c h);font-size:10px;font-weight:700;padding:1px 4px;border-radius:4px;margin-left:4px;vertical-align:middle">DWH</span>
-          <span *ngIf="(p.doc_count??0)===0" [title]="t('partnersList.documents.noContract')" style="color:oklch(from #f97316 max(l, var(--text-min-l)) c h);font-size:14px;margin-left:4px;vertical-align:middle"><i class="ei ei-file"></i> <i class="ei ei-warn"></i></span>
+          <span *ngIf="(p.doc_count??0)===0" [title]="t('partnersList.documents.noContract')" style="color:oklch(from #92400e max(l, var(--text-min-l)) c h);font-size:14px;margin-left:4px;vertical-align:middle"><i class="ei ei-file"></i> <i class="ei ei-warn"></i></span>
           <span *ngIf="p.crm_uuid && (p.doc_count??0)>0"
                 [title]="t('partnersList.documents.linkedCount', { count: p.doc_count })"
                 style="color:var(--gray-500);font-size:14px;margin-left:4px;vertical-align:middle;cursor:pointer"
@@ -112,7 +113,7 @@ type SortDir = 'asc' | 'desc';
       </div>
       <ng-container *ngIf="partnerSales(p) as s">
         <div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
-          <span style="font-size:12px;font-weight:700;color:oklch(from #f97316 max(l, var(--text-min-l)) c h)"><i class="ei ei-trending-up"></i> {{s.gross_turnover_pln|number:'1.0-0'}} PLN</span>
+          <span style="font-size:12px;font-weight:700;color:var(--orange-text)"><i class="ei ei-trending-up"></i> {{s.gross_turnover_pln|number:'1.0-0'}} PLN</span>
           <span style="font-size:12px;font-weight:600;color:oklch(from #16a34a max(l, var(--text-min-l)) c h)">▲ {{ t('partnersList.card.marginAmount', { amount: (s.revenue_pln|number:'1.0-0') }) }}</span>
           <span style="font-size:10px;color:var(--gray-400)">YTD</span>
         </div>
@@ -153,7 +154,7 @@ type SortDir = 'asc' | 'desc';
                 style="background:#ef4444;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:4px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><svg width="10" height="10" viewBox="0 0 24 24" fill="#25D366" style="flex-shrink:0"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.9.53 3.68 1.44 5.2L2 22l4.94-1.3A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>{{p.unread_whatsapp_count}}</span>
           <span *ngIf="hasUnreadReply(p)"
                 style="background:#ef4444;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:4px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><i class="ei ei-mail" style="width:10px;height:10px"></i>{{unreadReplyCount(p)}}</span>
-          <span *ngIf="(p.doc_count??0)===0" [title]="t('partnersList.documents.noContract')" style="color:oklch(from #f97316 max(l, var(--text-min-l)) c h);font-size:14px;margin-left:4px;vertical-align:middle"><i class="ei ei-file"></i> <i class="ei ei-warn"></i></span>
+          <span *ngIf="(p.doc_count??0)===0" [title]="t('partnersList.documents.noContract')" style="color:oklch(from #92400e max(l, var(--text-min-l)) c h);font-size:14px;margin-left:4px;vertical-align:middle"><i class="ei ei-file"></i> <i class="ei ei-warn"></i></span>
           <span *ngIf="p.crm_uuid && (p.doc_count??0)>0"
                 [title]="t('partnersList.documents.linkedCount', { count: p.doc_count })"
                 style="color:var(--gray-500);font-size:14px;margin-left:4px;vertical-align:middle;cursor:pointer"
@@ -165,9 +166,9 @@ type SortDir = 'asc' | 'desc';
       <div class="td td-sm">{{p.industry||'—'}}</div>
       <div class="td td-sm">{{p.group_name||'—'}}</div>
       <div class="td td-sm">{{p.manager_name||'—'}}</div>
-      <div class="td" style="font-weight:600;color:oklch(from #f97316 max(l, var(--text-min-l)) c h);font-size:12px">{{p.contract_value?(p.contract_value|number:'1.0-0')+' '+(p.annual_turnover_currency||'PLN'):'—'}}</div>
+      <div class="td" style="font-weight:600;color:var(--orange-text);font-size:12px">{{p.contract_value?(p.contract_value|number:'1.0-0')+' '+(p.annual_turnover_currency||'PLN'):'—'}}</div>
       <ng-container *ngIf="partnerSales(p) as s; else noSales">
-        <div class="td" style="font-weight:700;color:oklch(from #f97316 max(l, var(--text-min-l)) c h);font-size:12px">{{s.gross_turnover_pln|number:'1.0-0'}}</div>
+        <div class="td" style="font-weight:700;color:var(--orange-text);font-size:12px">{{s.gross_turnover_pln|number:'1.0-0'}}</div>
         <div class="td" style="font-weight:600;color:oklch(from #16a34a max(l, var(--text-min-l)) c h);font-size:12px">{{s.revenue_pln|number:'1.0-0'}}</div>
       </ng-container>
       <ng-template #noSales>
@@ -182,7 +183,7 @@ type SortDir = 'asc' | 'desc';
         <span *ngIf="!p.churn_risk || p.churn_risk === 'none' || p.churn_exempt" style="color:#d1d5db;font-size:12px">—</span>
       </div>
       <div class="td td-sm" [class.expiring]="isExpiring(p.contract_expires)">
-        {{p.contract_expires?(p.contract_expires|date:'dd.MM.yy'):'—'}}
+        {{p.contract_expires?(p.contract_expires|date:'d MMM y'):'—'}}
       </div>
     </div>
     <div class="no-data" style="grid-column:1/-1" *ngIf="partners.length===0">{{ t('partnersList.empty') }}</div>
@@ -208,32 +209,32 @@ type SortDir = 'asc' | 'desc';
           <div class="modal-title">{{ t('partnersList.create.title') }}</div>
           <div style="font-size:12px;color:var(--gray-400)">{{ t('partnersList.create.hint') }}</div>
         </div>
-        <button class="dp-close" style="margin-left:auto" (click)="showCreate=false">✕</button>
+        <button class="dp-close" style="margin-left:auto" (click)="showCreate=false" [attr.aria-label]="'actions.close' | transloco">✕</button>
       </div>
       <div class="modal-body">
         <div class="fgrid2">
           <div class="fg" style="grid-column:1/-1">
-            <label class="fl">{{ t('partnersList.fields.company') }} <span class="req">*</span></label>
-            <input class="fi" [(ngModel)]="newP.company" [placeholder]="t('partnersList.create.companyPlaceholder')" [class.fi-err]="createSubmitted && !newP.company?.trim()">
-            @if (createSubmitted && !newP.company?.trim()) { <span class="ferr">{{ t('fieldErrors.company') }}</span> }
+            <label class="fl" for="f-crmpartnerslis-1">{{ t('partnersList.fields.company') }} <span class="req">*</span></label>
+            <input id="f-crmpartnerslis-1" class="fi" [(ngModel)]="newP.company" [placeholder]="t('partnersList.create.companyPlaceholder')" [class.fi-err]="createSubmitted && !newP.company?.trim()" [attr.aria-invalid]="!!(createSubmitted && !newP.company?.trim())" aria-describedby="f-crmpartnerslis-1-err">
+            @if (createSubmitted && !newP.company?.trim()) { <span class="ferr" id="f-crmpartnerslis-1-err" role="alert">{{ t('fieldErrors.company') }}</span> }
           </div>
           <div class="fg">
-            <label class="fl">{{ t('partnersList.fields.taxId') }} <span class="req">*</span></label>
-            <input class="fi" [(ngModel)]="newP.nip" placeholder="PL1234567890" maxlength="14"
+            <label class="fl" for="f-crmpartnerslis-2">{{ t('partnersList.fields.taxId') }} <span class="req">*</span></label>
+            <input id="f-crmpartnerslis-2" class="fi" [(ngModel)]="newP.nip" placeholder="PL1234567890" maxlength="14"
                    (ngModelChange)="onPartnerNipChange()" [class.fi-err]="!!partnerNipError">
             @if (partnerNipError) { <span class="ferr">{{ partnerNipError }}</span> }
           </div>
           <div class="fg">
-            <label class="fl">{{ t('partnersList.fields.industry') }}</label>
-            <input class="fi" [(ngModel)]="newP.industry">
+            <label class="fl" for="f-crmpartnerslis-3">{{ t('partnersList.fields.industry') }}</label>
+            <input id="f-crmpartnerslis-3" class="fi" [(ngModel)]="newP.industry">
           </div>
           <div class="fg">
-            <label class="fl">{{ t('partnersList.fields.contact') }}</label>
-            <input class="fi" [(ngModel)]="newP.contact_name">
+            <label class="fl" for="f-crmpartnerslis-4">{{ t('partnersList.fields.contact') }}</label>
+            <input id="f-crmpartnerslis-4" class="fi" [(ngModel)]="newP.contact_name">
           </div>
           <div class="fg">
-            <label class="fl">{{ t('partnersList.fields.email') }}</label>
-            <input class="fi" [(ngModel)]="newP.email" type="email">
+            <label class="fl" for="f-crmpartnerslis-5">{{ t('partnersList.fields.email') }}</label>
+            <input id="f-crmpartnerslis-5" class="fi" [(ngModel)]="newP.email" type="email">
           </div>
           <div class="fg">
             <label class="fl">{{ t('partnersList.fields.annualTurnover') }}</label>
@@ -243,12 +244,12 @@ type SortDir = 'asc' | 'desc';
             </div>
           </div>
           <div class="fg">
-            <label class="fl">{{ t('partnersList.fields.licenseCount') }}</label>
-            <input class="fi" [(ngModel)]="newP.license_count" type="number" min="0">
+            <label class="fl" for="f-crmpartnerslis-6">{{ t('partnersList.fields.licenseCount') }}</label>
+            <input id="f-crmpartnerslis-6" class="fi" [(ngModel)]="newP.license_count" type="number" min="0">
           </div>
           <div class="fg" *ngIf="isManager" style="grid-column:1/-1">
-            <label class="fl">{{ t('partnersList.fields.accountManager') }}</label>
-            <select class="fsel" [(ngModel)]="newP.manager_id">
+            <label class="fl" for="f-crmpartnerslis-7">{{ t('partnersList.fields.accountManager') }}</label>
+            <select id="f-crmpartnerslis-7" class="fsel" [(ngModel)]="newP.manager_id">
               <option value="">{{ t('partnersList.create.unassigned') }}</option>
               <option *ngFor="let u of crmUsers" [value]="u.id">{{u.display_name}}</option>
             </select>
@@ -293,7 +294,7 @@ type SortDir = 'asc' | 'desc';
     .pc-meta { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:6px; }
     .pc-tag { font-size:10px; color:var(--gray-500); background:var(--gray-100); padding:1px 6px; border-radius:4px; border:var(--pill-border); }
     .pc-financials { display:flex; gap:8px; align-items:center; }
-    .pc-arr { font-size:12px; font-weight:700; color:oklch(from #f97316 max(l, var(--text-min-l)) c h); }
+    .pc-arr { font-size:12px; font-weight:700; color:var(--orange-text); }
     .pc-online { font-size:10px; font-weight:600; color:oklch(from #3b82f6 max(l, var(--text-min-l)) c h); }
     .pc-opp { font-size:10px; background:color-mix(in srgb, #dbeafe var(--tint-mix), var(--surface)); color:oklch(from #1e40af max(l, var(--text-min-l)) c h); padding:2px 8px; border-radius:6px; font-weight:600; }
     .pc-opp-valued { background:color-mix(in srgb, #fff7ed var(--tint-mix), var(--surface)); color:oklch(from #c2410c max(l, var(--text-min-l)) c h); }
@@ -333,8 +334,8 @@ type SortDir = 'asc' | 'desc';
     .churn-medium { background:color-mix(in srgb, #fef9c3 var(--tint-mix), var(--surface)); color:oklch(from #854d0e max(l, var(--text-min-l)) c h); }
     .churn-low { background:color-mix(in srgb, #dbeafe var(--tint-mix), var(--surface)); color:oklch(from #1e40af max(l, var(--text-min-l)) c h); }
     /* Create modal — same look as "New lead" (crm-leads-list.component.ts) */
-    .overlay { position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:200; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(2px); }
-    .modal { background:var(--surface); border-radius:14px; width:560px; max-width:95vw; box-shadow:0 11px 29px rgba(0,0,0,0.162); overflow:hidden; animation:scaleIn .2s ease; }
+    .overlay { position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:200; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(2px); }
+    .modal { background:var(--surface); border-radius:14px; width:560px; max-width:95vw; box-shadow:var(--shadow-lg); overflow:hidden; animation:scaleIn .2s ease; }
     @keyframes scaleIn { from { transform:scale(.95); opacity:0; } to { transform:scale(1); opacity:1; } }
     .modal-head { padding:18px 22px; border-bottom:1px solid var(--gray-200); display:flex; align-items:center; gap:12px; }
     .modal-icon { width:36px; height:36px; border-radius:9px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }

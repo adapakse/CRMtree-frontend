@@ -26,6 +26,8 @@ import { Tenant } from '../../../core/models/models';
 import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
 import { TenantDefaultLabels } from '../../../core/i18n/tenant-default-label.pipe';
 import { TenantDictionary } from '../../../core/i18n/tenant-default-labels';
+import { ConfirmService } from '../../../core/services/confirm.service';
+import { describeHttpError } from '../../../core/services/http-error-message';
 
 interface SettingField {
   key: string;
@@ -388,8 +390,8 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                 <!-- Ten sam pasek co w zakładce ICP: nazwa tenanta jest też POZA
                      selectem, żeby nie wpisać klucza złemu klientowi. -->
                 <div class="icp-tenant-bar">
-                  <label class="fl" style="margin:0;white-space:nowrap">{{ t('settings.icp.tenantConfig') }}</label>
-                  <select class="fsel" style="min-width:240px"
+                  <label class="fl" for="f-settings-1" style="margin:0;white-space:nowrap">{{ t('settings.icp.tenantConfig') }}</label>
+                  <select id="f-settings-1" class="fsel" style="min-width:240px"
                           [ngModel]="aiTenantId()"
                           (ngModelChange)="switchAiTenant($event)"
                           [disabled]="aiLoading()">
@@ -431,7 +433,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                     <div class="field-label">{{ fieldLabel(field) }}</div>
                     <div class="field-desc">{{ fieldDescription(field) }}</div>
                     @if (field.updated_by_name) {
-                      <div class="field-meta">{{ t('settings.fields.changedBy') }} <strong>{{ field.updated_by_name }}</strong> · {{ field.updated_at | date:'dd.MM.yyyy HH:mm' }}</div>
+                      <div class="field-meta">{{ t('settings.fields.changedBy') }} <strong>{{ field.updated_by_name }}</strong> · {{ field.updated_at | date:'d MMM y, HH:mm' }}</div>
                     }
                   </div>
                   <div style="display:flex;flex-direction:column;gap:4px">
@@ -509,7 +511,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                       <div class="json-item">
                         <span class="json-item-val">{{ jsonItemLabel(field.key, item) }}</span>
                         <span class="json-item-raw">{{ item }}</span>
-                        <button class="json-del" (click)="removeJsonItem(field, jsonItems(field).indexOf(item))" [title]="t('settings.actions.delete')">✕</button>
+                        <button class="json-del" (click)="removeJsonItem(field, jsonItems(field).indexOf(item))" [title]="t('settings.actions.delete')" [attr.aria-label]="'actions.remove' | transloco">✕</button>
                       </div>
                     }
                     @if (jsonItems(field).length === 0) {
@@ -546,7 +548,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
 
                 @if (field.updated_by_name) {
                   <div class="field-meta" style="margin-top:12px">
-                    {{ t('settings.fields.changedBy') }} <strong>{{ field.updated_by_name }}</strong> · {{ field.updated_at | date:'dd.MM.yyyy HH:mm' }}
+                    {{ t('settings.fields.changedBy') }} <strong>{{ field.updated_by_name }}</strong> · {{ field.updated_at | date:'d MMM y, HH:mm' }}
                   </div>
                 }
               </div>
@@ -578,7 +580,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                   <div class="icp-error">
                     <div><strong>{{ t('settings.leadStages.loadFailedTitle') }}</strong></div>
                     <div style="margin-top:4px">{{ err }}</div>
-                    <button class="btn-secondary" style="margin-top:12px" (click)="loadLeadStages()">{{ t('settings.icp.retry') }}</button>
+                    <button class="btn btn-g" style="margin-top:12px" (click)="loadLeadStages()">{{ t('settings.icp.retry') }}</button>
                   </div>
                 } @else {
                   <div class="stage-list">
@@ -593,7 +595,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                         <span class="stage-row-spacer"></span>
                         @if (isStageRowDirty(row)) {
                           <button class="stage-save" [disabled]="stagesSaving()"
-                                  [title]="t('settings.actions.saveChanges')" (click)="saveStageRow(row)">✓</button>
+                                  [title]="t('settings.actions.saveChanges')" (click)="saveStageRow(row)" [attr.aria-label]="t('settings.actions.saveChanges')">✓</button>
                         }
                         @if (canDeleteStage(row)) {
                           <button class="stage-del" [disabled]="stagesSaving()"
@@ -833,7 +835,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                       <div class="json-item">
                         <span class="json-item-val">{{ jsonItemLabel(field.key, item) }}</span>
                         <span class="json-item-raw">{{ item }}</span>
-                        <button class="json-del" (click)="removeJsonItem(field, jsonItems(field).indexOf(item))" [title]="t('settings.actions.delete')">✕</button>
+                        <button class="json-del" (click)="removeJsonItem(field, jsonItems(field).indexOf(item))" [title]="t('settings.actions.delete')" [attr.aria-label]="'actions.remove' | transloco">✕</button>
                       </div>
                     }
                     @if (jsonItems(field).length === 0) {
@@ -851,7 +853,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
 
                 @if (field.updated_by_name) {
                   <div class="field-meta" style="margin-top:12px">
-                    {{ t('settings.fields.changedBy') }} <strong>{{ field.updated_by_name }}</strong> · {{ field.updated_at | date:'dd.MM.yyyy HH:mm' }}
+                    {{ t('settings.fields.changedBy') }} <strong>{{ field.updated_by_name }}</strong> · {{ field.updated_at | date:'d MMM y, HH:mm' }}
                   </div>
                 }
               </div>
@@ -1000,7 +1002,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                 @if (field.dirty) { <span class="field-dirty" style="margin-left:8px">● {{ t('settings.fields.changed') }}</span> }
                 @if (field.updated_by_name) {
                   <span class="field-meta" style="margin-left:auto;font-size:12px;color:var(--gray-400)">
-                    {{ t('settings.fields.changedBy') }} {{ field.updated_by_name }} · {{ field.updated_at | date:'dd.MM.yyyy' }}
+                    {{ t('settings.fields.changedBy') }} {{ field.updated_by_name }} · {{ field.updated_at | date:'d MMM y' }}
                   </span>
                 }
               </div>
@@ -1042,7 +1044,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                             </td>
                             <td style="padding:6px 10px;text-align:center">
                               <button class="btn btn-d btn-sm"
-                                      (click)="removeTemplate(field, idx)">✕</button>
+                                      (click)="removeTemplate(field, idx)" [attr.aria-label]="'actions.remove' | transloco">✕</button>
                             </td>
                           </tr>
                         }
@@ -1132,7 +1134,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                             </td>
                             <td style="padding:6px 10px;text-align:center">
                               <button class="btn btn-d btn-sm"
-                                      (click)="removeTemplate(field, idx)">✕</button>
+                                      (click)="removeTemplate(field, idx)" [attr.aria-label]="'actions.remove' | transloco">✕</button>
                             </td>
                           </tr>
                         }
@@ -1230,7 +1232,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                     <code style="font-size:10px;font-family:monospace;color:#a78bfa;background:color-mix(in srgb, #f3f0ff var(--tint-mix), var(--surface));padding:1px 6px;border-radius:4px">{{ tip.key }}</code>
                     <span style="flex:1"></span>
                     @if (tip.updated_by_name) {
-                      <span class="field-meta">{{ tip.updated_by_name }} · {{ tip.updated_at | date:'dd.MM.yy HH:mm' }}</span>
+                      <span class="field-meta">{{ tip.updated_by_name }} · {{ tip.updated_at | date:'d MMM y, HH:mm' }}</span>
                     }
                     <button class="btn btn-d btn-sm" style="flex-shrink:0"
                             (click)="deleteTooltip(tip.key)">🗑 {{ t('settings.actions.delete') }}</button>
@@ -1263,7 +1265,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                   <span class="cat-title" style="font-size:12px;color:var(--gray-600);font-weight:500">{{ tip.label }}</span>
                   <span style="flex:1"></span>
                   @if (tip.updated_by_name) {
-                    <span class="field-meta">{{ tip.updated_by_name }} · {{ tip.updated_at | date:'dd.MM.yy HH:mm' }}</span>
+                    <span class="field-meta">{{ tip.updated_by_name }} · {{ tip.updated_at | date:'d MMM y, HH:mm' }}</span>
                   }
                   <button class="btn btn-d btn-sm" style="flex-shrink:0"
                           (click)="deleteTooltip(tip.key)">🗑 {{ t('settings.actions.delete') }}</button>
@@ -1302,8 +1304,8 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                  łatwo opublikować zmianę u złego klienta, bo cały ekran wygląda
                  identycznie dla każdego tenanta. -->
             <div class="icp-tenant-bar">
-              <label class="fl" style="margin:0;white-space:nowrap">{{ t('settings.icp.tenantConfig') }}</label>
-              <select class="fsel" style="min-width:240px"
+              <label class="fl" for="f-settings-2" style="margin:0;white-space:nowrap">{{ t('settings.icp.tenantConfig') }}</label>
+              <select id="f-settings-2" class="fsel" style="min-width:240px"
                       [ngModel]="icpTenantId()"
                       (ngModelChange)="switchIcpTenant($event)"
                       [disabled]="icpLoading() || icpSaving()">
@@ -1321,7 +1323,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
             <div class="icp-error">
               <div><strong>{{ t('settings.icp.loadFailedTitle') }}</strong></div>
               <div style="margin-top:4px">{{ err }}</div>
-              <button class="btn-secondary" style="margin-top:12px" (click)="loadIcpConfig()">{{ t('settings.icp.retry') }}</button>
+              <button class="btn btn-g" style="margin-top:12px" (click)="loadIcpConfig()">{{ t('settings.icp.retry') }}</button>
             </div>
           } @else if (icpConfig(); as cfg) {
 
@@ -1345,7 +1347,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
             <div class="field-meta" style="margin-top:6px">
               @if (cfg.current_version) {
                 {{ t('settings.icp.lastUpdateVersion') }} <strong>{{ cfg.current_version }}</strong>
-                @if (cfg.current_version_published_at) { · {{ cfg.current_version_published_at | date:'dd.MM.yyyy HH:mm' }} }
+                @if (cfg.current_version_published_at) { · {{ cfg.current_version_published_at | date:'d MMM y, HH:mm' }} }
                 @if (cfg.current_version_author) {
                   · {{ cfg.current_version_author }}
                 } @else {
@@ -1371,10 +1373,10 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                   <div class="icp-row-side">
                     <input type="number" min="0" class="icp-points-input" [(ngModel)]="row.points">
                     @if (isIcpRowDirty(row)) {
-                      <button class="icp-save-check" [disabled]="icpSaving()" [title]="t('settings.actions.saveChanges')" (click)="saveIcpRowQuickFields(row)">✓</button>
+                      <button class="icp-save-check" [disabled]="icpSaving()" [title]="t('settings.actions.saveChanges')" (click)="saveIcpRowQuickFields(row)" [attr.aria-label]="t('settings.actions.saveChanges')">✓</button>
                     }
-                    <button class="btn-secondary" style="padding:4px 10px;font-size:12px" [disabled]="icpSaving()" (click)="openIcpEditModal(row.signal)">{{ t('settings.icp.edit') }}</button>
-                    <button class="btn-danger-sm" style="padding:4px 10px;font-size:12px" [disabled]="icpSaving()" (click)="deleteIcpRow(row)">{{ t('settings.actions.delete') }}</button>
+                    <button class="btn btn-g" style="padding:4px 10px;font-size:12px" [disabled]="icpSaving()" (click)="openIcpEditModal(row.signal)">{{ t('settings.icp.edit') }}</button>
+                    <button class="btn btn-d btn-sm" style="padding:4px 10px;font-size:12px" [disabled]="icpSaving()" (click)="deleteIcpRow(row)">{{ t('settings.actions.delete') }}</button>
                   </div>
                 </div>
               } @empty {
@@ -1383,7 +1385,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
             </div>
 
             <div class="panel-footer">
-              <button class="btn-primary" [disabled]="icpSaving()" (click)="openIcpEditModal(null)">+ {{ t('settings.icp.addSignal') }}</button>
+              <button class="btn btn-p" [disabled]="icpSaving()" (click)="openIcpEditModal(null)">+ {{ t('settings.icp.addSignal') }}</button>
             </div>
           }
         }
@@ -1437,8 +1439,8 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
           </div>
           <div class="modal-footer">
             @if (isIcpSubmitted) { <wt-form-error-summary [count]="(icpModalDraft.label.trim() ? 0 : 1) + (icpModalDraft.ai_definition.trim() ? 0 : 1)" /> }
-            <button class="btn-secondary" [disabled]="icpSaving()" (click)="closeIcpEditModal()">{{ 'actions.cancel' | transloco }}</button>
-            <button class="btn-primary" [disabled]="icpSaving()"
+            <button class="btn btn-g" [disabled]="icpSaving()" (click)="closeIcpEditModal()">{{ 'actions.cancel' | transloco }}</button>
+            <button class="btn btn-p" [disabled]="icpSaving()"
                     (click)="saveIcpModalDraft()">
               {{ icpSaving() ? t('settings.icp.modal.saving') : ('actions.save' | transloco) }}
             </button>
@@ -1634,10 +1636,10 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
 
     /* ICP modal */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,.45);
+      position: fixed; inset: 0; background: rgba(0,0,0,.4);
       display: flex; align-items: center; justify-content: center; z-index: 1000;
     }
-    .modal { background: var(--surface); border-radius: 12px; width: 480px; max-width: 95vw; box-shadow: 0 12px 39px rgba(0,0,0,0.163); }
+    .modal { background: var(--surface); border-radius: 14px; width: 480px; max-width: 95vw; box-shadow: var(--shadow-lg); }
     .modal-header {
       display: flex; align-items: center; justify-content: space-between;
       padding: 20px 24px 16px; border-bottom: 1px solid var(--gray-200);
@@ -1661,37 +1663,17 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
     }
     .field label { display: block; font-size: 12px; font-weight: 600; color: var(--gray-600); margin-bottom: 4px; }
     .field input:not([type=checkbox]) {
-      width: 100%; padding: 8px 10px; border: 1px solid var(--gray-300);
-      border-radius: 6px; font-size: 14px; background: var(--surface); box-sizing: border-box;
+      width: 100%; padding: 8px 10px; border: 1.5px solid var(--gray-200);
+      border-radius: 10px; font-size: 14px; background: var(--surface); box-sizing: border-box;
     }
-    .field input:focus, .field textarea:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 2px rgba(59,170,93,.15); }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--orange); box-shadow: var(--ring-field); }
     .field textarea {
-      width: 100%; padding: 8px 10px; border: 1px solid var(--gray-300);
-      border-radius: 6px; font-size: 14px; background: var(--surface); box-sizing: border-box;
+      width: 100%; padding: 8px 10px; border: 1.5px solid var(--gray-200);
+      border-radius: 10px; font-size: 14px; background: var(--surface); box-sizing: border-box;
       font-family: inherit; resize: vertical;
     }
     .field-check { display: flex; align-items: flex-end; padding-bottom: 2px; }
     .check-label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--gray-700); cursor: pointer; }
-    .btn-primary {
-      padding: 8px 18px; background: var(--orange-strong); color: white;
-      border: none; border-radius: 7px; font-size: 14px; font-weight: 500;
-      cursor: pointer; transition: background .12s;
-    }
-    .btn-primary:hover:not(:disabled) { background: var(--orange-dark); }
-    .btn-primary:disabled { opacity: .55; cursor: not-allowed; }
-    .btn-secondary {
-      padding: 8px 18px; background: var(--surface); color: var(--gray-700);
-      border: 1px solid var(--gray-300); border-radius: 7px; font-size: 14px;
-      cursor: pointer; transition: background .12s;
-    }
-    .btn-secondary:hover { background: var(--gray-50); }
-    .btn-danger-sm {
-      padding: 6px 12px; background: color-mix(in srgb, #fee2e2 var(--tint-mix), var(--surface)); color: oklch(from #dc2626 max(l, var(--text-min-l)) c h);
-      border: 1px solid #fca5a5; border-radius: 6px; font-size: 12px; cursor: pointer;
-      transition: background .12s;
-    }
-    .btn-danger-sm:hover:not(:disabled) { background: color-mix(in srgb, #fecaca var(--tint-mix), var(--surface)); }
-    .btn-danger-sm:disabled { opacity: .55; cursor: not-allowed; }
     .survey-link {
       display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding: 12px 18px;
       background: var(--orange-pale); border: 1px solid var(--orange); border-radius: 10px;
@@ -1709,6 +1691,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
 })
 export class SettingsComponent implements OnInit {
   private settingsSvc = inject(AppSettingsService);
+  private readonly confirmDialog = inject(ConfirmService);
   private aiConfigSvc = inject(AiConfigService);
   private tenantFieldsSvc = inject(TenantFieldsService);
   private leadStages  = inject(LeadStagesService);
@@ -1798,7 +1781,7 @@ export class SettingsComponent implements OnInit {
         this.aiLoading.set(false);
         this.recheckFailedAiConfigs(res.config, tenantId);
       },
-      error: () => this.aiLoading.set(false),
+      error: err => { this.aiLoading.set(false); this.toast.error(describeHttpError(err, this.transloco)); },
     });
   }
 
@@ -1865,7 +1848,7 @@ export class SettingsComponent implements OnInit {
         this.groupsLoading.set(false);
         this.groupsLoaded = true;
       },
-      error: () => this.groupsLoading.set(false),
+      error: err => { this.groupsLoading.set(false); this.toast.error(describeHttpError(err, this.transloco)); },
     });
   }
 
@@ -1955,13 +1938,15 @@ export class SettingsComponent implements OnInit {
       this.toast.info(this.transloco.translate('admin.settings.groups.cannotDelete'));
       return;
     }
-    if (!confirm(this.transloco.translate('admin.settings.groups.deleteConfirm', { name: this.groupDisplayName(g) }))) return;
-    this.http.delete(`${environment.apiUrl}/admin/settings/groups/${g.id}`).subscribe({
-      next: () => {
-        this.groups.update(list => list.filter(x => x.id !== g.id));
-        this.toast.success(this.transloco.translate('admin.settings.groups.deleted', { name: this.groupDisplayName(g) }));
-      },
-      error: err => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('admin.settings.groups.deleteFailed')),
+    this.confirmDialog.ask(this.transloco.translate('admin.settings.groups.deleteConfirm', { name: this.groupDisplayName(g) }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.http.delete(`${environment.apiUrl}/admin/settings/groups/${g.id}`).subscribe({
+        next: () => {
+          this.groups.update(list => list.filter(x => x.id !== g.id));
+          this.toast.success(this.transloco.translate('admin.settings.groups.deleted', { name: this.groupDisplayName(g) }));
+        },
+        error: err => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('admin.settings.groups.deleteFailed')),
+      });
     });
   }
 
@@ -2118,13 +2103,15 @@ export class SettingsComponent implements OnInit {
   }
 
   deleteTooltip(key: string): void {
-    if (!confirm(this.transloco.translate('admin.settings.tooltips.deleteConfirm', { key }))) return;
-    this.http.delete(`${environment.apiUrl}/admin/settings/tooltips/${encodeURIComponent(key)}`).subscribe({
-      next: () => {
-        this.toast.success(this.transloco.translate('admin.settings.tooltips.deleted', { key }));
-        this.settingsSvc.reload().then(() => this.buildFields(this.settingsSvc.meta()));
-      },
-      error: err => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('admin.settings.tooltips.deleteFailed')),
+    this.confirmDialog.ask(this.transloco.translate('admin.settings.tooltips.deleteConfirm', { key }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.http.delete(`${environment.apiUrl}/admin/settings/tooltips/${encodeURIComponent(key)}`).subscribe({
+        next: () => {
+          this.toast.success(this.transloco.translate('admin.settings.tooltips.deleted', { key }));
+          this.settingsSvc.reload().then(() => this.buildFields(this.settingsSvc.meta()));
+        },
+        error: err => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('admin.settings.tooltips.deleteFailed')),
+      });
     });
   }
 
@@ -2425,20 +2412,22 @@ export class SettingsComponent implements OnInit {
           name, count, target: this.stageNameByKey(row.stage.delete_target_key),
         })
       : this.transloco.translate('admin.settings.leadStages.confirmDelete', { name });
-    if (!confirm(question)) return;
+    this.confirmDialog.ask(question, { danger: true }).then(ok => {
+      if (!ok) return;
 
-    this.stagesSaving.set(true);
-    this.leadStages.remove(row.stage.id).subscribe({
-      next: res => {
-        this.stagesSaving.set(false);
-        if (res.movedLeads) {
-          this.toast.success(this.transloco.translate('admin.settings.leadStages.movedLeads', {
-            count: res.movedLeads, stage: this.stageNameByKey(res.movedTo),
-          }));
-        }
-        this.loadLeadStages();
-      },
-      error: err => this.onStageError(err),
+      this.stagesSaving.set(true);
+      this.leadStages.remove(row.stage.id!).subscribe({
+        next: res => {
+          this.stagesSaving.set(false);
+          if (res.movedLeads) {
+            this.toast.success(this.transloco.translate('admin.settings.leadStages.movedLeads', {
+              count: res.movedLeads, stage: this.stageNameByKey(res.movedTo),
+            }));
+          }
+          this.loadLeadStages();
+        },
+        error: err => this.onStageError(err),
+      });
     });
   }
 
@@ -2674,18 +2663,21 @@ export class SettingsComponent implements OnInit {
 
   deleteIcpRow(row: IcpRow): void {
     const tenantId = this.icpTenantId();
-    if (!tenantId || !confirm(this.transloco.translate('admin.settings.icp.deleteConfirm', { name: row.signal.label }))) return;
-    const cfg = this.icpConfig();
-    this.icpSaving.set(true);
-    this.http.delete(this.icpSignalsUrl(row.signal.id), {
-      body: { expected_revision: cfg?.config_revision },
-    }).subscribe({
-      next: () => {
-        this.icpSaving.set(false);
-        this.toast.success(this.transloco.translate('admin.settings.icp.signalDeleted'));
-        this.loadIcpConfig();
-      },
-      error: err => this.handleIcpError(err),
+    if (!tenantId) return;
+    this.confirmDialog.ask(this.transloco.translate('admin.settings.icp.deleteConfirm', { name: row.signal.label }), { danger: true }).then(ok => {
+      if (!ok) return;
+      const cfg = this.icpConfig();
+      this.icpSaving.set(true);
+      this.http.delete(this.icpSignalsUrl(row.signal.id), {
+        body: { expected_revision: cfg?.config_revision },
+      }).subscribe({
+        next: () => {
+          this.icpSaving.set(false);
+          this.toast.success(this.transloco.translate('admin.settings.icp.signalDeleted'));
+          this.loadIcpConfig();
+        },
+        error: err => this.handleIcpError(err),
+      });
     });
   }
 

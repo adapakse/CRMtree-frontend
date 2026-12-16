@@ -7,6 +7,7 @@ import { ProjectFinanceFormatService } from '../../../core/services/project-fina
 import { PROJECTS_SHARED_STYLES } from '../../projects/projects-shared.styles';
 import { ProjectKsefCompanyFormComponent, describeKsefAdminError } from './project-ksef-company-form.component';
 import { TenantDefaultLabelPipe } from '../../../core/i18n/tenant-default-label.pipe';
+import { ConfirmService } from '../../../core/services/confirm.service';
 
 const MIN_SYNC_DAYS = 1;
 const MAX_SYNC_DAYS = 365;
@@ -142,6 +143,7 @@ const MAX_SYNC_DAYS = 365;
 })
 export class ProjectKsefSettingsComponent implements OnInit {
   private readonly api = inject(KsefApiService);
+  private readonly confirmDialog = inject(ConfirmService);
   private readonly toast = inject(ToastService);
   private readonly transloco = inject(TranslocoService);
   readonly format = inject(ProjectFinanceFormatService);
@@ -223,10 +225,12 @@ export class ProjectKsefSettingsComponent implements OnInit {
 
   remove(company: KsefCompany): void {
     const label = company.name ? `${company.name} (${company.nip})` : company.nip;
-    if (!confirm(this.transloco.translate('projects.ksef.settings.removeConfirm', { company: label }))) return;
-    this.api.deleteCompany(company.id).subscribe({
-      next: () => this.load(),
-      error: err => this.toast.error(describeKsefAdminError(err, this.transloco, 'projects.ksef.settings.removeFailed')),
+    this.confirmDialog.ask(this.transloco.translate('projects.ksef.settings.removeConfirm', { company: label }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.api.deleteCompany(company.id).subscribe({
+        next: () => this.load(),
+        error: err => this.toast.error(describeKsefAdminError(err, this.transloco, 'projects.ksef.settings.removeFailed')),
+      });
     });
   }
 

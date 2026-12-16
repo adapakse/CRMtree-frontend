@@ -26,6 +26,7 @@ import { localizedApiErrorMessage } from '../../../core/services/api-error.util'
 import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summary.component';
 import { scrollToFirstError } from '../../../shared/forms/form-errors';
 import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../../core/i18n/tenant-default-label.pipe';
+import { ConfirmService } from '../../../core/services/confirm.service';
 
 // Built-in values have translated names; any other value comes from App
 // Settings and is its own display name.
@@ -92,8 +93,8 @@ interface SelectOption { value: string; label: string; }
             <div class="sec-title">{{ t('detail.overview.metadata') }}</div>
             <div class="fgrid">
               <div class="fg">
-                <label class="fl">{{ t('labels.fields.documentName') }} <span class="req">*</span></label>
-                <input class="fi" [(ngModel)]="draft.name" [readOnly]="doc._access !== 'full'">
+                <label class="fl" for="f-detailpanel-1">{{ t('labels.fields.documentName') }} <span class="req">*</span></label>
+                <input id="f-detailpanel-1" class="fi" [(ngModel)]="draft.name" [readOnly]="doc._access !== 'full'">
               </div>
               <div class="fg">
                 <label class="fl">{{ t('labels.fields.status') }}</label>
@@ -178,13 +179,13 @@ interface SelectOption { value: string; label: string; }
                 }
               </div>
               <div class="fg">
-                <label class="fl">{{ t(isInvoice ? 'labels.fields.seller' : 'labels.fields.entity2') }}</label>
-                <input class="fi" [(ngModel)]="draft.entity2"
+                <label class="fl" for="f-detailpanel-2">{{ t(isInvoice ? 'labels.fields.seller' : 'labels.fields.entity2') }}</label>
+                <input id="f-detailpanel-2" class="fi" [(ngModel)]="draft.entity2"
                        [readOnly]="doc._access !== 'full'" [placeholder]="t('labels.placeholders.entity2')">
               </div>
               <div class="fg">
-                <label class="fl">{{ t(isInvoice ? 'labels.fields.issueDate' : 'labels.fields.signingDate') }}</label>
-                <input class="fi" type="date" [(ngModel)]="draft.signing_date"
+                <label class="fl" for="f-detailpanel-3">{{ t(isInvoice ? 'labels.fields.issueDate' : 'labels.fields.signingDate') }}</label>
+                <input id="f-detailpanel-3" class="fi" type="date" [(ngModel)]="draft.signing_date"
                        [readOnly]="doc._access !== 'full'"
                        [style.background]="doc._access !== 'full' ? 'var(--gray-100)' : ''">
               </div>
@@ -202,7 +203,7 @@ interface SelectOption { value: string; label: string; }
                   }
                 } @else {
                   <div class="fi" style="background:var(--gray-100);color:var(--gray-600)">
-                    {{ draft.expiration_date ? (draft.expiration_date | date:'dd.MM.yyyy') : (isInvoice ? '—' : t('labels.options.indefinite')) }}
+                    {{ draft.expiration_date ? (draft.expiration_date | date:'d MMM y') : (isInvoice ? '—' : t('labels.options.indefinite')) }}
                   </div>
                 }
               </div>
@@ -222,8 +223,8 @@ interface SelectOption { value: string; label: string; }
               </div>
               }
               <div class="fg">
-                <label class="fl">{{ t(isInvoice ? 'labels.fields.sellerTaxId' : 'labels.fields.counterpartyTaxId') }}</label>
-                <input class="fi" [(ngModel)]="draft.nip" maxlength="15"
+                <label class="fl" for="f-detailpanel-4">{{ t(isInvoice ? 'labels.fields.sellerTaxId' : 'labels.fields.counterpartyTaxId') }}</label>
+                <input id="f-detailpanel-4" class="fi" [(ngModel)]="draft.nip" maxlength="15"
                        [readOnly]="doc._access !== 'full'"
                        [style.background]="doc._access !== 'full' ? 'var(--gray-100)' : ''"
                        [placeholder]="t('labels.placeholders.taxId')">
@@ -260,22 +261,22 @@ interface SelectOption { value: string; label: string; }
             <div class="sec-title" style="margin-top:24px">{{ t('labels.fields.contactSection') }}</div>
             <div class="fgrid">
               <div class="fg full">
-                <label class="fl">{{ t('labels.fields.contactName') }}</label>
-                <input class="fi" [(ngModel)]="draft.contact_name"
+                <label class="fl" for="f-detailpanel-5">{{ t('labels.fields.contactName') }}</label>
+                <input id="f-detailpanel-5" class="fi" [(ngModel)]="draft.contact_name"
                        [readOnly]="doc._access !== 'full'"
                        [style.background]="doc._access !== 'full' ? 'var(--gray-100)' : ''"
                        [placeholder]="t('labels.placeholders.contactName')">
               </div>
               <div class="fg">
-                <label class="fl">{{ t('labels.fields.email') }}</label>
-                <input class="fi" type="email" [(ngModel)]="draft.contact_email"
+                <label class="fl" for="f-detailpanel-6">{{ t('labels.fields.email') }}</label>
+                <input id="f-detailpanel-6" class="fi" type="email" [(ngModel)]="draft.contact_email"
                        [readOnly]="doc._access !== 'full'"
                        [style.background]="doc._access !== 'full' ? 'var(--gray-100)' : ''"
                        [placeholder]="t('labels.placeholders.contactEmail')">
               </div>
               <div class="fg">
-                <label class="fl">{{ t('labels.fields.phone') }}</label>
-                <input class="fi" [(ngModel)]="draft.contact_phone"
+                <label class="fl" for="f-detailpanel-7">{{ t('labels.fields.phone') }}</label>
+                <input id="f-detailpanel-7" class="fi" [(ngModel)]="draft.contact_phone"
                        [readOnly]="doc._access !== 'full'"
                        [style.background]="doc._access !== 'full' ? 'var(--gray-100)' : ''"
                        [placeholder]="t('labels.placeholders.contactPhone')">
@@ -329,7 +330,7 @@ interface SelectOption { value: string; label: string; }
                       <span style="font-size:14px"><i class="ei ei-handshake"></i></span>
                       <span style="font-size:14px;font-weight:600;flex:1">{{ p.company }}</span>
                       @if (doc._access === 'full') {
-                        <button style="background:none;border:none;color:var(--gray-400);cursor:pointer;line-height:1;display:inline-flex;padding:4px" (click)="unlinkPartner(p)" [title]="t('detail.partners.unlink')">✕</button>
+                        <button style="background:none;border:none;color:var(--gray-400);cursor:pointer;line-height:1;display:inline-flex;padding:4px" (click)="unlinkPartner(p)" [title]="t('detail.partners.unlink')" [attr.aria-label]="'actions.remove' | transloco">✕</button>
                       }
                     </div>
                   }
@@ -437,7 +438,7 @@ interface SelectOption { value: string; label: string; }
                 <div style="flex:1">
                   <div style="font-size:14px;font-weight:600;color:var(--gray-900)">v{{ v.version_number }} · {{ v.label }}</div>
                   <div style="font-size:12px;color:var(--gray-400)">
-                    {{ v.created_at | date:'dd.MM.yyyy HH:mm' }}
+                    {{ v.created_at | date:'d MMM y, HH:mm' }}
                     @if (v.signatory_name) { · {{ t('detail.versions.signedBy', { name: v.signatory_name }) }} }
                     @if (v.blob_size_bytes) { · {{ formatSize(v.blob_size_bytes) }} }
                   </div>
@@ -487,7 +488,7 @@ interface SelectOption { value: string; label: string; }
                       <div style="display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--gray-100);font-size:12px">
                         <span style="color:var(--gray-500);min-width:24px">v{{ ver.version_number }}</span>
                         <span style="flex:1;color:var(--gray-700)">{{ ver.label }}</span>
-                        <span style="color:var(--gray-400)">{{ ver.created_at | date:'dd.MM.yyyy HH:mm' }}</span>
+                        <span style="color:var(--gray-400)">{{ ver.created_at | date:'d MMM y, HH:mm' }}</span>
                         @if (ver.blob_size_bytes) { <span style="color:var(--gray-400)">{{ formatSize(ver.blob_size_bytes) }}</span> }
                         <button class="btn btn-g btn-sm" (click)="downloadAttachmentVersion(att, ver)"><svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></button>
                       </div>
@@ -522,7 +523,7 @@ interface SelectOption { value: string; label: string; }
                     <div>
                       <div class="tlt">{{ historyLabel(entry) }}</div>
                       <div class="tlm">
-                        {{ entry.created_at | date:'dd.MM.yyyy HH:mm' }}
+                        {{ entry.created_at | date:'d MMM y, HH:mm' }}
                         @if (entry.user_name) { · {{ entry.user_name }} }
                       </div>
                     </div>
@@ -566,8 +567,8 @@ interface SelectOption { value: string; label: string; }
                   </div>
                 </div>
                 <div class="fg">
-                  <label class="fl">{{ t('detail.workflow.taskType') }} <span class="req">*</span></label>
-                  <select class="fsel" [(ngModel)]="wf.taskType">
+                  <label class="fl" for="f-detailpanel-8">{{ t('detail.workflow.taskType') }} <span class="req">*</span></label>
+                  <select id="f-detailpanel-8" class="fsel" [(ngModel)]="wf.taskType">
                     <option value="read">{{ t('labels.taskTypes.read') }}</option>
                     <option value="edit">{{ t('labels.taskTypes.edit') }}</option>
                     <option value="approve">{{ t('labels.taskTypes.approve') }}</option>
@@ -575,12 +576,12 @@ interface SelectOption { value: string; label: string; }
                   </select>
                 </div>
                 <div class="fg">
-                  <label class="fl">{{ t('detail.workflow.dueDate') }}</label>
-                  <input class="fi" type="date" [(ngModel)]="wf.dueDate">
+                  <label class="fl" for="f-detailpanel-9">{{ t('detail.workflow.dueDate') }}</label>
+                  <input id="f-detailpanel-9" class="fi" type="date" [(ngModel)]="wf.dueDate">
                 </div>
                 <div class="fg full">
-                  <label class="fl">{{ t('detail.workflow.message') }}</label>
-                  <textarea class="fta" [placeholder]="t('detail.workflow.messagePlaceholder')" [(ngModel)]="wf.message"></textarea>
+                  <label class="fl" for="f-detailpanel-10">{{ t('detail.workflow.message') }}</label>
+                  <textarea id="f-detailpanel-10" class="fta" [placeholder]="t('detail.workflow.messagePlaceholder')" [(ngModel)]="wf.message"></textarea>
                 </div>
               </div>
               <div style="margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
@@ -605,7 +606,7 @@ interface SelectOption { value: string; label: string; }
                   <wt-task-badge [taskType]="task.task_type" />
                   <wt-avatar [name]="task.assignee_name ?? ''" [size]="24" />
                   <span style="font-size:14px;flex:1">{{ task.assignee_name }}</span>
-                  <span style="font-size:12px;color:var(--gray-400)">{{ task.created_at | date:'dd.MM.yy' }}</span>
+                  <span style="font-size:12px;color:var(--gray-400)">{{ task.created_at | date:'d MMM y' }}</span>
                   @if (doc._access === 'full') {
                     <button class="btn btn-d btn-sm" (click)="cancelTask(task.id)">{{ 'actions.cancel' | transloco }}</button>
                   }
@@ -644,8 +645,8 @@ interface SelectOption { value: string; label: string; }
           </div>
           <div style="padding:24px">
             <div class="fg" style="margin-bottom:16px">
-              <label class="fl">{{ t('detail.signus.signatories') }} <span class="req">*</span></label>
-              <textarea class="fta" style="min-height:60px" [placeholder]="t('detail.signus.emailsPlaceholder')" [(ngModel)]="signusEmails"
+              <label class="fl" for="f-detailpanel-11">{{ t('detail.signus.signatories') }} <span class="req">*</span></label>
+              <textarea id="f-detailpanel-11" class="fta" style="min-height:60px" [placeholder]="t('detail.signus.emailsPlaceholder')" [(ngModel)]="signusEmails"
                         [class.fi-err]="signusSubmitted && !signusEmails.trim()"></textarea>
               @if (signusSubmitted && !signusEmails.trim()) { <span class="ferr">{{ t('detail.signus.errors.emails') }}</span> }
             </div>
@@ -693,6 +694,7 @@ export class DetailPanelComponent implements OnChanges {
   @Output() deleted = new EventEmitter<string>();
 
   private docSvc      = inject(DocumentService);
+  private readonly confirmDialog = inject(ConfirmService);
   private wfSvc       = inject(WorkflowService);
   private groupSvc    = inject(GroupService);
   private userSvc     = inject(UserService);
@@ -1042,7 +1044,7 @@ export class DetailPanelComponent implements OnChanges {
   uploadNewVersion(event: Event): void {
     const file = (event.target as HTMLInputElement).files?.[0];
     if (!file) return;
-    const label = 'Version ' + ((this.doc.versions?.length ?? 0) + 1);
+    const label = this.transloco.translate('documents.detail.versions.autoLabel', { n: (this.doc.versions?.length ?? 0) + 1 });
     this.docSvc.uploadFile(this.doc.id, file, label).subscribe(() => {
       this.toast.success(this.transloco.translate('documents.detail.versions.uploaded'));
       this.reloadHistory();
@@ -1118,13 +1120,15 @@ export class DetailPanelComponent implements OnChanges {
   }
 
   deleteAttachment(attId: string): void {
-    if (!confirm(this.transloco.translate('documents.detail.attachments.deleteConfirm'))) return;
-    const attName = this.attachments().find((a:any) => a.id === attId)?.name ?? attId;
-    this.docSvc.deleteAttachment(this.doc.id, attId).subscribe(() => {
-      this.attachments.update(list => list.filter((a: any) => a.id !== attId));
-      this.attachmentEvents.update(evts => [{icon:'trash', title: this.transloco.translate('documents.detail.attachments.events.deleted', { name: attName }), date: new Date().toISOString()}, ...evts]);
-      this.toast.success(this.transloco.translate('documents.detail.attachments.deleted'));
-      this.reloadHistory();
+    this.confirmDialog.ask(this.transloco.translate('documents.detail.attachments.deleteConfirm'), { danger: true }).then(ok => {
+      if (!ok) return;
+      const attName = this.attachments().find((a:any) => a.id === attId)?.name ?? attId;
+      this.docSvc.deleteAttachment(this.doc.id, attId).subscribe(() => {
+        this.attachments.update(list => list.filter((a: any) => a.id !== attId));
+        this.attachmentEvents.update(evts => [{icon:'trash', title: this.transloco.translate('documents.detail.attachments.events.deleted', { name: attName }), date: new Date().toISOString()}, ...evts]);
+        this.toast.success(this.transloco.translate('documents.detail.attachments.deleted'));
+        this.reloadHistory();
+      });
     });
   }
 
@@ -1200,10 +1204,12 @@ export class DetailPanelComponent implements OnChanges {
   }
 
   unlinkPartner(p: any): void {
-    if (!confirm(this.transloco.translate('documents.detail.partners.unlinkConfirm', { company: p.company }))) return;
-    this.crmApi.unlinkDocumentPartner(this.doc.id, p.id).subscribe({
-      next: () => { this.loadLinkedPartners(); this.toast.success(this.transloco.translate('documents.detail.partners.unlinked')); },
-      error: () => this.toast.error(this.transloco.translate('documents.detail.partners.unlinkFailed')),
+    this.confirmDialog.ask(this.transloco.translate('documents.detail.partners.unlinkConfirm', { company: p.company }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.crmApi.unlinkDocumentPartner(this.doc.id, p.id).subscribe({
+        next: () => { this.loadLinkedPartners(); this.toast.success(this.transloco.translate('documents.detail.partners.unlinked')); },
+        error: () => this.toast.error(this.transloco.translate('documents.detail.partners.unlinkFailed')),
+      });
     });
   }
 
@@ -1222,8 +1228,10 @@ export class DetailPanelComponent implements OnChanges {
   }
 
   deleteDoc(): void {
-    if (!confirm(this.transloco.translate('documents.detail.deleteConfirm', { name: this.doc.name }))) return;
-    this.docSvc.delete(this.doc.id).subscribe(() => this.deleted.emit(this.doc.id));
+    this.confirmDialog.ask(this.transloco.translate('documents.detail.deleteConfirm', { name: this.doc.name }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.docSvc.delete(this.doc.id).subscribe(() => this.deleted.emit(this.doc.id));
+    });
   }
 
   onUserSearch(q: string): void {

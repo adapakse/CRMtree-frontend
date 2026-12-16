@@ -68,3 +68,17 @@ export function isSameMailboxAddress(a: string | null | undefined, b: string | n
   };
   return normalize(a) === normalize(b);
 }
+
+// Splits what the user typed into the "To"/"Cc" field (a single address, or several pasted
+// ones separated by comma, semicolon or whitespace) into ready addresses and the leftover text
+// that is not an address yet (no "@"), so the field keeps what still needs correcting.
+export function takeTypedAddresses(text: string | null | undefined): { added: string[]; rest: string } {
+  const added: string[] = [];
+  const rest: string[] = [];
+  for (const raw of (text ?? '').split(/[,;\s]+/)) {
+    const token = raw.replace(/^<|>$/g, '').trim();
+    if (!token) continue;
+    if (token.includes('@')) added.push(token); else rest.push(token);
+  }
+  return { added, rest: rest.join(' ') };
+}

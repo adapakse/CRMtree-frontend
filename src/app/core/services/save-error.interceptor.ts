@@ -24,7 +24,7 @@ export const saveErrorInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req).pipe(
     catchError((err: HttpErrorResponse) => {
       // An expired session is renewed by the JWT interceptor; only a real failure is reported.
-      if (!(err.status === 401 && err.error?.code === 'TOKEN_EXPIRED')) toast.error(describeHttpError(err, transloco));
+      if (!(err.status === 401 && err.error?.code === 'TOKEN_EXPIRED')) toast.error(describeHttpError(err, transloco), true);
       return throwError(() => err);
     }),
   );

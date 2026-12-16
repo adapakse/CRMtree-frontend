@@ -103,7 +103,7 @@ import { LocaleService } from '../../core/i18n/locale.service';
                                 {{ t('labels.from', { name: task.assigner_name }) }}
                                 @if (task.due_date) {
                                   <span class="task-due" [class.overdue]="isDue(task.due_date)">
-                                    <i class="ei ei-clock"></i> {{ task.due_date | date:'dd.MM.yy' }}
+                                    <i class="ei ei-clock"></i> {{ task.due_date | date:'d MMM y' }}
                                   </span>
                                 }
                               </div>
@@ -117,7 +117,7 @@ import { LocaleService } from '../../core/i18n/locale.service';
                   <div class="td" style="padding-top:14px"><wt-status-badge [status]="doc.status" /></div>
                   <div class="td" style="padding-top:14px" [style.color]="isExpiring(doc.expiration_date) || doc.is_payment_overdue ? 'oklch(from #dc2626 max(l, var(--text-min-l)) c h)' : ''"
                        [title]="doc.doc_type === 'invoice' ? t('labels.fields.paymentDueDate') : ''">
-                    {{ doc.expiration_date ? (doc.expiration_date | date:'dd.MM.yy') : '—' }}
+                    {{ doc.expiration_date ? (doc.expiration_date | date:'d MMM y') : '—' }}
                   </div>
                 </div>
               }
@@ -140,11 +140,11 @@ import { LocaleService } from '../../core/i18n/locale.service';
                    [routerLink]="['/documents']" [queryParams]="{ open: task.document_id }">
                 <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
                   <wt-task-badge [taskType]="task.task_type" />
-                  <span style="font-size:12px;color:var(--gray-400)">{{ task.created_at | date:'dd.MM' }}</span>
+                  <span style="font-size:12px;color:var(--gray-400)">{{ task.created_at | date:'d MMM' }}</span>
                   @if (task.due_date) {
                     <span style="font-size:10px;font-weight:600;margin-left:auto"
                           [style.color]="isDue(task.due_date) ? 'oklch(from #dc2626 max(l, var(--text-min-l)) c h)' : 'oklch(from #065f46 max(l, var(--text-min-l)) c h)'">
-                      <i class="ei ei-clock"></i> {{ task.due_date | date:'dd.MM.yy' }}
+                      <i class="ei ei-clock"></i> {{ task.due_date | date:'d MMM y' }}
                     </span>
                   }
                 </div>

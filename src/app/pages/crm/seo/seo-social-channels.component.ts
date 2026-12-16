@@ -4,6 +4,7 @@ import { TranslocoDirective, TranslocoService, provideTranslocoScope } from '@js
 import { CrmSeoService, SocialAccount, SocialPlatform } from '../../../core/services/crm-seo.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summary.component';
+import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
 
 const PLATFORM_LABELS: Record<SocialPlatform, string> = {
   linkedin: 'LinkedIn',
@@ -98,7 +99,7 @@ const PLATFORM_LABELS: Record<SocialPlatform, string> = {
       padding: 0.7rem 0.7rem 0.9rem; border: 1px dashed var(--gray-200); border-radius: 8px;
     }
     .field-label { font-size: 0.75rem; font-weight: 600; color: var(--gray-700); margin-top: 0.35rem; }
-    .field-input { border: 1px solid var(--gray-200); border-radius: 8px; padding: 0.5rem 0.65rem; font-family: inherit; font-size: 0.85rem; }
+    .field-input { border: 1.5px solid var(--gray-200); border-radius: 10px; padding: 0.5rem 0.65rem; font-family: inherit; font-size: 0.85rem; }
     .wp-form .btn-sm { align-self: flex-start; margin-top: 0.6rem; }
   `],
 })
@@ -135,7 +136,7 @@ export class SeoSocialChannelsComponent implements OnInit {
     const authUrl$ = platform === 'linkedin' ? this.seoService.linkedinAuthUrl() : this.seoService.facebookAuthUrl();
     authUrl$.subscribe({
       next: (res) => window.location.assign(res.url),
-      error: (err) => this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.socialChannels.toasts.connectStartFailed', { platform: PLATFORM_LABELS[platform] })),
+      error: (err) => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.socialChannels.toasts.connectStartFailed', { platform: PLATFORM_LABELS[platform] })),
     });
   }
 
@@ -168,7 +169,7 @@ export class SeoSocialChannelsComponent implements OnInit {
       },
       error: (err) => {
         this.connectingWp.set(false);
-        this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.socialChannels.toasts.wordpressConnectFailed'));
+        this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.socialChannels.toasts.wordpressConnectFailed'));
       },
     });
   }

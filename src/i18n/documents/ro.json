@@ -134,6 +134,7 @@
       "saved": "Document salvat"
     },
     "versions": {
+      "autoLabel": "Versiunea {n}",
       "empty": "Nicio versiune",
       "signedBy": "Semnat de {name}",
       "uploadNew": "Încărcare versiune nouă",

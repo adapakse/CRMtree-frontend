@@ -455,6 +455,7 @@
     "unlinkFailed": "Couldn't remove the link."
   },
   "email": {
+    "addAttachment": "Add attachments",
     "addressTooltip": "Email: {email}",
     "attachments": {
       "download": "Download",

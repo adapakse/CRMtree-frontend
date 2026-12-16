@@ -1501,7 +1501,7 @@
         "fetchFailed": "Couldn’t fetch the ICP configuration (error {status}).",
         "forbidden": "You don’t have permission to configure ICP for this organization.",
         "loadFailed": "Couldn’t load the ICP configuration",
-        "noConnection": "No connection to the server — check that the backend is running and try again.",
+        "noConnection": "No connection to the server — try again in a moment. If the problem persists, contact your administrator.",
         "noTenant": "Your account isn’t assigned to any organization, so there is no ICP configuration to show.",
         "noTenantToast": "No organization assigned",
         "notFound": "The ICP configuration isn’t available in this backend version (404).",

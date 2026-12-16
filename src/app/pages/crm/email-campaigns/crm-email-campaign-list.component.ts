@@ -110,9 +110,9 @@ const STATUS_CHIPS: CampaignStatus[] = ['draft', 'sending', 'sent', 'failed'];
               <td class="num">@if (campaign.sent_count) { {{ percent(campaign.clicked_count, campaign.sent_count) }} } @else { <span class="ec-muted">—</span> }</td>
               <td class="ec-nowrap">
                 @if (campaign.sent_at && campaign.status !== 'draft') {
-                  {{ campaign.sent_at | date:'d.MM.yyyy' }}<div class="ec-muted">{{ t('list.sentAt', { time: (campaign.sent_at | date:'HH:mm') }) }}</div>
+                  {{ campaign.sent_at | date:'d MMM y' }}<div class="ec-muted">{{ t('list.sentAt', { time: (campaign.sent_at | date:'HH:mm') }) }}</div>
                 } @else {
-                  {{ campaign.created_at | date:'d.MM.yyyy' }}<div class="ec-muted">{{ t('list.createdBy', { name: campaign.created_by_name || '—' }) }}</div>
+                  {{ campaign.created_at | date:'d MMM y' }}<div class="ec-muted">{{ t('list.createdBy', { name: campaign.created_by_name || '—' }) }}</div>
                 }
               </td>
               <td class="ec-act" (click)="$event.stopPropagation()">

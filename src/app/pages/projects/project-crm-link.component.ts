@@ -9,6 +9,7 @@ import { ProjectDetail, ProjectsApiService } from '../../core/services/projects-
 import { ToastService } from '../../core/services/toast.service';
 import { TypeaheadComponent, TypeaheadOption } from '../../shared/components/typeahead/typeahead.component';
 import { localizedApiErrorMessage } from '../../core/services/api-error.util';
+import { ConfirmService } from '../../core/services/confirm.service';
 
 /** What the link API takes: a lead id, or a partner reference (CRM uuid, else DWH id). */
 type CrmLink = { lead_id: number } | { partner_ref: string };
@@ -70,6 +71,7 @@ const RESULTS_PER_KIND = 10;
 })
 export class ProjectCrmLinkComponent {
   private readonly projectsApi = inject(ProjectsApiService);
+  private readonly confirmDialog = inject(ConfirmService);
   private readonly crmApi = inject(CrmApiService);
   private readonly auth = inject(AuthService);
   private readonly toast = inject(ToastService);
@@ -122,8 +124,10 @@ export class ProjectCrmLinkComponent {
   }
 
   removeLink(): void {
-    if (!confirm(this.transloco.translate('projects.crmLink.removeConfirm'))) return;
-    this.send({}, this.transloco.translate('projects.crmLink.removeFailed'));
+    this.confirmDialog.ask(this.transloco.translate('projects.crmLink.removeConfirm'), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.send({}, this.transloco.translate('projects.crmLink.removeFailed'));
+    });
   }
 
   private send(link: { lead_id?: number; partner_ref?: string }, fallbackError: string): void {

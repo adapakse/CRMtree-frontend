@@ -18,6 +18,7 @@ import { LocaleService } from '../../../core/i18n/locale.service';
 import { DetailPanelComponent } from '../detail-panel/detail-panel.component';
 import { NewDocumentPanelComponent } from '../new-panel/new-document-panel.component';
 import { TenantDefaultLabelPipe } from '../../../core/i18n/tenant-default-label.pipe';
+import { ActivateDirective } from '../../../shared/utils/activate.directive';
 
 const STATUSES: { key: DocStatus | 'all'; labelKey: string }[] = [
   { key: 'all',          labelKey: 'list.statusFilters.all' },
@@ -37,12 +38,12 @@ const BACKEND_SORT_COLS = new Set(['doc_number','name','status','expiration_date
 type SortDir = 'asc' | 'desc';
 
 // Grid: checkbox | name (number below it) | type | group | gdpr | status | active-tasks | expiry | owner
-const GRID = '36px 1fr 148px 110px 95px 105px 150px 96px 50px';
+const GRID = '1fr 148px 110px 95px 105px 150px 96px 50px';
 
 @Component({
   selector: 'wt-documents-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslocoDirective, StatusBadgeComponent, TypeBadgeComponent, GdprBadgeComponent, GroupPillComponent, AvatarComponent, DetailPanelComponent, NewDocumentPanelComponent, PaymentStatusBadgeComponent, TenantDefaultLabelPipe],
+  imports: [ActivateDirective, CommonModule, FormsModule, TranslocoDirective, StatusBadgeComponent, TypeBadgeComponent, GdprBadgeComponent, GroupPillComponent, AvatarComponent, DetailPanelComponent, NewDocumentPanelComponent, PaymentStatusBadgeComponent, TenantDefaultLabelPipe],
   providers: [provideTranslocoScope('documents')],
   template: `
     <ng-container *transloco="let t; prefix: 'documents'">
@@ -97,7 +98,6 @@ const GRID = '36px 1fr 148px 110px 95px 105px 150px 96px 50px';
       <!-- Table -->
       <div class="tw">
         <div class="thead" [style.grid-template-columns]="grid">
-          <div class="th"><input type="checkbox" class="chk"></div>
           <div class="th sortable" (click)="sortBy('name')">{{ t('labels.columns.name') }} <span class="sort-icon">{{ sortIcon('name') }}</span></div>
           <div class="th sortable" (click)="sortBy('doc_type')">{{ t('list.columns.type') }} <span class="sort-icon">{{ sortIcon('doc_type') }}</span></div>
           <div class="th sortable" (click)="sortBy('group_name')">{{ t('labels.fields.group') }} <span class="sort-icon">{{ sortIcon('group_name') }}</span></div>
@@ -117,8 +117,7 @@ const GRID = '36px 1fr 148px 110px 95px 105px 150px 96px 50px';
 
         @for (doc of displayedDocuments(); track doc.id) {
           <div class="tr" [style.grid-template-columns]="grid" [style.align-items]="doc.active_task_details?.length ? 'start' : 'center'"
-               (click)="openDocument(doc)">
-            <div class="td"><input type="checkbox" class="chk" (click)="$event.stopPropagation()"></div>
+               (click)="openDocument(doc)" wtActivate>
             <div class="td td-n-wrap">
               <span class="td-n" [title]="doc.name">{{ doc.name }}</span>
               <div class="td-sub-row">
@@ -146,7 +145,7 @@ const GRID = '36px 1fr 148px 110px 95px 105px 150px 96px 50px';
                     <span class="task-assignee">{{ task.assignee_name }}</span>
                     @if (task.due_date) {
                       <span class="task-due" [class.overdue]="isDue(task.due_date)">
-                        {{ task.due_date | date:'dd.MM' }}
+                        {{ task.due_date | date:'d MMM' }}
                       </span>
                     }
                   </div>
@@ -158,7 +157,7 @@ const GRID = '36px 1fr 148px 110px 95px 105px 150px 96px 50px';
 
             <div class="td" [style.color]="isExpiring(doc.expiration_date) || doc.is_payment_overdue ? 'oklch(from #dc2626 max(l, var(--text-min-l)) c h)' : ''"
                  [title]="doc.doc_type === invoiceDocType ? t('labels.fields.paymentDueDate') : ''">
-              {{ doc.expiration_date ? (doc.expiration_date | date:'dd.MM.yy') : '—' }}
+              {{ doc.expiration_date ? (doc.expiration_date | date:'d MMM y') : '—' }}
             </div>
             <div class="td">
               <wt-avatar [name]="doc.owner_name ?? ''" [size]="24" />
@@ -212,7 +211,7 @@ const GRID = '36px 1fr 148px 110px 95px 105px 150px 96px 50px';
     .srch-wrap { position: relative; display: flex; align-items: center; }
     .srch-wrap svg { position: absolute; left: 10px; width: 15px; height: 15px; color: var(--gray-400); pointer-events: none; }
     .srch { background: var(--gray-100); border: 1px solid var(--gray-200); border-radius: 8px; padding: 8px 14px 8px 34px; font-size: 14px; color: var(--gray-800); width: 260px; outline: none; font-family: inherit; }
-    .srch:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(59,170,93,.1); background: var(--surface); }
+    .srch:focus { border-color: var(--orange); box-shadow: var(--ring-field); background: var(--surface); }
     #content { flex: 1; overflow-y: auto; padding: 20px 24px 24px; }
     .toolbar { background: var(--surface); border-radius: 14px; padding: 12px 18px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px 12px; box-shadow: var(--shadow-sm); flex-wrap: wrap; }
     .sel { appearance:none; -webkit-appearance:none; background:var(--gray-100) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>") no-repeat right 10px center; border:1px solid var(--gray-200); border-radius:8px; padding:6px 30px 6px 10px; font-size:12px; color:var(--gray-700); outline:none; font-family:inherit; cursor:pointer; }
@@ -229,7 +228,7 @@ const GRID = '36px 1fr 148px 110px 95px 105px 150px 96px 50px';
     .td-n-wrap { display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
     .td-n { font-weight: 600; color: var(--gray-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .td-sub-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
-    .no-partner-tri { flex-shrink: 0; font-size: 14px; color: oklch(from #f97316 max(l, var(--text-min-l)) c h); cursor: default; line-height: 1; width: fit-content; }
+    .no-partner-tri { flex-shrink: 0; font-size: 14px; color: oklch(from #92400e max(l, var(--text-min-l)) c h); cursor: default; line-height: 1; width: fit-content; }
     .td-sub { font-size: 12px; color: var(--gray-400); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .td-muted { color: var(--gray-500); font-size: 13px; }
     .td-status { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }

@@ -15,6 +15,8 @@ import { ToastService } from '../../../core/services/toast.service';
 import { AuthService } from '../../../core/auth/auth.service';
 import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
 import { PhonePipe } from '../../../shared/utils/phone-format.util';
+import { ConfirmService } from '../../../core/services/confirm.service';
+import { describeHttpError } from '../../../core/services/http-error-message';
 
 const API = `${environment.apiUrl}/admin/prospects`;
 
@@ -587,8 +589,8 @@ interface DiscoveredCompany {
                   <div style="display:flex;align-items:center;gap:4px" (click)="$event.stopPropagation()">
                     <input class="inp inp-sm" type="number" min="0" max="100" step="1" style="width:60px"
                       [(ngModel)]="scoreDraft" (keydown.enter)="saveScore(p)" (keydown.escape)="cancelEditScore()">
-                    <button class="icon-btn" [title]="t('admin.edit.save')" (click)="saveScore(p, $event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
-                    <button class="icon-btn" [title]="t('admin.edit.cancel')" (click)="cancelEditScore($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                    <button class="icon-btn" [title]="t('admin.edit.save')" (click)="saveScore(p, $event)" [attr.aria-label]="t('admin.edit.save')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+                    <button class="icon-btn" [title]="t('admin.edit.cancel')" (click)="cancelEditScore($event)" [attr.aria-label]="t('admin.edit.cancel')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
                   </div>
                 } @else {
                   <div style="display:flex;align-items:center;gap:6px">
@@ -604,7 +606,7 @@ interface DiscoveredCompany {
                     } @else {
                       <span style="color:#d1d5db">—</span>
                     }
-                    <button class="icon-btn" [title]="t('admin.edit.editScore')" (click)="startEditScore(p, $event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+                    <button class="icon-btn" [title]="t('admin.edit.editScore')" (click)="startEditScore(p, $event)" [attr.aria-label]="t('admin.edit.editScore')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
                   </div>
                 }
               </td>
@@ -623,11 +625,11 @@ interface DiscoveredCompany {
                 </td>
               }
               <td style="font-size:12px;white-space:nowrap">
-                {{ p.imported_at | date:'dd.MM.yyyy' }}
+                {{ p.imported_at | date:'d MMM y' }}
               </td>
               <td style="font-size:12px;white-space:nowrap">
                 @if (p.enriched_at) {
-                  {{ p.enriched_at | date:'dd.MM.yyyy' }}
+                  {{ p.enriched_at | date:'d MMM y' }}
                 } @else { <span style="color:#d1d5db">—</span> }
               </td>
               <td>
@@ -691,7 +693,7 @@ interface DiscoveredCompany {
                       <span style="font-size:12px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.04em">{{ t('admin.note.heading') }}</span>
                       @if (p.note_author) {
                         <span style="font-size:12px;color:var(--gray-400)">
-                          {{ p.note_author }} · {{ p.note_updated_at | date:'dd.MM.yyyy HH:mm' }}
+                          {{ p.note_author }} · {{ p.note_updated_at | date:'d MMM y, HH:mm' }}
                         </span>
                       }
                     </div>
@@ -849,13 +851,13 @@ interface DiscoveredCompany {
                               <input class="inp inp-sm" style="flex:1" [maxlength]="contactTextMaxLength"
                                 [placeholder]="t('admin.edit.contactName')"
                                 [(ngModel)]="contactFieldDraft" (keydown.enter)="saveContactField(p)" (keydown.escape)="cancelEditContactField()">
-                              <button class="icon-btn" [title]="t('admin.edit.save')" (click)="saveContactField(p, $event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
-                              <button class="icon-btn" [title]="t('admin.edit.cancel')" (click)="cancelEditContactField($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                              <button class="icon-btn" [title]="t('admin.edit.save')" (click)="saveContactField(p, $event)" [attr.aria-label]="t('admin.edit.save')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+                              <button class="icon-btn" [title]="t('admin.edit.cancel')" (click)="cancelEditContactField($event)" [attr.aria-label]="t('admin.edit.cancel')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
                             </div>
                           } @else {
                             <div style="font-weight:600;display:flex;align-items:center;gap:6px">
                               {{ p.decision_maker_name || '—' }}
-                              <button class="icon-btn" [title]="t('admin.edit.editName')" (click)="startEditContactField(p, 'name', $event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+                              <button class="icon-btn" [title]="t('admin.edit.editName')" (click)="startEditContactField(p, 'name', $event)" [attr.aria-label]="t('admin.edit.editName')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
                             </div>
                           }
                           @if (p.decision_maker_title) {
@@ -867,8 +869,8 @@ interface DiscoveredCompany {
                                 <input class="inp inp-sm" type="email" style="width:180px" [maxlength]="contactTextMaxLength"
                                   [placeholder]="t('admin.edit.contactEmail')"
                                   [(ngModel)]="contactFieldDraft" (keydown.enter)="saveContactField(p)" (keydown.escape)="cancelEditContactField()">
-                                <button class="icon-btn" [title]="t('admin.edit.save')" (click)="saveContactField(p, $event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
-                                <button class="icon-btn" [title]="t('admin.edit.cancel')" (click)="cancelEditContactField($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                                <button class="icon-btn" [title]="t('admin.edit.save')" (click)="saveContactField(p, $event)" [attr.aria-label]="t('admin.edit.save')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+                                <button class="icon-btn" [title]="t('admin.edit.cancel')" (click)="cancelEditContactField($event)" [attr.aria-label]="t('admin.edit.cancel')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
                               </div>
                             } @else {
                               <span style="display:inline-flex;align-items:center;gap:4px">
@@ -881,7 +883,7 @@ interface DiscoveredCompany {
                                 } @else {
                                   <span style="color:var(--gray-400)"><i class="ei ei-mail"></i> —</span>
                                 }
-                                <button class="icon-btn" [title]="t('admin.edit.editEmail')" (click)="startEditContactField(p, 'email', $event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+                                <button class="icon-btn" [title]="t('admin.edit.editEmail')" (click)="startEditContactField(p, 'email', $event)" [attr.aria-label]="t('admin.edit.editEmail')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
                               </span>
                             }
                             @if (isEditingContactField(p, 'phone')) {
@@ -889,13 +891,13 @@ interface DiscoveredCompany {
                                 <input class="inp inp-sm" type="tel" style="width:140px" [maxlength]="contactPhoneMaxLength"
                                   [placeholder]="t('admin.edit.contactPhone')"
                                   [(ngModel)]="contactFieldDraft" (keydown.enter)="saveContactField(p)" (keydown.escape)="cancelEditContactField()">
-                                <button class="icon-btn" [title]="t('admin.edit.save')" (click)="saveContactField(p, $event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
-                                <button class="icon-btn" [title]="t('admin.edit.cancel')" (click)="cancelEditContactField($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                                <button class="icon-btn" [title]="t('admin.edit.save')" (click)="saveContactField(p, $event)" [attr.aria-label]="t('admin.edit.save')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+                                <button class="icon-btn" [title]="t('admin.edit.cancel')" (click)="cancelEditContactField($event)" [attr.aria-label]="t('admin.edit.cancel')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
                               </div>
                             } @else {
                               <span style="display:inline-flex;align-items:center;gap:4px">
                                 <span style="color:var(--gray-700);font-size:12px"><i class="ei ei-phone"></i> {{ (p.decision_maker_phone | phone) || '—' }}</span>
-                                <button class="icon-btn" [title]="t('admin.edit.editPhone')" (click)="startEditContactField(p, 'phone', $event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+                                <button class="icon-btn" [title]="t('admin.edit.editPhone')" (click)="startEditContactField(p, 'phone', $event)" [attr.aria-label]="t('admin.edit.editPhone')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
                               </span>
                             }
                             @if (p.decision_maker_linkedin) {
@@ -919,7 +921,7 @@ interface DiscoveredCompany {
                       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
                         <div class="detail-label" style="margin-bottom:0">{{ t('admin.detail.keyContacts', { count: p.key_contacts?.length ?? 0 }) }}</div>
                         @if (editingKeyContactsId() !== p.id) {
-                          <button class="icon-btn" [title]="t('admin.edit.editKeyContacts')" (click)="startEditKeyContacts(p, $event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+                          <button class="icon-btn" [title]="t('admin.edit.editKeyContacts')" (click)="startEditKeyContacts(p, $event)" [attr.aria-label]="t('admin.edit.editKeyContacts')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
                         }
                       </div>
                       @if (editingKeyContactsId() === p.id) {
@@ -929,7 +931,7 @@ interface DiscoveredCompany {
                               <div style="display:flex;gap:6px">
                                 <input class="inp inp-sm" style="flex:1" [maxlength]="contactTextMaxLength"
                                   [placeholder]="t('admin.edit.contactName')" [(ngModel)]="c.name">
-                                <button class="icon-btn icon-btn-danger" [title]="t('admin.edit.removeContact')" (click)="removeKeyContactDraft($index, $event)"><i class="ei ei-trash"></i></button>
+                                <button class="icon-btn icon-btn-danger" [title]="t('admin.edit.removeContact')" (click)="removeKeyContactDraft($index, $event)" [attr.aria-label]="t('admin.edit.removeContact')"><i class="ei ei-trash"></i></button>
                               </div>
                               <input class="inp inp-sm" [maxlength]="contactTextMaxLength"
                                 [placeholder]="t('admin.edit.contactTitle')" [(ngModel)]="c.title">
@@ -1007,7 +1009,7 @@ interface DiscoveredCompany {
                       <div class="detail-label" style="margin-bottom:10px">
                         {{ t('admin.log.heading') }}
                         <span style="font-weight:400;color:var(--gray-400);margin-left:8px;text-transform:none;letter-spacing:0">
-                          {{ p.enrichment_log.timestamp | date:'dd.MM.yyyy HH:mm' }}
+                          {{ p.enrichment_log.timestamp | date:'d MMM y, HH:mm' }}
                         </span>
                       </div>
 
@@ -1282,7 +1284,7 @@ interface DiscoveredCompany {
               <button class="inspect-tab" [class.inspect-tab-active]="inspectView() === 'scoring'"
                 (click)="switchToScoringRules()">{{ t('admin.inspect.tabScoring') }}</button>
             </div>
-            <button class="inspect-close" (click)="inspectTarget.set(null)">✕</button>
+            <button class="inspect-close" (click)="inspectTarget.set(null)" [attr.aria-label]="'actions.close' | transloco">✕</button>
           </div>
         </div>
 
@@ -1632,7 +1634,7 @@ interface DiscoveredCompany {
 
         <label style="display:flex;align-items:center;gap:8px;margin-bottom:16px;cursor:pointer">
           <input type="checkbox" [(ngModel)]="reprocessDoLinkedin"
-            style="width:14px;height:14px;accent-color:#3BAA5D;cursor:pointer">
+            style="width:14px;height:14px;accent-color:var(--orange-strong);cursor:pointer">
           <span style="font-size:12px;color:var(--gray-700)">
             {{ t('admin.reprocess.analyzeLinkedin') }}
             <span style="color:var(--gray-500)">{{ t('admin.reprocess.analyzeLinkedinHint') }}</span>
@@ -1658,7 +1660,7 @@ interface DiscoveredCompany {
               {{ t('admin.discoveryModal.subtitle') }}
             </div>
           </div>
-          <button class="inspect-close" (click)="cancelDiscovery()">✕</button>
+          <button class="inspect-close" (click)="cancelDiscovery()" [attr.aria-label]="'actions.close' | transloco">✕</button>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 160px;gap:8px;margin-bottom:10px">
@@ -1904,7 +1906,7 @@ interface DiscoveredCompany {
     .fld label { font-size:12px; font-weight:500; color:var(--gray-500); }
     .inp { box-sizing:border-box; height:36px; border:1px solid var(--gray-200); border-radius:12px;
            padding:0 14px; font-size:14px; background:var(--surface); box-shadow:0 1px 2px rgba(0,0,0,.05); }
-    .inp:focus { outline:none; border-color:var(--orange); box-shadow:0 0 0 3px rgba(59,170,93,.2); }
+    .inp:focus { outline:none; border-color:var(--orange); box-shadow:var(--ring-field); }
     .filter-card { margin-bottom:16px; padding:12px 18px; border-radius:14px; }
     .inp-sm { height:28px; font-size:12px; padding:0 8px; border-radius:8px; }
 
@@ -2156,7 +2158,7 @@ interface DiscoveredCompany {
     .log-expand-btn {
       background: none; border: none; padding: 0 0 0 4px; margin: 0;
       color: var(--gray-500); font-size: 12px; font-style: italic; cursor: pointer;
-      &:hover { color: oklch(from #3baa5d max(l, var(--text-min-l)) c h); text-decoration: underline; }
+      &:hover { color: var(--orange-text); text-decoration: underline; }
     }
 
     /* Sekcja sygnałów w logu Claude */
@@ -2201,7 +2203,7 @@ interface DiscoveredCompany {
       width: min(920px, calc(100vw - 32px));
       max-height: 92vh;
       background: var(--surface); border-radius: 14px;
-      box-shadow: 0 14px 43px rgba(0,0,0,0.252);
+      box-shadow: var(--shadow-lg);
       display: flex; flex-direction: column;
       overflow: hidden;
     }
@@ -2345,6 +2347,7 @@ interface DiscoveredCompany {
 })
 export class AdminProspectsComponent implements OnInit, OnDestroy {
   private http        = inject(HttpClient);
+  private readonly confirmDialog = inject(ConfirmService);
   private router      = inject(Router);
   private route       = inject(ActivatedRoute);
   private appSettings = inject(AppSettingsService);
@@ -2826,7 +2829,7 @@ export class AdminProspectsComponent implements OnInit, OnDestroy {
         this.loading.set(false);
         this.persistFilters();
       },
-      error: () => this.loading.set(false),
+      error: err => { this.loading.set(false); this.toast.error(describeHttpError(err, this.transloco)); },
     });
   }
 
@@ -3001,14 +3004,14 @@ export class AdminProspectsComponent implements OnInit, OnDestroy {
             ? { ...row, crm_lead_id: r.crm_lead_id, enrichment_status: 'lead' }
             : row
         ));
-        this.toast.success(`Lead utworzony: ${p.company_name || p.nip}`);
+        this.toast.success(this.tr('toLead.created', { name: p.company_name || p.nip }));
       },
       error: err => {
         this.toLeadLoading.set(null);
         if (err.status === 409 && (err.error?.code === 'PROSPECT_DUPLICATE_COMPANY' || err.error?.error === 'duplicate_company')) {
           this.toLeadDuplicateError.set(err.error.existing);
         } else if (err.status === 409 && err.error?.nip_conflict) {
-          this.toast.error(err.error.error);
+          this.toast.error(localizedApiErrorMessage(err.error.error, this.transloco) || this.tr('errors.taxIdConflict'));
         } else if (err.status === 409) {
           this.toLeadDialog.set(null);
           this.load();
@@ -3341,18 +3344,20 @@ export class AdminProspectsComponent implements OnInit, OnDestroy {
   deleteProspect(p: Prospect) {
     const label = p.company_name || p.nip;
     const warn  = p.crm_lead_id ? '\n\n' + this.tr('confirm.deleteKeepsLead') : '';
-    if (!confirm(this.tr('confirm.deleteProspect', { name: label }) + warn)) return;
-    this.closeMenu();
+    this.confirmDialog.ask(this.tr('confirm.deleteProspect', { name: label }) + warn, { danger: true }).then(ok => {
+      if (!ok) return;
+      this.closeMenu();
 
-    this.statusActioning.set(p.id);
-    this.http.delete<{ deleted: boolean }>(`${API}/${p.id}`).subscribe({
-      next: () => {
-        this.statusActioning.set(null);
-        this.expanded.set(null);
-        this.rows.update(rows => rows.filter(r => r.id !== p.id));
-        this.total.update(t => t - 1);
-      },
-      error: () => this.statusActioning.set(null),
+      this.statusActioning.set(p.id);
+      this.http.delete<{ deleted: boolean }>(`${API}/${p.id}`).subscribe({
+        next: () => {
+          this.statusActioning.set(null);
+          this.expanded.set(null);
+          this.rows.update(rows => rows.filter(r => r.id !== p.id));
+          this.total.update(t => t - 1);
+        },
+        error: () => this.statusActioning.set(null),
+      });
     });
   }
 
@@ -3433,16 +3438,18 @@ export class AdminProspectsComponent implements OnInit, OnDestroy {
   bulkDelete() {
     const ids = [...this.selectedIds()];
     if (!ids.length) return;
-    if (!confirm(this.tr('confirm.deleteSelected', { count: ids.length }))) return;
-    this.bulkActioning.set(true);
-    forkJoin(ids.map(id => this.http.delete<any>(`${API}/${id}`))).subscribe({
-      next: () => {
-        this.bulkActioning.set(false);
-        this.clearSelection();
-        this.expanded.set(null);
-        this.load();
-      },
-      error: () => { this.bulkActioning.set(false); this.load(); },
+    this.confirmDialog.ask(this.tr('confirm.deleteSelected', { count: ids.length }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.bulkActioning.set(true);
+      forkJoin(ids.map(id => this.http.delete<any>(`${API}/${id}`))).subscribe({
+        next: () => {
+          this.bulkActioning.set(false);
+          this.clearSelection();
+          this.expanded.set(null);
+          this.load();
+        },
+        error: () => { this.bulkActioning.set(false); this.load(); },
+      });
     });
   }
 

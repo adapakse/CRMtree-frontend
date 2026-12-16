@@ -22,6 +22,7 @@ import { amountError, scrollToFirstFieldError } from '../../../shared/utils/fiel
 import { formatCompactAmount } from '../../../shared/utils/amount-format.util';
 import { TenantDefaultLabelPipe } from '../../../core/i18n/tenant-default-label.pipe';
 import { PhonePipe } from '../../../shared/utils/phone-format.util';
+import { ActivateDirective } from '../../../shared/utils/activate.directive';
 
 const ACTIVITY_TYPES_WITH_LABEL = ['task', 'call', 'email', 'meeting', 'note', 'training', 'qbr', 'doc_sent', 'opportunity'];
 const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketing' };
@@ -30,7 +31,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
   selector: 'wt-crm-leads-list',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PhonePipe, CommonModule, RouterModule, FormsModule, ActTypeIconComponent, PhoneInputComponent, TranslocoDirective, TranslocoPipe, TenantDefaultLabelPipe],
+  imports: [ActivateDirective, PhonePipe, CommonModule, RouterModule, FormsModule, ActTypeIconComponent, PhoneInputComponent, TranslocoDirective, TranslocoPipe, TenantDefaultLabelPipe],
   providers: [provideTranslocoScope('crm')],
   template: `
 <ng-container *transloco="let t; prefix: 'crm'">
@@ -179,7 +180,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
         <div class="kol-cards">
           <div *ngFor="let lead of leadsFor(col.key); trackBy:trackById"
                class="lead-card" [class.selected]="selected?.id===lead.id" [class.lead-card-held]="lead.hold_active"
-               (click)="selectLead(lead)">
+               (click)="selectLead(lead)" wtActivate>
             <div class="lead-company" style="display:flex;align-items:center;gap:6px">
               <span *ngIf="hasLogo(lead)" class="logo-circle" [style.background-image]="logoSasMap[lead.id] || ''"></span>
               {{ lead.company }}<span *ngIf="lead.hot" class="hot-dot">🔥</span><span *ngIf="lead.hold_active" class="hold-badge" [title]="lead.hold_reason | tenantLabel:'holdReasons'">⏸️ {{ t('leadsList.kanban.holdBadge') }}</span><span *ngIf="lead.stage==='onboarded'" [title]="t('leadsList.kanban.onboardedTitle')" style="font-size:10px;background:color-mix(in srgb, #dcfce7 var(--tint-mix), var(--surface));color:oklch(from #15803d max(l, var(--text-min-l)) c h);border-radius:6px;padding:1px 4px;margin-left:4px;font-weight:700;vertical-align:middle">✓ {{ t('leadsList.kanban.partnerBadge') }}</span>
@@ -206,7 +207,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
               <span *ngIf="hasPbxFeature && (lead.unread_sms_count ?? 0) > 0" style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><i class="ei ei-message" style="width:10px;height:10px"></i>{{lead.unread_sms_count}}</span>
               <span *ngIf="hasWhatsappFeature && (lead.unread_whatsapp_count ?? 0) > 0" style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><svg width="10" height="10" viewBox="0 0 24 24" fill="#25D366" style="flex-shrink:0"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.9.53 3.68 1.44 5.2L2 22l4.94-1.3A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>{{lead.unread_whatsapp_count}}</span>
               <span *ngIf="hasUnreadReply(lead)" style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><i class="ei ei-mail" style="width:10px;height:10px"></i>{{unreadReplyCount(lead)}}</span>
-              <span *ngIf="lead.created_at" class="lead-added">{{ t('leadsList.fields.addedOn') }} {{ lead.created_at | date:'dd.MM.yy' }}</span>
+              <span *ngIf="lead.created_at" class="lead-added">{{ t('leadsList.fields.addedOn') }} {{ lead.created_at | date:'d MMM y' }}</span>
             </div>
           </div>
           <div *ngIf="leadsFor(col.key).length===0" class="kol-empty">{{ t('leadsList.kanban.empty') }}</div>
@@ -223,7 +224,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
         <div class="kol-cards">
           <div *ngFor="let lead of closedLeads(); trackBy:trackById"
                class="lead-card" [class.selected]="selected?.id===lead.id"
-               (click)="selectLead(lead)">
+               (click)="selectLead(lead)" wtActivate>
             <div class="lead-company">{{ lead.company }}</div>
             <div class="lead-contact" *ngIf="lead.contact_name">{{ lead.contact_name }}</div>
             <div class="lead-value" *ngIf="lead.value_pln">{{ lead.value_pln | number:'1.0-0' }} {{ lead.annual_turnover_currency || 'PLN' }}</div>
@@ -231,7 +232,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
               <span class="tag" [class]="stages.isWon(lead.stage) ? 'tag-green' : 'tag-red'">
                 {{ (stages.isWon(lead.stage) ? '✓ ' : '✗ ') + stages.label(lead.stage) }}
               </span>
-              <span *ngIf="lead.created_at" class="lead-added">{{ t('leadsList.fields.addedOn') }} {{ lead.created_at | date:'dd.MM.yy' }}</span>
+              <span *ngIf="lead.created_at" class="lead-added">{{ t('leadsList.fields.addedOn') }} {{ lead.created_at | date:'d MMM y' }}</span>
             </div>
           </div>
           <div *ngIf="closedLeads().length===0" class="kol-empty">{{ t('leadsList.kanban.closedEmpty') }}</div>
@@ -252,7 +253,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
           </div>
           <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
             <span *ngIf="selected.hot" class="tag tag-orange" style="font-size:10px">🔥</span>
-            <button class="dp-close" (click)="selected=null; cdr.markForCheck()">✕</button>
+            <button class="dp-close" (click)="selected=null; cdr.markForCheck()" [attr.aria-label]="'actions.close' | transloco">✕</button>
           </div>
         </div>
         <div class="dp-actions">
@@ -288,7 +289,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
             <span class="info-label">{{ t('leadsList.detail.industry') }}</span><span class="info-val">{{ selected.industry }}</span>
           </div>
           <div class="info-row" *ngIf="selected.created_at">
-            <span class="info-label">{{ t('leadsList.fields.addedOn') }}</span><span class="info-val">{{ selected.created_at | date:'dd.MM.yyyy HH:mm' }}</span>
+            <span class="info-label">{{ t('leadsList.fields.addedOn') }}</span><span class="info-val">{{ selected.created_at | date:'d MMM y, HH:mm' }}</span>
           </div>
 
           <div class="sec-title">{{ t('leadsList.detail.pipeline') }}</div>
@@ -305,12 +306,12 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
           <div class="info-row">
             <span class="info-label">{{ t('leadsList.detail.weightedValue') }}</span>
             <span class="info-val">
-              {{ ((selected.value_pln||0) * (selected.probability ?? stages.probability(selected.stage)) / 100) | number:'1.0-0' }} PLN
+              {{ ((selected.value_pln||0) * (selected.probability ?? stages.probability(selected.stage)) / 100) | number:'1.0-0' }} {{ selected.annual_turnover_currency || 'PLN' }}
             </span>
           </div>
           <div class="info-row" *ngIf="selected.close_date">
             <span class="info-label">{{ t('leadsList.detail.closeDate') }}</span>
-            <span class="info-val">{{ selected.close_date | date:'dd.MM.yyyy' }}</span>
+            <span class="info-val">{{ selected.close_date | date:'d MMM y' }}</span>
           </div>
           <div class="pipe-bar" style="margin-top:6px">
             <div class="pipe-fill" [style.width.%]="stages.probability(selected.stage)"
@@ -344,7 +345,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
               <div class="act-dot" [class]="a.type"><wt-act-type-icon [type]="a.type"></wt-act-type-icon></div>
               <div class="act-text">
                 <div class="act-title">{{ a.title }}</div>
-                <div class="act-date">{{ a.activity_at | date:'dd.MM.yyyy HH:mm' }} · {{ a.created_by_name }}</div>
+                <div class="act-date">{{ a.activity_at | date:'d MMM y, HH:mm' }} · {{ a.created_by_name }}</div>
                 <div class="act-body" *ngIf="a.body">{{ a.body }}</div>
               </div>
             </div>
@@ -399,7 +400,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
           </div>
         </div>
       </div>
-      <div class="td" style="font-size:12px;text-align:center;color:var(--gray-400)">{{ lead.first_contact_date ? (lead.first_contact_date | date:'dd.MM.yy') : '—' }}</div>
+      <div class="td" style="font-size:12px;text-align:center;color:var(--gray-400)">{{ lead.first_contact_date ? (lead.first_contact_date | date:'d MMM y') : '—' }}</div>
       <div class="td">
         <span class="stage-pill"
               [style.background]="stages.pillBackground(lead.stage)"
@@ -413,7 +414,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
       <div class="td" style="font-size:12px">{{ lead.assigned_to_name||'—' }}</div>
       <div class="td" style="font-size:12px">{{ lead.source ? srcLabel(lead.source) : '—' }}</div>
       <div class="td" style="font-size:12px;color:var(--gray-400)">
-        {{ lead.close_date ? (lead.close_date | date:'dd.MM.yy') : '—' }}
+        {{ lead.close_date ? (lead.close_date | date:'d MMM y') : '—' }}
       </div>
     </div>
     <div *ngIf="allLeads.length===0" class="empty-state">
@@ -439,7 +440,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
         <div class="modal-title">{{ t('leadsList.newLead.title') }}</div>
         <div style="font-size:12px;color:var(--gray-400)">{{ t('leadsList.newLead.subtitle') }}</div>
       </div>
-      <button class="dp-close" style="margin-left:auto" (click)="showNew=false">✕</button>
+      <button class="dp-close" style="margin-left:auto" (click)="showNew=false" [attr.aria-label]="'actions.close' | transloco">✕</button>
     </div>
     <div class="modal-body">
       <div class="fgrid2">
@@ -476,20 +477,20 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
         </div>
 
         <div class="fg" style="grid-column:1/-1">
-          <label class="fl">{{ t('leadsList.newLead.companyName') }} <span class="req">*</span></label>
-          <input class="fi" [(ngModel)]="newForm.company" [placeholder]="t('leadsList.newLead.companyPlaceholder')"
+          <label class="fl" for="f-crmleadslist-1">{{ t('leadsList.newLead.companyName') }} <span class="req">*</span></label>
+          <input id="f-crmleadslist-1" class="fi" [(ngModel)]="newForm.company" [placeholder]="t('leadsList.newLead.companyPlaceholder')"
                  [class.fi-err]="submitted&&!newForm.company">
           @if (submitted&&!newForm.company) { <span class="ferr">{{ t('fieldErrors.company') }}</span> }
         </div>
         <div class="fg">
-          <label class="fl" style="display:flex;align-items:center;gap:4px">{{ t('leadsList.newLead.contactName') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
-          <input class="fi" [(ngModel)]="newForm.contact_name" [placeholder]="t('leadsList.newLead.namePlaceholder')"
+          <label class="fl" for="f-crmleadslist-2" style="display:flex;align-items:center;gap:4px">{{ t('leadsList.newLead.contactName') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
+          <input id="f-crmleadslist-2" class="fi" [(ngModel)]="newForm.contact_name" [placeholder]="t('leadsList.newLead.namePlaceholder')"
                  [class.fi-err]="newMissing('contactName')">
           @if (newMissing('contactName')) { <span class="ferr">{{ t('fieldErrors.contactName') }}</span> }
         </div>
         <div class="fg">
-          <label class="fl" style="display:flex;align-items:center;gap:4px">{{ t('leadsList.fields.companyRole') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
-          <select class="fi" [(ngModel)]="newForm.contact_title"
+          <label class="fl" for="f-crmleadslist-3" style="display:flex;align-items:center;gap:4px">{{ t('leadsList.fields.companyRole') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
+          <select id="f-crmleadslist-3" class="fi" [(ngModel)]="newForm.contact_title"
                   [class.fi-err]="newMissing('contactTitle')">
             <option value="">{{ t('leadsList.newLead.select') }}</option>
             <option *ngFor="let t of dictTitles" [value]="t">{{ t }}</option>
@@ -497,9 +498,9 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
           @if (newMissing('contactTitle')) { <span class="ferr">{{ t('fieldErrors.contactTitle') }}</span> }
         </div>
         <div class="fg">
-          <label class="fl">{{ t('leadsList.fields.email') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
-          <input class="fi" type="email" [(ngModel)]="newForm.email" [placeholder]="t('leadsList.newLead.emailPlaceholder')" [class.fi-err]="newMissing('email')">
-          @if (newMissing('email')) { <span class="ferr">{{ t('fieldErrors.email') }}</span> }
+          <label class="fl" for="f-crmleadslist-4">{{ t('leadsList.fields.email') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
+          <input id="f-crmleadslist-4" class="fi" type="email" [(ngModel)]="newForm.email" [placeholder]="t('leadsList.newLead.emailPlaceholder')" [class.fi-err]="newMissing('email')" [attr.aria-invalid]="!!(newMissing('email'))" aria-describedby="f-crmleadslist-4-err">
+          @if (newMissing('email')) { <span class="ferr" id="f-crmleadslist-4-err" role="alert">{{ t('fieldErrors.email') }}</span> }
         </div>
         <div class="fg">
           <label class="fl">{{ t('leadsList.fields.phone') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
@@ -513,7 +514,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
           </div>
           @for (ec of newExtraContacts; track $index; let i = $index) {
             <div style="border:1px solid var(--gray-200);border-radius:8px;padding:10px 12px;margin-bottom:8px;position:relative">
-              <button type="button" style="position:absolute;top:6px;right:8px;background:none;border:none;color:var(--gray-400);font-size:14px;cursor:pointer;line-height:1" (click)="removeNewExtraContact(i)">✕</button>
+              <button type="button" style="position:absolute;top:6px;right:8px;background:none;border:none;color:var(--gray-400);font-size:14px;cursor:pointer;line-height:1" (click)="removeNewExtraContact(i)" [attr.aria-label]="'actions.remove' | transloco">✕</button>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
                 <div class="fg"><label class="fl">{{ t('leadsList.newLead.fullName') }}</label><input class="fi" [(ngModel)]="ec.contact_name" [placeholder]="t('leadsList.newLead.namePlaceholder')"></div>
                 <div class="fg"><label class="fl">{{ t('leadsList.fields.companyRole') }}</label>
@@ -534,8 +535,8 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
           }
         </div>
         <div class="fg">
-          <label class="fl" style="display:flex;align-items:center;gap:4px">{{ t('leadsList.newLead.taxId') }} <span class="req">*</span></label>
-          <input class="fi" [(ngModel)]="newForm.nip"
+          <label class="fl" for="f-crmleadslist-5" style="display:flex;align-items:center;gap:4px">{{ t('leadsList.newLead.taxId') }} <span class="req">*</span></label>
+          <input id="f-crmleadslist-5" class="fi" [(ngModel)]="newForm.nip"
                  placeholder="PL1234567890"
                  maxlength="14"
                  (ngModelChange)="onNipChange('lead')"
@@ -543,14 +544,14 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
           @if (nipError) { <span class="ferr">{{ nipError }}</span> }
         </div>
         <div class="fg">
-          <label class="fl">{{ t('leadsList.newLead.value') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
-          <input class="fi" type="number" [(ngModel)]="newForm.value_pln" placeholder="0" min="0" [class.fi-err]="newMissing('value') || !!amountError(newForm.value_pln)">
-          @if (amountError(newForm.value_pln); as amountKey) { <span class="ferr">{{ t('fieldErrors.' + amountKey) }}</span> }
+          <label class="fl" for="f-crmleadslist-6">{{ t('leadsList.newLead.value') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
+          <input id="f-crmleadslist-6" class="fi" type="number" [(ngModel)]="newForm.value_pln" placeholder="0" min="0" [class.fi-err]="newMissing('value') || !!amountError(newForm.value_pln)" [attr.aria-invalid]="!!(newMissing('value') || !!amountError(newForm.value_pln))" aria-describedby="f-crmleadslist-6-err">
+          @if (amountError(newForm.value_pln); as amountKey) { <span class="ferr" id="f-crmleadslist-6-err" role="alert">{{ t('fieldErrors.' + amountKey) }}</span> }
           @if (newMissing('value')) { <span class="ferr">{{ t('fieldErrors.value') }}</span> }
         </div>
         <div class="fg">
-          <label class="fl">{{ t('leadsList.fields.source') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
-          <select class="fsel" [(ngModel)]="newForm.source" [class.fi-err]="newMissing('source')">
+          <label class="fl" for="f-crmleadslist-7">{{ t('leadsList.fields.source') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
+          <select id="f-crmleadslist-7" class="fsel" [(ngModel)]="newForm.source" [class.fi-err]="newMissing('source')">
             <option value="">{{ t('leadsList.newLead.select') }}</option>
             @for (s of sourcesWithoutGroup(); track s.value) {
               <option [value]="s.value">{{ sourceOptionLabel(s) }}</option>
@@ -566,29 +567,29 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
           @if (newMissing('source')) { <span class="ferr">{{ t('fieldErrors.source') }}</span> }
         </div>
         <div class="fg">
-          <label class="fl">{{ t('leadsList.fields.firstContact') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
-          <input class="fi" type="date" [(ngModel)]="newForm.first_contact_date" [class.fi-err]="newMissing('firstContact')">
-          @if (newMissing('firstContact')) { <span class="ferr">{{ t('fieldErrors.firstContact') }}</span> }
+          <label class="fl" for="f-crmleadslist-8">{{ t('leadsList.fields.firstContact') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
+          <input id="f-crmleadslist-8" class="fi" type="date" [(ngModel)]="newForm.first_contact_date" [class.fi-err]="newMissing('firstContact')" [attr.aria-invalid]="!!(newMissing('firstContact'))" aria-describedby="f-crmleadslist-8-err">
+          @if (newMissing('firstContact')) { <span class="ferr" id="f-crmleadslist-8-err" role="alert">{{ t('fieldErrors.firstContact') }}</span> }
         </div>
         <div class="fg">
-          <label class="fl">{{ t('leadsList.fields.stage') }}</label>
-          <select class="fsel" [(ngModel)]="newForm.stage">
+          <label class="fl" for="f-crmleadslist-9">{{ t('leadsList.fields.stage') }}</label>
+          <select id="f-crmleadslist-9" class="fsel" [(ngModel)]="newForm.stage">
             @for (s of stages.creatable(); track s.key) {
               <option [value]="s.key"><span class="opt-dot" [style.background]="stages.color(s.key)"></span>{{ stages.label(s.key) }}</option>
             }
           </select>
         </div>
         <div class="fg" *ngIf="isManager">
-          <label class="fl">{{ t('leadsList.fields.salesRep') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
-          <select class="fsel" [(ngModel)]="newForm.assigned_to" [class.fi-err]="newMissing('salesperson')">
+          <label class="fl" for="f-crmleadslist-10">{{ t('leadsList.fields.salesRep') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
+          <select id="f-crmleadslist-10" class="fsel" [(ngModel)]="newForm.assigned_to" [class.fi-err]="newMissing('salesperson')">
             <option value="">{{ t('leadsList.newLead.unassigned') }}</option>
             <option *ngFor="let u of crmUsers" [value]="u.id"><span class="opt-ini">{{ initials(u.display_name) }}</span>{{ u.display_name }}</option>
           </select>
           @if (newMissing('salesperson')) { <span class="ferr">{{ t('fieldErrors.salesperson') }}</span> }
         </div>
         <div class="fg" style="grid-column:1/-1">
-          <label class="fl">{{ t('leadsList.newLead.notes') }}</label>
-          <textarea class="fta" [(ngModel)]="newForm.notes" rows="2" [placeholder]="t('leadsList.newLead.notesPlaceholder')"></textarea>
+          <label class="fl" for="f-crmleadslist-11">{{ t('leadsList.newLead.notes') }}</label>
+          <textarea id="f-crmleadslist-11" class="fta" [(ngModel)]="newForm.notes" rows="2" [placeholder]="t('leadsList.newLead.notesPlaceholder')"></textarea>
         </div>
       </div>
     </div>
@@ -628,7 +629,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
           <div class="tl-head-sub">{{ t('leadsList.timeline.subtitle') }}</div>
         </div>
       </div>
-      <button class="dp-close" style="font-size:18px;padding:4px" (click)="showTimeline=false; cdr.markForCheck()">✕</button>
+      <button class="dp-close" style="font-size:18px;padding:4px" (click)="showTimeline=false; cdr.markForCheck()" [attr.aria-label]="'actions.close' | transloco">✕</button>
     </div>
 
     <!-- Manager filter -->
@@ -685,7 +686,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
                class="tl-item"
                [class.tl-item-past]="group.isPast"
                [class.tl-item-today]="group.isToday"
-               (click)="openMeetingDetail(m)">
+               (click)="openMeetingDetail(m)" wtActivate>
 
             <!-- Time column -->
             <div class="tl-item-time-col">
@@ -764,7 +765,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
            (click)="selectedMeeting=null; meetingEditMode=false; cdr.markForCheck()">
           {{ t('leadsList.meeting.openPartner') }} →
         </a>
-        <button class="dp-close" style="font-size:18px" (click)="selectedMeeting=null; meetingEditMode=false; cdr.markForCheck()">✕</button>
+        <button class="dp-close" style="font-size:18px" (click)="selectedMeeting=null; meetingEditMode=false; cdr.markForCheck()" [attr.aria-label]="'actions.close' | transloco">✕</button>
       </div>
     </div>
 
@@ -814,28 +815,28 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
     <div *ngIf="meetingEditMode" class="modal-body">
       <div class="fgrid2">
         <div class="fg" style="grid-column:1/-1">
-          <label class="fl">{{ t('leadsList.meeting.meetingTitle') }} <span class="req">*</span></label>
-          <input class="fi" [(ngModel)]="meetingForm.title" [placeholder]="t('leadsList.meeting.titlePlaceholder')">
+          <label class="fl" for="f-crmleadslist-12">{{ t('leadsList.meeting.meetingTitle') }} <span class="req">*</span></label>
+          <input id="f-crmleadslist-12" class="fi" [(ngModel)]="meetingForm.title" [placeholder]="t('leadsList.meeting.titlePlaceholder')">
         </div>
         <div class="fg">
-          <label class="fl">{{ t('leadsList.meeting.dateTime') }}</label>
-          <input class="fi" type="datetime-local" [(ngModel)]="meetingForm.activity_at">
+          <label class="fl" for="f-crmleadslist-13">{{ t('leadsList.meeting.dateTime') }}</label>
+          <input id="f-crmleadslist-13" class="fi" type="datetime-local" [(ngModel)]="meetingForm.activity_at">
         </div>
         <div class="fg">
-          <label class="fl">{{ t('leadsList.meeting.durationMinutes') }}</label>
-          <input class="fi" type="number" [(ngModel)]="meetingForm.duration_min" placeholder="60" min="0">
+          <label class="fl" for="f-crmleadslist-14">{{ t('leadsList.meeting.durationMinutes') }}</label>
+          <input id="f-crmleadslist-14" class="fi" type="number" [(ngModel)]="meetingForm.duration_min" placeholder="60" min="0">
         </div>
         <div class="fg" style="grid-column:1/-1">
-          <label class="fl">{{ t('leadsList.meeting.location') }}</label>
-          <input class="fi" [(ngModel)]="meetingForm.meeting_location" [placeholder]="t('leadsList.meeting.locationPlaceholder')">
+          <label class="fl" for="f-crmleadslist-15">{{ t('leadsList.meeting.location') }}</label>
+          <input id="f-crmleadslist-15" class="fi" [(ngModel)]="meetingForm.meeting_location" [placeholder]="t('leadsList.meeting.locationPlaceholder')">
         </div>
         <div class="fg" style="grid-column:1/-1">
-          <label class="fl">{{ t('leadsList.meeting.participants') }}</label>
-          <input class="fi" [(ngModel)]="meetingForm.participants" [placeholder]="t('leadsList.meeting.participantsPlaceholder')">
+          <label class="fl" for="f-crmleadslist-16">{{ t('leadsList.meeting.participants') }}</label>
+          <input id="f-crmleadslist-16" class="fi" [(ngModel)]="meetingForm.participants" [placeholder]="t('leadsList.meeting.participantsPlaceholder')">
         </div>
         <div class="fg" style="grid-column:1/-1">
-          <label class="fl">{{ t('leadsList.meeting.notes') }}</label>
-          <textarea class="fta" [(ngModel)]="meetingForm.body" rows="3" [placeholder]="t('leadsList.meeting.notesPlaceholder')"></textarea>
+          <label class="fl" for="f-crmleadslist-17">{{ t('leadsList.meeting.notes') }}</label>
+          <textarea id="f-crmleadslist-17" class="fta" [(ngModel)]="meetingForm.body" rows="3" [placeholder]="t('leadsList.meeting.notesPlaceholder')"></textarea>
         </div>
       </div>
     </div>
@@ -914,8 +915,8 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
     .kol-empty { font-size:12px; color:var(--gray-300); text-align:center; padding:16px 8px; border:1.5px dashed var(--gray-200); border-radius:8px; }
 
     .lead-card { background:var(--surface); border:1px solid var(--gray-200); border-radius:10px; padding:10px 12px; cursor:pointer; transition:all .15s; }
-    .lead-card:hover { border-color:#a8d9b6; box-shadow:0 4px 12px rgba(59,170,93,.1); transform:translateY(-1px); }
-    .lead-card.selected { border-color:var(--orange); box-shadow:0 0 0 2px rgba(59,170,93,.15); }
+    .lead-card:hover { border-color:#a8d9b6; box-shadow:0 4px 12px color-mix(in srgb, var(--orange-strong) 10%, transparent); transform:translateY(-1px); }
+    .lead-card.selected { border-color:var(--orange); box-shadow:var(--ring-field); }
     .logo-circle { display:inline-block;width:22px;height:22px;border-radius:50%;background-size:cover;background-position:center;background-repeat:no-repeat;flex-shrink:0;border:1px solid var(--gray-200);background-color:var(--gray-50); }
     .lead-company { font-size:12px; font-weight:700; color:var(--gray-900); margin-bottom:2px; display:flex; align-items:center; gap:4px; }
     .lead-contact { font-size:12px; color:var(--gray-500); margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -955,8 +956,8 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
     .stage-pill { padding:2px 8px; border-radius:10px; font-size:12px; font-weight:600; }
 
     /* Detail Panel */
-    .dp-overlay { position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:200; display:flex; align-items:center; justify-content:center; }
-    .detail-panel { width:420px; max-height:85vh; background:var(--surface); border-radius:14px; display:flex; flex-direction:column; overflow:hidden; animation:slideIn .2s ease; box-shadow:0 12px 39px rgba(0,0,0,0.163); }
+    .dp-overlay { position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:200; display:flex; align-items:center; justify-content:center; }
+    .detail-panel { width:420px; max-height:85vh; background:var(--surface); border-radius:14px; display:flex; flex-direction:column; overflow:hidden; animation:slideIn .2s ease; box-shadow:var(--shadow-lg); }
     @keyframes slideIn { from { transform:translateX(16px); opacity:0; } to { transform:none; opacity:1; } }
     .dp-head { padding:14px 16px 12px; border-bottom:1px solid var(--gray-200); background:linear-gradient(135deg,var(--orange-pale) 0%,var(--surface) 70%); flex-shrink:0; }
     .dp-top-row { display:flex; align-items:flex-start; gap:6px; margin-bottom:10px; }
@@ -1009,8 +1010,8 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
     .pagination { display:flex; align-items:center; gap:8px; justify-content:flex-end; padding:12px 16px; border-top:1px solid var(--gray-100); flex-shrink:0; }
 
     /* Modal */
-    .overlay { position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:200; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(2px); }
-    .modal { background:var(--surface); border-radius:14px; width:560px; max-width:95vw; box-shadow:0 11px 29px rgba(0,0,0,0.162); overflow:hidden; animation:scaleIn .2s ease; }
+    .overlay { position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:200; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(2px); }
+    .modal { background:var(--surface); border-radius:14px; width:560px; max-width:95vw; box-shadow:var(--shadow-lg); overflow:hidden; animation:scaleIn .2s ease; }
     @keyframes scaleIn { from { transform:scale(.95); opacity:0; } to { transform:scale(1); opacity:1; } }
     .modal-head { padding:18px 22px; border-bottom:1px solid var(--gray-200); display:flex; align-items:center; gap:12px; }
     .modal-icon { width:36px; height:36px; border-radius:9px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }

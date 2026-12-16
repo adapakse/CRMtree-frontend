@@ -265,6 +265,7 @@
       "changed": "promijenjen",
       "create": "→ Kreiraj lead",
       "createAnyway": "→ Ipak kreiraj",
+      "created": "Lead kreiran: {name}",
       "creating": "Kreiranje…",
       "duplicateWarning": "Firma sličnog imena već postoji u CRM-u kao",
       "heading": "Kreiraj lead u CRM-u",

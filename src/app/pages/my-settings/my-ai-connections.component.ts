@@ -4,6 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 import { ToastService } from '../../core/services/toast.service';
 import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
+import { ConfirmService } from '../../core/services/confirm.service';
 
 interface AiConnection {
   id: string;
@@ -66,6 +67,7 @@ interface AiConnection {
 })
 export class MyAiConnectionsComponent implements OnInit {
   private http = inject(HttpClient);
+  private readonly confirmDialog = inject(ConfirmService);
   private toast = inject(ToastService);
   private transloco = inject(TranslocoService);
   private readonly api = `${environment.apiUrl}/oauth/connections`;
@@ -83,18 +85,20 @@ export class MyAiConnectionsComponent implements OnInit {
 
   disconnect(connection: AiConnection): void {
     const name = connection.client_name;
-    if (!confirm(this.transloco.translate('account.myAiConnections.disconnectConfirm', { name }))) return;
-    this.disconnecting.set(connection.id);
-    this.http.delete<void>(`${this.api}/${encodeURIComponent(connection.id)}`).subscribe({
-      next: () => {
-        this.connections.update((list) => list.filter((c) => c.id !== connection.id));
-        this.disconnecting.set(null);
-        this.toast.success(this.transloco.translate('account.myAiConnections.disconnected', { name }));
-      },
-      error: () => {
-        this.disconnecting.set(null);
-        this.toast.error(this.transloco.translate('account.myAiConnections.disconnectFailed'));
-      },
+    this.confirmDialog.ask(this.transloco.translate('account.myAiConnections.disconnectConfirm', { name }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.disconnecting.set(connection.id);
+      this.http.delete<void>(`${this.api}/${encodeURIComponent(connection.id)}`).subscribe({
+        next: () => {
+          this.connections.update((list) => list.filter((c) => c.id !== connection.id));
+          this.disconnecting.set(null);
+          this.toast.success(this.transloco.translate('account.myAiConnections.disconnected', { name }));
+        },
+        error: () => {
+          this.disconnecting.set(null);
+          this.toast.error(this.transloco.translate('account.myAiConnections.disconnectFailed'));
+        },
+      });
     });
   }
 }

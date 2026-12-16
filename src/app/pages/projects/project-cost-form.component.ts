@@ -49,26 +49,26 @@ interface CostForm {
       <div class="mo" (click)="$event.stopPropagation()">
         <div class="moh">
           <div class="mot">{{ t(item() ? 'finance.costForm.editTitle' : 'finance.costForm.addTitle') }}</div>
-          <button class="mox" (click)="closed.emit()">✕</button>
+          <button class="mox" (click)="closed.emit()" [attr.aria-label]="'actions.close' | transloco">✕</button>
         </div>
         <div class="mob">
           <div class="fgrid">
             <div class="fg">
-              <label class="fl">{{ t('finance.costForm.date') }} <span class="req">*</span></label>
-              <input class="fi" type="date" [(ngModel)]="form.date" [class.fi-err]="missing('date')">
-              @if (missing('date')) { <span class="ferr">{{ t('finance.errors.date') }}</span> }
+              <label class="fl" for="f-projectcostfor-1">{{ t('finance.costForm.date') }} <span class="req">*</span></label>
+              <input id="f-projectcostfor-1" class="fi" type="date" [(ngModel)]="form.date" [class.fi-err]="missing('date')" [attr.aria-invalid]="!!(missing('date'))" aria-describedby="f-projectcostfor-1-err">
+              @if (missing('date')) { <span class="ferr" id="f-projectcostfor-1-err" role="alert">{{ t('finance.errors.date') }}</span> }
             </div>
             <div class="fg">
-              <label class="fl">{{ t('finance.costForm.status') }}</label>
-              <select class="fsel" [(ngModel)]="form.status">
+              <label class="fl" for="f-projectcostfor-2">{{ t('finance.costForm.status') }}</label>
+              <select id="f-projectcostfor-2" class="fsel" [(ngModel)]="form.status">
                 @for (status of statuses; track status) {
                   <option [ngValue]="status">{{ t('finance.costStatuses.' + status) }}</option>
                 }
               </select>
             </div>
             <div class="fg">
-              <label class="fl">{{ t('finance.costForm.category') }} <span class="req">*</span></label>
-              <select class="fsel" [(ngModel)]="form.category_id" [class.fi-err]="missing('category')">
+              <label class="fl" for="f-projectcostfor-3">{{ t('finance.costForm.category') }} <span class="req">*</span></label>
+              <select id="f-projectcostfor-3" class="fsel" [(ngModel)]="form.category_id" [class.fi-err]="missing('category')">
                 <option [ngValue]="null">{{ t('finance.costForm.selectCategory') }}</option>
                 @for (category of selectableCategories(); track category.id) {
                   <option [ngValue]="category.id">{{ category.name | tenantLabel:'projectCostCategories' }}</option>
@@ -97,8 +97,8 @@ interface CostForm {
 
           @if (!isTaskLocked()) {
             <div class="fg">
-              <label class="fl">{{ t('finance.costForm.task') }}</label>
-              <select class="fsel" [(ngModel)]="form.task_id">
+              <label class="fl" for="f-projectcostfor-4">{{ t('finance.costForm.task') }}</label>
+              <select id="f-projectcostfor-4" class="fsel" [(ngModel)]="form.task_id">
                 <option [ngValue]="null">{{ t('finance.costForm.noTask') }}</option>
                 @for (option of taskOptions(); track option.id) {
                   <option [ngValue]="option.id">{{ option.label }}</option>
@@ -108,12 +108,12 @@ interface CostForm {
           }
           <div class="fgrid">
             <div class="fg">
-              <label class="fl">{{ t('finance.costForm.supplier') }}</label>
-              <input class="fi" [(ngModel)]="form.supplier_name" maxlength="200">
+              <label class="fl" for="f-projectcostfor-5">{{ t('finance.costForm.supplier') }}</label>
+              <input id="f-projectcostfor-5" class="fi" [(ngModel)]="form.supplier_name" maxlength="200">
             </div>
             <div class="fg">
-              <label class="fl">{{ t('finance.costForm.documentNumber') }}</label>
-              <input class="fi" [(ngModel)]="form.document_number" maxlength="100">
+              <label class="fl" for="f-projectcostfor-6">{{ t('finance.costForm.documentNumber') }}</label>
+              <input id="f-projectcostfor-6" class="fi" [(ngModel)]="form.document_number" maxlength="100">
             </div>
           </div>
           @if (canPickDocument()) {
@@ -132,8 +132,8 @@ interface CostForm {
             </div>
           }
           <div class="fg">
-            <label class="fl">{{ t('finance.costForm.description') }}</label>
-            <textarea class="fta" rows="3" [(ngModel)]="form.description" maxlength="2000"></textarea>
+            <label class="fl" for="f-projectcostfor-7">{{ t('finance.costForm.description') }}</label>
+            <textarea id="f-projectcostfor-7" class="fta" rows="3" [(ngModel)]="form.description" maxlength="2000"></textarea>
           </div>
         </div>
         <div class="mof">

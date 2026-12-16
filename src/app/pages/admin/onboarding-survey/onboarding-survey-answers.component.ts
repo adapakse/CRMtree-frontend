@@ -29,13 +29,13 @@ import {
       <div class="survey-status">
         @if (survey()!.status === 'submitted') {
           <span class="badge badge-on">{{ t('onboardingSurvey.answers.statusSubmitted') }}</span>
-          <span>{{ survey()!.submitted_at | date:'dd.MM.yyyy HH:mm' }}
+          <span>{{ survey()!.submitted_at | date:'d MMM y, HH:mm' }}
             @if (survey()!.submitted_by_name) { · {{ survey()!.submitted_by_name }} }
           </span>
         } @else {
           <span class="badge badge-off">{{ t('onboardingSurvey.answers.statusDraft') }}</span>
         }
-        <span class="survey-updated">{{ t('onboardingSurvey.answers.lastChange', { date: (survey()!.updated_at | date:'dd.MM.yyyy HH:mm') }) }}</span>
+        <span class="survey-updated">{{ t('onboardingSurvey.answers.lastChange', { date: (survey()!.updated_at | date:'d MMM y, HH:mm') }) }}</span>
       </div>
 
       @for (section of sections(); track section.id) {

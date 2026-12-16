@@ -8,6 +8,7 @@ import { ToastService } from '../../../core/services/toast.service';
 import { describeHttpError } from '../../../core/services/http-error-message';
 import { TenantDefaultLabelPipe } from '../../../core/i18n/tenant-default-label.pipe';
 import { GoogleAdsEventsComponent } from './google-ads-events.component';
+import { ConfirmService } from '../../../core/services/confirm.service';
 
 type CopiedItem = 'url' | 'key' | null;
 
@@ -172,6 +173,7 @@ type CopiedItem = 'url' | 'key' | null;
 })
 export class GoogleAdsSettingsComponent implements OnInit {
   private readonly api = inject(GoogleAdsLeadsService);
+  private readonly confirmDialog = inject(ConfirmService);
   private readonly crmApi = inject(CrmApiService);
   private readonly stages = inject(LeadStagesService);
   private readonly toast = inject(ToastService);
@@ -251,11 +253,13 @@ export class GoogleAdsSettingsComponent implements OnInit {
   }
 
   regenerate(kind: 'token' | 'key'): void {
-    if (!confirm(this.text(kind === 'token' ? 'regenerateUrlConfirm' : 'regenerateKeyConfirm'))) return;
-    this.api.regenerate(kind).subscribe(settings => {
-      this.apply(settings);
-      this.googleKey.set(null);
-      this.toast.success(this.text('regenerated'));
+    this.confirmDialog.ask(this.text(kind === 'token' ? 'regenerateUrlConfirm' : 'regenerateKeyConfirm'), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.api.regenerate(kind).subscribe(settings => {
+        this.apply(settings);
+        this.googleKey.set(null);
+        this.toast.success(this.text('regenerated'));
+      });
     });
   }
 

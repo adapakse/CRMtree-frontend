@@ -9,6 +9,9 @@ import { CrmApiService, CrmUser } from '../../../core/services/crm-api.service';
 import { NavBackService } from '../../../core/services/nav-back.service';
 import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
+import { ConfirmService } from '../../../core/services/confirm.service';
+import { ToastService } from '../../../core/services/toast.service';
+import { describeHttpError } from '../../../core/services/http-error-message';
 
 const API = `${environment.apiUrl}/admin/call-analysis`;
 const ROW_POLL_TIMEOUT_MS = 120000;
@@ -98,7 +101,7 @@ interface CallAnalysisRow {
     </div>
     <div style="height:6px;background:color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));border-radius:3px;overflow:hidden">
       <div [style.width.%]="batchProgress.total ? ((batchProgress.done + batchProgress.errors) / batchProgress.total * 100) : 0"
-           style="height:100%;background:#3BAA5D;border-radius:3px;transition:width 0.3s ease"></div>
+           style="height:100%;background:var(--orange-strong);border-radius:3px;transition:width 0.3s ease"></div>
     </div>
   </div>
 
@@ -302,10 +305,10 @@ interface CallAnalysisRow {
               {{r.calls_count}}
             </td>
             <td style="padding:10px 8px;text-align:center;color:var(--gray-500);font-size:12px;white-space:nowrap">
-              {{r.first_call_date ? (r.first_call_date | date:'dd.MM.yyyy') : '—'}}
+              {{r.first_call_date ? (r.first_call_date | date:'d MMM y') : '—'}}
             </td>
             <td style="padding:10px 8px;text-align:center;color:var(--gray-500);font-size:12px;white-space:nowrap">
-              {{r.last_call_end_date ? (r.last_call_end_date | date:'dd.MM.yyyy') : '—'}}
+              {{r.last_call_end_date ? (r.last_call_end_date | date:'d MMM y') : '—'}}
             </td>
             <td style="padding:10px 16px;text-align:center">
               <span *ngIf="r.score !== null"
@@ -325,18 +328,18 @@ interface CallAnalysisRow {
                       (click)="toggleFollowUpDone(r, $event)"
                       [title]="t('callAnalysis.followUp.markDoneTitle')"
                       style="font-size:12px;padding:2px 8px;border-radius:10px;font-weight:600;background:color-mix(in srgb, #fef3c7 var(--tint-mix), var(--surface));color:oklch(from #92400e max(l, var(--text-min-l)) c h);border:1px solid #fde68a;white-space:nowrap;cursor:pointer">
-                <svg viewBox="0 0 24 24" aria-hidden="true" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-1px;margin-right:4px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>{{ t('callAnalysis.followUp.label') }}<span *ngIf="r.follow_up_date"> · {{r.follow_up_date | date:'dd.MM'}}</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-1px;margin-right:4px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>{{ t('callAnalysis.followUp.label') }}<span *ngIf="r.follow_up_date"> · {{r.follow_up_date | date:'d MMM'}}</span>
               </button>
               <button *ngIf="r.follow_up_done"
                       (click)="toggleFollowUpDone(r, $event)"
                       [title]="t('callAnalysis.followUp.undoTitle')"
                       style="font-size:12px;padding:2px 8px;border-radius:10px;font-weight:600;background:var(--gray-100);color:var(--gray-400);border:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));white-space:nowrap;cursor:pointer;text-decoration:line-through">
-                <svg viewBox="0 0 24 24" aria-hidden="true" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-1px;margin-right:4px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>{{ t('callAnalysis.followUp.label') }}<span *ngIf="r.follow_up_date"> · {{r.follow_up_date | date:'dd.MM'}}</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-1px;margin-right:4px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>{{ t('callAnalysis.followUp.label') }}<span *ngIf="r.follow_up_date"> · {{r.follow_up_date | date:'d MMM'}}</span>
               </button>
               </div>
             </td>
             <td style="padding:10px 16px;color:var(--gray-400);font-size:12px">
-              {{r.analyzed_at ? (r.analyzed_at | date:'dd.MM.yyyy HH:mm') : '—'}}
+              {{r.analyzed_at ? (r.analyzed_at | date:'d MMM y, HH:mm') : '—'}}
             </td>
             <td style="padding:6px 8px;text-align:center">
               <div style="display:flex;flex-direction:column;gap:4px;align-items:center">
@@ -365,7 +368,7 @@ interface CallAnalysisRow {
                       style="background:none;border:none;color:var(--gray-400);cursor:pointer;font-size:16px;padding:2px 8px;border-radius:4px;line-height:1"
                       onmouseenter="this.style.color='var(--gray-700)';this.style.background='var(--gray-100)'"
                       onmouseleave="this.style.color='var(--gray-400)';this.style.background='none'"
-                      [title]="t('callAnalysis.table.actions')">⋮</button>
+                      [title]="t('callAnalysis.table.actions')" [attr.aria-label]="t('callAnalysis.table.actions')">⋮</button>
             </td>
           </tr>
 
@@ -400,8 +403,8 @@ interface CallAnalysisRow {
                 </div>
                 <div style="margin-top:10px;font-size:12px;color:var(--gray-400);display:flex;gap:16px">
                   <span>{{ t('callAnalysis.details.callsLabel') }} {{r.calls_count}}</span>
-                  <span *ngIf="r.last_call_date">{{ t('callAnalysis.details.lastCallLabel') }} {{r.last_call_date | date:'dd.MM.yyyy'}}</span>
-                  <span *ngIf="r.imported_at">{{ t('callAnalysis.details.importedLabel') }} {{r.imported_at | date:'dd.MM.yyyy HH:mm'}}</span>
+                  <span *ngIf="r.last_call_date">{{ t('callAnalysis.details.lastCallLabel') }} {{r.last_call_date | date:'d MMM y'}}</span>
+                  <span *ngIf="r.imported_at">{{ t('callAnalysis.details.importedLabel') }} {{r.imported_at | date:'d MMM y, HH:mm'}}</span>
                 </div>
 
                 <!-- Transkrypcja rozmów -->
@@ -503,14 +506,14 @@ interface CallAnalysisRow {
        (click)="$event.stopPropagation()"
        style="position:fixed;z-index:2001;top:4vh;left:50%;transform:translateX(-50%);
               width:min(960px,calc(100vw - 32px));max-height:92vh;background:var(--surface);
-              border-radius:12px;box-shadow:0 14px 43px rgba(0,0,0,0.252);
+              border-radius:12px;box-shadow:var(--shadow-lg);
               display:flex;flex-direction:column;overflow:hidden">
 
     <!-- Header -->
     <div style="display:flex;align-items:flex-start;justify-content:space-between;padding:14px 18px 12px;border-bottom:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));flex-shrink:0">
       <div style="display:flex;flex-direction:column;gap:4px">
         <span style="font-size:10px;color:var(--gray-400);font-weight:700;text-transform:uppercase;letter-spacing:.6px"><i class="ei ei-search"></i> {{ t('callAnalysis.inspect.title') }}</span>
-        <span style="font-size:16px;font-weight:700;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h)">
+        <span style="font-size:16px;font-weight:700;color:var(--orange-text)">
           {{inspectRow.company_name || '—'}}
           <span style="font-size:12px;font-weight:400;color:var(--gray-400);font-family:monospace"> · {{inspectRow.nip}}</span>
         </span>
@@ -532,8 +535,8 @@ interface CallAnalysisRow {
             {{ t('callAnalysis.inspect.tabPrompt') }}
           </button>
         </div>
-        <button (click)="closeInspect()"
-                style="width:28px;height:28px;border:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));border-radius:6px;background:none;cursor:pointer;font-size:14px;color:var(--gray-500);line-height:1">
+        <button (click)="closeInspect()" [attr.aria-label]="'actions.close' | transloco"
+                style="width:28px;height:28px;border:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));border-radius:6px;background:none;cursor:pointer;font-size:14px;color:var(--gray-500);line-height:1" [attr.aria-label]="'actions.close' | transloco">
           ✕
         </button>
       </div>
@@ -570,7 +573,7 @@ interface CallAnalysisRow {
                 {{inspectRow.follow_up_required ? '✓ ' + t('callAnalysis.followUp.required') : '— ' + t('callAnalysis.followUp.notRequired')}}
               </span>
               <span *ngIf="inspectRow.follow_up_date" style="color:var(--gray-700)">
-                <i class="ei ei-calendar"></i> {{inspectRow.follow_up_date | date:'dd.MM.yyyy'}}
+                <i class="ei ei-calendar"></i> {{inspectRow.follow_up_date | date:'d MMM y'}}
               </span>
               <span *ngIf="inspectRow.follow_up_done" style="color:var(--gray-400);text-decoration:line-through;font-size:12px">✓ {{ t('callAnalysis.followUp.done') }}</span>
             </div>
@@ -583,7 +586,7 @@ interface CallAnalysisRow {
                 {{statusLabel(inspectRow.analysis_status)}}
               </span>
               <span *ngIf="inspectRow.analyzed_at" style="font-size:12px;color:var(--gray-400)">
-                {{inspectRow.analyzed_at | date:'dd.MM.yyyy HH:mm'}}
+                {{inspectRow.analyzed_at | date:'d MMM y, HH:mm'}}
               </span>
             </div>
           </div>
@@ -681,7 +684,7 @@ interface CallAnalysisRow {
       .ca-total { margin-left:0; }
     }
     .ca-num { width:64px; height:36px; box-sizing:border-box; padding:0 12px; font-family:inherit; font-size:12px; border:1px solid var(--gray-200); border-radius:12px; background:var(--surface); box-shadow:0 1px 2px rgba(0,0,0,.05); color:var(--gray-800); }
-    .ca-num:focus { outline:none; border-color:var(--orange); box-shadow:0 0 0 3px rgba(59,170,93,.2); }
+    .ca-num:focus { outline:none; border-color:var(--orange); box-shadow:var(--ring-field); }
     .ca-bulk-btn { display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 14px; background:rgba(255,255,255,0.15); color:white; border:1px solid rgba(255,255,255,0.3); border-radius:10px; font-size:12px; font-weight:500; font-family:inherit; cursor:pointer; }
     .ca-bulk-btn:hover { background:rgba(255,255,255,0.25); }
     .ca-bulk-del { background:rgba(239,68,68,0.3); color:#fca5a5; border-color:rgba(239,68,68,0.4); }
@@ -712,7 +715,7 @@ interface CallAnalysisRow {
       display: inline-flex; align-items: center; justify-content: center;
       padding: 0; line-height: 1;
     }
-    .ca-info:hover { background: color-mix(in srgb, #f0f9ff var(--tint-mix), var(--surface)); border-color: #3BAA5D; color: oklch(from #3baa5d max(l, var(--text-min-l)) c h); }
+    .ca-info:hover { background: color-mix(in srgb, #f0f9ff var(--tint-mix), var(--surface)); border-color: var(--orange-strong); color: var(--orange-text); }
     .ca-info-tip {
       display: none;
       position: absolute;
@@ -758,7 +761,7 @@ interface CallAnalysisRow {
       margin-bottom: 8px;
       user-select: none;
     }
-    .transcript-toggle:hover { color: oklch(from #3baa5d max(l, var(--text-min-l)) c h); }
+    .transcript-toggle:hover { color: var(--orange-text); }
     .transcript-body {
       padding: 12px 14px;
       font-size: 12px;
@@ -776,7 +779,7 @@ interface CallAnalysisRow {
       display: inline-block;
       width: 16px; height: 16px;
       border: 2px solid color-mix(in srgb, #bbf7d0 var(--tint-mix), var(--surface));
-      border-top-color: #3BAA5D;
+      border-top-color: var(--orange-strong);
       border-radius: 50%;
       animation: ca-spin-kf 0.75s linear infinite;
       vertical-align: middle;
@@ -785,6 +788,8 @@ interface CallAnalysisRow {
 })
 export class AdminCallAnalysisComponent implements OnInit, OnDestroy {
   private http    = inject(HttpClient);
+  private readonly confirmDialog = inject(ConfirmService);
+  private readonly toast = inject(ToastService);
   private cdr     = inject(ChangeDetectorRef);
   private router  = inject(Router);
   private route   = inject(ActivatedRoute);
@@ -905,7 +910,7 @@ export class AdminCallAnalysisComponent implements OnInit, OnDestroy {
         this.loading = false;
         this.cdr.markForCheck();
       },
-      error: () => { this.loading = false; },
+      error: err => { this.loading = false; this.toast.error(describeHttpError(err, this.transloco)); },
     });
   }
 
@@ -1128,27 +1133,32 @@ export class AdminCallAnalysisComponent implements OnInit, OnDestroy {
   bulkAction(action: string, status?: string) {
     const nips = Array.from(this.selectedNips);
     if (!nips.length) return;
-    if (action === 'delete' && !confirm(this.transloco.translate('crm.callAnalysis.confirm.deleteSelected', { count: nips.length }))) return;
+    const proceed = () => {
+      const body: any = { action, nips };
+      if (status) body.status = status;
 
-    const body: any = { action, nips };
-    if (status) body.status = status;
-
-    this.http.post<any>(`${API}/bulk`, body).subscribe({
-      next: r => {
-        this.selectedNips.clear();
-        this.load();
-        if (action === 're-analyze' && r?.started) {
-          if (r.nips?.length === 1) {
-            this.startRowPolling(r.nips[0]);
-          } else {
-            this.batchStartedHere = true;
-            this.startPolling();
+      this.http.post<any>(`${API}/bulk`, body).subscribe({
+        next: r => {
+          this.selectedNips.clear();
+          this.load();
+          if (action === 're-analyze' && r?.started) {
+            if (r.nips?.length === 1) {
+              this.startRowPolling(r.nips[0]);
+            } else {
+              this.batchStartedHere = true;
+              this.startPolling();
+            }
           }
-        }
-        this.cdr.markForCheck();
-      },
-      error: e => alert(localizedApiErrorMessage(e.error?.error, this.transloco) || this.transloco.translate('crm.callAnalysis.errors.bulkFailed')),
-    });
+          this.cdr.markForCheck();
+        },
+        error: e => this.toast.error(localizedApiErrorMessage(e.error?.error, this.transloco) || this.transloco.translate('crm.callAnalysis.errors.bulkFailed')),
+      });
+    };
+    if (action === 'delete') {
+      this.confirmDialog.ask(this.transloco.translate('crm.callAnalysis.confirm.deleteSelected', { count: nips.length }), { danger: true }).then(ok => { if (ok) proceed(); });
+      return;
+    }
+    proceed();
   }
 
   // ── Menu kontekstowe ─────────────────────────────────────────────────
@@ -1205,7 +1215,7 @@ export class AdminCallAnalysisComponent implements OnInit, OnDestroy {
         r.follow_up_done = newDone;
         this.cdr.markForCheck();
       },
-      error: e => alert(localizedApiErrorMessage(e.error?.error, this.transloco) || this.transloco.translate('crm.callAnalysis.errors.followUpUpdateFailed')),
+      error: e => this.toast.error(localizedApiErrorMessage(e.error?.error, this.transloco) || this.transloco.translate('crm.callAnalysis.errors.followUpUpdateFailed')),
     });
   }
 
@@ -1218,7 +1228,7 @@ export class AdminCallAnalysisComponent implements OnInit, OnDestroy {
         if (row) (row as any).analysis_status = status;
         this.cdr.markForCheck();
       },
-      error: e => alert(localizedApiErrorMessage(e.error?.error, this.transloco) || this.transloco.translate('crm.callAnalysis.errors.statusChangeFailed')),
+      error: e => this.toast.error(localizedApiErrorMessage(e.error?.error, this.transloco) || this.transloco.translate('crm.callAnalysis.errors.statusChangeFailed')),
     });
   }
 
@@ -1232,7 +1242,7 @@ export class AdminCallAnalysisComponent implements OnInit, OnDestroy {
         this.startRowPolling(nip);
         this.cdr.markForCheck();
       },
-      error: e => alert(localizedApiErrorMessage(e.error?.error, this.transloco) || this.transloco.translate('crm.callAnalysis.errors.reanalyzeFailed')),
+      error: e => this.toast.error(localizedApiErrorMessage(e.error?.error, this.transloco) || this.transloco.translate('crm.callAnalysis.errors.reanalyzeFailed')),
     });
   }
 
@@ -1259,14 +1269,16 @@ export class AdminCallAnalysisComponent implements OnInit, OnDestroy {
   deleteRow(r: CallAnalysisRow, event: Event) {
     event.stopPropagation();
     this.openMenuNip = null;
-    if (!confirm(this.transloco.translate('crm.callAnalysis.confirm.deleteRow', { name: r.company_name || r.nip }))) return;
-    this.http.delete(`${API}/${r.nip}`).subscribe({
-      next: () => {
-        this.rows = this.rows.filter(x => x.nip !== r.nip);
-        this.total--;
-        this.cdr.markForCheck();
-      },
-      error: e => alert(localizedApiErrorMessage(e.error?.error, this.transloco) || this.transloco.translate('crm.callAnalysis.errors.deleteFailed')),
+    this.confirmDialog.ask(this.transloco.translate('crm.callAnalysis.confirm.deleteRow', { name: r.company_name || r.nip }), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.http.delete(`${API}/${r.nip}`).subscribe({
+        next: () => {
+          this.rows = this.rows.filter(x => x.nip !== r.nip);
+          this.total--;
+          this.cdr.markForCheck();
+        },
+        error: e => this.toast.error(localizedApiErrorMessage(e.error?.error, this.transloco) || this.transloco.translate('crm.callAnalysis.errors.deleteFailed')),
+      });
     });
   }
 

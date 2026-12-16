@@ -455,6 +455,7 @@
     "unlinkFailed": "Impossible de supprimer l’association."
   },
   "email": {
+    "addAttachment": "Ajouter des pièces jointes",
     "addressTooltip": "E-mail : {email}",
     "attachments": {
       "download": "Télécharger",

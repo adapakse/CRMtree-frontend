@@ -29,7 +29,7 @@ import { CustomFieldsComponent } from '../../../shared/components/custom-fields/
 import { CalendarEntry, activityCalendarEntry } from '../../../shared/utils/calendar-export.util';
 import { PhoneCallSimulatorComponent } from '../../../shared/components/phone-call-simulator/phone-call-simulator.component';
 import { PbxService } from '../../../core/services/pbx.service';
-import { formatAddressDisplay, formatAddressListDisplay, countExtraAddresses, isSameMailboxAddress, decodeAddressEntities } from '../../../shared/utils/email-address.util';
+import { formatAddressDisplay, formatAddressListDisplay, countExtraAddresses, isSameMailboxAddress, decodeAddressEntities, takeTypedAddresses } from '../../../shared/utils/email-address.util';
 import { trimEdgeEmptyHtml, softenNonBreakingSpaces } from '../../../shared/utils/email-body.util';
 import { formatPhoneDisplay, requiresCountryCode, normalizePhoneDigits, PhonePipe } from '../../../shared/utils/phone-format.util';
 import { isWhatsappWindowOpen } from '../../../shared/utils/whatsapp-window.util';
@@ -47,6 +47,8 @@ import { PhoneInputComponent } from '../../../shared/components/phone-input/phon
 import { describeHttpError } from '../../../core/services/http-error-message';
 import { amountError, scrollToFirstFieldError } from '../../../shared/utils/field-error.util';
 import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../../core/i18n/tenant-default-label.pipe';
+import { ConfirmService } from '../../../core/services/confirm.service';
+import { ActivateDirective } from '../../../shared/utils/activate.directive';
 
 // One WhatsApp conversation = all messages with a single counterpart phone
 // number. Numbers are never merged into each other's history.
@@ -66,7 +68,7 @@ interface WhatsappConvUiState {
 @Component({
   selector: 'wt-crm-lead-detail',
   standalone: true,
-  imports: [PhonePipe, CommonModule, RouterModule, FormsModule, PhoneInputComponent, ActTypeIconComponent, ContactBlockComponent, ActivityCountBadgeComponent, PhoneCallSimulatorComponent, QuillModule,
+  imports: [ActivateDirective, PhonePipe, CommonModule, RouterModule, FormsModule, PhoneInputComponent, ActTypeIconComponent, ContactBlockComponent, ActivityCountBadgeComponent, PhoneCallSimulatorComponent, QuillModule,
             AddToCalendarComponent, LinkedProjectTasksComponent, EntityAttachmentsComponent, PendingAttachmentsComponent, CustomFieldsComponent, WhatsappTemplatePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent, PersonConsentsComponent, TenantDefaultLabelPipe],
   providers: [EmailOauthListenerService, provideTranslocoScope('crm')],
   template: `
@@ -85,13 +87,13 @@ interface WhatsappConvUiState {
           [style.background]="stages.pillBackground(lead.stage)"
           [style.color]="stages.color(lead.stage)">{{stageLabel(lead.stage)}}</span>
     <span *ngIf="lead.hot" style="background:color-mix(in srgb, #fef3c7 var(--tint-mix), var(--surface));color:oklch(from #92400e max(l, var(--text-min-l)) c h);font-size:12px;padding:2px 8px;border-radius:10px;font-weight:700;display:inline-flex;align-items:center;gap:4px">🔥 {{ t('leadDetail.header.hot') }}</span>
-    <span *ngIf="lead.hold_active" style="background:color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));color:var(--gray-700);font-size:12px;padding:2px 8px;border-radius:10px;font-weight:700;display:inline-flex;align-items:center;gap:4px" title="{{lead.hold_reason | tenantLabel:'holdReasons'}}">⏸️{{ t('leadDetail.hold.until', { date: (lead.hold_until | date:'dd.MM.yyyy') }) }}</span>
+    <span *ngIf="lead.hold_active" style="background:color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));color:var(--gray-700);font-size:12px;padding:2px 8px;border-radius:10px;font-weight:700;display:inline-flex;align-items:center;gap:4px" title="{{lead.hold_reason | tenantLabel:'holdReasons'}}">⏸️{{ t('leadDetail.hold.until', { date: (lead.hold_until | date:'d MMM y') }) }}</span>
     <div class="card-hdr-actions" style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn btn-quiet btn-sm hdr-btn" *ngIf="canEdit && (lead.hold_active || isHoldEligibleStage(lead.stage))"
               [style.background]="lead.hold_active ? 'color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface))' : ''"
               [style.color]="lead.hold_active ? 'var(--gray-700)' : ''"
               (click)="openHoldModal()"
-              [title]="lead.hold_active ? t('leadDetail.hold.editTooltip', { date: (lead.hold_until | date:'dd.MM.yyyy') }) : t('leadDetail.hold.set')">
+              [title]="lead.hold_active ? t('leadDetail.hold.editTooltip', { date: (lead.hold_until | date:'d MMM y') }) : t('leadDetail.hold.set')">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>{{ lead.hold_active ? t('leadDetail.hold.active') : t('leadDetail.hold.label') }}
       </button>
       <button class="btn btn-quiet btn-sm hdr-btn" *ngIf="canEdit && lead.stage !== 'archived'" (click)="archiveLead()" [title]="t('leadDetail.archive.tooltip')">
@@ -135,7 +137,7 @@ interface WhatsappConvUiState {
         <div class="info-kv kv-row" *ngIf="lead.industry"><span class="lbl">{{ t('leadDetail.fields.industry') }}</span><span class="val">{{lead.industry}}</span></div>
         <div *ngIf="lead.hot" style="display:inline-flex;align-items:center;gap:4px;background:color-mix(in srgb, #fef3c7 var(--tint-mix), var(--surface));color:oklch(from #92400e max(l, var(--text-min-l)) c h);font-size:12px;padding:2px 10px;border-radius:10px;font-weight:700;margin-top:4px">🔥 {{ t('leadDetail.fields.hotLead') }}</div>
         <div *ngIf="lead.hold_active" style="display:inline-flex;flex-direction:column;gap:4px;background:var(--gray-100);color:var(--gray-700);font-size:12px;padding:8px 12px;border-radius:10px;font-weight:600;margin-top:4px">
-          <span style="display:inline-flex;align-items:center;gap:4px">⏸️{{ t('leadDetail.hold.until', { date: (lead.hold_until | date:'dd.MM.yyyy') }) }}</span>
+          <span style="display:inline-flex;align-items:center;gap:4px">⏸️{{ t('leadDetail.hold.until', { date: (lead.hold_until | date:'d MMM y') }) }}</span>
           <span style="font-weight:400;color:var(--gray-500)">{{lead.hold_reason | tenantLabel:'holdReasons'}}</span>
         </div>
       </div>
@@ -186,9 +188,9 @@ interface WhatsappConvUiState {
         </div>
         <div class="info-kv kv-row" *ngIf="lead.online_pct!=null"><span class="lbl">{{ t('leadDetail.fields.onlinePct') }}</span><span class="val">{{lead.online_pct}}%</span></div>
         <div class="info-kv kv-row" *ngIf="lead.source"><span class="lbl">{{ t('leadDetail.fields.source') }}</span><span class="val">{{sourceLabel(lead.source)}}</span></div>
-        <div class="info-kv kv-row" *ngIf="lead.created_at"><span class="lbl">{{ t('leadDetail.fields.addedOn') }}</span><span class="val">{{lead.created_at|date:'dd.MM.yyyy HH:mm'}}</span></div>
-        <div class="info-kv kv-row" *ngIf="lead.first_contact_date"><span class="lbl">{{ t('leadDetail.fields.firstContact') }}</span><span class="val">{{lead.first_contact_date|date:'dd.MM.yyyy'}}</span></div>
-        <div class="info-kv kv-row" *ngIf="lead.close_date"><span class="lbl">{{ t('leadDetail.fields.closeDate') }}</span><span class="val">{{lead.close_date|date:'dd.MM.yyyy'}}</span></div>
+        <div class="info-kv kv-row" *ngIf="lead.created_at"><span class="lbl">{{ t('leadDetail.fields.addedOn') }}</span><span class="val">{{lead.created_at|date:'d MMM y, HH:mm'}}</span></div>
+        <div class="info-kv kv-row" *ngIf="lead.first_contact_date"><span class="lbl">{{ t('leadDetail.fields.firstContact') }}</span><span class="val">{{lead.first_contact_date|date:'d MMM y'}}</span></div>
+        <div class="info-kv kv-row" *ngIf="lead.close_date"><span class="lbl">{{ t('leadDetail.fields.closeDate') }}</span><span class="val">{{lead.close_date|date:'d MMM y'}}</span></div>
         <div class="info-kv kv-row" *ngIf="lead.assigned_to_name"><span class="lbl">{{ t('leadDetail.fields.salesperson') }}</span><span class="val fw">{{lead.assigned_to_name}}</span></div>
       </div>
 
@@ -244,7 +246,7 @@ interface WhatsappConvUiState {
         </ng-container>
         <!-- Normal stepper mode -->
         <ng-container *ngIf="!stages.isLost(lead.stage) && lead.stage!=='onboarded' && lead.stage!=='onboarding'">
-          <button class="stage-arrow-btn" [disabled]="!prevStage()" (click)="canEdit ? quickChangeStage(prevStage()!) : explainNoPermission()" [title]="t('leadDetail.stage.previous')">‹</button>
+          <button class="stage-arrow-btn" [disabled]="!prevStage()" (click)="canEdit ? quickChangeStage(prevStage()!) : explainNoPermission()" [title]="t('leadDetail.stage.previous')" [attr.aria-label]="t('leadDetail.stage.previous')">‹</button>
           <div class="stepper-track" style="flex:1;display:flex;align-items:flex-start;padding-top:2px">
             <ng-container *ngFor="let s of orderedStageOptions; let last=last">
               <div class="stepper-step" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
@@ -258,9 +260,9 @@ interface WhatsappConvUiState {
                    [style.background]="isStageCompleted(s.key) ? '#22c55e' : 'var(--gray-300)'"></div>
             </ng-container>
           </div>
-          <button class="stage-arrow-btn" [disabled]="!nextStage()" (click)="canEdit ? quickChangeStage(nextStage()!) : explainNoPermission()" [title]="t('leadDetail.stage.next')">›</button>
+          <button class="stage-arrow-btn" [disabled]="!nextStage()" (click)="canEdit ? quickChangeStage(nextStage()!) : explainNoPermission()" [title]="t('leadDetail.stage.next')" [attr.aria-label]="t('leadDetail.stage.next')">›</button>
           <!-- Awaryjne wyjście w przegraną istnieje tylko, gdy tenant ma taki etap -->
-          <button *ngIf="canEdit && !stages.isWon(lead.stage) && stages.lostKey() as lostKey" class="stage-arrow-btn" style="color:oklch(from #dc2626 max(l, var(--text-min-l)) c h);border-color:color-mix(in srgb, #fecaca var(--tint-mix), var(--surface))" (click)="quickChangeStage(lostKey)" [title]="stageLabel(lostKey)"><i class="ei ei-ban"></i></button>
+          <button *ngIf="canEdit && !stages.isWon(lead.stage) && stages.lostKey() as lostKey" class="stage-arrow-btn" style="color:oklch(from #dc2626 max(l, var(--text-min-l)) c h);border-color:color-mix(in srgb, #fecaca var(--tint-mix), var(--surface))" (click)="quickChangeStage(lostKey)" [title]="stageLabel(lostKey)" [attr.aria-label]="stageLabel(lostKey)"><i class="ei ei-ban"></i></button>
         </ng-container>
       </div>
 
@@ -296,7 +298,7 @@ interface WhatsappConvUiState {
 
         <!-- Nowa aktywność form -->
         <div *ngIf="showNewActivity" class="lead-form-box" style="margin-bottom:12px">
-          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h);display:flex;align-items:center;gap:4px">
+          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--orange-text);display:flex;align-items:center;gap:4px">
             <wt-act-type-icon [type]="actForm.type"></wt-act-type-icon> {{actTypeName(actForm.type)}}
           </div>
           <!-- Edytowalny tytuł tylko dla Spotkania i Maila (Mail ma osobny formularz w zakładce „Maile") -->
@@ -316,16 +318,16 @@ interface WhatsappConvUiState {
                   <span style="font-size:10px;color:var(--gray-400)">{{actDueDateOpen ? '▲' : '▾'}}</span>
                 </button>
                 <div *ngIf="actDueDateOpen"
-                     style="position:absolute;top:calc(100% + 4px);left:0;min-width:200px;background:var(--surface);border:1px solid var(--gray-200);border-radius:12px;box-shadow:0 7px 22px rgba(0,0,0,0.108);z-index:100;overflow:hidden">
+                     style="position:absolute;top:calc(100% + 4px);left:0;min-width:200px;background:var(--surface);border:1px solid var(--gray-200);border-radius:12px;box-shadow:var(--shadow);z-index:100;overflow:hidden">
                   <div *ngFor="let p of computedDueDatePresets"
                        style="padding:8px 12px;font-size:12px;cursor:pointer;border-bottom:1px solid var(--gray-100);white-space:nowrap"
                        [style.background]="actDueDatePreset===p.value ? 'color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface))' : 'var(--surface)'"
-                       [style.color]="actDueDatePreset===p.value ? 'oklch(from #3baa5d max(l, var(--text-min-l)) c h)' : 'var(--gray-700)'"
+                       [style.color]="actDueDatePreset===p.value ? 'var(--orange-text)' : 'var(--gray-700)'"
                        [style.fontWeight]="actDueDatePreset===p.value ? '600' : '400'"
                        (mousedown)="selectDueDatePreset(p.value)">{{p.label}}</div>
                   <div style="padding:8px 12px;font-size:12px;cursor:pointer;white-space:nowrap"
                        [style.background]="actDueDatePreset==='custom' ? 'color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface))' : 'var(--surface)'"
-                       [style.color]="actDueDatePreset==='custom' ? 'oklch(from #3baa5d max(l, var(--text-min-l)) c h)' : 'var(--gray-700)'"
+                       [style.color]="actDueDatePreset==='custom' ? 'var(--orange-text)' : 'var(--gray-700)'"
                        [style.fontWeight]="actDueDatePreset==='custom' ? '600' : '400'"
                        (mousedown)="selectDueDatePreset('custom')"><i class="ei ei-calendar"></i> {{ t('activity.customDate') }}</div>
                 </div>
@@ -367,7 +369,7 @@ interface WhatsappConvUiState {
               {{ t('meetings.participants') }}
               <div class="participant-input-wrap">
                 <div class="participant-chips">
-                  <span *ngFor="let e of actForm.participantList; let i=index" class="participant-chip">{{e}}<button (click)="removeParticipant(actForm,i)" type="button">✕</button></span>
+                  <span *ngFor="let e of actForm.participantList; let i=index" class="participant-chip">{{e}}<button (click)="removeParticipant(actForm,i)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
                   <input class="participant-input" [(ngModel)]="participantQuery" (ngModelChange)="filterSuggestions()" (keydown.enter)="addParticipantFromInput(actForm)" (keydown.Tab)="addParticipantFromInput(actForm)" [placeholder]="t('meetings.participantPlaceholder')" autocomplete="off">
                 </div>
                 <div class="suggestions-dropdown" *ngIf="filteredSuggestions.length && participantQuery">
@@ -391,7 +393,7 @@ interface WhatsappConvUiState {
              [class.act-card-overdue]="a.status!=='closed' && a.activity_at && isActOverdue(a.activity_at)"
              [class.act-card-today]="a.status!=='closed' && a.activity_at && isActToday(a.activity_at)"
              [class.act-card-editable]="canEdit && inlineEditActId !== a.id"
-             (click)="canEdit && inlineEditActId !== a.id && startInlineEdit(a)">
+             (click)="canEdit && inlineEditActId !== a.id && startInlineEdit(a)" wtActivate>
           <!-- View mode -->
           <ng-container *ngIf="inlineEditActId !== a.id">
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
@@ -399,8 +401,8 @@ interface WhatsappConvUiState {
               <span class="act-type-name">{{actTypeName(a.type)}}</span>
               <span class="act-status-badge act-status-{{a.status||'new'}}">{{actStatusLabel(a.status||'new')}}</span>
               <span *ngIf="a.type==='task' && a.priority" class="priority-badge priority-{{a.priority}}">{{priorityLabel(a.priority)}}</span>
-              <span *ngIf="a.activity_at" style="font-size:10px;color:var(--gray-400);margin-left:auto;white-space:nowrap">{{a.activity_at|date:'dd.MM.yyyy HH:mm'}}</span>
-              <span *ngIf="!a.activity_at && a.created_at" style="font-size:10px;color:var(--gray-400);margin-left:auto;white-space:nowrap">{{ t('activity.card.createdAt', { date: (a.created_at|date:'dd.MM.yyyy HH:mm') }) }}</span>
+              <span *ngIf="a.activity_at" style="font-size:10px;color:var(--gray-400);margin-left:auto;white-space:nowrap">{{a.activity_at|date:'d MMM y, HH:mm'}}</span>
+              <span *ngIf="!a.activity_at && a.created_at" style="font-size:10px;color:var(--gray-400);margin-left:auto;white-space:nowrap">{{ t('activity.card.createdAt', { date: (a.created_at|date:'d MMM y, HH:mm') }) }}</span>
               <wt-add-to-calendar *ngIf="a.activity_at && a.type !== 'email' && a.type !== 'marketing_email' && a.type !== 'note'"
                                   [entry]="calendarEntryOf(a)" (click)="$event.stopPropagation()"></wt-add-to-calendar>
             </div>
@@ -422,7 +424,7 @@ interface WhatsappConvUiState {
               <button *ngIf="a.status==='closed'" class="btn btn-g btn-sm" (click)="reopenActivity(a)" [disabled]="savingActivity">↩{{ t('activity.card.reopen') }}</button>
             </div>
             <div class="act-card-controls">
-              <button *ngIf="canEdit" class="act-ctrl-btn del" (click)="$event.stopPropagation(); deleteActivity(a)" [title]="t('activity.card.delete')"><i class="ei ei-trash"></i></button>
+              <button *ngIf="canEdit" class="act-ctrl-btn del" (click)="$event.stopPropagation(); deleteActivity(a)" [title]="t('activity.card.delete')" [attr.aria-label]="t('activity.card.delete')"><i class="ei ei-trash"></i></button>
             </div>
           </ng-container>
           <!-- Inline edit mode -->
@@ -472,8 +474,8 @@ interface WhatsappConvUiState {
         <!-- INLINE COMPOSE -->
         <div *ngIf="showEmailCompose" class="lead-form-box" style="margin-bottom:16px">
           <div style="display:flex;align-items:center;justify-content:space-between">
-            <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h);display:flex;align-items:center;gap:4px"><i class="ei ei-mail"></i> {{ t('email.new') }}</div>
-            <button class="close-btn" style="font-size:14px" (click)="showEmailCompose=false">✕</button>
+            <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--orange-text);display:flex;align-items:center;gap:4px"><i class="ei ei-mail"></i> {{ t('email.new') }}</div>
+            <button class="close-btn" style="font-size:14px" [disabled]="sendingEmail" (click)="showEmailCompose=false" [attr.aria-label]="'actions.close' | transloco">✕</button>
           </div>
           <!-- Provider row — always visible when compose is open. Every user connects
                their OWN mailbox (triggered from "Nowy email"); this shows which
@@ -506,8 +508,8 @@ interface WhatsappConvUiState {
             </div>
             <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.to') }}
               <div class="participant-chips" [class.fi-err]="emailSubmitted && !emailForm.recipientList?.length">
-                <span *ngFor="let r of emailForm.recipientList; let i=index" class="participant-chip">{{r}}<button (click)="emailForm.recipientList.splice(i,1)" type="button">✕</button></span>
-                <input class="participant-input" [(ngModel)]="recipientQuery" (input)="onRecipientInput()" (keydown.enter)="addRecipient()" (keydown.Tab)="addRecipient()" (blur)="showRecipientSug=false" [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
+                <span *ngFor="let r of emailForm.recipientList; let i=index" class="participant-chip">{{r}}<button (click)="emailForm.recipientList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
+                <input class="participant-input" [(ngModel)]="recipientQuery" (input)="onRecipientInput()" (keydown.enter)="addRecipient()" (keydown.Tab)="addRecipient()" (blur)="addRecipient(); showRecipientSug=false" [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
                 <div *ngIf="showRecipientSug" class="suggest-dropdown">
                   <div *ngFor="let s of recipientSuggestions" class="suggest-item" (mousedown)="pickRecipientSug(s)"><span style="font-weight:600">{{s.name||s.email}}</span><span style="color:var(--gray-400);font-size:10px;margin-left:4px">{{s.name ? s.email : ''}}</span></div>
                 </div>
@@ -516,8 +518,8 @@ interface WhatsappConvUiState {
             </label>
             <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.cc') }}
               <div class="participant-chips">
-                <span *ngFor="let r of emailForm.ccList; let i=index" class="participant-chip">{{r}}<button (click)="emailForm.ccList.splice(i,1)" type="button">✕</button></span>
-                <input class="participant-input" [(ngModel)]="ccQuery" (input)="onCcInput()" (keydown.enter)="addCc()" (keydown.Tab)="addCc()" (blur)="showCcSug=false" [placeholder]="t('email.placeholders.cc')" autocomplete="off">
+                <span *ngFor="let r of emailForm.ccList; let i=index" class="participant-chip">{{r}}<button (click)="emailForm.ccList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
+                <input class="participant-input" [(ngModel)]="ccQuery" (input)="onCcInput()" (keydown.enter)="addCc()" (keydown.Tab)="addCc()" (blur)="addCc(); showCcSug=false" [placeholder]="t('email.placeholders.cc')" autocomplete="off">
                 <div *ngIf="showCcSug" class="suggest-dropdown">
                   <div *ngFor="let s of ccSuggestions" class="suggest-item" (mousedown)="pickCcSug(s)"><span style="font-weight:600">{{s.name||s.email}}</span><span style="color:var(--gray-400);font-size:10px;margin-left:4px">{{s.name ? s.email : ''}}</span></div>
                 </div>
@@ -529,20 +531,20 @@ interface WhatsappConvUiState {
             </label>
             <quill-editor [(ngModel)]="emailForm.body" [modules]="quillModules" [placeholder]="t('email.placeholders.body')" style="display:block" theme="snow"></quill-editor>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-              <input type="file" multiple (change)="onAttachmentChange($event)" style="font-size:12px;color:var(--gray-500);flex:1;min-width:0">
+              <input #attFileA type="file" multiple hidden (change)="onAttachmentChange($event); attFileA.value=''"><button type="button" class="btn btn-g btn-sm" (click)="attFileA.click()">{{ t('email.addAttachment') }}</button>
               <button *ngIf="emailProviderKey==='gmail' && emailConnected && !driveNeedsReauth" class="btn btn-g btn-sm" style="flex-shrink:0" (click)="openDrivePicker()" [disabled]="drivePickerLoading">@if (drivePickerLoading) { {{ ('states.loading' | transloco) }} } @else { <i class="ei ei-folder"></i> {{ t('email.fromGoogleDrive') }} }</button>
             </div>
             <div *ngIf="driveNeedsReauth" class="lead-note lead-note-warn">
               <i class="ei ei-warn"></i> {{ t('email.driveReauthRequired') }}
             </div>
             <div *ngIf="emailAttachments.length>0" style="display:flex;flex-wrap:wrap;gap:4px">
-              <span *ngFor="let f of emailAttachments; let i=index" class="file-chip"><i class="ei ei-paperclip"></i> {{f.name}}<button (click)="removeAttachment(i)">✕</button></span>
+              <span *ngFor="let f of emailAttachments; let i=index" class="file-chip"><i class="ei ei-paperclip"></i> {{f.name}}<button (click)="removeAttachment(i)" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
             </div>
             <div *ngIf="emailError" class="lead-note lead-note-err"><i class="ei ei-warn"></i> {{emailError}}</div>
             <div style="display:flex;gap:8px;justify-content:flex-end">
               @if (emailSubmitted) { <wt-form-error-summary [count]="emailErrorCount()" /> }
-              <button class="btn btn-g btn-sm" (click)="showEmailCompose=false">{{ 'actions.cancel' | transloco }}</button>
-              <button class="btn btn-p btn-sm" (click)="sendEmail()" [disabled]="sendingEmail">@if (sendingEmail) { {{ t('email.sending') }} } @else { <i class="ei ei-send"></i> {{ t('email.sendAction') }} }</button>
+              <button class="btn btn-g" [disabled]="sendingEmail" (click)="showEmailCompose=false">{{ 'actions.cancel' | transloco }}</button>
+              <button class="btn btn-p" (click)="sendEmail()" [disabled]="sendingEmail">@if (sendingEmail) { {{ t('email.sending') }} } @else { <i class="ei ei-send"></i> {{ t('email.sendAction') }} }</button>
             </div>
           </ng-container>
         </div>
@@ -562,7 +564,7 @@ interface WhatsappConvUiState {
                 <span *ngIf="hasUnreadInActivity(a)" style="width:8px;height:8px;border-radius:50%;background:#ef4444;flex-shrink:0"></span>
               </div>
               <div style="font-size:10px;color:var(--gray-400);margin-top:1px">
-                <span *ngIf="a.activity_at">{{a.activity_at|date:'dd.MM.yyyy HH:mm'}}</span>
+                <span *ngIf="a.activity_at">{{a.activity_at|date:'d MMM y, HH:mm'}}</span>
                 <span *ngIf="a.created_by_name"> · {{a.created_by_name}}</span>
               </div>
             </div>
@@ -582,7 +584,7 @@ interface WhatsappConvUiState {
                     <span style="font-weight:600">{{m.created_by ? firstAddressDisplay(m.to) : firstAddressDisplay(m.from)}}</span>
                     <span *ngIf="m.created_by && extraAddressCount(m.to) > 0" style="font-size:10px;color:var(--gray-400)">+{{extraAddressCount(m.to)}}</span>
                   </span>
-                  <span>{{m.date | date:'dd.MM.yyyy HH:mm'}}</span>
+                  <span>{{m.date | date:'d MMM y, HH:mm'}}</span>
                 </div>
                 <div *ngIf="m.cleanBody || m.snippet" style="font-size:12px;line-height:1.6;color:var(--gray-700);background:var(--gray-50);border-radius:8px;padding:8px 12px;max-height:200px;overflow-y:auto" [innerHTML]="m.cleanBody || m.snippet"></div>
                 <ng-container *ngIf="m.quotedBody">
@@ -613,15 +615,15 @@ interface WhatsappConvUiState {
               <ng-container *ngIf="showReplyDetails">
                 <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.to') }}
                   <div class="participant-chips" [class.fi-err]="inlineReplySubmitted && !inlineReplyForm.recipientList?.length">
-                    <span *ngFor="let r of inlineReplyForm.recipientList; let i=index" class="participant-chip">{{r}}<button (click)="inlineReplyForm.recipientList.splice(i,1)" type="button">✕</button></span>
-                    <input class="participant-input" [(ngModel)]="inlineReplyRecipientQuery" (keydown.enter)="addInlineReplyRecipient()" (keydown.Tab)="addInlineReplyRecipient()" [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
+                    <span *ngFor="let r of inlineReplyForm.recipientList; let i=index" class="participant-chip">{{r}}<button (click)="inlineReplyForm.recipientList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
+                    <input class="participant-input" [(ngModel)]="inlineReplyRecipientQuery" (keydown.enter)="addInlineReplyRecipient()" (keydown.Tab)="addInlineReplyRecipient()" (blur)="addInlineReplyRecipient()" [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
                   </div>
                   @if (inlineReplySubmitted && !inlineReplyForm.recipientList?.length) { <span class="ferr">{{ t('fieldErrors.recipients') }}</span> }
                 </label>
                 <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.cc') }}
                   <div class="participant-chips">
-                    <span *ngFor="let r of inlineReplyForm.ccList; let i=index" class="participant-chip">{{r}}<button (click)="inlineReplyForm.ccList.splice(i,1)" type="button">✕</button></span>
-                    <input class="participant-input" [(ngModel)]="inlineReplyCcQuery" (keydown.enter)="addInlineReplyCc()" (keydown.Tab)="addInlineReplyCc()" [placeholder]="t('email.placeholders.cc')" autocomplete="off">
+                    <span *ngFor="let r of inlineReplyForm.ccList; let i=index" class="participant-chip">{{r}}<button (click)="inlineReplyForm.ccList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
+                    <input class="participant-input" [(ngModel)]="inlineReplyCcQuery" (keydown.enter)="addInlineReplyCc()" (keydown.Tab)="addInlineReplyCc()" (blur)="addInlineReplyCc()" [placeholder]="t('email.placeholders.cc')" autocomplete="off">
                   </div>
                 </label>
                 <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.subject') }}
@@ -633,17 +635,17 @@ interface WhatsappConvUiState {
                             [class.fi-err]="inlineReplySubmitted && !inlineReplyForm.body?.trim()"></quill-editor>
               @if (inlineReplySubmitted && !inlineReplyForm.body?.trim()) { <span class="ferr">{{ t('fieldErrors.message') }}</span> }
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                <input type="file" multiple (change)="onInlineReplyAttachmentChange($event)" style="font-size:12px;color:var(--gray-500);flex:1;min-width:0">
+                <input #attFileB type="file" multiple hidden (change)="onInlineReplyAttachmentChange($event); attFileB.value=''"><button type="button" class="btn btn-g btn-sm" (click)="attFileB.click()">{{ t('email.addAttachment') }}</button>
                 <button *ngIf="emailProviderKey==='gmail' && emailConnected && !driveNeedsReauth" class="btn btn-g btn-sm" style="flex-shrink:0" (click)="openDrivePicker('reply')" [disabled]="drivePickerLoading">@if (drivePickerLoading) { {{ ('states.loading' | transloco) }} } @else { <i class="ei ei-folder"></i> {{ t('email.fromDrive') }} }</button>
               </div>
               <div *ngIf="inlineReplyAttachments.length>0" style="display:flex;flex-wrap:wrap;gap:4px">
-                <span *ngFor="let f of inlineReplyAttachments; let i=index" class="file-chip"><i class="ei ei-paperclip"></i> {{f.name}}<button (click)="removeInlineReplyAttachment(i)">✕</button></span>
+                <span *ngFor="let f of inlineReplyAttachments; let i=index" class="file-chip"><i class="ei ei-paperclip"></i> {{f.name}}<button (click)="removeInlineReplyAttachment(i)" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
               </div>
               <div *ngIf="inlineReplyError" class="lead-note lead-note-err"><i class="ei ei-warn"></i> {{inlineReplyError}}</div>
               <div style="display:flex;gap:8px;justify-content:flex-end">
                 @if (inlineReplySubmitted) { <wt-form-error-summary [count]="inlineReplyErrorCount()" /> }
-                <button class="btn btn-g btn-sm" (click)="cancelInlineReply()">{{ 'actions.cancel' | transloco }}</button>
-                <button class="btn btn-p btn-sm" (click)="sendInlineReply()" [disabled]="inlineReplySending">@if (inlineReplySending) { {{ t('email.sending') }} } @else { <i class="ei ei-send"></i> {{ t('email.reply.send') }} }</button>
+                <button class="btn btn-g" [disabled]="inlineReplySending" (click)="cancelInlineReply()">{{ 'actions.cancel' | transloco }}</button>
+                <button class="btn btn-p" (click)="sendInlineReply()" [disabled]="inlineReplySending">@if (inlineReplySending) { {{ t('email.sending') }} } @else { <i class="ei ei-send"></i> {{ t('email.reply.send') }} }</button>
               </div>
             </div>
             <div *ngIf="!showReplyInline" style="display:flex;gap:8px">
@@ -669,17 +671,16 @@ interface WhatsappConvUiState {
         </div>
 
         <div *ngIf="whatsappConfigured===true" id="wa-new-message" class="lead-form-box">
-          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h);display:flex;align-items:center;gap:4px"><i class="ei ei-message"></i> {{ t('whatsapp.newMessage') }}</div>
+          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--orange-text);display:flex;align-items:center;gap:4px"><i class="ei ei-message"></i> {{ t('whatsapp.newMessage') }}</div>
 
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <div style="display:inline-flex;align-items:center;border:1.5px solid #3BAA5D;background:color-mix(in srgb, #f0fdf4 var(--tint-mix), var(--surface));border-radius:8px;overflow:hidden">
+            <div style="display:inline-flex;align-items:center;border:1.5px solid var(--orange-strong);background:color-mix(in srgb, #f0fdf4 var(--tint-mix), var(--surface));border-radius:8px;overflow:hidden">
               <span style="padding:4px 10px;font-size:12px;color:var(--gray-700)">{{ t('whatsapp.from') }} <strong>{{whatsappFromDisplay}}</strong> · WhatsApp</span>
             </div>
           </div>
 
           <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('whatsapp.toField') }}
-            <input class="act-input" type="text" [(ngModel)]="whatsappToPhone" (blur)="onWhatsappToPhoneBlur()" [disabled]="!canEdit || whatsappSending"
-                   placeholder="+48 123 123 123" [class.fi-err]="whatsappSubmitted && (!whatsappToPhone.trim() || whatsappToPhoneMissingCountryCode)">
+            <wt-phone-input [(ngModel)]="whatsappToPhone" [disabled]="!canEdit || whatsappSending" [invalid]="whatsappSubmitted && (!whatsappToPhone.trim() || whatsappToPhoneMissingCountryCode)" />
             @if (whatsappSubmitted && !whatsappToPhone.trim()) { <span class="ferr">{{ t('fieldErrors.phone') }}</span> }
           </label>
           <div *ngIf="whatsappToPhoneMissingCountryCode" style="font-size:12px;color:oklch(from #b45309 max(l, var(--text-min-l)) c h)">{{ t('whatsapp.missingCountryCode') }}</div>
@@ -729,7 +730,7 @@ interface WhatsappConvUiState {
                   <strong style="font-size:12px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ t('whatsapp.conversation') }}</strong>
                 </div>
                 <div style="font-size:10px;color:var(--gray-400);margin-top:1px">
-                  {{formatWhatsappHistoryPhone(conv.phone)}} · {{ t('whatsapp.lastMessage') }} {{conv.messages[conv.messages.length-1].created_at | date:'dd.MM.yyyy HH:mm'}}
+                  {{formatWhatsappHistoryPhone(conv.phone)}} · {{ t('whatsapp.lastMessage') }} {{conv.messages[conv.messages.length-1].created_at | date:'d MMM y, HH:mm'}}
                 </div>
               </div>
               <span style="font-size:12px;color:var(--gray-400);flex-shrink:0">{{getWhatsappConvState(conv.phone).expanded ? '▲' : '▾'}}</span>
@@ -747,7 +748,7 @@ interface WhatsappConvUiState {
                   </span>
                   <span style="display:flex;align-items:center;gap:8px">
                     <span *ngIf="h.direction==='outgoing' && h.status==='failed'" class="wa-failed" [title]="t('whatsapp.status.failedHint')"><i class="ei ei-warn"></i> {{ t('whatsapp.status.failed') }}</span>
-                    <span>{{h.created_at | date:'dd.MM.yyyy HH:mm'}}</span>
+                    <span>{{h.created_at | date:'d MMM y, HH:mm'}}</span>
                   </span>
                 </div>
                 <div style="font-size:12px;line-height:1.6;color:var(--gray-700);background:var(--gray-50);border-radius:8px;padding:8px 12px;max-height:200px;overflow-y:auto;white-space:pre-wrap">
@@ -805,7 +806,7 @@ interface WhatsappConvUiState {
             <div style="display:flex;flex-direction:column;gap:2px;overflow:hidden">
               <strong style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><i class="ei ei-message"></i> {{conv.label}}</strong>
               <span style="font-size:12px;color:var(--gray-400)" *ngIf="conv.messages.length">
-                {{ t('sms.last') }} {{conv.messages[conv.messages.length-1].created_at | date:'dd.MM.yyyy HH:mm'}}
+                {{ t('sms.last') }} {{conv.messages[conv.messages.length-1].created_at | date:'d MMM y, HH:mm'}}
               </span>
               <span style="font-size:12px;color:var(--gray-400)" *ngIf="!conv.messages.length">{{ t('sms.noMessages') }}</span>
             </div>
@@ -816,7 +817,7 @@ interface WhatsappConvUiState {
             <div [id]="'sms-scroll-lead-' + smsDomId(conv.number)" style="max-height:360px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--gray-50)">
               <div *ngIf="!conv.messages.length" style="font-size:12px;color:var(--gray-400);text-align:center;padding:12px 0">{{ t('sms.emptyConversation') }}</div>
               <div *ngFor="let m of conv.messages" style="display:flex" [style.justify-content]="m.direction==='outbound' ? 'flex-end' : 'flex-start'">
-                <div [style.background]="m.direction==='outbound' ? '#3BAA5D' : 'var(--surface)'"
+                <div [style.background]="m.direction==='outbound' ? 'var(--orange-strong)' : 'var(--surface)'"
                      [style.color]="m.direction==='outbound' ? 'white' : 'var(--ink-strong)'"
                      [style.border]="m.direction==='outbound' ? 'none' : '1px solid #e5e7eb'"
                      style="max-width:75%;border-radius:12px;padding:8px 12px;font-size:14px;white-space:pre-wrap;box-shadow:0 1px 2px rgba(0,0,0,.06)">
@@ -881,7 +882,7 @@ interface WhatsappConvUiState {
             <div style="font-size:12px;font-weight:600;color:var(--gray-700);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{d.document_title||'#'+d.document_id}}</div>
             <div style="font-size:10px;color:var(--gray-400)"><span *ngIf="d.doc_number">#{{d.doc_number}} · </span>{{d.doc_type}}</div>
           </div>
-          <button class="act-ctrl-btn del" (click)="$event.stopPropagation();unlinkDoc(d)">✕</button>
+          <button class="act-ctrl-btn del" (click)="$event.stopPropagation();unlinkDoc(d)" [attr.aria-label]="'actions.remove' | transloco">✕</button>
         </div>
       </div>
 
@@ -906,7 +907,7 @@ interface WhatsappConvUiState {
                style="font-size:12px;color:var(--gray-500);background:var(--gray-50);border-radius:8px;padding:8px 12px;margin-bottom:8px;line-height:1.55">
             {{ct.description | tenantLabel:'consentDescriptions'}}
             <div *ngIf="ct.updated_at" style="margin-top:4px;font-size:10px;color:var(--gray-400)">
-              {{ t('consents.lastChange') }} {{ct.updated_at | date:'dd.MM.yyyy HH:mm'}}
+              {{ t('consents.lastChange') }} {{ct.updated_at | date:'d MMM y, HH:mm'}}
               <span *ngIf="ct.updated_by_name"> · {{ct.updated_by_name}}</span>
             </div>
           </div>
@@ -943,7 +944,7 @@ interface WhatsappConvUiState {
           <div class="hist-dot" [style.background]="histColor(h.action)"></div>
           <div style="flex:1;min-width:0">
             <div style="font-size:12px;font-weight:600;color:var(--gray-700);line-height:1.35">{{histLabel(h)}}</div>
-            <div style="font-size:10px;color:var(--gray-400);margin-top:1px">{{h.created_at|date:'dd.MM.yyyy HH:mm'}} · {{h.user_name||h.user_email|| t('history.systemUser')}}</div>
+            <div style="font-size:10px;color:var(--gray-400);margin-top:1px">{{h.created_at|date:'d MMM y, HH:mm'}} · {{h.user_name||h.user_email|| t('history.systemUser')}}</div>
           </div>
         </div>
       </div>
@@ -956,13 +957,13 @@ interface WhatsappConvUiState {
       </div>
       <div *ngIf="lead.converted_at && lead.stage==='onboarding'" class="side-box" style="background:color-mix(in srgb, #eff6ff var(--tint-mix), var(--surface))">
         <div style="font-size:12px;font-weight:700;color:oklch(from #1d4ed8 max(l, var(--text-min-l)) c h);margin-bottom:4px;display:flex;align-items:center;gap:4px"><i class="ei ei-hourglass"></i> {{ t('leadDetail.onboarding.inProgress') }}</div>
-        <div style="font-size:12px;color:var(--gray-400);margin-bottom:6px">{{ t('leadDetail.onboarding.startedAt') }} {{lead.converted_at|date:'dd.MM.yyyy'}}</div>
+        <div style="font-size:12px;color:var(--gray-400);margin-bottom:6px">{{ t('leadDetail.onboarding.startedAt') }} {{lead.converted_at|date:'d MMM y'}}</div>
         <div style="font-size:12px;color:var(--gray-500);margin-bottom:8px">{{ t('leadDetail.onboarding.inProgressHint') }}</div>
         <a routerLink="/crm/onboarding" style="font-size:12px;color:oklch(from #2563eb max(l, var(--text-min-l)) c h);font-weight:600;text-decoration:none">→ {{ t('leadDetail.onboarding.goTo') }}</a>
       </div>
       <div *ngIf="lead.stage==='onboarded'" class="side-box" style="background:color-mix(in srgb, #f0fdf4 var(--tint-mix), var(--surface))">
         <div style="font-size:12px;font-weight:700;color:oklch(from #15803d max(l, var(--text-min-l)) c h);margin-bottom:4px">✓ {{ t('leadDetail.onboarding.completed') }}</div>
-        <div style="font-size:12px;color:var(--gray-400);margin-bottom:4px">{{lead.converted_at|date:'dd.MM.yyyy'}}</div>
+        <div style="font-size:12px;color:var(--gray-400);margin-bottom:4px">{{lead.converted_at|date:'d MMM y'}}</div>
         <div style="font-size:12px;color:var(--gray-500)">{{ t('leadDetail.onboarding.partnerAfterSync') }}</div>
       </div>
     </div>
@@ -979,7 +980,7 @@ interface WhatsappConvUiState {
   <div class="modal modal-wide" (click)="$event.stopPropagation()" style="width:min(600px,100%);max-height:80vh;display:flex;flex-direction:column;gap:0;padding:0">
     <div class="modal-header" style="flex-shrink:0">
       <h3><i class="ei ei-clock"></i> {{ t('history.title') }}</h3>
-      <button class="close-btn" (click)="showHistoryModal=false">✕</button>
+      <button class="close-btn" (click)="showHistoryModal=false" [attr.aria-label]="'actions.close' | transloco">✕</button>
     </div>
     <div style="padding:12px 24px;flex-shrink:0;border-bottom:1px solid var(--gray-100)">
       <input type="search" class="fi" [(ngModel)]="historySearch" [placeholder]="t('history.searchPlaceholder')">
@@ -989,7 +990,7 @@ interface WhatsappConvUiState {
         <div class="hist-dot" [style.background]="histColor(h.action)"></div>
         <div style="flex:1;min-width:0">
           <div style="font-size:12px;font-weight:600;color:var(--gray-700)">{{histLabel(h)}}</div>
-          <div style="font-size:10px;color:var(--gray-400);margin-top:1px">{{h.created_at|date:'dd.MM.yyyy HH:mm'}} · {{h.user_name||h.user_email|| t('history.systemUser')}}</div>
+          <div style="font-size:10px;color:var(--gray-400);margin-top:1px">{{h.created_at|date:'d MMM y, HH:mm'}} · {{h.user_name||h.user_email|| t('history.systemUser')}}</div>
           <div *ngIf="histDetail(h)" style="font-size:12px;color:var(--gray-500);margin-top:4px;background:var(--gray-50);border-radius:8px;padding:4px 8px">{{histDetail(h)}}</div>
         </div>
       </div>
@@ -1003,7 +1004,7 @@ interface WhatsappConvUiState {
   <div class="modal modal-wide" (click)="$event.stopPropagation()" style="width:min(680px,100%)">
     <div class="modal-header">
       <h3><i class="ei ei-message"></i> {{ t('email.thread.title') }}</h3>
-      <button class="close-btn" (click)="showThreadModal=false">✕</button>
+      <button class="close-btn" (click)="showThreadModal=false" [attr.aria-label]="'actions.close' | transloco">✕</button>
     </div>
     <div class="modal-body" style="gap:8px">
       <div *ngIf="loadingThread" style="text-align:center;color:var(--gray-400);padding:20px">{{ t('email.thread.loading') }}</div>
@@ -1016,7 +1017,7 @@ interface WhatsappConvUiState {
            (mouseleave)="$any($event.currentTarget).style.background=(!m.is_read && !m.created_by) ? '#fffbeb' : 'white'">
         <div style="display:flex;justify-content:space-between;margin-bottom:4px">
           <span [style.font-weight]="!m.is_read && !m.created_by ? '700' : '600'" style="color:var(--gray-700)">{{firstAddressDisplay(m.from)}}</span>
-          <span style="color:var(--gray-400);font-size:12px">{{m.date|date:'dd.MM.yyyy HH:mm'}}</span>
+          <span style="color:var(--gray-400);font-size:12px">{{m.date|date:'d MMM y, HH:mm'}}</span>
         </div>
         <div style="color:var(--gray-500);font-size:12px;margin-bottom:1px">{{ t('email.to') }} {{decodeAddress(m.to)}}</div>
         <div *ngIf="m.cc" style="color:var(--gray-500);font-size:12px;margin-bottom:4px">{{ t('email.cc') }} {{decodeAddress(m.cc)}}</div>
@@ -1024,14 +1025,14 @@ interface WhatsappConvUiState {
         <!-- Wszystkie załączniki (odebrane + wysłane) -->
         <div *ngIf="(m.attachments?.length||0)+(m.sentAttachments?.length||0)>0"
              style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px" (click)="$event.stopPropagation()">
-          <span *ngFor="let att of m.attachments" class="att-chip" style="background:color-mix(in srgb, #eff6ff var(--tint-mix), var(--surface));border:1px solid color-mix(in srgb, #bfdbfe var(--tint-mix), var(--surface));color:oklch(from #1d4ed8 max(l, var(--text-min-l)) c h)">
+          <span *ngFor="let att of m.attachments" class="att-chip" tabindex="0" style="background:color-mix(in srgb, #eff6ff var(--tint-mix), var(--surface));border:1px solid color-mix(in srgb, #bfdbfe var(--tint-mix), var(--surface));color:oklch(from #1d4ed8 max(l, var(--text-min-l)) c h)">
             <i class="ei ei-paperclip"></i> {{att.filename}}
             <span class="att-chip-actions">
               <button class="att-action-btn view" (click)="$event.stopPropagation();viewAttachment(att,m.id)" [title]="t('email.attachments.previewTooltip')">{{ t('email.attachments.preview') }}</button>
               <button class="att-action-btn dl" (click)="$event.stopPropagation();downloadAtt(att,m.id)" [title]="t('email.attachments.downloadTooltip')">{{ t('email.attachments.download') }}</button>
             </span>
           </span>
-          <span *ngFor="let att of m.sentAttachments" class="att-chip" style="background:var(--gray-50);border:1px solid color-mix(in srgb, #bbf7d0 var(--tint-mix), var(--surface));color:oklch(from #166534 max(l, var(--text-min-l)) c h)">
+          <span *ngFor="let att of m.sentAttachments" class="att-chip" tabindex="0" style="background:var(--gray-50);border:1px solid color-mix(in srgb, #bbf7d0 var(--tint-mix), var(--surface));color:oklch(from #166534 max(l, var(--text-min-l)) c h)">
             <i class="ei ei-paperclip"></i> {{att.filename}}
             <span class="att-chip-actions">
               <button class="att-action-btn view" (click)="$event.stopPropagation();viewAttachment(att,m.id)" [title]="t('email.attachments.previewTooltip')">{{ t('email.attachments.preview') }}</button>
@@ -1055,7 +1056,7 @@ interface WhatsappConvUiState {
   <div class="modal modal-wide" (click)="$event.stopPropagation()" style="width:min(720px,100%);max-height:90vh;display:flex;flex-direction:column">
     <div class="modal-header">
       <h3><i class="ei ei-mail"></i> {{msgModalMsg?.subject}}</h3>
-      <button class="close-btn" (click)="closeMsgModal()">✕</button>
+      <button class="close-btn" (click)="closeMsgModal()" [attr.aria-label]="'actions.close' | transloco">✕</button>
     </div>
     <div class="modal-body" style="gap:12px;overflow-y:auto;flex:1" *ngIf="msgModalMsg">
       <!-- Metadane -->
@@ -1063,22 +1064,22 @@ interface WhatsappConvUiState {
         <div style="display:flex;gap:8px"><span style="color:var(--gray-400);min-width:40px">{{ t('email.from') }}</span><span style="color:var(--gray-700);font-weight:600">{{firstAddressDisplay(msgModalMsg.from)}}</span></div>
         <div style="display:flex;gap:8px"><span style="color:var(--gray-400);min-width:40px">{{ t('email.to') }}</span><span style="color:var(--gray-700)">{{decodeAddress(msgModalMsg.to)}}</span></div>
         <div *ngIf="msgModalMsg.cc" style="display:flex;gap:8px"><span style="color:var(--gray-400);min-width:40px">{{ t('email.cc') }}</span><span style="color:var(--gray-700)">{{decodeAddress(msgModalMsg.cc)}}</span></div>
-        <div style="display:flex;gap:8px"><span style="color:var(--gray-400);min-width:40px">{{ t('email.date') }}</span><span style="color:var(--gray-700)">{{msgModalMsg.date|date:'dd.MM.yyyy HH:mm'}}</span></div>
+        <div style="display:flex;gap:8px"><span style="color:var(--gray-400);min-width:40px">{{ t('email.date') }}</span><span style="color:var(--gray-700)">{{msgModalMsg.date|date:'d MMM y, HH:mm'}}</span></div>
       </div>
       <!-- Treść -->
-      <div style="border:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));border-radius:12px;padding:12px 16px;font-size:14px;line-height:1.6;color:var(--gray-700);white-space:pre-line;max-height:320px;overflow-y:auto"
+      <div style="border:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));border-radius:12px;padding:12px 16px;font-size:14px;line-height:1.6;color:var(--gray-700);overflow-wrap:anywhere;max-height:320px;overflow-y:auto"
            [innerHTML]="msgModalMsg.body || msgModalMsg.snippet"></div>
       <!-- Załączniki -->
       <div *ngIf="(msgModalMsg.attachments?.length||0)+(msgModalMsg.sentAttachments?.length||0)>0"
            style="display:flex;flex-wrap:wrap;gap:6px">
-        <span *ngFor="let att of msgModalMsg.attachments" class="att-chip" style="background:color-mix(in srgb, #eff6ff var(--tint-mix), var(--surface));border:1px solid color-mix(in srgb, #bfdbfe var(--tint-mix), var(--surface));color:oklch(from #1d4ed8 max(l, var(--text-min-l)) c h);font-size:12px;padding:4px 10px">
+        <span *ngFor="let att of msgModalMsg.attachments" class="att-chip" tabindex="0" style="background:color-mix(in srgb, #eff6ff var(--tint-mix), var(--surface));border:1px solid color-mix(in srgb, #bfdbfe var(--tint-mix), var(--surface));color:oklch(from #1d4ed8 max(l, var(--text-min-l)) c h);font-size:12px;padding:4px 10px">
           <i class="ei ei-paperclip"></i> {{att.filename}}
           <span class="att-chip-actions">
             <button class="att-action-btn view" (click)="$event.stopPropagation();viewAttachment(att,msgModalMsg.id)" [title]="t('email.attachments.previewTooltip')">{{ t('email.attachments.preview') }}</button>
             <button class="att-action-btn dl" (click)="$event.stopPropagation();downloadAtt(att,msgModalMsg.id)" [title]="t('email.attachments.downloadTooltip')">{{ t('email.attachments.download') }}</button>
           </span>
         </span>
-        <span *ngFor="let att of msgModalMsg.sentAttachments" class="att-chip" style="background:var(--gray-50);border:1px solid color-mix(in srgb, #bbf7d0 var(--tint-mix), var(--surface));color:oklch(from #166534 max(l, var(--text-min-l)) c h);font-size:12px;padding:4px 10px">
+        <span *ngFor="let att of msgModalMsg.sentAttachments" class="att-chip" tabindex="0" style="background:var(--gray-50);border:1px solid color-mix(in srgb, #bbf7d0 var(--tint-mix), var(--surface));color:oklch(from #166534 max(l, var(--text-min-l)) c h);font-size:12px;padding:4px 10px">
           <i class="ei ei-paperclip"></i> {{att.filename}}
           <span class="att-chip-actions">
             <button class="att-action-btn view" (click)="$event.stopPropagation();viewAttachment(att,msgModalMsg.id)" [title]="t('email.attachments.previewTooltip')">{{ t('email.attachments.preview') }}</button>
@@ -1094,10 +1095,10 @@ interface WhatsappConvUiState {
           {{ t('email.fields.to') }}
           <div class="participant-chips" [class.fi-err]="msgReplySubmitted && !msgModalForm.recipientList?.length">
             <span *ngFor="let r of msgModalForm.recipientList; let i=index" class="participant-chip">
-              {{r}}<button (click)="msgModalForm.recipientList.splice(i,1)" type="button">✕</button>
+              {{r}}<button (click)="msgModalForm.recipientList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button>
             </span>
             <input class="participant-input" [(ngModel)]="msgModalRecipientQuery"
-                   (keydown.enter)="pushMsgRecipient()" (keydown.Tab)="pushMsgRecipient()"
+                   (keydown.enter)="pushMsgRecipient()" (keydown.Tab)="pushMsgRecipient()" (blur)="pushMsgRecipient()"
                    [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
           </div>
           @if (msgReplySubmitted && !msgModalForm.recipientList?.length) { <span class="ferr">{{ t('fieldErrors.recipients') }}</span> }
@@ -1107,10 +1108,10 @@ interface WhatsappConvUiState {
           {{ t('email.fields.cc') }}
           <div class="participant-chips">
             <span *ngFor="let r of msgModalForm.ccList; let i=index" class="participant-chip">
-              {{r}}<button (click)="msgModalForm.ccList.splice(i,1)" type="button">✕</button>
+              {{r}}<button (click)="msgModalForm.ccList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button>
             </span>
             <input class="participant-input" [(ngModel)]="msgModalCcQuery"
-                   (keydown.enter)="pushMsgCc()" (keydown.Tab)="pushMsgCc()"
+                   (keydown.enter)="pushMsgCc()" (keydown.Tab)="pushMsgCc()" (blur)="pushMsgCc()"
                    [placeholder]="t('email.placeholders.cc')" autocomplete="off">
           </div>
         </label>
@@ -1129,7 +1130,7 @@ interface WhatsappConvUiState {
         <div style="display:flex;flex-direction:column;gap:4px">
           <span style="font-size:12px;font-weight:600">{{ t('email.fields.attachments') }}</span>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <input type="file" multiple (change)="onMsgReplyAttachmentChange($event)" style="font-size:12px;color:var(--gray-500);flex:1;min-width:0">
+            <input #attFileC type="file" multiple hidden (change)="onMsgReplyAttachmentChange($event); attFileC.value=''"><button type="button" class="btn btn-g btn-sm" (click)="attFileC.click()">{{ t('email.addAttachment') }}</button>
             <button *ngIf="emailProviderKey==='gmail' && emailConnected && !driveNeedsReauth" class="btn btn-g btn-sm" style="flex-shrink:0"
                     (click)="openDrivePicker('reply')" [disabled]="drivePickerLoading">
               <span *ngIf="!drivePickerLoading"><i class="ei ei-folder"></i> {{ t('email.fromGoogleDrive') }}</span>
@@ -1139,7 +1140,7 @@ interface WhatsappConvUiState {
           <div *ngIf="msgModalAttachments.length>0" style="display:flex;flex-wrap:wrap;gap:4px">
             <span *ngFor="let f of msgModalAttachments; let i=index" class="file-chip">
               <i class="ei ei-paperclip"></i> {{f.name}}
-              <button (click)="removeMsgReplyAttachment(i)">✕</button>
+              <button (click)="removeMsgReplyAttachment(i)" [attr.aria-label]="'actions.remove' | transloco">✕</button>
             </span>
           </div>
         </div>
@@ -1163,7 +1164,7 @@ interface WhatsappConvUiState {
   <div class="modal modal-wide" (click)="$event.stopPropagation()">
     <div class="modal-header">
       <h3>{{ t('leadDetail.edit.title') }}</h3>
-      <button class="close-btn" (click)="showEdit=false">✕</button>
+      <button class="close-btn" (click)="showEdit=false" [attr.aria-label]="'actions.close' | transloco">✕</button>
     </div>
     <div class="modal-body">
       <div class="edit-section">
@@ -1232,7 +1233,7 @@ interface WhatsappConvUiState {
         </div>
         @for (ec of extraContacts; track $index; let i = $index) {
           <div style="background:var(--gray-50);border-radius:12px;padding:12px 16px;margin-bottom:8px;position:relative">
-            <button class="act-ctrl-btn del" style="position:absolute;top:8px;right:8px;line-height:1" (click)="removeExtraContact(i)">✕</button>
+            <button class="act-ctrl-btn del" style="position:absolute;top:8px;right:8px;line-height:1" (click)="removeExtraContact(i)" [attr.aria-label]="'actions.remove' | transloco">✕</button>
             <div class="edit-row">
               <label>{{ t('leadDetail.fields.fullName') }}<input [(ngModel)]="ec.contact_name" [placeholder]="t('leadDetail.edit.placeholders.fullName')"></label>
               <label>{{ t('leadDetail.fields.contactTitle') }}<select [(ngModel)]="ec.contact_title"><option value="">{{ t('leadDetail.edit.none') }}</option><option *ngFor="let t of dictTitles" [value]="t">{{t}}</option></select></label>
@@ -1321,7 +1322,7 @@ interface WhatsappConvUiState {
 <!-- Document Picker Modal -->
 <div class="modal-overlay" *ngIf="showDocPicker" (click)="showDocPicker=false">
   <div class="modal modal-wide" (click)="$event.stopPropagation()" style="width:min(640px,100%)">
-    <div class="modal-header"><h3><i class="ei ei-paperclip"></i> {{ t('documents.picker.title') }}</h3><button class="close-btn" (click)="showDocPicker=false">✕</button></div>
+    <div class="modal-header"><h3><i class="ei ei-paperclip"></i> {{ t('documents.picker.title') }}</h3><button class="close-btn" (click)="showDocPicker=false" [attr.aria-label]="'actions.close' | transloco">✕</button></div>
     <div class="modal-body" style="gap:12px">
       <div style="font-size:12px;color:var(--gray-500)">{{ t('documents.picker.hint') }}</div>
       <input type="search" class="fi" [(ngModel)]="docSearch" (ngModelChange)="onDocSearch()" [placeholder]="t('documents.picker.searchPlaceholder')">
@@ -1358,7 +1359,7 @@ interface WhatsappConvUiState {
         <h3><i class="ei ei-monitor"></i> {{ t('leadDetail.testAccount.title') }}</h3>
         <div style="font-size:12px;color:var(--gray-400);font-weight:400">{{lead?.company}}<span *ngIf="lead?.nip"> · {{ t('leadDetail.fields.nip') }}: {{lead?.nip}}</span></div>
       </div>
-      <button class="close-btn" (click)="closeTestAccountModal()">✕</button>
+      <button class="close-btn" (click)="closeTestAccountModal()" [attr.aria-label]="'actions.close' | transloco">✕</button>
     </div>
 
     <div class="modal-body" style="gap:20px">
@@ -1574,21 +1575,21 @@ interface WhatsappConvUiState {
 
 <!-- �?�? MODAL SZCZEGÓ�?ÓW AKTYWNOŚCI (Lead) �?�? -->
 <div *ngIf="selectedAct" style="position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:400;display:flex;align-items:center;justify-content:center;padding:20px" (click)="closeActModal()">
-  <div style="background:var(--surface);border-radius:12px;width:min(520px,100%);max-height:85vh;overflow-y:auto;box-shadow:0 11px 29px rgba(0,0,0,0.135);display:flex;flex-direction:column" (click)="$event.stopPropagation()">
+  <div style="background:var(--surface);border-radius:12px;width:min(520px,100%);max-height:85vh;overflow-y:auto;box-shadow:var(--shadow-lg);display:flex;flex-direction:column" (click)="$event.stopPropagation()">
     <!-- Nagłówek -->
     <div style="padding:16px 24px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;gap:8px;position:sticky;top:0;background:var(--surface);z-index:1">
       <span style="font-size:12px;font-weight:600;color:var(--gray-500)">{{actTypeName(selectedAct.type)}}</span>
       <span class="act-status-badge act-status-{{selectedAct.status||'new'}}">{{actStatusLabel(selectedAct.status||'new')}}</span>
       <span style="flex:1"></span>
       <button *ngIf="!actModalEditMode && canEditActivity(selectedAct)" class="btn btn-g btn-sm" (click)="startEditActModal()"><i class="ei ei-pencil"></i> {{ t('activity.modal.edit') }}</button>
-      <button class="close-btn" (click)="closeActModal()">✕</button>
+      <button class="close-btn" (click)="closeActModal()" [attr.aria-label]="'actions.close' | transloco">✕</button>
     </div>
     <!-- Widok -->
     <div *ngIf="!actModalEditMode" style="padding:20px 24px;display:flex;flex-direction:column;gap:12px">
       <div style="font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:var(--gray-800)">{{selectedAct.title}}</div>
       <div *ngIf="selectedAct.activity_at" style="display:flex;gap:12px;font-size:14px;align-items:flex-start">
         <span class="act-modal-lbl"><i class="ei ei-calendar"></i> {{ t('activity.modal.dateTime') }}</span>
-        <span>{{selectedAct.activity_at | date:'dd.MM.yyyy HH:mm'}}</span>
+        <span>{{selectedAct.activity_at | date:'d MMM y, HH:mm'}}</span>
       </div>
       <div *ngIf="selectedAct.assigned_to_name" style="display:flex;gap:12px;font-size:14px;align-items:flex-start">
         <span class="act-modal-lbl"><i class="ei ei-user"></i> {{ t('activity.modal.assignedTo') }}</span>
@@ -1700,10 +1701,6 @@ interface WhatsappConvUiState {
     .conv-card { background:var(--surface); border-radius:14px; box-shadow:var(--shadow-sm); overflow:hidden; flex-shrink:0; }
     .conv-ic { width:16px; height:16px; color:var(--gray-500); }
     .comm-ic { width:16px; height:16px; color: var(--orange-text); }
-    .lead-note { display:flex; align-items:center; gap:8px; font-size:12px; border-radius:10px; padding:8px 12px; }
-    .lead-note-warn { background:color-mix(in srgb, #fef3c7 var(--tint-mix), var(--surface)); color:oklch(from #92400e max(l, var(--text-min-l)) c h); }
-    .lead-note-err { background:color-mix(in srgb, #fef2f2 var(--tint-mix), var(--surface)); color:oklch(from #dc2626 max(l, var(--text-min-l)) c h); }
-    .lead-note-ok { background:color-mix(in srgb, #f0fdf4 var(--tint-mix), var(--surface)); color:oklch(from #15803d max(l, var(--text-min-l)) c h); }
     .file-chip { display:inline-flex; align-items:center; gap:4px; background:color-mix(in srgb, #eff6ff var(--tint-mix), var(--surface)); color:oklch(from #1d4ed8 max(l, var(--text-min-l)) c h); border-radius:12px; padding:2px 8px; font-size:12px; border:var(--pill-border); }
     .file-chip button { background:none; border:none; cursor:pointer; color:var(--gray-400); font-size:12px; padding:0; }
     .file-chip button:hover { color:oklch(from #dc2626 max(l, var(--text-min-l)) c h); }
@@ -1723,7 +1720,7 @@ interface WhatsappConvUiState {
     .ta-row label { display:flex; flex-direction:column; gap:4px; font-size:12px; font-weight:600; color:var(--gray-700); }
     .ta-row label.full { grid-column:1/-1; }
     .ta-row label input, .ta-row label select { border:1.5px solid var(--gray-200); border-radius:10px; padding:8px 12px; font-size:14px; outline:none; font-family:inherit; background:var(--surface); color:var(--gray-800); transition:border-color .15s; }
-    .ta-row label input:focus, .ta-row label select:focus { border-color:var(--orange); box-shadow:0 0 0 3px rgba(59,170,93,.2); }
+    .ta-row label input:focus, .ta-row label select:focus { border-color:var(--orange); box-shadow:var(--ring-field); }
     .ta-status-ok  { background:color-mix(in srgb, #f0fdf4 var(--tint-mix), var(--surface)); border-radius:12px; padding:12px 16px; display:flex; align-items:center; gap:12px; }
     .ta-status-err { background:color-mix(in srgb, #fef2f2 var(--tint-mix), var(--surface)); border-radius:12px; padding:12px 16px; display:flex; align-items:center; gap:12px; }
     .email-badge { background:color-mix(in srgb, #FEE2E2 var(--tint-mix), var(--surface)); color:oklch(from #B91C1C max(l, var(--text-min-l)) c h); border-radius:999px; font-size:12px; font-weight:600; min-width:20px; height:20px; padding:0 6px; line-height:1; display:inline-flex; align-items:center; justify-content:center; font-variant-numeric:tabular-nums; border:var(--pill-border); }
@@ -1759,17 +1756,17 @@ interface WhatsappConvUiState {
     .act-item:hover { background:color-mix(in srgb, #f0fdf4 var(--tint-mix), var(--surface)); }
     .act-item.act-closed { opacity:.6; }
     .act-item.act-overdue { border-left:3px solid #ef4444; padding-left:8px; }
-    .act-item.act-today { border-left:3px solid #3BAA5D; padding-left:8px; }
+    .act-item.act-today { border-left:3px solid var(--orange-strong); padding-left:8px; }
     /* Cienka obwódka: biały kafelek na białym panelu odcinał się samym cieniem i ginął w tle. */
     .act-card { background:var(--surface); border:1px solid var(--gray-200); border-radius:14px; box-shadow:var(--shadow-sm); padding:12px 16px; margin-bottom:12px; position:relative; transition:box-shadow .15s; flex-shrink:0; }
     .act-card:hover { box-shadow:0 7px 18px rgba(0,0,0,0.099); }
     .act-card.act-card-editable { cursor:pointer; }
     .act-card.act-card-closed { opacity:.65; }
     .act-card.act-card-overdue { border-left:3px solid #ef4444; }
-    .act-card.act-card-today { border-left:3px solid #3BAA5D; }
+    .act-card.act-card-today { border-left:3px solid var(--orange-strong); }
     .act-card-body { margin-top:4px; font-size:12px; color:var(--gray-500); overflow-wrap:break-word; }
     .act-body-clamp { display:-webkit-box; -webkit-line-clamp:7; -webkit-box-orient:vertical; overflow:hidden; }
-    .act-expand-btn { background:none; border:none; cursor:pointer; font-size:10px; color:oklch(from #3baa5d max(l, var(--text-min-l)) c h); padding:2px 0; font-weight:600; display:inline-flex; align-items:center; gap:4px; }
+    .act-expand-btn { background:none; border:none; cursor:pointer; font-size:10px; color:var(--orange-text); padding:2px 0; font-weight:600; display:inline-flex; align-items:center; gap:4px; }
     .act-type-name { font-size:12px; font-weight:600; color:var(--gray-700); }
     .act-card-controls { display:flex; gap:4px; margin-top:8px; opacity:0; transition:opacity .15s; }
     .act-card:hover .act-card-controls { opacity:1; }
@@ -1798,37 +1795,37 @@ interface WhatsappConvUiState {
     .act-sel, .act-input { border:1.5px solid var(--gray-200); border-radius:10px; padding:8px 12px; font-size:12px; font-family:inherit; outline:none; background:var(--surface); color:var(--gray-800); transition:border-color .15s; box-sizing:border-box; }
     .act-sel { cursor:pointer; }
     .act-input { resize:vertical; }
-    .act-sel:focus, .act-input:focus { border-color:var(--orange); box-shadow:0 0 0 3px rgba(59,170,93,.2); }
+    .act-sel:focus, .act-input:focus { border-color:var(--orange); box-shadow:var(--ring-field); }
     .empty-act { color:var(--gray-400); font-size:12px; text-align:center; padding:24px 0; }
     .wa-body-clamp { display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden; }
-    .wa-expand-btn { background:none; border:none; cursor:pointer; font-size:10px; color:oklch(from #3baa5d max(l, var(--text-min-l)) c h); padding:2px 0; font-weight:600; margin-top:4px; }
+    .wa-expand-btn { background:none; border:none; cursor:pointer; font-size:10px; color:var(--orange-text); padding:2px 0; font-weight:600; margin-top:4px; }
     .wa-mode-switch { display:inline-flex; align-self:flex-start; gap:6px; }
     .wa-window-hint { font-size:12px; color:oklch(from #92400e max(l, var(--text-min-l)) c h); background:color-mix(in srgb, #fffbeb var(--tint-mix), var(--surface)); border-radius:10px; padding:8px 12px; }
     .wa-window-note { font-size:12px; color:oklch(from #92400e max(l, var(--text-min-l)) c h); }
     .wa-failed { font-size:10px; font-weight:700; color:oklch(from #b91c1c max(l, var(--text-min-l)) c h); background:color-mix(in srgb, #fef2f2 var(--tint-mix), var(--surface)); border-radius:6px; padding:1px 6px; }
     .participant-input-wrap { position:relative; }
     .participant-chips { display:flex;flex-wrap:wrap;gap:4px;align-items:center;border:1.5px solid var(--gray-200);border-radius:10px;padding:4px 8px;min-height:36px;background:var(--surface);position:relative;box-sizing:border-box; }
-    .participant-chips:focus-within { border-color:var(--orange); box-shadow:0 0 0 3px rgba(59,170,93,.2); }
-    .suggest-dropdown { position:absolute; background:var(--surface); border:1px solid var(--gray-200); border-radius:12px; box-shadow:0 7px 22px rgba(0,0,0,0.108); z-index:100; min-width:240px; max-height:180px; overflow-y:auto; }
+    .participant-chips:focus-within { border-color:var(--orange); box-shadow:var(--ring-field); }
+    .suggest-dropdown { position:absolute; top:100%; left:0; margin-top:4px; background:var(--surface); border:1px solid var(--gray-200); border-radius:12px; box-shadow:var(--shadow); z-index:100; min-width:240px; max-height:180px; overflow-y:auto; }
     .suggest-item { padding:8px 12px; font-size:12px; cursor:pointer; display:flex; align-items:center; gap:4px; }
     .suggest-item:hover { background:var(--gray-100); }
     .participant-chip { display:inline-flex;align-items:center;gap:4px;background:color-mix(in srgb, #eff6ff var(--tint-mix), var(--surface));color:oklch(from #1d4ed8 max(l, var(--text-min-l)) c h);border-radius:12px;padding:1px 8px;font-size:12px; border:var(--pill-border); }
     .participant-chip button { background:none;border:none;cursor:pointer;color:var(--gray-400);font-size:12px;padding:0;line-height:1; }
     .participant-input { border:none;outline:none;font-size:12px;min-width:100px;flex:1;font-family:inherit; }
-    .suggestions-dropdown { position:absolute;top:100%;left:0;right:0;z-index:100;background:var(--surface);border:1px solid var(--gray-200);border-radius:12px;box-shadow:0 7px 22px rgba(0,0,0,0.108);max-height:160px;overflow-y:auto;margin-top:4px; }
+    .suggestions-dropdown { position:absolute;top:100%;left:0;right:0;z-index:100;background:var(--surface);border:1px solid var(--gray-200);border-radius:12px;box-shadow:var(--shadow);max-height:160px;overflow-y:auto;margin-top:4px; }
     .suggestion-item { padding:8px 12px;font-size:12px;cursor:pointer; }
     .suggestion-item:hover { background:var(--gray-50); }
     .hist-item { display:flex; gap:10px; padding:10px 0; border-bottom:1px solid var(--gray-100); align-items:flex-start; }
     .hist-item:last-child { border-bottom:none; }
     .hist-dot { width:8px; height:8px; border-radius:50%; margin-top:4px; flex-shrink:0; }
     .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.4); display:flex; align-items:center; justify-content:center; z-index:200; padding:16px; }
-    .modal { background:var(--surface); border-radius:12px; padding:24px; width:380px; display:flex; flex-direction:column; gap:12px; }
+    .modal { background:var(--surface); border-radius:14px; padding:24px; width:380px; display:flex; flex-direction:column; gap:12px; }
     .modal h3 { margin:0; font-size:16px; font-weight:700; display:flex; align-items:center; gap:8px; }
     .modal h3 svg.ic { width:18px; height:18px; color: var(--orange-text); }
     .modal p { margin:0; font-size:12px; color:var(--gray-500); }
     .modal label { display:flex; flex-direction:column; gap:4px; font-size:12px; font-weight:600; }
     .modal input:not([type=checkbox]):not([type=file]) { border:1.5px solid var(--gray-200); border-radius:10px; padding:8px 12px; font-size:14px; outline:none; font-family:inherit; background:var(--surface); color:var(--gray-800); transition:border-color .15s; }
-    .modal input:not([type=checkbox]):not([type=file]):focus { border-color:var(--orange); box-shadow:0 0 0 3px rgba(59,170,93,.2); }
+    .modal input:not([type=checkbox]):not([type=file]):focus { border-color:var(--orange); box-shadow:var(--ring-field); }
     .modal .participant-chips input.participant-input { border:none; padding:0; box-shadow:none; }
     .modal-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:4px; }
     .modal-wide { width:min(700px,100%); max-height:86vh; overflow-y:auto; padding:0; gap:0; }
@@ -1844,16 +1841,16 @@ interface WhatsappConvUiState {
     .edit-row label { display:flex; flex-direction:column; gap:4px; font-size:12px; font-weight:600; color:var(--gray-700); }
     .edit-row label.full { grid-column:1/-1; }
     .edit-row label input:not([type=checkbox]), .edit-row label select { border:1.5px solid var(--gray-200); border-radius:10px; padding:8px 12px; font-size:14px; outline:none; font-family:inherit; background:var(--surface); color:var(--gray-800); transition:border-color .15s; }
-    .edit-row label input:not([type=checkbox]):focus, .edit-row label select:focus { border-color:var(--orange); box-shadow:0 0 0 3px rgba(59,170,93,.2); }
+    .edit-row label input:not([type=checkbox]):focus, .edit-row label select:focus { border-color:var(--orange); box-shadow:var(--ring-field); }
     .edit-textarea { width:100%; border:1.5px solid var(--gray-200); border-radius:10px; padding:8px 12px; font-size:14px; font-family:inherit; resize:vertical; outline:none; box-sizing:border-box; color:var(--gray-800); }
-    .edit-textarea:focus { border-color:var(--orange); box-shadow:0 0 0 3px rgba(59,170,93,.2); }
+    .edit-textarea:focus { border-color:var(--orange); box-shadow:var(--ring-field); }
     .check-label { flex-direction:row !important; align-items:center; gap:8px !important; font-size:12px !important; font-weight:400 !important; cursor:pointer; }
     .check-label input { width:auto; }
     .hot-chip { height:36px !important; font-size:14px !important; padding:0 14px !important; justify-self:start; }
     .att-chip { position:relative; display:inline-flex; align-items:center; gap:4px; border-radius:8px; padding:2px 8px; font-size:10px; cursor:default; user-select:none; }
     .att-chip::after { content:''; position:absolute; top:100%; left:0; right:0; height:6px; }
-    .att-chip-actions { display:none; position:absolute; top:calc(100% + 2px); left:0; background:var(--surface); border:1px solid var(--gray-200); border-radius:10px; box-shadow:0 7px 22px rgba(0,0,0,0.108); padding:4px; gap:4px; z-index:30; white-space:nowrap; align-items:center; min-width:max-content; }
-    .att-chip:hover .att-chip-actions { display:flex; }
+    .att-chip-actions { display:none; position:absolute; top:calc(100% + 2px); left:0; background:var(--surface); border:1px solid var(--gray-200); border-radius:10px; box-shadow:var(--shadow); padding:4px; gap:4px; z-index:30; white-space:nowrap; align-items:center; min-width:max-content; }
+    .att-chip:hover .att-chip-actions, .att-chip:focus-within .att-chip-actions { display:flex; }
     .att-chip-actions:hover { display:flex; }
     .att-action-btn { background:none; border:none; cursor:pointer; padding:4px 12px; border-radius:6px; font-size:12px; white-space:nowrap; font-family:inherit; }
     .att-action-btn:hover { background:var(--gray-100); }
@@ -1884,6 +1881,20 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
   // unified status instead of tracking per-provider flags. If a "Nowy email"
   // click triggered the connect popup, resume opening compose once connected.
   private onEmailOauthResult(status: string): void {
+    if (status === 'recheck') {
+      // User came back to this tab after the OAuth popup. The popup's own signal
+      // does not arrive when it finished on another subdomain (app.crmtree.pl vs
+      // the tenant's), so ask the server instead of waiting for a page refresh.
+      this.loadEmailStatus(() => {
+        if (this.emailConnected) {
+          this.emailOauthListener.disarm();
+          this.onEmailOauthResult('connected');
+        } else {
+          this.connectingEmail = false;
+        }
+      });
+      return;
+    }
     this.connectingEmail = false;
     if (status !== 'connected') { this.pendingEmailComposeThreadId = null; return; }
     this.loadEmailStatus(() => {
@@ -1898,6 +1909,7 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
 
   @Input() id!: string;
   private route    = inject(ActivatedRoute);
+  private readonly confirmDialog = inject(ConfirmService);
   private zone     = inject(NgZone);
   private api      = inject(CrmApiService);
   private auth     = inject(AuthService);
@@ -2138,7 +2150,7 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
   stepperDotStyle(key: string): Record<string, string> {
     const cur = this.lead?.stage;
     if (key === cur) {
-      const color = this.stages.isWon(key) ? '#22c55e' : '#f26522';
+      const color = this.stages.isWon(key) ? '#22c55e' : 'var(--orange-strong)';
       return { background: color, borderColor: color, transform: 'scale(1.3)' };
     }
     if (this.isStageCompleted(key)) return { background: '#22c55e', borderColor: '#22c55e' };
@@ -2147,7 +2159,7 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
 
   stepperLabelStyle(key: string): Record<string, string> {
     const cur = this.lead?.stage;
-    if (key === cur) return { color: this.stages.isWon(key) ? '#15803d' : '#f26522', fontWeight: '700' };
+    if (key === cur) return { color: this.stages.isWon(key) ? '#15803d' : 'var(--orange-text)', fontWeight: '700' };
     if (this.isStageCompleted(key)) return { color: '#15803d' };
     return {};
   }
@@ -2248,15 +2260,17 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
 
   archiveLead(): void {
     if (!this.lead) return;
-    if (!confirm(this.transloco.translate('crm.leadDetail.archive.confirm', { company: this.lead.company }))) return;
-    this.api.archiveLead(this.lead.id).subscribe({
-      next: updated => this.zone.run(() => {
-        this.lead = { ...this.lead!, ...updated };
-        this.cdr.markForCheck();
-      }),
-      error: (err: any) => this.zone.run(() => {
-        alert(localizedApiErrorMessage(err?.error?.error, this.transloco) || this.transloco.translate('crm.leadDetail.archive.failed'));
-      }),
+    this.confirmDialog.ask(this.transloco.translate('crm.leadDetail.archive.confirm', { company: this.lead.company }), { danger: true }).then(ok => {
+      if (!ok || !this.lead) return;
+      this.api.archiveLead(this.lead.id).subscribe({
+        next: updated => this.zone.run(() => {
+          this.lead = { ...this.lead!, ...updated };
+          this.cdr.markForCheck();
+        }),
+        error: (err: any) => this.zone.run(() => {
+          this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) || this.transloco.translate('crm.leadDetail.archive.failed'));
+        }),
+      });
     });
   }
 
@@ -3168,13 +3182,13 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
       next: (result: any) => this.zone.run(() => {
         this.debugProcessing = false;
         console.log('[Debug] processEmail result:', result);
-        alert(this.transloco.translate('crm.email.debug.newMessages', { count: result.newMessages_found ?? 0 }));
+        this.toast.info(this.transloco.translate('crm.email.debug.newMessages', { count: result.newMessages_found ?? 0 }));
         this.refreshEmailActivities();
         this.cdr.markForCheck();
       }),
       error: (e: any) => this.zone.run(() => {
         this.debugProcessing = false;
-        alert(this.transloco.translate('crm.email.debug.error', { message: e.error?.error || e.message }));
+        this.toast.error(this.transloco.translate('crm.email.debug.error', { message: e.error?.error || e.message }));
         this.cdr.markForCheck();
       }),
     });
@@ -3193,7 +3207,7 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
       this.pendingEmailComposeThreadId = prefillThreadId ?? '';
       this.connectingEmail = true;
       this.api.getMyEmailOauthUrl().subscribe({
-        next: ({ url }) => window.open(url, 'mailbox-oauth', 'width=520,height=650'),
+        next: ({ url }) => { this.emailOauthListener.arm(); window.open(url, 'mailbox-oauth', 'width=520,height=650'); },
         error: () => this.zone.run(() => {
           this.connectingEmail = false;
           this.pendingEmailComposeThreadId = null;
@@ -3224,16 +3238,18 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
   openEmailModal(prefillThreadId?: string): void { this.openEmailCompose(prefillThreadId); }
 
   disconnectEmail(): void {
-    if (!confirm(this.transloco.translate('crm.email.disconnectConfirm'))) return;
-    this.api.disconnectMyEmail().subscribe({
-      next: () => this.zone.run(() => {
-        this.emailStatus     = null;
-        this.emailAddress    = '';
-        this.showEmailCompose = false;
-        this.loadEmailStatus();
-        this.cdr.markForCheck();
-      }),
-      error: () => {},
+    this.confirmDialog.ask(this.transloco.translate('crm.email.disconnectConfirm'), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.api.disconnectMyEmail().subscribe({
+        next: () => this.zone.run(() => {
+          this.emailStatus     = null;
+          this.emailAddress    = '';
+          this.showEmailCompose = false;
+          this.loadEmailStatus();
+          this.cdr.markForCheck();
+        }),
+        error: () => {},
+      });
     });
   }
 
@@ -3269,12 +3285,10 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
   }
 
   addRecipient(): void {
-    const val = this.recipientQuery.trim();
-    if (!val || !val.includes('@')) return;
-    if (!this.emailForm.recipientList.includes(val)) {
-      this.emailForm.recipientList.push(val);
-    }
-    this.recipientQuery = '';
+    const { added, rest } = takeTypedAddresses(this.recipientQuery);
+    if (!added.length) return;
+    for (const v of added) if (!this.emailForm.recipientList.includes(v)) this.emailForm.recipientList.push(v);
+    this.recipientQuery = rest;
     this.showRecipientSug = false;
     this.cdr.markForCheck();
   }
@@ -3300,12 +3314,10 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
   }
 
   addCc(): void {
-    const val = this.ccQuery.trim();
-    if (!val || !val.includes('@')) return;
-    if (!this.emailForm.ccList.includes(val)) {
-      this.emailForm.ccList.push(val);
-    }
-    this.ccQuery  = '';
+    const { added, rest } = takeTypedAddresses(this.ccQuery);
+    if (!added.length) return;
+    for (const v of added) if (!this.emailForm.ccList.includes(v)) this.emailForm.ccList.push(v);
+    this.ccQuery = rest;
     this.showCcSug = false;
     this.cdr.markForCheck();
   }
@@ -3786,18 +3798,18 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
   }
 
   addInlineReplyRecipient(): void {
-    const val = this.inlineReplyRecipientQuery.trim();
-    if (!val || !val.includes('@')) return;
-    if (!this.inlineReplyForm.recipientList.includes(val)) this.inlineReplyForm.recipientList.push(val);
-    this.inlineReplyRecipientQuery = '';
+    const { added, rest } = takeTypedAddresses(this.inlineReplyRecipientQuery);
+    if (!added.length) return;
+    for (const v of added) if (!this.inlineReplyForm.recipientList.includes(v)) this.inlineReplyForm.recipientList.push(v);
+    this.inlineReplyRecipientQuery = rest;
     this.cdr.markForCheck();
   }
 
   addInlineReplyCc(): void {
-    const val = this.inlineReplyCcQuery.trim();
-    if (!val || !val.includes('@')) return;
-    if (!this.inlineReplyForm.ccList.includes(val)) this.inlineReplyForm.ccList.push(val);
-    this.inlineReplyCcQuery = '';
+    const { added, rest } = takeTypedAddresses(this.inlineReplyCcQuery);
+    if (!added.length) return;
+    for (const v of added) if (!this.inlineReplyForm.ccList.includes(v)) this.inlineReplyForm.ccList.push(v);
+    this.inlineReplyCcQuery = rest;
     this.cdr.markForCheck();
   }
 
@@ -3955,14 +3967,8 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
 
   sendMsgReply(): void {
     // flush raw inputs
-    const rq = this.msgModalRecipientQuery.trim();
-    if (rq && rq.includes('@') && !this.msgModalForm.recipientList.includes(rq)) {
-      this.msgModalForm.recipientList.push(rq); this.msgModalRecipientQuery = '';
-    }
-    const cq = this.msgModalCcQuery.trim();
-    if (cq && cq.includes('@') && !this.msgModalForm.ccList.includes(cq)) {
-      this.msgModalForm.ccList.push(cq); this.msgModalCcQuery = '';
-    }
+    this.pushMsgRecipient();
+    this.pushMsgCc();
     if (!this.lead) return;
     if (this.msgReplyErrorCount() > 0) {
       this.msgReplySubmitted = true;
@@ -4085,20 +4091,16 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
   }
 
   pushMsgRecipient(): void {
-    const v = this.msgModalRecipientQuery.trim();
-    if (v && v.includes('@') && !this.msgModalForm.recipientList.includes(v)) {
-      this.msgModalForm.recipientList.push(v);
-    }
-    this.msgModalRecipientQuery = '';
+    const { added, rest } = takeTypedAddresses(this.msgModalRecipientQuery);
+    for (const v of added) if (!this.msgModalForm.recipientList.includes(v)) this.msgModalForm.recipientList.push(v);
+    this.msgModalRecipientQuery = rest;
     this.cdr.markForCheck();
   }
 
   pushMsgCc(): void {
-    const v = this.msgModalCcQuery.trim();
-    if (v && v.includes('@') && !this.msgModalForm.ccList.includes(v)) {
-      this.msgModalForm.ccList.push(v);
-    }
-    this.msgModalCcQuery = '';
+    const { added, rest } = takeTypedAddresses(this.msgModalCcQuery);
+    for (const v of added) if (!this.msgModalForm.ccList.includes(v)) this.msgModalForm.ccList.push(v);
+    this.msgModalCcQuery = rest;
     this.cdr.markForCheck();
   }
 
@@ -4465,20 +4467,23 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
   }
 
   deleteActivity(a: any): void {
-    if (!this.lead || !confirm(this.transloco.translate('crm.activity.deleteConfirm', { title: a.title }))) return;
-    this.api.deleteLeadActivity(this.lead.id, a.id).subscribe({
-      next: () => {
-        this.zone.run(() => {
-          if (this.lead) {
-            this.lead = {
-              ...this.lead,
-              activities: (this.lead.activities || []).filter(x => x.id !== a.id),
-            };
-          }
-          this.cdr.markForCheck();
-        });
-      },
-      error: () => {},
+    if (!this.lead) return;
+    this.confirmDialog.ask(this.transloco.translate('crm.activity.deleteConfirm', { title: a.title }), { danger: true }).then(ok => {
+      if (!ok || !this.lead) return;
+      this.api.deleteLeadActivity(this.lead.id, a.id).subscribe({
+        next: () => {
+          this.zone.run(() => {
+            if (this.lead) {
+              this.lead = {
+                ...this.lead,
+                activities: (this.lead.activities || []).filter(x => x.id !== a.id),
+              };
+            }
+            this.cdr.markForCheck();
+          });
+        },
+        error: () => {},
+      });
     });
   }
 
@@ -4702,7 +4707,7 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
     if (a === 'crm_lead_delete')    return this.transloco.translate('crm.leadDetail.history.deleted');
     if (a === 'crm_lead_converted') return this.transloco.translate('crm.leadDetail.history.converted');
     if (a === 'crm_lead_hold_set') {
-      const date = after.hold_until ? new Date(after.hold_until).toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '—';
+      const date = after.hold_until ? new Date(after.hold_until).toLocaleDateString(this.locale.activeLocale(), { day: '2-digit', month: '2-digit', year: 'numeric' }) : '—';
       const label = this.transloco.translate('crm.leadDetail.history.holdSet', { date });
       return after.hold_reason ? `${label} · ${this.tenantLabels.label('holdReasons', after.hold_reason)}` : label;
     }
@@ -4883,13 +4888,16 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
   }
 
   unlinkDoc(d: LinkedDocument): void {
-    if (!this.lead || !confirm(this.transloco.translate('crm.documents.unlinkConfirm'))) return;
-    this.api.unlinkLeadDocument(this.lead.id, d.document_id).subscribe({
-      next: () => this.zone.run(() => {
-        this.linkedDocs = this.linkedDocs.filter(x => x.document_id !== d.document_id);
-        this.cdr.markForCheck();
-      }),
-      error: () => {},
+    if (!this.lead) return;
+    this.confirmDialog.ask(this.transloco.translate('crm.documents.unlinkConfirm'), { danger: true }).then(ok => {
+      if (!ok || !this.lead) return;
+      this.api.unlinkLeadDocument(this.lead.id, d.document_id).subscribe({
+        next: () => this.zone.run(() => {
+          this.linkedDocs = this.linkedDocs.filter(x => x.document_id !== d.document_id);
+          this.cdr.markForCheck();
+        }),
+        error: () => {},
+      });
     });
   }
 

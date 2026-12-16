@@ -59,18 +59,18 @@ type CallState = 'dialing' | 'connected' | 'ended';
   border-radius: 16px; padding: 36px 40px;
   min-width: 280px; text-align: center;
   display: flex; flex-direction: column; align-items: center; gap: 10px;
-  box-shadow: 0 14px 39px rgba(0,0,0,0.325);
+  box-shadow: var(--shadow-lg);
 }
 .call-icon { width: 48px; height: 48px; border-radius: 12px; font-size: 24px; margin-bottom: 4px; display: inline-flex; align-items: center; justify-content: center; background: var(--orange-pale); color: var(--orange-text); }
 .call-icon-active { animation: ring .8s ease-in-out infinite alternate; }
 @keyframes ring { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
 .call-label { font-size: 14px; color: var(--gray-400); letter-spacing: .5px; }
-.call-connected { color: oklch(from #3baa5d max(l, var(--text-min-l)) c h); font-weight: 600; }
+.call-connected { color: var(--orange-text); font-weight: 600; }
 .call-number { font-size: 22px; font-weight: 700; letter-spacing: 1px; margin: 4px 0; }
 .call-timer { font-size: 28px; font-weight: 300; font-variant-numeric: tabular-nums; color: #e5e7eb; }
 .call-dots { display: flex; gap: 6px; margin: 4px 0; }
 .call-dots span {
-  width: 8px; height: 8px; border-radius: 50%; background: #3BAA5D;
+  width: 8px; height: 8px; border-radius: 50%; background: var(--orange-strong);
   animation: blink 1.2s ease-in-out infinite;
 }
 .call-dots span:nth-child(2) { animation-delay: .2s; }
@@ -80,7 +80,7 @@ type CallState = 'dialing' | 'connected' | 'ended';
 .call-btn-end { background: #ef4444; color: #fff; }
 .call-btn-end:hover { background: #dc2626; }
 .call-saving { font-size: 12px; color: var(--gray-400); }
-.call-saved { font-size: 14px; color: oklch(from #3baa5d max(l, var(--text-min-l)) c h); font-weight: 600; }
+.call-saved { font-size: 14px; color: var(--orange-text); font-weight: 600; }
   `],
 })
 export class PhoneCallSimulatorComponent implements OnDestroy {

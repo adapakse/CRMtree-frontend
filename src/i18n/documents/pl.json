@@ -134,6 +134,7 @@
       "saved": "Zapisano dokument"
     },
     "versions": {
+      "autoLabel": "Wersja {n}",
       "empty": "Brak wersji",
       "signedBy": "Podpisał(a) {name}",
       "uploadNew": "Wgraj nową wersję",

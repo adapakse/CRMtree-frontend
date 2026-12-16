@@ -278,7 +278,7 @@ const PROJECT_UNREAD_POLL_MS = 20_000;
 
     /* No browser focus box after a click; a soft green ring only for keyboard focus. */
     .nav-item:focus { outline: none; }
-    .nav-item:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(59,170,93,.45); }
+    .nav-item:focus-visible { outline: none; box-shadow: var(--ring-field); }
 
     /* Collapsed: center the icon */
     #sidebar.collapsed .nav-item { padding: 0; justify-content: center; gap: 0; }
@@ -386,7 +386,7 @@ const PROJECT_UNREAD_POLL_MS = 20_000;
     }
     .menu-btn:hover { background: var(--hover-overlay); }
     .menu-btn:focus { outline: none; }
-    .menu-btn:focus-visible { box-shadow: 0 0 0 2px rgba(59,170,93,.45); }
+    .menu-btn:focus-visible { box-shadow: var(--ring-field); }
     .menu-btn svg { width: 20px; height: 20px; }
 
     @media (max-width: 1023.98px) {

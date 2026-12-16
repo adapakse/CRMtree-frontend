@@ -87,27 +87,27 @@ const SCREEN_PARAMS = ['view', 'status'];
           <div class="mo" (click)="$event.stopPropagation()">
             <div class="moh">
               <div class="mot">{{ t('list.newProject') }}</div>
-              <button class="mox" (click)="isCreateFormOpen.set(false)">✕</button>
+              <button class="mox" (click)="isCreateFormOpen.set(false)" [attr.aria-label]="'actions.close' | transloco">✕</button>
             </div>
             <div class="mob">
               <div class="fg">
-                <label class="fl">{{ t('list.createForm.name') }} <span class="req">*</span></label>
-                <input class="fi" [(ngModel)]="newName" maxlength="200" [placeholder]="t('list.createForm.namePlaceholder')" [class.fi-err]="isCreateSubmitted && !newName.trim()">
-                @if (isCreateSubmitted && !newName.trim()) { <span class="ferr">{{ t('card.errors.name') }}</span> }
+                <label class="fl" for="f-projectslist-1">{{ t('list.createForm.name') }} <span class="req">*</span></label>
+                <input id="f-projectslist-1" class="fi" [(ngModel)]="newName" maxlength="200" [placeholder]="t('list.createForm.namePlaceholder')" [class.fi-err]="isCreateSubmitted && !newName.trim()" [attr.aria-invalid]="!!(isCreateSubmitted && !newName.trim())" aria-describedby="f-projectslist-1-err">
+                @if (isCreateSubmitted && !newName.trim()) { <span class="ferr" id="f-projectslist-1-err" role="alert">{{ t('card.errors.name') }}</span> }
                 <span class="hint">{{ t('list.createForm.keyHint') }}</span>
               </div>
               <div class="fg">
-                <label class="fl">{{ t('list.createForm.description') }}</label>
-                <textarea class="fta" [(ngModel)]="newDescription" rows="4"></textarea>
+                <label class="fl" for="f-projectslist-2">{{ t('list.createForm.description') }}</label>
+                <textarea id="f-projectslist-2" class="fta" [(ngModel)]="newDescription" rows="4"></textarea>
               </div>
               <div class="fgrid">
                 <div class="fg">
-                  <label class="fl">{{ t('card.startDate') }}</label>
-                  <input class="fi" type="date" [(ngModel)]="newStartDate">
+                  <label class="fl" for="f-projectslist-3">{{ t('card.startDate') }}</label>
+                  <input id="f-projectslist-3" class="fi" type="date" [(ngModel)]="newStartDate">
                 </div>
                 <div class="fg">
-                  <label class="fl">{{ t('card.endDate') }}</label>
-                  <input class="fi" type="date" [(ngModel)]="newEndDate" [min]="newStartDate" [class.fi-err]="hasInvalidNewDates()">
+                  <label class="fl" for="f-projectslist-4">{{ t('card.endDate') }}</label>
+                  <input id="f-projectslist-4" class="fi" type="date" [(ngModel)]="newEndDate" [min]="newStartDate" [class.fi-err]="hasInvalidNewDates()">
                 </div>
               </div>
               @if (hasInvalidNewDates()) { <span class="hint danger">{{ t('card.errors.endBeforeStart') }}</span> }

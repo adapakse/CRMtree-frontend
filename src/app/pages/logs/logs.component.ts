@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { AuditService } from '../../core/services/api.services';
 import { AuditLog } from '../../core/models/models';
 import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
+import { ActivateDirective } from '../../shared/utils/activate.directive';
+import { PageNavComponent } from '../../shared/list/page-nav.component';
 
 const ACTION_ICONS: Record<string, string> = {
   document_created:   'file', document_viewed:    'eye', document_downloaded: 'download',
@@ -20,7 +22,7 @@ const ACTION_ICONS: Record<string, string> = {
 @Component({
   selector: 'wt-logs',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslocoDirective, TranslocoPipe],
+  imports: [ActivateDirective, PageNavComponent, CommonModule, FormsModule, TranslocoDirective, TranslocoPipe],
   providers: [provideTranslocoScope('admin')],
   template: `
 <ng-container *transloco="let t; prefix: 'admin'">
@@ -38,23 +40,23 @@ const ACTION_ICONS: Record<string, string> = {
       <!-- Filters bar -->
       <div class="toolbar" style="flex-wrap:wrap;gap:10px">
         <div class="fg" style="min-width:140px">
-          <label class="fl">{{ t('logs.filters.dateFrom') }}</label>
-          <input class="fi" type="date" [(ngModel)]="filters.date_from" (change)="load()">
+          <label class="fl" for="f-logs-1">{{ t('logs.filters.dateFrom') }}</label>
+          <input id="f-logs-1" class="fi" type="date" [(ngModel)]="filters.date_from" (change)="load()">
         </div>
         <div class="fg" style="min-width:140px">
-          <label class="fl">{{ t('logs.filters.dateTo') }}</label>
-          <input class="fi" type="date" [(ngModel)]="filters.date_to" (change)="load()">
+          <label class="fl" for="f-logs-2">{{ t('logs.filters.dateTo') }}</label>
+          <input id="f-logs-2" class="fi" type="date" [(ngModel)]="filters.date_to" (change)="load()">
         </div>
         <div class="fg" style="min-width:160px">
-          <label class="fl">{{ t('logs.filters.actionType') }}</label>
-          <select class="sel" [(ngModel)]="filters.action" (change)="load()">
+          <label class="fl" for="f-logs-3">{{ t('logs.filters.actionType') }}</label>
+          <select id="f-logs-3" class="sel" [(ngModel)]="filters.action" (change)="load()">
             <option value="">{{ t('logs.filters.allActions') }}</option>
             @for (a of actions(); track a) { <option [value]="a">{{ formatAction(a) }}</option> }
           </select>
         </div>
         <div class="fg" style="min-width:160px">
-          <label class="fl">{{ t('logs.filters.userEmail') }}</label>
-          <input class="fi" type="text" [(ngModel)]="filters.user_email" (blur)="load()" [placeholder]="t('logs.filters.userEmailPlaceholder')">
+          <label class="fl" for="f-logs-4">{{ t('logs.filters.userEmail') }}</label>
+          <input id="f-logs-4" class="fi" type="text" [(ngModel)]="filters.user_email" (blur)="load()" [placeholder]="t('logs.filters.userEmailPlaceholder')">
         </div>
         <div style="margin-top:auto">
           <button type="button" class="btn-reset" (click)="clearFilters()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>{{ 'list.clearFilters' | transloco }}</button>
@@ -65,7 +67,7 @@ const ACTION_ICONS: Record<string, string> = {
 
       <!-- Log table -->
       <div class="tw">
-        <div class="thead" style="grid-template-columns:160px 100px 1fr 180px 120px">
+        <div class="thead" style="grid-template-columns:160px minmax(140px,180px) 1fr 180px 120px">
           <div class="th">{{ t('logs.columns.dateTime') }}</div>
           <div class="th">{{ t('logs.columns.action') }}</div>
           <div class="th">{{ t('logs.columns.details') }}</div>
@@ -78,13 +80,13 @@ const ACTION_ICONS: Record<string, string> = {
         }
 
         @for (log of logs(); track log.id) {
-          <div class="tr" style="grid-template-columns:160px 100px 1fr 180px 120px" (click)="openLog(log)">
+          <div class="tr" style="grid-template-columns:160px minmax(140px,180px) 1fr 180px 120px" (click)="openLog(log)" wtActivate>
             <div class="td" style="font-size:12px;color:var(--gray-500);font-family:'Sora',monospace">
-              {{ log.created_at | date:'dd.MM.yy HH:mm:ss' }}
+              {{ log.created_at | date:'d MMM y, HH:mm:ss' }}
             </div>
             <div class="td">
               <span style="font-size:14px"><i class="ei ei-{{ actionIcon(log.action) }}"></i></span>
-              <span style="font-size:10px;font-weight:600;color:var(--gray-600);margin-left:4px">
+              <span style="font-size:10px;font-weight:600;color:var(--gray-600);margin-left:4px" [title]="formatAction(log.action)">
                 {{ formatAction(log.action) }}
               </span>
             </div>
@@ -107,14 +109,7 @@ const ACTION_ICONS: Record<string, string> = {
         }
       </div>
 
-      <!-- Pagination -->
-      @if (totalPages() > 1) {
-        <div style="display:flex;align-items:center;gap:8px;margin-top:16px;justify-content:flex-end">
-          <button class="btn btn-g btn-sm" [disabled]="page() === 1" (click)="setPage(page()-1)">← {{ t('logs.pagination.previous') }}</button>
-          <span style="font-size:12px;color:var(--gray-500)">{{ t('logs.pagination.page', { page: page(), total: totalPages() }) }}</span>
-          <button class="btn btn-g btn-sm" [disabled]="page() === totalPages()" (click)="setPage(page()+1)">{{ t('logs.pagination.next') }} →</button>
-        </div>
-      }
+      <wt-page-nav style="margin-top:16px" [page]="page()" [total]="total()" [pageSize]="50" (pageChange)="setPage($event)" />
     </div>
 
     <!-- Log detail modal -->
@@ -125,7 +120,7 @@ const ACTION_ICONS: Record<string, string> = {
             <div class="moico" style="background:var(--gray-100);font-size:20px"><i class="ei ei-{{ actionIcon(selectedLog()!.action) }}"></i></div>
             <div>
               <div class="mot">{{ formatAction(selectedLog()!.action) }}</div>
-              <div class="mos">{{ selectedLog()!.created_at | date:'dd.MM.yyyy HH:mm:ss' }} · {{ selectedLog()!.user_email }}</div>
+              <div class="mos">{{ selectedLog()!.created_at | date:'d MMM y, HH:mm:ss' }} · {{ selectedLog()!.user_email }}</div>
             </div>
           </div>
           <div style="padding:20px 24px;font-size:14px;line-height:1.7">

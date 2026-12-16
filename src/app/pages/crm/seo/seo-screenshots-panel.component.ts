@@ -5,6 +5,8 @@ import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoSc
 import { CrmSeoService, SeoScreenshot } from '../../../core/services/crm-seo.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summary.component';
+import { ConfirmService } from '../../../core/services/confirm.service';
+import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
 
 @Component({
   selector: 'wt-seo-screenshots-panel',
@@ -47,14 +49,14 @@ import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summ
       }
       <div class="shot-card shot-card-new">
         <label class="field-label" for="newShotFile">{{ t('seo.screenshots.fields.file') }}</label>
-        <input #fileInput id="newShotFile" type="file" accept="image/png,image/jpeg,image/webp" (change)="onFileSelected(fileInput)" [class.fi-err]="newSubmitted && !newFile">
-        @if (newSubmitted && !newFile) { <span class="ferr">{{ t('fieldErrors.imageFile') }}</span> }
+        <input #fileInput id="newShotFile" type="file" accept="image/png,image/jpeg,image/webp" (change)="onFileSelected(fileInput)" [class.fi-err]="newSubmitted && !newFile" [attr.aria-invalid]="!!(newSubmitted && !newFile)" aria-describedby="newShotFile-err">
+        @if (newSubmitted && !newFile) { <span class="ferr" id="newShotFile-err" role="alert">{{ t('fieldErrors.imageFile') }}</span> }
         <label class="field-label" for="newShotTag">{{ t('seo.screenshots.fields.feature') }}</label>
-        <input id="newShotTag" class="field-input" [(ngModel)]="newTag" [placeholder]="t('seo.screenshots.placeholders.feature')" [class.fi-err]="newSubmitted && !newTag.trim()">
-        @if (newSubmitted && !newTag.trim()) { <span class="ferr">{{ t('fieldErrors.featureTag') }}</span> }
+        <input id="newShotTag" class="field-input" [(ngModel)]="newTag" [placeholder]="t('seo.screenshots.placeholders.feature')" [class.fi-err]="newSubmitted && !newTag.trim()" [attr.aria-invalid]="!!(newSubmitted && !newTag.trim())" aria-describedby="newShotTag-err">
+        @if (newSubmitted && !newTag.trim()) { <span class="ferr" id="newShotTag-err" role="alert">{{ t('fieldErrors.featureTag') }}</span> }
         <label class="field-label" for="newShotCaption">{{ t('seo.screenshots.fields.captionUnderImage') }}</label>
-        <input id="newShotCaption" class="field-input" [(ngModel)]="newCaption" [placeholder]="t('seo.screenshots.placeholders.caption')" [class.fi-err]="newSubmitted && !newCaption.trim()">
-        @if (newSubmitted && !newCaption.trim()) { <span class="ferr">{{ t('fieldErrors.caption') }}</span> }
+        <input id="newShotCaption" class="field-input" [(ngModel)]="newCaption" [placeholder]="t('seo.screenshots.placeholders.caption')" [class.fi-err]="newSubmitted && !newCaption.trim()" [attr.aria-invalid]="!!(newSubmitted && !newCaption.trim())" aria-describedby="newShotCaption-err">
+        @if (newSubmitted && !newCaption.trim()) { <span class="ferr" id="newShotCaption-err" role="alert">{{ t('fieldErrors.caption') }}</span> }
         @if (newSubmitted) { <wt-form-error-summary [count]="newErrorCount()" /> }
         <button type="button" class="btn btn-g btn-sm" (click)="upload(fileInput)" [disabled]="uploading()">
           @if (uploading()) { {{ t('seo.screenshots.actions.uploading') }} } @else { {{ t('seo.screenshots.actions.add') }} }
@@ -76,7 +78,7 @@ import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summ
     .shot-caption { font-size: 0.78rem; color: var(--gray-600); margin: 0.35rem 0 0; line-height: 1.4; }
     .card-actions { display: flex; justify-content: flex-end; gap: 0.3rem; margin-top: 0.6rem; }
     .field-label { display: block; font-size: 0.72rem; font-weight: 600; color: var(--gray-700); margin: 0.5rem 0 0.2rem; }
-    .field-input { width: 100%; border: 1px solid var(--gray-200); border-radius: 8px; padding: 0.4rem 0.55rem; font-family: inherit; font-size: 0.8rem; }
+    .field-input { width: 100%; border: 1.5px solid var(--gray-200); border-radius: 10px; padding: 0.4rem 0.55rem; font-family: inherit; font-size: 0.8rem; }
     input[type="file"] { font-size: 0.75rem; width: 100%; }
     .shot-card-new .btn-sm { margin-top: 0.7rem; width: 100%; }
     .btn-delete {
@@ -87,6 +89,7 @@ import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summ
 })
 export class SeoScreenshotsPanelComponent implements OnInit {
   readonly seoService = inject(CrmSeoService);
+  private readonly confirmDialog = inject(ConfirmService);
   private toast = inject(ToastService);
   private transloco = inject(TranslocoService);
 
@@ -136,7 +139,7 @@ export class SeoScreenshotsPanelComponent implements OnInit {
         this.load();
       },
       error: (err) => {
-        this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.screenshots.toasts.uploadFailed'));
+        this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.screenshots.toasts.uploadFailed'));
         this.uploading.set(false);
       },
     });
@@ -161,10 +164,12 @@ export class SeoScreenshotsPanelComponent implements OnInit {
   }
 
   remove(id: number): void {
-    if (!confirm(this.transloco.translate('crm.seo.screenshots.deleteConfirm'))) return;
-    this.seoService.deleteScreenshot(id).subscribe({
-      next: () => { this.toast.success(this.transloco.translate('crm.seo.screenshots.toasts.deleted')); this.load(); },
-      error: (err) => this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.screenshots.toasts.deleteFailed')),
+    this.confirmDialog.ask(this.transloco.translate('crm.seo.screenshots.deleteConfirm'), { danger: true }).then(ok => {
+      if (!ok) return;
+      this.seoService.deleteScreenshot(id).subscribe({
+        next: () => { this.toast.success(this.transloco.translate('crm.seo.screenshots.toasts.deleted')); this.load(); },
+        error: (err) => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.screenshots.toasts.deleteFailed')),
+      });
     });
   }
 }

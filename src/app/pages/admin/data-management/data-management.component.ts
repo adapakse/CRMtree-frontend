@@ -63,7 +63,7 @@ interface SearchResult { id: string | number; label: string; sublabel?: string; 
         </div>
         <div *ngIf="docSelected" class="selected-badge">
           <span class="sel-name"><i class="ei ei-file"></i> {{ docSelected.label }}</span>
-          <button class="sel-clear" (click)="clearDocSel()">✕</button>
+          <button class="sel-clear" (click)="clearDocSel()" [attr.aria-label]="'actions.remove' | transloco">✕</button>
         </div>
         @if (deleteSubmitted === 'doc' && !docSelected) { <span class="ferr" role="alert">{{ t('dataManagement.errors.selectDoc') }}</span> }
         <button class="btn btn-d" (click)="deleteDocument()" [disabled]="deleting() === 'doc'">
@@ -93,7 +93,7 @@ interface SearchResult { id: string | number; label: string; sublabel?: string; 
         </div>
         <div *ngIf="leadSelected" class="selected-badge">
           <span class="sel-name"><i class="ei ei-user"></i> {{ leadSelected.label }}</span>
-          <button class="sel-clear" (click)="clearLeadSel()">✕</button>
+          <button class="sel-clear" (click)="clearLeadSel()" [attr.aria-label]="'actions.remove' | transloco">✕</button>
         </div>
         @if (deleteSubmitted === 'lead' && !leadSelected) { <span class="ferr" role="alert">{{ t('dataManagement.errors.selectLead') }}</span> }
         <button class="btn btn-d" (click)="deleteLead()" [disabled]="deleting() === 'lead'">
@@ -123,7 +123,7 @@ interface SearchResult { id: string | number; label: string; sublabel?: string; 
         </div>
         <div *ngIf="partnerSelected" class="selected-badge">
           <span class="sel-name"><i class="ei ei-handshake"></i> {{ partnerSelected.label }}</span>
-          <button class="sel-clear" (click)="clearPartnerSel()">✕</button>
+          <button class="sel-clear" (click)="clearPartnerSel()" [attr.aria-label]="'actions.remove' | transloco">✕</button>
         </div>
         @if (deleteSubmitted === 'partner' && !partnerSelected) { <span class="ferr" role="alert">{{ t('dataManagement.errors.selectPartner') }}</span> }
         <button class="btn btn-d" (click)="deletePartner()" [disabled]="deleting() === 'partner'">
