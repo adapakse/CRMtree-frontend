@@ -1235,6 +1235,12 @@ input[type="file"] {
   letter-spacing: 0;
 }
 
+/* Notice strip inside a card or form (warning / error / ok): the same everywhere. */
+.lead-note { display: flex; align-items: center; gap: 8px; font-size: 12px; border-radius: 10px; padding: 8px 12px; }
+.lead-note-warn { background: color-mix(in srgb, #fef3c7 var(--tint-mix), var(--surface)); color: oklch(from #92400e max(l, var(--text-min-l)) c h); }
+.lead-note-err { background: color-mix(in srgb, #fef2f2 var(--tint-mix), var(--surface)); color: oklch(from #dc2626 max(l, var(--text-min-l)) c h); }
+.lead-note-ok { background: color-mix(in srgb, #f0fdf4 var(--tint-mix), var(--surface)); color: oklch(from #15803d max(l, var(--text-min-l)) c h); }
+
 /* Tiny "✕" buttons (remove a chip / file / selection, close a panel): the click area is a few
    pixels larger than the glyph, the look stays the same. */
 :is(.participant-chip button, .file-chip button, .dp-close, .json-del, .sel-clear, .churn-gen-close) { position: relative; }

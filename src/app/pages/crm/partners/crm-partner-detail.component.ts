@@ -735,9 +735,9 @@ function getMonthRange(preset: string): { from: string; to: string } {
                       [title]="emailAddress">{{ t('email.from') }} <strong>{{emailAddress}}</strong> · {{emailProviderLabel}}</span>
                 <button type="button" (click)="disconnectEmail()" style="background:none;border:none;cursor:pointer;color:var(--gray-500);font-size:10px;text-decoration:underline;flex-shrink:0;padding:0">{{ t('email.disconnect') }}</button>
               </div>
-              <div *ngIf="!emailProviderKey && !settings.settings().crm_training_mode" style="font-size:12px;color:oklch(from #92400e max(l, var(--text-min-l)) c h);background:color-mix(in srgb, #fef3c7 var(--tint-mix), var(--surface));border-radius:6px;padding:4px 10px"><i class="ei ei-warn"></i> {{ t('email.notConfigured') }}</div>
+              <div *ngIf="!emailProviderKey && !settings.settings().crm_training_mode" class="lead-note lead-note-warn"><i class="ei ei-warn"></i> {{ t('email.notConfigured') }}</div>
             </div>
-            <div *ngIf="settings.settings().crm_training_mode" style="font-size:12px;color:oklch(from #92400e max(l, var(--text-min-l)) c h);background:color-mix(in srgb, #fef3c7 var(--tint-mix), var(--surface));border-radius:6px;padding:4px 10px"><i class="ei ei-graduation"></i> {{ t('email.trainingMode') }}</div>
+            <div *ngIf="settings.settings().crm_training_mode" class="lead-note lead-note-warn"><i class="ei ei-graduation"></i> {{ t('email.trainingMode') }}</div>
           </div>
           <!-- Email form — shown when connected or training mode -->
           <ng-container *ngIf="emailConnected || settings.settings().crm_training_mode">
@@ -776,13 +776,13 @@ function getMonthRange(preset: string): { from: string; to: string } {
               <input #attFileA type="file" multiple hidden (change)="onAttachmentChange($event); attFileA.value=''"><button type="button" class="btn btn-g btn-sm" (click)="attFileA.click()">{{ t('email.addAttachment') }}</button>
               <button *ngIf="emailProviderKey==='gmail' && emailConnected && !driveNeedsReauth" class="btn btn-g btn-sm" style="flex-shrink:0" (click)="openDrivePicker()" [disabled]="drivePickerLoading">@if (drivePickerLoading) { {{ 'states.loading' | transloco }} } @else { <i class="ei ei-folder"></i> {{ t('email.fromGoogleDrive') }} }</button>
             </div>
-            <div *ngIf="driveNeedsReauth" style="font-size:12px;color:oklch(from #9a3412 max(l, var(--text-min-l)) c h);background:color-mix(in srgb, #fff7ed var(--tint-mix), var(--surface));border:1px solid color-mix(in srgb, #fed7aa var(--tint-mix), var(--surface));border-radius:6px;padding:6px 10px">
+            <div *ngIf="driveNeedsReauth" class="lead-note lead-note-warn">
               <i class="ei ei-warn"></i> {{ t('email.driveReauthRequired') }}
             </div>
             <div *ngIf="emailAttachments.length>0" style="display:flex;flex-wrap:wrap;gap:4px">
               <span *ngFor="let f of emailAttachments; let i=index" style="background:color-mix(in srgb, #eff6ff var(--tint-mix), var(--surface));color:oklch(from #1d4ed8 max(l, var(--text-min-l)) c h);border-radius:12px;padding:2px 8px;font-size:12px;display:flex;align-items:center;gap:4px"><i class="ei ei-paperclip"></i> {{f.name}}<button (click)="removeAttachment(i)" style="background:none;border:none;cursor:pointer;color:var(--gray-400);font-size:12px" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
             </div>
-            <div *ngIf="emailError" style="color:oklch(from #ef4444 max(l, var(--text-min-l)) c h);font-size:12px;background:color-mix(in srgb, #fef2f2 var(--tint-mix), var(--surface));border-radius:6px;padding:6px 10px"><i class="ei ei-warn"></i> {{emailError}}</div>
+            <div *ngIf="emailError" class="lead-note lead-note-err"><i class="ei ei-warn"></i> {{emailError}}</div>
             <div style="display:flex;gap:6px;justify-content:flex-end">
               @if (emailSubmitted) { <wt-form-error-summary [count]="emailErrorCount()" /> }
               <button class="btn btn-g" [disabled]="sendingEmail" (click)="showEmailCompose=false">{{ 'actions.cancel' | transloco }}</button>
@@ -816,7 +816,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
           <div *ngIf="expandedEmailId===a.id" style="border-top:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));padding:12px;display:flex;flex-direction:column;gap:8px">
             <ng-container *ngIf="a.gmail_thread_id; else singleBody">
               <div *ngIf="loadingThread" style="font-size:12px;color:var(--gray-400);padding:4px 0">{{ t('email.thread.loading') }}</div>
-              <div *ngIf="!loadingThread && threadUnavailableReason" style="font-size:12px;color:oklch(from #92400e max(l, var(--text-min-l)) c h);background:color-mix(in srgb, #fef3c7 var(--tint-mix), var(--surface));border-radius:6px;padding:8px 10px">{{threadUnavailableReason}}</div>
+              <div *ngIf="!loadingThread && threadUnavailableReason" class="lead-note lead-note-warn">{{threadUnavailableReason}}</div>
               <div *ngFor="let m of threadMessages"
                    [style.background]="m.created_by ? 'var(--surface)' : 'color-mix(in srgb, #fffbeb var(--tint-mix), var(--surface))'"
                    [style.border]="m.created_by ? '1px solid #e5e7eb' : '1px solid #fbbf24'"
@@ -882,7 +882,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
               <div *ngIf="inlineReplyAttachments.length>0" style="display:flex;flex-wrap:wrap;gap:4px">
                 <span *ngFor="let f of inlineReplyAttachments; let i=index" style="background:color-mix(in srgb, #eff6ff var(--tint-mix), var(--surface));color:oklch(from #1d4ed8 max(l, var(--text-min-l)) c h);border-radius:12px;padding:2px 8px;font-size:12px;display:flex;align-items:center;gap:4px"><i class="ei ei-paperclip"></i> {{f.name}}<button (click)="removeInlineReplyAttachment(i)" style="background:none;border:none;cursor:pointer;color:var(--gray-400);font-size:12px" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
               </div>
-              <div *ngIf="inlineReplyError" style="color:oklch(from #ef4444 max(l, var(--text-min-l)) c h);font-size:12px;background:color-mix(in srgb, #fef2f2 var(--tint-mix), var(--surface));border-radius:6px;padding:4px 10px"><i class="ei ei-warn"></i> {{inlineReplyError}}</div>
+              <div *ngIf="inlineReplyError" class="lead-note lead-note-err"><i class="ei ei-warn"></i> {{inlineReplyError}}</div>
               <div style="display:flex;gap:6px;justify-content:flex-end">
                 @if (inlineReplySubmitted) { <wt-form-error-summary [count]="inlineReplyErrorCount()" /> }
                 <button class="btn btn-g" [disabled]="inlineReplySending" (click)="cancelInlineReply()">{{ 'actions.cancel' | transloco }}</button>
@@ -943,7 +943,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
                                        (selectionChange)="whatsappTemplateSelection=$event" />
           @if (whatsappSubmitted && !canSendWhatsappContent) { <span class="ferr">{{ t(whatsappMode === 'text' ? 'fieldErrors.message' : 'fieldErrors.whatsappTemplate') }}</span> }
 
-          <div *ngIf="whatsappError" style="color:oklch(from #ef4444 max(l, var(--text-min-l)) c h);font-size:12px;background:color-mix(in srgb, #fef2f2 var(--tint-mix), var(--surface));border-radius:6px;padding:6px 10px"><i class="ei ei-warn"></i> {{whatsappError}}</div>
+          <div *ngIf="whatsappError" class="lead-note lead-note-err"><i class="ei ei-warn"></i> {{whatsappError}}</div>
           <div *ngIf="whatsappSuccess" style="color:oklch(from #16a34a max(l, var(--text-min-l)) c h);font-size:12px;background:color-mix(in srgb, #f0fdf4 var(--tint-mix), var(--surface));border-radius:6px;padding:6px 10px"><i class="ei ei-check-circle"></i> {{ t('whatsapp.sent') }}</div>
 
           <div style="display:flex;gap:6px;justify-content:flex-end">
@@ -1017,7 +1017,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
                           [disabled]="getWhatsappConvState(conv.phone).replySending" rows="3"
                           [placeholder]="t('whatsapp.reply.placeholder')"
                           [class.fi-err]="!!getWhatsappConvState(conv.phone).replyError && !getWhatsappConvState(conv.phone).replyMessage.trim()"></textarea>
-                <div *ngIf="getWhatsappConvState(conv.phone).replyError" style="color:oklch(from #ef4444 max(l, var(--text-min-l)) c h);font-size:12px;background:color-mix(in srgb, #fef2f2 var(--tint-mix), var(--surface));border-radius:6px;padding:4px 10px"><i class="ei ei-warn"></i> {{getWhatsappConvState(conv.phone).replyError}}</div>
+                <div *ngIf="getWhatsappConvState(conv.phone).replyError" class="lead-note lead-note-err"><i class="ei ei-warn"></i> {{getWhatsappConvState(conv.phone).replyError}}</div>
                 <div style="display:flex;gap:6px;justify-content:flex-end">
                   <button class="btn btn-g btn-sm" (click)="cancelWhatsappConvReply(conv.phone)">{{ 'actions.cancel' | transloco }}</button>
                   <button class="btn btn-p btn-sm" [disabled]="getWhatsappConvState(conv.phone).replySending" (click)="sendWhatsappConvReply(conv.phone)">
@@ -1851,7 +1851,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
           </span>
         </div>
       </div>
-      <div *ngIf="msgModalError" style="color:oklch(from #ef4444 max(l, var(--text-min-l)) c h);font-size:12px"><i class="ei ei-warn"></i> {{msgModalError}}</div>
+      <div *ngIf="msgModalError" class="lead-note lead-note-err"><i class="ei ei-warn"></i> {{msgModalError}}</div>
     </div>
     <div class="modal-footer">
       <button class="btn btn-g" (click)="closeMsgModal()">{{ 'actions.close' | transloco }}</button>
@@ -2064,7 +2064,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
     .wa-mode-switch button { background:var(--surface); border:none; padding:4px 12px; font-size:12px; font-weight:600; color:var(--gray-500); cursor:pointer; font-family:inherit; }
     .wa-mode-switch button + button { border-left:1px solid var(--gray-300); }
     .wa-mode-switch button.active { background:color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface)); color:oklch(from #2f8f4d max(l, var(--text-min-l)) c h); }
-    .wa-window-hint { font-size:12px; color:oklch(from #92400e max(l, var(--text-min-l)) c h); background:color-mix(in srgb, #fffbeb var(--tint-mix), var(--surface)); border:1px solid #fde68a; border-radius:6px; padding:6px 10px; }
+    .wa-window-hint { font-size:12px; color:oklch(from #92400e max(l, var(--text-min-l)) c h); background:color-mix(in srgb, #fffbeb var(--tint-mix), var(--surface)); border-radius:10px; padding:8px 12px; }
     .wa-window-note { font-size:12px; color:oklch(from #92400e max(l, var(--text-min-l)) c h); }
     .wa-failed { font-size:10px; font-weight:700; color:oklch(from #b91c1c max(l, var(--text-min-l)) c h); background:color-mix(in srgb, #fef2f2 var(--tint-mix), var(--surface)); border-radius:4px; padding:1px 6px; }
     .loading, .not-found { padding:40px; text-align:center; color:var(--gray-400); }

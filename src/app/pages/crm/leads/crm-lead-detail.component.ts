@@ -1700,10 +1700,6 @@ interface WhatsappConvUiState {
     .conv-card { background:var(--surface); border-radius:14px; box-shadow:var(--shadow-sm); overflow:hidden; flex-shrink:0; }
     .conv-ic { width:16px; height:16px; color:var(--gray-500); }
     .comm-ic { width:16px; height:16px; color: var(--orange-text); }
-    .lead-note { display:flex; align-items:center; gap:8px; font-size:12px; border-radius:10px; padding:8px 12px; }
-    .lead-note-warn { background:color-mix(in srgb, #fef3c7 var(--tint-mix), var(--surface)); color:oklch(from #92400e max(l, var(--text-min-l)) c h); }
-    .lead-note-err { background:color-mix(in srgb, #fef2f2 var(--tint-mix), var(--surface)); color:oklch(from #dc2626 max(l, var(--text-min-l)) c h); }
-    .lead-note-ok { background:color-mix(in srgb, #f0fdf4 var(--tint-mix), var(--surface)); color:oklch(from #15803d max(l, var(--text-min-l)) c h); }
     .file-chip { display:inline-flex; align-items:center; gap:4px; background:color-mix(in srgb, #eff6ff var(--tint-mix), var(--surface)); color:oklch(from #1d4ed8 max(l, var(--text-min-l)) c h); border-radius:12px; padding:2px 8px; font-size:12px; border:var(--pill-border); }
     .file-chip button { background:none; border:none; cursor:pointer; color:var(--gray-400); font-size:12px; padding:0; }
     .file-chip button:hover { color:oklch(from #dc2626 max(l, var(--text-min-l)) c h); }
