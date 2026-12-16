@@ -16,6 +16,7 @@ import { AuthService } from '../../../core/auth/auth.service';
 import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
 import { PhonePipe } from '../../../shared/utils/phone-format.util';
 import { ConfirmService } from '../../../core/services/confirm.service';
+import { describeHttpError } from '../../../core/services/http-error-message';
 
 const API = `${environment.apiUrl}/admin/prospects`;
 
@@ -2828,7 +2829,7 @@ export class AdminProspectsComponent implements OnInit, OnDestroy {
         this.loading.set(false);
         this.persistFilters();
       },
-      error: () => this.loading.set(false),
+      error: err => { this.loading.set(false); this.toast.error(describeHttpError(err, this.transloco)); },
     });
   }
 

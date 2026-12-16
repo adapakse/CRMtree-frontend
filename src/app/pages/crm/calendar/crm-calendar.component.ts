@@ -15,6 +15,7 @@ import { CalendarEntry, activityCalendarEntry } from '../../../shared/utils/cale
 import { ProjectTaskNavigationService } from '../../../core/services/project-task-navigation.service';
 import { LocaleService } from '../../../core/i18n/locale.service';
 import { TenantDefaultLabelPipe } from '../../../core/i18n/tenant-default-label.pipe';
+import { describeHttpError } from '../../../core/services/http-error-message';
 
 type ViewMode = 'month' | 'week' | 'day' | 'tasks';
 
@@ -607,7 +608,7 @@ export class CrmCalendarComponent implements OnInit {
     if (this.filterRep && this.isManager) p.assigned_to = this.filterRep;
     this.api.getCalendarMeetings(p).subscribe({
       next: m => { this.zone.run(() => { this.meetings = m; this.loading = false; this.cdr.markForCheck(); }); },
-      error: () => { this.zone.run(() => { this.loading = false; this.cdr.markForCheck(); }); },
+      error: err => { this.loading = false; this.cdr.markForCheck(); this.toast.error(describeHttpError(err, this.transloco)); },
     });
   }
 

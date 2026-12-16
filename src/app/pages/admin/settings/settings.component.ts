@@ -27,6 +27,7 @@ import { localizedApiErrorMessage } from '../../../core/services/api-error.util'
 import { TenantDefaultLabels } from '../../../core/i18n/tenant-default-label.pipe';
 import { TenantDictionary } from '../../../core/i18n/tenant-default-labels';
 import { ConfirmService } from '../../../core/services/confirm.service';
+import { describeHttpError } from '../../../core/services/http-error-message';
 
 interface SettingField {
   key: string;
@@ -1780,7 +1781,7 @@ export class SettingsComponent implements OnInit {
         this.aiLoading.set(false);
         this.recheckFailedAiConfigs(res.config, tenantId);
       },
-      error: () => this.aiLoading.set(false),
+      error: err => { this.aiLoading.set(false); this.toast.error(describeHttpError(err, this.transloco)); },
     });
   }
 
@@ -1847,7 +1848,7 @@ export class SettingsComponent implements OnInit {
         this.groupsLoading.set(false);
         this.groupsLoaded = true;
       },
-      error: () => this.groupsLoading.set(false),
+      error: err => { this.groupsLoading.set(false); this.toast.error(describeHttpError(err, this.transloco)); },
     });
   }
 

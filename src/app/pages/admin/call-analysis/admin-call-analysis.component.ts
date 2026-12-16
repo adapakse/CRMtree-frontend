@@ -11,6 +11,7 @@ import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoSc
 import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
 import { ConfirmService } from '../../../core/services/confirm.service';
 import { ToastService } from '../../../core/services/toast.service';
+import { describeHttpError } from '../../../core/services/http-error-message';
 
 const API = `${environment.apiUrl}/admin/call-analysis`;
 const ROW_POLL_TIMEOUT_MS = 120000;
@@ -909,7 +910,7 @@ export class AdminCallAnalysisComponent implements OnInit, OnDestroy {
         this.loading = false;
         this.cdr.markForCheck();
       },
-      error: () => { this.loading = false; },
+      error: err => { this.loading = false; this.toast.error(describeHttpError(err, this.transloco)); },
     });
   }
 
