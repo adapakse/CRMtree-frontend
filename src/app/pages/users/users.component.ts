@@ -153,18 +153,18 @@ import { PhoneInputComponent } from '../../shared/components/phone-input/phone-i
             <div class="fgrid">
               <div class="fg">
                 <label class="fl" for="f-users-1">{{ t('users.fields.firstName') }} <span class="req">*</span></label>
-                <input id="f-users-1" class="fi" [(ngModel)]="newFirst" [placeholder]="t('users.create.firstNamePlaceholder')" [class.fi-err]="submitted && !newFirst">
-                @if (submitted && !newFirst) { <span class="ferr">{{ t('users.fields.required') }}</span> }
+                <input id="f-users-1" class="fi" [(ngModel)]="newFirst" [placeholder]="t('users.create.firstNamePlaceholder')" [class.fi-err]="submitted && !newFirst" [attr.aria-invalid]="!!(submitted && !newFirst)" aria-describedby="f-users-1-err">
+                @if (submitted && !newFirst) { <span class="ferr" id="f-users-1-err" role="alert">{{ t('users.fields.required') }}</span> }
               </div>
               <div class="fg">
                 <label class="fl" for="f-users-2">{{ t('users.fields.lastName') }} <span class="req">*</span></label>
-                <input id="f-users-2" class="fi" [(ngModel)]="newLast" [placeholder]="t('users.create.lastNamePlaceholder')" [class.fi-err]="submitted && !newLast">
-                @if (submitted && !newLast) { <span class="ferr">{{ t('users.fields.required') }}</span> }
+                <input id="f-users-2" class="fi" [(ngModel)]="newLast" [placeholder]="t('users.create.lastNamePlaceholder')" [class.fi-err]="submitted && !newLast" [attr.aria-invalid]="!!(submitted && !newLast)" aria-describedby="f-users-2-err">
+                @if (submitted && !newLast) { <span class="ferr" id="f-users-2-err" role="alert">{{ t('users.fields.required') }}</span> }
               </div>
               <div class="fg" style="grid-column:1/-1">
                 <label class="fl" for="f-users-3">{{ t('users.fields.email') }} <span class="req">*</span></label>
-                <input id="f-users-3" class="fi" type="email" [(ngModel)]="newEmail" [placeholder]="t('users.create.emailPlaceholder')" [class.fi-err]="submitted && !newEmail">
-                @if (submitted && !newEmail) { <span class="ferr">{{ t('users.fields.required') }}</span> }
+                <input id="f-users-3" class="fi" type="email" [(ngModel)]="newEmail" [placeholder]="t('users.create.emailPlaceholder')" [class.fi-err]="submitted && !newEmail" [attr.aria-invalid]="!!(submitted && !newEmail)" aria-describedby="f-users-3-err">
+                @if (submitted && !newEmail) { <span class="ferr" id="f-users-3-err" role="alert">{{ t('users.fields.required') }}</span> }
               </div>
               <div class="fg">
                 <label class="fl" for="f-users-4">{{ t('users.fields.status') }}</label>

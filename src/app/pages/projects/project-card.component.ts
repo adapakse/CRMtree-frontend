@@ -46,8 +46,8 @@ const ROLES_WITH_FIXED_ACCESS: ProjectRole[] = ['pm', 'controller'];
       @if (isEditing()) {
         <div class="fg">
           <label class="fl" for="f-projectcard-1">{{ t('card.name') }} <span class="req">*</span></label>
-          <input id="f-projectcard-1" class="fi" [(ngModel)]="editedName" maxlength="200" [class.fi-err]="editSubmitted && !editedName.trim()">
-          @if (editSubmitted && !editedName.trim()) { <span class="ferr">{{ t('card.errors.name') }}</span> }
+          <input id="f-projectcard-1" class="fi" [(ngModel)]="editedName" maxlength="200" [class.fi-err]="editSubmitted && !editedName.trim()" [attr.aria-invalid]="!!(editSubmitted && !editedName.trim())" aria-describedby="f-projectcard-1-err">
+          @if (editSubmitted && !editedName.trim()) { <span class="ferr" id="f-projectcard-1-err" role="alert">{{ t('card.errors.name') }}</span> }
         </div>
         <div class="fg">
           <label class="fl" for="f-projectcard-2">{{ t('card.description') }}</label>

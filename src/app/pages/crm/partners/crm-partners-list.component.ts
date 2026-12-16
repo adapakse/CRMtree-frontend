@@ -214,8 +214,8 @@ type SortDir = 'asc' | 'desc';
         <div class="fgrid2">
           <div class="fg" style="grid-column:1/-1">
             <label class="fl" for="f-crmpartnerslis-1">{{ t('partnersList.fields.company') }} <span class="req">*</span></label>
-            <input id="f-crmpartnerslis-1" class="fi" [(ngModel)]="newP.company" [placeholder]="t('partnersList.create.companyPlaceholder')" [class.fi-err]="createSubmitted && !newP.company?.trim()">
-            @if (createSubmitted && !newP.company?.trim()) { <span class="ferr">{{ t('fieldErrors.company') }}</span> }
+            <input id="f-crmpartnerslis-1" class="fi" [(ngModel)]="newP.company" [placeholder]="t('partnersList.create.companyPlaceholder')" [class.fi-err]="createSubmitted && !newP.company?.trim()" [attr.aria-invalid]="!!(createSubmitted && !newP.company?.trim())" aria-describedby="f-crmpartnerslis-1-err">
+            @if (createSubmitted && !newP.company?.trim()) { <span class="ferr" id="f-crmpartnerslis-1-err" role="alert">{{ t('fieldErrors.company') }}</span> }
           </div>
           <div class="fg">
             <label class="fl" for="f-crmpartnerslis-2">{{ t('partnersList.fields.taxId') }} <span class="req">*</span></label>

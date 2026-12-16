@@ -49,14 +49,14 @@ import { localizedApiErrorMessage } from '../../../core/services/api-error.util'
       }
       <div class="shot-card shot-card-new">
         <label class="field-label" for="newShotFile">{{ t('seo.screenshots.fields.file') }}</label>
-        <input #fileInput id="newShotFile" type="file" accept="image/png,image/jpeg,image/webp" (change)="onFileSelected(fileInput)" [class.fi-err]="newSubmitted && !newFile">
-        @if (newSubmitted && !newFile) { <span class="ferr">{{ t('fieldErrors.imageFile') }}</span> }
+        <input #fileInput id="newShotFile" type="file" accept="image/png,image/jpeg,image/webp" (change)="onFileSelected(fileInput)" [class.fi-err]="newSubmitted && !newFile" [attr.aria-invalid]="!!(newSubmitted && !newFile)" aria-describedby="newShotFile-err">
+        @if (newSubmitted && !newFile) { <span class="ferr" id="newShotFile-err" role="alert">{{ t('fieldErrors.imageFile') }}</span> }
         <label class="field-label" for="newShotTag">{{ t('seo.screenshots.fields.feature') }}</label>
-        <input id="newShotTag" class="field-input" [(ngModel)]="newTag" [placeholder]="t('seo.screenshots.placeholders.feature')" [class.fi-err]="newSubmitted && !newTag.trim()">
-        @if (newSubmitted && !newTag.trim()) { <span class="ferr">{{ t('fieldErrors.featureTag') }}</span> }
+        <input id="newShotTag" class="field-input" [(ngModel)]="newTag" [placeholder]="t('seo.screenshots.placeholders.feature')" [class.fi-err]="newSubmitted && !newTag.trim()" [attr.aria-invalid]="!!(newSubmitted && !newTag.trim())" aria-describedby="newShotTag-err">
+        @if (newSubmitted && !newTag.trim()) { <span class="ferr" id="newShotTag-err" role="alert">{{ t('fieldErrors.featureTag') }}</span> }
         <label class="field-label" for="newShotCaption">{{ t('seo.screenshots.fields.captionUnderImage') }}</label>
-        <input id="newShotCaption" class="field-input" [(ngModel)]="newCaption" [placeholder]="t('seo.screenshots.placeholders.caption')" [class.fi-err]="newSubmitted && !newCaption.trim()">
-        @if (newSubmitted && !newCaption.trim()) { <span class="ferr">{{ t('fieldErrors.caption') }}</span> }
+        <input id="newShotCaption" class="field-input" [(ngModel)]="newCaption" [placeholder]="t('seo.screenshots.placeholders.caption')" [class.fi-err]="newSubmitted && !newCaption.trim()" [attr.aria-invalid]="!!(newSubmitted && !newCaption.trim())" aria-describedby="newShotCaption-err">
+        @if (newSubmitted && !newCaption.trim()) { <span class="ferr" id="newShotCaption-err" role="alert">{{ t('fieldErrors.caption') }}</span> }
         @if (newSubmitted) { <wt-form-error-summary [count]="newErrorCount()" /> }
         <button type="button" class="btn btn-g btn-sm" (click)="upload(fileInput)" [disabled]="uploading()">
           @if (uploading()) { {{ t('seo.screenshots.actions.uploading') }} } @else { {{ t('seo.screenshots.actions.add') }} }

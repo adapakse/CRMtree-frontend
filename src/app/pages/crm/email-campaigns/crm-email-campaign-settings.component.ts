@@ -59,8 +59,8 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       <div class="ecs-row">
         <div class="ecs-fld">
           <label for="ecsFromEmail">{{ t('fromEmail') }} <span class="ecs-req">*</span></label>
-          <input id="ecsFromEmail" name="fromEmail" type="email" class="ec-input" required [(ngModel)]="fromEmail" [class.fi-err]="!!fieldError('fromEmail')">
-          @if (fieldError('fromEmail'); as error) { <span class="ferr">{{ t(error) }}</span> }
+          <input id="ecsFromEmail" name="fromEmail" type="email" class="ec-input" required [(ngModel)]="fromEmail" [class.fi-err]="!!fieldError('fromEmail')" [attr.aria-invalid]="!!(!!fieldError('fromEmail'))" aria-describedby="ecsFromEmail-err">
+          @if (fieldError('fromEmail'); as error) { <span class="ferr" id="ecsFromEmail-err" role="alert">{{ t(error) }}</span> }
           <span class="ec-muted">{{ t('fromEmailHint') }}</span>
         </div>
         <div class="ecs-fld">
@@ -71,13 +71,13 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       <div class="ecs-row">
         <div class="ecs-fld">
           <label for="ecsReplyTo">{{ t('replyTo') }} <span class="ec-muted">{{ t('optional') }}</span></label>
-          <input id="ecsReplyTo" name="replyTo" type="email" class="ec-input" [(ngModel)]="replyTo" [class.fi-err]="!!fieldError('replyTo')">
-          @if (fieldError('replyTo'); as error) { <span class="ferr">{{ t(error) }}</span> }
+          <input id="ecsReplyTo" name="replyTo" type="email" class="ec-input" [(ngModel)]="replyTo" [class.fi-err]="!!fieldError('replyTo')" [attr.aria-invalid]="!!(!!fieldError('replyTo'))" aria-describedby="ecsReplyTo-err">
+          @if (fieldError('replyTo'); as error) { <span class="ferr" id="ecsReplyTo-err" role="alert">{{ t(error) }}</span> }
         </div>
         <div class="ecs-fld">
           <label for="ecsAsm">{{ t('asmGroup') }}</label>
-          <input id="ecsAsm" name="asm" type="number" min="1" step="1" class="ec-input" [(ngModel)]="asmGroupId" [class.fi-err]="!!fieldError('asmGroup')">
-          @if (fieldError('asmGroup'); as error) { <span class="ferr">{{ t(error) }}</span> }
+          <input id="ecsAsm" name="asm" type="number" min="1" step="1" class="ec-input" [(ngModel)]="asmGroupId" [class.fi-err]="!!fieldError('asmGroup')" [attr.aria-invalid]="!!(!!fieldError('asmGroup'))" aria-describedby="ecsAsm-err">
+          @if (fieldError('asmGroup'); as error) { <span class="ferr" id="ecsAsm-err" role="alert">{{ t(error) }}</span> }
           <span class="ec-muted">{{ t('asmGroupHint') }}</span>
         </div>
       </div>

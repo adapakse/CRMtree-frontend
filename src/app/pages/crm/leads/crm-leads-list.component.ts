@@ -498,8 +498,8 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
         </div>
         <div class="fg">
           <label class="fl" for="f-crmleadslist-4">{{ t('leadsList.fields.email') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
-          <input id="f-crmleadslist-4" class="fi" type="email" [(ngModel)]="newForm.email" [placeholder]="t('leadsList.newLead.emailPlaceholder')" [class.fi-err]="newMissing('email')">
-          @if (newMissing('email')) { <span class="ferr">{{ t('fieldErrors.email') }}</span> }
+          <input id="f-crmleadslist-4" class="fi" type="email" [(ngModel)]="newForm.email" [placeholder]="t('leadsList.newLead.emailPlaceholder')" [class.fi-err]="newMissing('email')" [attr.aria-invalid]="!!(newMissing('email'))" aria-describedby="f-crmleadslist-4-err">
+          @if (newMissing('email')) { <span class="ferr" id="f-crmleadslist-4-err" role="alert">{{ t('fieldErrors.email') }}</span> }
         </div>
         <div class="fg">
           <label class="fl">{{ t('leadsList.fields.phone') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
@@ -544,8 +544,8 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
         </div>
         <div class="fg">
           <label class="fl" for="f-crmleadslist-6">{{ t('leadsList.newLead.value') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
-          <input id="f-crmleadslist-6" class="fi" type="number" [(ngModel)]="newForm.value_pln" placeholder="0" min="0" [class.fi-err]="newMissing('value') || !!amountError(newForm.value_pln)">
-          @if (amountError(newForm.value_pln); as amountKey) { <span class="ferr">{{ t('fieldErrors.' + amountKey) }}</span> }
+          <input id="f-crmleadslist-6" class="fi" type="number" [(ngModel)]="newForm.value_pln" placeholder="0" min="0" [class.fi-err]="newMissing('value') || !!amountError(newForm.value_pln)" [attr.aria-invalid]="!!(newMissing('value') || !!amountError(newForm.value_pln))" aria-describedby="f-crmleadslist-6-err">
+          @if (amountError(newForm.value_pln); as amountKey) { <span class="ferr" id="f-crmleadslist-6-err" role="alert">{{ t('fieldErrors.' + amountKey) }}</span> }
           @if (newMissing('value')) { <span class="ferr">{{ t('fieldErrors.value') }}</span> }
         </div>
         <div class="fg">
@@ -567,8 +567,8 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
         </div>
         <div class="fg">
           <label class="fl" for="f-crmleadslist-8">{{ t('leadsList.fields.firstContact') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
-          <input id="f-crmleadslist-8" class="fi" type="date" [(ngModel)]="newForm.first_contact_date" [class.fi-err]="newMissing('firstContact')">
-          @if (newMissing('firstContact')) { <span class="ferr">{{ t('fieldErrors.firstContact') }}</span> }
+          <input id="f-crmleadslist-8" class="fi" type="date" [(ngModel)]="newForm.first_contact_date" [class.fi-err]="newMissing('firstContact')" [attr.aria-invalid]="!!(newMissing('firstContact'))" aria-describedby="f-crmleadslist-8-err">
+          @if (newMissing('firstContact')) { <span class="ferr" id="f-crmleadslist-8-err" role="alert">{{ t('fieldErrors.firstContact') }}</span> }
         </div>
         <div class="fg">
           <label class="fl" for="f-crmleadslist-9">{{ t('leadsList.fields.stage') }}</label>

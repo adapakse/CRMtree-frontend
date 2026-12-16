@@ -55,8 +55,8 @@ interface CostForm {
           <div class="fgrid">
             <div class="fg">
               <label class="fl" for="f-projectcostfor-1">{{ t('finance.costForm.date') }} <span class="req">*</span></label>
-              <input id="f-projectcostfor-1" class="fi" type="date" [(ngModel)]="form.date" [class.fi-err]="missing('date')">
-              @if (missing('date')) { <span class="ferr">{{ t('finance.errors.date') }}</span> }
+              <input id="f-projectcostfor-1" class="fi" type="date" [(ngModel)]="form.date" [class.fi-err]="missing('date')" [attr.aria-invalid]="!!(missing('date'))" aria-describedby="f-projectcostfor-1-err">
+              @if (missing('date')) { <span class="ferr" id="f-projectcostfor-1-err" role="alert">{{ t('finance.errors.date') }}</span> }
             </div>
             <div class="fg">
               <label class="fl" for="f-projectcostfor-2">{{ t('finance.costForm.status') }}</label>

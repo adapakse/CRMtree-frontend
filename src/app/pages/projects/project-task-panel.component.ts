@@ -157,8 +157,8 @@ const CREATE_PERMISSIONS: ProjectTaskPermissions = {
               }
               <div class="fg">
                 <label class="fl" for="f-projecttaskpan-2">{{ t('panel.fields.name') }} <span class="req">*</span></label>
-                <input id="f-projecttaskpan-2" class="fi" [(ngModel)]="form.name" maxlength="300" [disabled]="!permissions().can_edit_content" [class.fi-err]="isSaveSubmitted && !form.name.trim()">
-                @if (isSaveSubmitted && !form.name.trim()) { <span class="ferr">{{ t('panel.errors.name') }}</span> }
+                <input id="f-projecttaskpan-2" class="fi" [(ngModel)]="form.name" maxlength="300" [disabled]="!permissions().can_edit_content" [class.fi-err]="isSaveSubmitted && !form.name.trim()" [attr.aria-invalid]="!!(isSaveSubmitted && !form.name.trim())" aria-describedby="f-projecttaskpan-2-err">
+                @if (isSaveSubmitted && !form.name.trim()) { <span class="ferr" id="f-projecttaskpan-2-err" role="alert">{{ t('panel.errors.name') }}</span> }
               </div>
               <div class="fg">
                 <label class="fl" for="f-projecttaskpan-3">{{ t('panel.fields.description') }}</label>

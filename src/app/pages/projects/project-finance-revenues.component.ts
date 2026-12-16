@@ -82,13 +82,13 @@ interface RevenueForm {
               <div class="fgrid">
                 <div class="fg">
                   <label class="fl" for="f-projectfinance-1">{{ t('finance.revenues.columns.date') }} <span class="req">*</span></label>
-                  <input id="f-projectfinance-1" class="fi" type="date" [(ngModel)]="form.date" [class.fi-err]="submitted && !form.date">
-                  @if (submitted && !form.date) { <span class="ferr">{{ t('finance.errors.date') }}</span> }
+                  <input id="f-projectfinance-1" class="fi" type="date" [(ngModel)]="form.date" [class.fi-err]="submitted && !form.date" [attr.aria-invalid]="!!(submitted && !form.date)" aria-describedby="f-projectfinance-1-err">
+                  @if (submitted && !form.date) { <span class="ferr" id="f-projectfinance-1-err" role="alert">{{ t('finance.errors.date') }}</span> }
                 </div>
                 <div class="fg">
                   <label class="fl" for="f-projectfinance-2">{{ t('finance.revenues.amountIn', { currency: currency() }) }} <span class="req">*</span></label>
-                  <input id="f-projectfinance-2" class="fi" type="number" min="0.01" step="0.01" [(ngModel)]="form.amount" [class.fi-err]="submitted && !isAmountValid()">
-                  @if (submitted && !isAmountValid()) { <span class="ferr">{{ t('finance.errors.amount') }}</span> }
+                  <input id="f-projectfinance-2" class="fi" type="number" min="0.01" step="0.01" [(ngModel)]="form.amount" [class.fi-err]="submitted && !isAmountValid()" [attr.aria-invalid]="!!(submitted && !isAmountValid())" aria-describedby="f-projectfinance-2-err">
+                  @if (submitted && !isAmountValid()) { <span class="ferr" id="f-projectfinance-2-err" role="alert">{{ t('finance.errors.amount') }}</span> }
                 </div>
               </div>
               <div class="fg">

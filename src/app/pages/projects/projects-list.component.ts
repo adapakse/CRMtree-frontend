@@ -92,8 +92,8 @@ const SCREEN_PARAMS = ['view', 'status'];
             <div class="mob">
               <div class="fg">
                 <label class="fl" for="f-projectslist-1">{{ t('list.createForm.name') }} <span class="req">*</span></label>
-                <input id="f-projectslist-1" class="fi" [(ngModel)]="newName" maxlength="200" [placeholder]="t('list.createForm.namePlaceholder')" [class.fi-err]="isCreateSubmitted && !newName.trim()">
-                @if (isCreateSubmitted && !newName.trim()) { <span class="ferr">{{ t('card.errors.name') }}</span> }
+                <input id="f-projectslist-1" class="fi" [(ngModel)]="newName" maxlength="200" [placeholder]="t('list.createForm.namePlaceholder')" [class.fi-err]="isCreateSubmitted && !newName.trim()" [attr.aria-invalid]="!!(isCreateSubmitted && !newName.trim())" aria-describedby="f-projectslist-1-err">
+                @if (isCreateSubmitted && !newName.trim()) { <span class="ferr" id="f-projectslist-1-err" role="alert">{{ t('card.errors.name') }}</span> }
                 <span class="hint">{{ t('list.createForm.keyHint') }}</span>
               </div>
               <div class="fg">

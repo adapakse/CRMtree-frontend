@@ -56,8 +56,8 @@ interface SelectOption { value: string; label: string; }
 
             <div class="fg full">
               <label class="fl" for="f-newdocumentpan-1">{{ t('labels.fields.documentName') }} <span class="req">*</span></label>
-              <input id="f-newdocumentpan-1" class="fi" [placeholder]="t('newDocument.namePlaceholder')" [(ngModel)]="form.name" [class.fi-err]="missing('name')">
-              @if (missing('name')) { <span class="ferr">{{ t('newDocument.errors.name') }}</span> }
+              <input id="f-newdocumentpan-1" class="fi" [placeholder]="t('newDocument.namePlaceholder')" [(ngModel)]="form.name" [class.fi-err]="missing('name')" [attr.aria-invalid]="!!(missing('name'))" aria-describedby="f-newdocumentpan-1-err">
+              @if (missing('name')) { <span class="ferr" id="f-newdocumentpan-1-err" role="alert">{{ t('newDocument.errors.name') }}</span> }
             </div>
 
             <div class="fg">
@@ -155,8 +155,8 @@ interface SelectOption { value: string; label: string; }
             </div>
             <div class="fg">
               <label class="fl" for="f-newdocumentpan-11">{{ t(isInvoice ? 'labels.fields.sellerTaxId' : 'labels.fields.counterpartyTaxId') }} <span class="req">*</span></label>
-              <input id="f-newdocumentpan-11" class="fi" [placeholder]="t('labels.placeholders.taxId')" maxlength="15" [(ngModel)]="form.nip" [class.fi-err]="missing('nip')">
-              @if (missing('nip')) { <span class="ferr">{{ t('newDocument.errors.nip') }}</span> }
+              <input id="f-newdocumentpan-11" class="fi" [placeholder]="t('labels.placeholders.taxId')" maxlength="15" [(ngModel)]="form.nip" [class.fi-err]="missing('nip')" [attr.aria-invalid]="!!(missing('nip'))" aria-describedby="f-newdocumentpan-11-err">
+              @if (missing('nip')) { <span class="ferr" id="f-newdocumentpan-11-err" role="alert">{{ t('newDocument.errors.nip') }}</span> }
             </div>
             <div class="fg">
               <label class="fl" for="f-newdocumentpan-12">{{ t('labels.fields.counterpartyCountry') }} <span class="req">*</span></label>
