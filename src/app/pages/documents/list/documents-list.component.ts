@@ -38,7 +38,7 @@ const BACKEND_SORT_COLS = new Set(['doc_number','name','status','expiration_date
 type SortDir = 'asc' | 'desc';
 
 // Grid: checkbox | name (number below it) | type | group | gdpr | status | active-tasks | expiry | owner
-const GRID = '36px 1fr 148px 110px 95px 105px 150px 96px 50px';
+const GRID = '1fr 148px 110px 95px 105px 150px 96px 50px';
 
 @Component({
   selector: 'wt-documents-list',
@@ -98,7 +98,6 @@ const GRID = '36px 1fr 148px 110px 95px 105px 150px 96px 50px';
       <!-- Table -->
       <div class="tw">
         <div class="thead" [style.grid-template-columns]="grid">
-          <div class="th"><input type="checkbox" class="chk"></div>
           <div class="th sortable" (click)="sortBy('name')">{{ t('labels.columns.name') }} <span class="sort-icon">{{ sortIcon('name') }}</span></div>
           <div class="th sortable" (click)="sortBy('doc_type')">{{ t('list.columns.type') }} <span class="sort-icon">{{ sortIcon('doc_type') }}</span></div>
           <div class="th sortable" (click)="sortBy('group_name')">{{ t('labels.fields.group') }} <span class="sort-icon">{{ sortIcon('group_name') }}</span></div>
@@ -119,7 +118,6 @@ const GRID = '36px 1fr 148px 110px 95px 105px 150px 96px 50px';
         @for (doc of displayedDocuments(); track doc.id) {
           <div class="tr" [style.grid-template-columns]="grid" [style.align-items]="doc.active_task_details?.length ? 'start' : 'center'"
                (click)="openDocument(doc)" wtActivate>
-            <div class="td"><input type="checkbox" class="chk" (click)="$event.stopPropagation()"></div>
             <div class="td td-n-wrap">
               <span class="td-n" [title]="doc.name">{{ doc.name }}</span>
               <div class="td-sub-row">
