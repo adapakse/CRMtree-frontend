@@ -5,6 +5,7 @@ import { AuditService } from '../../core/services/api.services';
 import { AuditLog } from '../../core/models/models';
 import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { ActivateDirective } from '../../shared/utils/activate.directive';
+import { PageNavComponent } from '../../shared/list/page-nav.component';
 
 const ACTION_ICONS: Record<string, string> = {
   document_created:   'file', document_viewed:    'eye', document_downloaded: 'download',
@@ -21,7 +22,7 @@ const ACTION_ICONS: Record<string, string> = {
 @Component({
   selector: 'wt-logs',
   standalone: true,
-  imports: [ActivateDirective, CommonModule, FormsModule, TranslocoDirective, TranslocoPipe],
+  imports: [ActivateDirective, PageNavComponent, CommonModule, FormsModule, TranslocoDirective, TranslocoPipe],
   providers: [provideTranslocoScope('admin')],
   template: `
 <ng-container *transloco="let t; prefix: 'admin'">
@@ -66,7 +67,7 @@ const ACTION_ICONS: Record<string, string> = {
 
       <!-- Log table -->
       <div class="tw">
-        <div class="thead" style="grid-template-columns:160px 100px 1fr 180px 120px">
+        <div class="thead" style="grid-template-columns:160px minmax(140px,180px) 1fr 180px 120px">
           <div class="th">{{ t('logs.columns.dateTime') }}</div>
           <div class="th">{{ t('logs.columns.action') }}</div>
           <div class="th">{{ t('logs.columns.details') }}</div>
@@ -79,13 +80,13 @@ const ACTION_ICONS: Record<string, string> = {
         }
 
         @for (log of logs(); track log.id) {
-          <div class="tr" style="grid-template-columns:160px 100px 1fr 180px 120px" (click)="openLog(log)" wtActivate>
+          <div class="tr" style="grid-template-columns:160px minmax(140px,180px) 1fr 180px 120px" (click)="openLog(log)" wtActivate>
             <div class="td" style="font-size:12px;color:var(--gray-500);font-family:'Sora',monospace">
               {{ log.created_at | date:'d MMM y, HH:mm:ss' }}
             </div>
             <div class="td">
               <span style="font-size:14px"><i class="ei ei-{{ actionIcon(log.action) }}"></i></span>
-              <span style="font-size:10px;font-weight:600;color:var(--gray-600);margin-left:4px">
+              <span style="font-size:10px;font-weight:600;color:var(--gray-600);margin-left:4px" [title]="formatAction(log.action)">
                 {{ formatAction(log.action) }}
               </span>
             </div>
@@ -108,14 +109,7 @@ const ACTION_ICONS: Record<string, string> = {
         }
       </div>
 
-      <!-- Pagination -->
-      @if (totalPages() > 1) {
-        <div style="display:flex;align-items:center;gap:8px;margin-top:16px;justify-content:flex-end">
-          <button class="btn btn-g btn-sm" [disabled]="page() === 1" (click)="setPage(page()-1)">← {{ t('logs.pagination.previous') }}</button>
-          <span style="font-size:12px;color:var(--gray-500)">{{ t('logs.pagination.page', { page: page(), total: totalPages() }) }}</span>
-          <button class="btn btn-g btn-sm" [disabled]="page() === totalPages()" (click)="setPage(page()+1)">{{ t('logs.pagination.next') }} →</button>
-        </div>
-      }
+      <wt-page-nav style="margin-top:16px" [page]="page()" [total]="total()" [pageSize]="50" (pageChange)="setPage($event)" />
     </div>
 
     <!-- Log detail modal -->
