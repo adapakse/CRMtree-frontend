@@ -130,7 +130,7 @@ const EMPTY_CONFIG: SeoCalendarConfig = {
     .weekday-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem; margin-top: 0.9rem; }
     .weekday-cell .field-label { display: block; font-size: 0.72rem; font-weight: 600; color: var(--gray-700); margin-bottom: 0.25rem; text-align: center; }
     .count-input { width: 100%; text-align: center; }
-    .field-input { border: 1px solid var(--gray-200); border-radius: 8px; padding: 0.45rem 0.5rem; font-family: inherit; font-size: 0.85rem; }
+    .field-input { border: 1.5px solid var(--gray-200); border-radius: 10px; padding: 0.45rem 0.5rem; font-family: inherit; font-size: 0.85rem; }
     .end-date-row { display: flex; align-items: center; gap: 0.7rem; margin-top: 0.85rem; flex-wrap: wrap; }
     .end-date-checkbox { display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--gray-700); cursor: pointer; }
 

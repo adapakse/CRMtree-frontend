@@ -141,7 +141,7 @@ import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summ
     .pillar-edit-actions { display: flex; gap: 0.5rem; margin-top: 0.6rem; }
     .pillar-card .field-label { display: block; font-size: 0.72rem; font-weight: 600; color: var(--gray-700); margin: 0.45rem 0 0.2rem; }
     .pillar-card .field-label:first-child { margin-top: 0; }
-    .pillar-card .field-input { width: 100%; border: 1px solid var(--gray-200); border-radius: 8px; padding: 0.4rem 0.55rem; font-family: inherit; font-size: 0.8rem; }
+    .pillar-card .field-input { width: 100%; border: 1.5px solid var(--gray-200); border-radius: 10px; padding: 0.4rem 0.55rem; font-family: inherit; font-size: 0.8rem; }
     .pillar-card-new { display: flex; flex-direction: column; justify-content: center; border-style: dashed; }
     .btn-add-pillar {
       border: none; background: transparent; color: var(--gray-500); font-weight: 600; font-size: 0.85rem;
@@ -167,7 +167,7 @@ import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summ
     }
     .btn-remove:hover { color: oklch(from #991b1b max(l, var(--text-min-l)) c h); }
     .competitor-form { display: flex; gap: 0.5rem; }
-    .competitor-input { flex: 1; border: 1px solid var(--gray-200); border-radius: 8px; padding: 0.5rem 0.6rem; font-family: inherit; font-size: 0.85rem; }
+    .competitor-input { flex: 1; border: 1.5px solid var(--gray-200); border-radius: 10px; padding: 0.5rem 0.6rem; font-family: inherit; font-size: 0.85rem; }
     .empty { color: var(--gray-500); font-size: 0.82rem; margin: 0; }
 
     .backlinks-box { border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 1rem 1.1rem; background: var(--surface); }

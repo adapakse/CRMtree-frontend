@@ -76,7 +76,7 @@ import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summ
     .shot-caption { font-size: 0.78rem; color: var(--gray-600); margin: 0.35rem 0 0; line-height: 1.4; }
     .card-actions { display: flex; justify-content: flex-end; gap: 0.3rem; margin-top: 0.6rem; }
     .field-label { display: block; font-size: 0.72rem; font-weight: 600; color: var(--gray-700); margin: 0.5rem 0 0.2rem; }
-    .field-input { width: 100%; border: 1px solid var(--gray-200); border-radius: 8px; padding: 0.4rem 0.55rem; font-family: inherit; font-size: 0.8rem; }
+    .field-input { width: 100%; border: 1.5px solid var(--gray-200); border-radius: 10px; padding: 0.4rem 0.55rem; font-family: inherit; font-size: 0.8rem; }
     input[type="file"] { font-size: 0.75rem; width: 100%; }
     .shot-card-new .btn-sm { margin-top: 0.7rem; width: 100%; }
     .btn-delete {

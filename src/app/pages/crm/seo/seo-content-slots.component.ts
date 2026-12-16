@@ -146,7 +146,7 @@ const SLOT_TYPE_LABELS: Record<SeoSlotType, string> = {
     .slot-status.removed { background: var(--gray-100); color: var(--gray-600); }
     .slot-brief { font-size: 0.85rem; color: var(--gray-800); margin: 0.3rem 0 0; }
     .field-label { display: block; font-size: 0.72rem; font-weight: 600; color: var(--gray-700); margin: 0.55rem 0 0.2rem; }
-    .field-input { width: 100%; border: 1px solid var(--gray-200); border-radius: 8px; padding: 0.45rem 0.6rem; font-family: inherit; font-size: 0.82rem; }
+    .field-input { width: 100%; border: 1.5px solid var(--gray-200); border-radius: 10px; padding: 0.45rem 0.6rem; font-family: inherit; font-size: 0.82rem; }
     .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
     @media (max-width: 640px) { .field-row { grid-template-columns: 1fr; } }
     .suggestion { border-left: 3px solid var(--orange); background: var(--orange-pale); padding: 0.55rem 0.7rem; border-radius: 0 6px 6px 0; margin-top: 0.55rem; }

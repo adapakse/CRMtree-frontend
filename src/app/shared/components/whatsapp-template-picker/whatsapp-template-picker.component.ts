@@ -72,7 +72,7 @@ const INVALID_VARIABLE_RE = /[\n\t]| {5,}/;
   styles: [`
     :host { display: flex; flex-direction: column; gap: 8px; }
     .field { font-size: 12px; font-weight: 600; display: flex; flex-direction: column; gap: 4px; }
-    select, input { border: 1px solid var(--gray-300); border-radius: 6px; padding: 6px 10px; font-size: 12px; font-family: inherit; outline: none; background: var(--surface); }
+    select, input { border: 1.5px solid var(--gray-200); border-radius: 10px; padding: 6px 10px; font-size: 12px; font-family: inherit; outline: none; background: var(--surface); }
     .hint { font-size: 12px; color: var(--gray-500); }
     .warn { font-size: 12px; color: oklch(from #b45309 max(l, var(--text-min-l)) c h); }
     .error { font-size: 12px; color: oklch(from #ef4444 max(l, var(--text-min-l)) c h); background: color-mix(in srgb, #fef2f2 var(--tint-mix), var(--surface)); border-radius: 6px; padding: 6px 10px; }

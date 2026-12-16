@@ -1661,13 +1661,13 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
     }
     .field label { display: block; font-size: 12px; font-weight: 600; color: var(--gray-600); margin-bottom: 4px; }
     .field input:not([type=checkbox]) {
-      width: 100%; padding: 8px 10px; border: 1px solid var(--gray-300);
-      border-radius: 6px; font-size: 14px; background: var(--surface); box-sizing: border-box;
+      width: 100%; padding: 8px 10px; border: 1.5px solid var(--gray-200);
+      border-radius: 10px; font-size: 14px; background: var(--surface); box-sizing: border-box;
     }
     .field input:focus, .field textarea:focus { outline: none; border-color: var(--orange); box-shadow: var(--ring-field); }
     .field textarea {
-      width: 100%; padding: 8px 10px; border: 1px solid var(--gray-300);
-      border-radius: 6px; font-size: 14px; background: var(--surface); box-sizing: border-box;
+      width: 100%; padding: 8px 10px; border: 1.5px solid var(--gray-200);
+      border-radius: 10px; font-size: 14px; background: var(--surface); box-sizing: border-box;
       font-family: inherit; resize: vertical;
     }
     .field-check { display: flex; align-items: flex-end; padding-bottom: 2px; }

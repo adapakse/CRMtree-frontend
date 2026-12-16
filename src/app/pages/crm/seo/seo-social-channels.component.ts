@@ -98,7 +98,7 @@ const PLATFORM_LABELS: Record<SocialPlatform, string> = {
       padding: 0.7rem 0.7rem 0.9rem; border: 1px dashed var(--gray-200); border-radius: 8px;
     }
     .field-label { font-size: 0.75rem; font-weight: 600; color: var(--gray-700); margin-top: 0.35rem; }
-    .field-input { border: 1px solid var(--gray-200); border-radius: 8px; padding: 0.5rem 0.65rem; font-family: inherit; font-size: 0.85rem; }
+    .field-input { border: 1.5px solid var(--gray-200); border-radius: 10px; padding: 0.5rem 0.65rem; font-family: inherit; font-size: 0.85rem; }
     .wp-form .btn-sm { align-self: flex-start; margin-top: 0.6rem; }
   `],
 })

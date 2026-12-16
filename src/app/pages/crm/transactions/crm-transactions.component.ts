@@ -158,7 +158,7 @@ import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoSc
     .product-mix { display:flex; gap:6px; flex-wrap:wrap; }
     .mix-chip { background:var(--gray-100); border-radius:8px; padding:4px 10px; font-size:12px; font-weight:600; border:var(--pill-border); }
     .txn-filters { display:flex; gap:10px; padding:10px 20px; border-bottom:1px solid var(--gray-100); align-items:center; flex-wrap:wrap; }
-    .filter-input { border:1px solid var(--gray-300); border-radius:8px; padding:6px 10px; font-size:12px; outline:none; }
+    .filter-input { border: 1.5px solid var(--gray-200); border-radius: 10px; padding:6px 10px; font-size:12px; outline:none; }
     .filter-input:focus { border-color:var(--orange); }
     .result-count { font-size:12px; color:var(--gray-400); margin-left:auto; }
     .loading { padding:40px; text-align:center; color:var(--gray-400); }

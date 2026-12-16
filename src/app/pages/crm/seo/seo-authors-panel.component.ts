@@ -123,7 +123,7 @@ import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summ
     .author-edit-actions { display: flex; gap: 0.5rem; margin-top: 0.6rem; }
     .author-card .field-label { display: block; font-size: 0.72rem; font-weight: 600; color: var(--gray-700); margin: 0.45rem 0 0.2rem; }
     .author-card .field-label:first-child { margin-top: 0; }
-    .author-card .field-input { width: 100%; border: 1px solid var(--gray-200); border-radius: 8px; padding: 0.4rem 0.55rem; font-family: inherit; font-size: 0.8rem; }
+    .author-card .field-input { width: 100%; border: 1.5px solid var(--gray-200); border-radius: 10px; padding: 0.4rem 0.55rem; font-family: inherit; font-size: 0.8rem; }
     .required-star { color: oklch(from #dc2626 max(l, var(--text-min-l)) c h); }
     .author-card-new { display: flex; flex-direction: column; justify-content: center; border-style: dashed; }
     .btn-add-author {
