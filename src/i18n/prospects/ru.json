@@ -265,6 +265,7 @@
       "changed": "изменён",
       "create": "→ Создать лид",
       "createAnyway": "→ Всё равно создать",
+      "created": "Лид создан: {name}",
       "creating": "Создание…",
       "duplicateWarning": "Компания с похожим названием уже есть в CRM как",
       "heading": "Создать лид в CRM",

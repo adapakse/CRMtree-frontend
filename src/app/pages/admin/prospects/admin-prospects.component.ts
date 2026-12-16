@@ -3004,7 +3004,7 @@ export class AdminProspectsComponent implements OnInit, OnDestroy {
             ? { ...row, crm_lead_id: r.crm_lead_id, enrichment_status: 'lead' }
             : row
         ));
-        this.toast.success(`Lead utworzony: ${p.company_name || p.nip}`);
+        this.toast.success(this.tr('toLead.created', { name: p.company_name || p.nip }));
       },
       error: err => {
         this.toLeadLoading.set(null);

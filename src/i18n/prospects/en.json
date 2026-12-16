@@ -265,6 +265,7 @@
       "changed": "changed",
       "create": "→ Create lead",
       "createAnyway": "→ Create anyway",
+      "created": "Lead created: {name}",
       "creating": "Creating…",
       "duplicateWarning": "A company with a similar name already exists in the CRM as",
       "heading": "Create a lead in the CRM",
