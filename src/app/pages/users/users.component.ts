@@ -13,11 +13,12 @@ import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoSc
 import { LocaleService } from '../../core/i18n/locale.service';
 import { localizedApiErrorMessage } from '../../core/services/api-error.util';
 import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../core/i18n/tenant-default-label.pipe';
+import { PhoneInputComponent } from '../../shared/components/phone-input/phone-input.component';
 
 @Component({
   selector: 'wt-users',
   standalone: true,
-  imports: [CommonModule, FormsModule, AvatarComponent, GroupPillComponent, TranslocoDirective, TranslocoPipe, TenantDefaultLabelPipe],
+  imports: [PhoneInputComponent, CommonModule, FormsModule, AvatarComponent, GroupPillComponent, TranslocoDirective, TranslocoPipe, TenantDefaultLabelPipe],
   providers: [provideTranslocoScope('admin')],
   template: `
 <ng-container *transloco="let t; prefix: 'admin'">
@@ -192,8 +193,7 @@ import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../core/i18n/ten
               </div>
               <div class="fg">
                 <label class="fl">{{ t('users.fields.phone') }}</label>
-                <input class="fi" [(ngModel)]="newPhone" maxlength="40" placeholder="+48 600 100 200"
-                       name="user-phone" autocomplete="off">
+                <wt-phone-input [(ngModel)]="newPhone" />
               </div>
               <div class="fg">
                 <label class="fl">{{ t('users.fields.company') }}</label>
@@ -339,8 +339,7 @@ import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../core/i18n/ten
                 </div>
                 <div class="fg">
                   <label class="fl">{{ t('users.fields.phone') }}</label>
-                  <input class="fi" [(ngModel)]="editPhone" maxlength="40" placeholder="+48 600 100 200"
-                         name="user-phone-edit" autocomplete="off">
+                  <wt-phone-input [(ngModel)]="editPhone" />
                 </div>
                 <div class="fg">
                   <label class="fl">{{ t('users.fields.company') }}</label>
