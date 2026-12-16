@@ -145,13 +145,13 @@ function getMonthRange(preset: string): { from: string; to: string } {
     <div class="step-tasks-panel">
       <div class="step-tasks-header">
         <span class="step-tasks-title"><i class="ei ei-clipboard"></i> {{ t('partnerDetail.onboarding.tasksFor') }} <strong>{{ t(onboardingSteps[activeStep]) }}</strong></span>
-        <button class="btn-sm" *ngIf="canEdit" (click)="openAddTask()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> {{ t('partnerDetail.onboarding.addTask') }}</button>
-        <button class="btn-sm primary"
+        <button class="btn btn-g btn-sm" *ngIf="canEdit" (click)="openAddTask()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> {{ t('partnerDetail.onboarding.addTask') }}</button>
+        <button class="btn btn-p btn-sm"
                 *ngIf="partner.onboarding_step === activeStep && isManager && allTasksDone(activeStep) && activeStep < 3"
                 (click)="advanceStep(activeStep + 1)">
           {{ t('partnerDetail.onboarding.nextStep') }} →
         </button>
-        <button class="btn-sm primary"
+        <button class="btn btn-p btn-sm"
                 *ngIf="partner.onboarding_step === activeStep && isManager && allTasksDone(activeStep) && activeStep === 3"
                 (click)="finishOnboarding()">
           {{ t('partnerDetail.onboarding.finish') }} ✓
@@ -185,8 +185,8 @@ function getMonthRange(preset: string): { from: string; to: string } {
         <textarea [(ngModel)]="taskForm.body" [placeholder]="t('partnerDetail.onboarding.descriptionOptionalPlaceholder')" rows="2" class="tf-input tf-textarea"></textarea>
         <div class="task-form-actions">
           @if (taskSubmitted) { <wt-form-error-summary [count]="taskForm.title?.trim() ? 0 : 1" /> }
-          <button class="btn-sm" (click)="cancelTaskForm()">{{ 'actions.cancel' | transloco }}</button>
-          <button class="btn-sm primary" (click)="saveTask()" [disabled]="savingTask">
+          <button class="btn btn-g btn-sm" (click)="cancelTaskForm()">{{ 'actions.cancel' | transloco }}</button>
+          <button class="btn btn-p btn-sm" (click)="saveTask()" [disabled]="savingTask">
             {{savingTask ? '…' : ('actions.save' | transloco)}}
           </button>
         </div>
@@ -231,8 +231,8 @@ function getMonthRange(preset: string): { from: string; to: string } {
             </div>
             <textarea [(ngModel)]="taskEditForm.body" rows="2" class="tf-input tf-textarea" [placeholder]="t('partnerDetail.onboarding.descriptionPlaceholder')"></textarea>
             <div class="task-form-actions">
-              <button class="btn-sm" (click)="cancelEditTask()">{{ 'actions.cancel' | transloco }}</button>
-              <button class="btn-sm primary" (click)="saveEditTask(task)" [disabled]="savingTask">{{savingTask ? '…' : ('actions.save' | transloco)}}</button>
+              <button class="btn btn-g btn-sm" (click)="cancelEditTask()">{{ 'actions.cancel' | transloco }}</button>
+              <button class="btn btn-p btn-sm" (click)="saveEditTask(task)" [disabled]="savingTask">{{savingTask ? '…' : ('actions.save' | transloco)}}</button>
             </div>
           </div>
           <div class="task-actions" *ngIf="editingTaskId !== task.id">
@@ -486,7 +486,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
       </div>
       <div *ngIf="midTab!=='attachments' && midTab!=='emails' && midTab!=='whatsapp' && midTab!=='sms'" style="overflow-y:auto;flex:1;padding:12px;display:flex;flex-direction:column;gap:8px">
         <div style="display:flex;justify-content:flex-end">
-          <button class="btn-sm primary" *ngIf="canEdit" (click)="openNewActivityForm()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> {{ t('activity.add') }}</button>
+          <button class="btn btn-p btn-sm" *ngIf="canEdit" (click)="openNewActivityForm()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> {{ t('activity.add') }}</button>
         </div>
 
         <wt-linked-project-tasks *ngIf="partnerRouteId && (midTab==='tasks' || midTab==='all')"
@@ -597,8 +597,8 @@ function getMonthRange(preset: string): { from: string; to: string } {
           <wt-pending-attachments *ngIf="actForm.type==='task' || actForm.type==='note'" [(files)]="pendingActivityFiles"></wt-pending-attachments>
           <div class="act-actions">
             @if (actSubmitted) { <wt-form-error-summary [count]="actForm.title?.trim() ? 0 : 1" /> }
-            <button class="btn-sm" (click)="showNewActivity = false; pendingActivityFiles = []">{{ 'actions.cancel' | transloco }}</button>
-            <button class="btn-sm primary" (click)="addActivity()" [disabled]="savingActivity">
+            <button class="btn btn-g btn-sm" (click)="showNewActivity = false; pendingActivityFiles = []">{{ 'actions.cancel' | transloco }}</button>
+            <button class="btn btn-p btn-sm" (click)="addActivity()" [disabled]="savingActivity">
               {{savingActivity ? '…' : ('actions.save' | transloco)}}
             </button>
           </div>
@@ -701,8 +701,8 @@ function getMonthRange(preset: string): { from: string; to: string } {
             <wt-entity-attachments *ngIf="a.type==='task' || a.type==='note'" sourceType="partner-activity" [sourceId]="a.id" [compact]="true" [attachmentCount]="a.attachment_count ?? null" [canUpload]="canEdit" (fileCountChange)="a.attachment_count = $event"></wt-entity-attachments>
             <div style="display:flex;gap:6px;justify-content:flex-end">
               @if (inlineEditSubmitted) { <wt-form-error-summary [count]="inlineEditForm.title?.trim() ? 0 : 1" /> }
-              <button class="btn-sm" (click)="cancelInlineEdit()">{{ 'actions.cancel' | transloco }}</button>
-              <button class="btn-sm primary" (click)="saveInlineEdit(a)" [disabled]="savingActivity">{{savingActivity?'…':('actions.save' | transloco)}}</button>
+              <button class="btn btn-g btn-sm" (click)="cancelInlineEdit()">{{ 'actions.cancel' | transloco }}</button>
+              <button class="btn btn-p btn-sm" (click)="saveInlineEdit(a)" [disabled]="savingActivity">{{savingActivity?'…':('actions.save' | transloco)}}</button>
             </div>
           </div>
         </div>
@@ -712,7 +712,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
       <!-- ── Tab: Maile ──────────────────────────────────────────────────── -->
       <div *ngIf="midTab==='emails'" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:0">
         <div style="display:flex;justify-content:flex-end;gap:6px;margin-bottom:10px">
-          <button class="btn-sm primary" *ngIf="canEdit && !showEmailCompose" [disabled]="connectingEmail" (click)="openEmailCompose()">@if (connectingEmail) { {{ t('email.connecting') }} } @else { + {{ t('email.new') }} }</button>
+          <button class="btn btn-p btn-sm" *ngIf="canEdit && !showEmailCompose" [disabled]="connectingEmail" (click)="openEmailCompose()">@if (connectingEmail) { {{ t('email.connecting') }} } @else { + {{ t('email.new') }} }</button>
         </div>
 
         <!-- INLINE COMPOSE -->
@@ -888,7 +888,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
               </div>
             </div>
             <div *ngIf="!showReplyInline" style="display:flex;gap:6px">
-              <button *ngIf="a.gmail_thread_id && canEdit && canReplyToActivity(a)" class="btn-sm" (click)="startInlineReply(a)"
+              <button *ngIf="a.gmail_thread_id && canEdit && canReplyToActivity(a)" class="btn btn-g btn-sm" (click)="startInlineReply(a)"
                       [title]="threadCanReply ? '' : t('email.thread.ownedByTooltip', { owner: threadOwnerEmail || t('email.thread.anotherUser') })">
                 @if (threadCanReply) { ↩ {{ t('email.reply.action') }} } @else { <i class="ei ei-mail"></i> {{ t('email.writeNew') }} }
               </button>
@@ -946,7 +946,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
 
           <div style="display:flex;gap:6px;justify-content:flex-end">
             @if (whatsappSubmitted) { <wt-form-error-summary [count]="whatsappErrorCount()" /> }
-            <button class="btn-sm primary" [disabled]="whatsappSending"
+            <button class="btn btn-p btn-sm" [disabled]="whatsappSending"
                     (click)="sendWhatsapp()">
               {{ whatsappSending ? t('whatsapp.sending') : t('whatsapp.send') }}
             </button>
@@ -1000,9 +1000,9 @@ function getMonthRange(preset: string): { from: string; to: string } {
               </div>
 
               <div *ngIf="!getWhatsappConvState(conv.phone).replyOpen" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-                <button *ngIf="isWhatsappWindowOpen(conv.phone)" class="btn-sm" (click)="startWhatsappConvReply(conv.phone)">↩ {{ t('whatsapp.reply.action') }}</button>
+                <button *ngIf="isWhatsappWindowOpen(conv.phone)" class="btn btn-g btn-sm" (click)="startWhatsappConvReply(conv.phone)">↩ {{ t('whatsapp.reply.action') }}</button>
                 <ng-container *ngIf="!isWhatsappWindowOpen(conv.phone)">
-                  <button class="btn-sm" (click)="startWhatsappTemplateTo(conv.phone)"><i class="ei ei-clipboard"></i> {{ t('whatsapp.window.sendTemplate') }}</button>
+                  <button class="btn btn-g btn-sm" (click)="startWhatsappTemplateTo(conv.phone)"><i class="ei ei-clipboard"></i> {{ t('whatsapp.window.sendTemplate') }}</button>
                   <span class="wa-window-note"><i class="ei ei-clock"></i> {{ t('whatsapp.window.closedShort') }}</span>
                 </ng-container>
               </div>
@@ -1017,8 +1017,8 @@ function getMonthRange(preset: string): { from: string; to: string } {
                           [class.fi-err]="!!getWhatsappConvState(conv.phone).replyError && !getWhatsappConvState(conv.phone).replyMessage.trim()"></textarea>
                 <div *ngIf="getWhatsappConvState(conv.phone).replyError" style="color:oklch(from #ef4444 max(l, var(--text-min-l)) c h);font-size:12px;background:color-mix(in srgb, #fef2f2 var(--tint-mix), var(--surface));border-radius:6px;padding:4px 10px"><i class="ei ei-warn"></i> {{getWhatsappConvState(conv.phone).replyError}}</div>
                 <div style="display:flex;gap:6px;justify-content:flex-end">
-                  <button class="btn-sm" (click)="cancelWhatsappConvReply(conv.phone)">{{ 'actions.cancel' | transloco }}</button>
-                  <button class="btn-sm primary" [disabled]="getWhatsappConvState(conv.phone).replySending" (click)="sendWhatsappConvReply(conv.phone)">
+                  <button class="btn btn-g btn-sm" (click)="cancelWhatsappConvReply(conv.phone)">{{ 'actions.cancel' | transloco }}</button>
+                  <button class="btn btn-p btn-sm" [disabled]="getWhatsappConvState(conv.phone).replySending" (click)="sendWhatsappConvReply(conv.phone)">
                     @if (getWhatsappConvState(conv.phone).replySending) { {{ t('whatsapp.reply.sending') }} } @else { <i class="ei ei-send"></i> {{ t('whatsapp.reply.send') }} }
                   </button>
                 </div>
@@ -1074,7 +1074,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
                         rows="1" style="flex:1;resize:none;border:1px solid var(--gray-300);border-radius:8px;padding:8px 10px;font-size:14px;font-family:inherit"
                         [placeholder]="t('sms.messagePlaceholder')" [disabled]="!canEdit || getSmsConvState(conv.number).sending"
                         [class.fi-err]="!!getSmsConvState(conv.number).error && !getSmsConvState(conv.number).replyMessage.trim()"></textarea>
-              <button class="btn-sm primary" [disabled]="getSmsConvState(conv.number).sending"
+              <button class="btn btn-p btn-sm" [disabled]="getSmsConvState(conv.number).sending"
                       (click)="sendSmsToConv(conv)">
                 @if (getSmsConvState(conv.number).sending) { … } @else { {{ t('sms.send') }} }
               </button>
@@ -1315,7 +1315,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
         </div>
       </div>
       <div class="modal-footer">
-        <button class="btn-outline" (click)="showDocPicker = false">{{ 'actions.close' | transloco }}</button>
+        <button class="btn btn-g" (click)="showDocPicker = false">{{ 'actions.close' | transloco }}</button>
       </div>
     </div>
   </div>
@@ -1747,8 +1747,8 @@ function getMonthRange(preset: string): { from: string; to: string } {
         }
       </div>
       <div class="modal-footer">
-        <button class="btn-outline" (click)="showEdit = false; submitAttempted = false">{{ 'actions.cancel' | transloco }}</button>
-        <button class="btn-primary" (click)="savePartner()" [disabled]="saving">
+        <button class="btn btn-g" (click)="showEdit = false; submitAttempted = false">{{ 'actions.cancel' | transloco }}</button>
+        <button class="btn btn-p" (click)="savePartner()" [disabled]="saving">
           {{saving ? t('partnerDetail.edit.saving') : t('partnerDetail.edit.saveChanges')}}
         </button>
       </div>
@@ -1840,10 +1840,10 @@ function getMonthRange(preset: string): { from: string; to: string } {
       <div *ngIf="msgModalError" style="color:oklch(from #ef4444 max(l, var(--text-min-l)) c h);font-size:12px"><i class="ei ei-warn"></i> {{msgModalError}}</div>
     </div>
     <div class="modal-footer">
-      <button class="btn-outline" (click)="closeMsgModal()">{{ 'actions.close' | transloco }}</button>
-      <button *ngIf="!msgModalReply" class="btn-primary" (click)="startMsgReply()">@if (threadCanReply) { ↩ {{ t('email.reply.action') }} } @else { <i class="ei ei-mail"></i> {{ t('email.writeNew') }} }</button>
+      <button class="btn btn-g" (click)="closeMsgModal()">{{ 'actions.close' | transloco }}</button>
+      <button *ngIf="!msgModalReply" class="btn btn-p" (click)="startMsgReply()">@if (threadCanReply) { ↩ {{ t('email.reply.action') }} } @else { <i class="ei ei-mail"></i> {{ t('email.writeNew') }} }</button>
       @if (msgModalReply && msgReplySubmitted) { <wt-form-error-summary [count]="msgReplyErrorCount()" /> }
-      <button *ngIf="msgModalReply" class="btn-primary" (click)="sendMsgReply()"
+      <button *ngIf="msgModalReply" class="btn btn-p" (click)="sendMsgReply()"
               [disabled]="msgModalSending">
         @if (msgModalSending) { {{ t('email.sending') }} } @else { <i class="ei ei-send"></i> {{ t('email.reply.send') }} }
       </button>
@@ -1864,9 +1864,6 @@ function getMonthRange(preset: string): { from: string; to: string } {
     .pbadge-active{background:color-mix(in srgb, #dcfce7 var(--tint-mix), var(--surface));color:oklch(from #166534 max(l, var(--text-min-l)) c h); border:var(--pill-border); } .pbadge-onboarding{background:color-mix(in srgb, #dbeafe var(--tint-mix), var(--surface));color:oklch(from #1e40af max(l, var(--text-min-l)) c h); border:var(--pill-border); }
     .pbadge-inactive{background:var(--gray-100);color:var(--gray-700); border:var(--pill-border); } .pbadge-churned{background:color-mix(in srgb, #fee2e2 var(--tint-mix), var(--surface));color:oklch(from #991b1b max(l, var(--text-min-l)) c h); border:var(--pill-border); }
     .group-badge { background:var(--gray-100); border-radius:999px; padding:4px 12px; font-size:12px; display:inline-flex; align-items:center; gap:4px; border:var(--pill-border); }
-    .btn-outline { background:var(--surface); color:var(--gray-700); border:1px solid var(--gray-300); border-radius:10px; padding:8px 16px; font-size:14px; font-weight:500; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px; font-family:inherit; }
-    .btn-primary { background:#3BAA5D; color:white; border:none; border-radius:10px; padding:8px 16px; font-size:14px; font-weight:500; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px; font-family:inherit; }
-    .btn-primary:disabled { opacity:.6; cursor:not-allowed; }
     /* Onboarding */
     /* Onboarding panel */
     .onboarding-panel { flex-shrink:0; margin-bottom:24px; background:var(--surface); border:none; border-radius:12px; box-shadow:var(--shadow-sm); overflow:hidden; }
@@ -2008,11 +2005,6 @@ function getMonthRange(preset: string): { from: string; to: string } {
     .opp-value { color:oklch(from #3baa5d max(l, var(--text-min-l)) c h); font-weight:700; }
     .card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
     .card-header h3 { margin:0; }
-    .btn-sm { font-size:12px; font-weight:500; font-family:inherit; color:var(--gray-700); border:1px solid var(--gray-200); background:var(--surface); border-radius:9px; padding:4px 12px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px; white-space:nowrap; box-shadow:0 4px 14px rgba(24,24,27,0.081); }
-    .btn-sm:hover:not(:disabled):not(.primary) { border-color:var(--orange); color:var(--orange-dark); }
-    .btn-sm:disabled { opacity:.5; cursor:not-allowed; }
-    .btn-sm svg { width:14px; height:14px; }
-    .btn-sm.primary { background:#3BAA5D; color:white; border-color:#3BAA5D; }
     .new-activity-form { background:var(--gray-50); border-radius:8px; padding:10px; margin-bottom:12px; margin-top:4px; display:flex; flex-direction:column; gap:8px; }
     .act-sel { border:1px solid var(--gray-300); border-radius:6px; padding:4px 8px; font-size:12px; }
     .act-input { border:1px solid var(--gray-300); border-radius:6px; padding:6px 10px; font-size:12px; font-family:inherit; resize:vertical; }
