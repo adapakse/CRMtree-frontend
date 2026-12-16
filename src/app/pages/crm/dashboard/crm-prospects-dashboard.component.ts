@@ -132,9 +132,9 @@ function maxOf(rows: BarRow[]): number {
       <!-- Słupki per handlowiec -->
       <div class="pd-bars">
         <div class="pd-bar-row" *ngFor="let row of chart1Rows">
-          <span class="pd-bar-label">{{ row.label }}</span>
+          <span class="pd-bar-label" [title]="row.label">{{ row.label }}</span>
           <div class="pd-bar-track">
-            <div class="pd-bar-stacked" [style.width.%]="(row.total / chart1Max) * 100">
+            <div class="pd-bar-stacked" role="img" [attr.aria-label]="row.label + ': ' + row.total" [style.width.%]="(row.total / chart1Max) * 100">
               <div
                 *ngFor="let seg of row.segments"
                 class="pd-seg"
@@ -217,9 +217,9 @@ function maxOf(rows: BarRow[]): number {
 
     <div *ngIf="!loading2 && chart2Bars.length > 0" class="pd-bars">
       <div class="pd-bar-row" *ngFor="let row of chart2Bars">
-        <span class="pd-bar-label">{{ statusLabel(row.label) }}</span>
+        <span class="pd-bar-label" [title]="statusLabel(row.label)">{{ statusLabel(row.label) }}</span>
         <div class="pd-bar-track">
-          <div class="pd-bar-stacked" [style.width.%]="(row.total / chart2Max) * 100">
+          <div class="pd-bar-stacked" role="img" [attr.aria-label]="statusLabel(row.label) + ': ' + row.total" [style.width.%]="(row.total / chart2Max) * 100">
             <div
               *ngFor="let seg of row.segments"
               class="pd-seg"
@@ -264,9 +264,9 @@ function maxOf(rows: BarRow[]): number {
     <div *ngIf="!loading3 && chart3Rows.length > 0">
       <div class="pd-bars">
         <div class="pd-bar-row" *ngFor="let row of chart3Rows">
-          <span class="pd-bar-label pd-bar-label-tag" [style.color]="aiTagColor(row.label)">{{ aiTagLabel(row.label) }}</span>
+          <span class="pd-bar-label pd-bar-label-tag" [style.color]="aiTagColor(row.label)" [title]="aiTagLabel(row.label)">{{ aiTagLabel(row.label) }}</span>
           <div class="pd-bar-track">
-            <div class="pd-bar-stacked" [style.width.%]="(row.total / chart3Max) * 100">
+            <div class="pd-bar-stacked" role="img" [attr.aria-label]="aiTagLabel(row.label) + ': ' + row.total" [style.width.%]="(row.total / chart3Max) * 100">
               <div
                 *ngFor="let seg of row.segments"
                 class="pd-seg"
@@ -318,9 +318,9 @@ function maxOf(rows: BarRow[]): number {
 
     <div *ngIf="!loading4 && displayedChart4Bars.length > 0" class="pd-bars">
       <div class="pd-bar-row" *ngFor="let row of displayedChart4Bars">
-        <span class="pd-bar-label">{{ row.label }}</span>
+        <span class="pd-bar-label" [title]="row.label">{{ row.label }}</span>
         <div class="pd-bar-track">
-          <div class="pd-bar-stacked" [style.width.%]="(row.total / chart4MaxFiltered) * 100">
+          <div class="pd-bar-stacked" role="img" [attr.aria-label]="row.label + ': ' + row.total" [style.width.%]="(row.total / chart4MaxFiltered) * 100">
             <div
               *ngFor="let seg of row.segments"
               class="pd-seg"
@@ -381,9 +381,9 @@ function maxOf(rows: BarRow[]): number {
 
     <div *ngIf="!loading5 && chart5Rows.length > 0" class="pd-bars">
       <div class="pd-bar-row" *ngFor="let row of chart5Rows">
-        <span class="pd-bar-label">{{ row.label }}</span>
+        <span class="pd-bar-label" [title]="row.label">{{ row.label }}</span>
         <div class="pd-bar-track">
-          <div class="pd-bar-stacked" [style.width.%]="(row.total / chart5Max) * 100">
+          <div class="pd-bar-stacked" role="img" [attr.aria-label]="row.label + ': ' + row.total" [style.width.%]="(row.total / chart5Max) * 100">
             <div
               *ngFor="let seg of row.segments"
               class="pd-seg"
