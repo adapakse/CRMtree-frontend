@@ -83,7 +83,7 @@ const TYPE_LABELS: Record<string, string> = {
         <div style="font-weight:700;color:oklch(from #166534 max(l, var(--text-min-l)) c h);font-size:14px">{{ t('onboardingBoard.launch.successTitle', { company: launchResult()!.company }) }}</div>
         <div style="font-size:12px;color:oklch(from #4ade80 max(l, var(--text-min-l)) c h);margin-top:2px">{{ t('onboardingBoard.launch.successHint') }}</div>
       </div>
-      <a [routerLink]="['/crm/partners', launchResult()!.id]" style="background:#3BAA5D;color:white;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:600;text-decoration:none">
+      <a [routerLink]="['/crm/partners', launchResult()!.id]" style="background:var(--orange-strong);color:white;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:600;text-decoration:none">
         → {{ t('onboardingBoard.launch.partnerProfile') }}
       </a>
       <button (click)="launchResult.set(null)" style="background:none;border:none;color:oklch(from #166534 max(l, var(--text-min-l)) c h);font-size:18px;cursor:pointer;line-height:1" [attr.aria-label]="'actions.close' | transloco">✕</button>

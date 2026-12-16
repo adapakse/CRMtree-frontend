@@ -77,7 +77,7 @@ export type PickedFilterValue = { text: string; from?: never; to?: never } | { t
     /* In a filter bar: a white pill with the depth and hover of a secondary button; a chosen filter turns green and shows what was picked. */
     .trigger { display:inline-flex; align-items:center; gap:2px; height:32px; max-width:100%; min-width:0; border:1px solid var(--control-border); background:var(--control-bg); border-radius:16px; padding:0 8px 0 12px; font-size:12px; font-weight:500; color:var(--gray-700); cursor:pointer; font-family:inherit; white-space:nowrap; box-shadow:0 5px 14px rgba(0,0,0,.081); transition:border-color .15s, box-shadow .15s, color .15s; }
     .trigger svg { width:12px; height:12px; flex-shrink:0; }
-    .trigger:hover { border-color:var(--orange); color:var(--green-text-aa); box-shadow:0 5px 14px rgba(0,0,0,.081), 0 0 0 3px rgba(59,170,93,.12); }
+    .trigger:hover { border-color:var(--orange); color:var(--green-text-aa); box-shadow:0 5px 14px rgba(0,0,0,.081), var(--ring-field); }
     .trigger:hover .chevron { color:inherit; }
     .trigger:focus-visible { outline:none; border-color:var(--orange); box-shadow:0 5px 14px rgba(0,0,0,.081), var(--ring-field); }
     .trigger.active { border-color:var(--orange); color:var(--gray-900); background:var(--orange-pale); }

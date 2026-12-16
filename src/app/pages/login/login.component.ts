@@ -99,9 +99,9 @@ import { localizedApiErrorMessage } from '../../core/services/api-error.util';
       --shadow-lg: 0 5px 16px rgba(0,0,0,.126), 0 13px 31px rgba(0,0,0,.09);
       --shadow-field: 0 5px 16px rgba(0,0,0,.099);
       --tint-mix: 100%; --text-min-l: 0;
-      --orange: #3BAA5D; --orange-light: #4DC671; --orange-dark: #34A055; --orange-pale: #E6F4EA; --orange-muted: #A8D9B6;
-      --orange-text: #3BAA5D; --orange-strong: #3BAA5D; --ring-field: 0 0 0 3px rgba(59,170,93,.18);
-      --green-gradient: linear-gradient(180deg, #3BAA5D 0%, #34A055 100%);
+      --orange: var(--orange-strong); --orange-light: #4DC671; --orange-dark: #34A055; --orange-pale: #E6F4EA; --orange-muted: #A8D9B6;
+      --orange-text: var(--orange-strong); --orange-strong: var(--orange-strong); --ring-field: var(--ring-field);
+      --green-gradient: linear-gradient(180deg, var(--orange-strong) 0%, #34A055 100%);
     }
     #login-screen {
       position:fixed; top:var(--test-banner-height, 0px); right:0; bottom:0; left:0;
@@ -140,7 +140,7 @@ import { localizedApiErrorMessage } from '../../core/services/api-error.util';
       transition:border-color .15s, box-shadow .15s;
     }
     .field input.has-toggle { padding-right:56px; }
-    #login-screen .field input:focus { border-color:var(--orange); box-shadow:0 6px 18px rgba(0,0,0,.08), 0 0 0 4px rgba(59,170,93,.18); }
+    #login-screen .field input:focus { border-color:var(--orange); box-shadow:0 6px 18px rgba(0,0,0,.08), 0 0 0 4px color-mix(in srgb, var(--orange-strong) 18%, transparent); }
     .pass-toggle {
       position:absolute; right:8px; top:50%; transform:translateY(-50%);
       width:38px; height:38px; padding:0; border:none; border-radius:50%; background:none;
@@ -156,10 +156,10 @@ import { localizedApiErrorMessage } from '../../core/services/api-error.util';
     }
     .lbtn {
       margin-top:24px; background:var(--orange-strong); color:white; border:none;
-      font-size:16px; font-weight:600; box-shadow:0 8px 18px rgba(59,170,93,.25);
+      font-size:16px; font-weight:600; box-shadow:0 8px 18px color-mix(in srgb, var(--orange-strong) 25%, transparent);
     }
     .lbtn:hover:not(:disabled) { background:var(--orange-dark); }
-    .lbtn:disabled { background:rgba(59,170,93,.6); box-shadow:none; cursor:not-allowed; }
+    .lbtn:disabled { background:color-mix(in srgb, var(--orange-strong) 60%, transparent); box-shadow:none; cursor:not-allowed; }
     .lbtn-secondary {
       background:var(--surface); color:var(--gray-700); border:1px solid color-mix(in srgb, #E3E5E9 var(--tint-mix), var(--surface));
       font-size:14px; font-weight:500; box-shadow:0 4px 12px rgba(0,0,0,.06);

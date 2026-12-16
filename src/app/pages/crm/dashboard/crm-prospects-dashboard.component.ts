@@ -461,7 +461,7 @@ function maxOf(rows: BarRow[]): number {
     .pd-ms-trigger span {
       overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; text-align: left;
     }
-    .pd-ms-trigger:hover { border-color: var(--orange, #3BAA5D); }
+    .pd-ms-trigger:hover { border-color: var(--orange, var(--orange-strong)); }
     .pd-ms-trigger svg { flex-shrink: 0; color: var(--gray-500, var(--gray-500)); }
     /* Otwiera się w LEWĄ stronę — nie wychodzi poza prawą krawędź */
     .pd-ms-dropdown {
@@ -476,7 +476,7 @@ function maxOf(rows: BarRow[]): number {
       border: 1px solid var(--gray-200, color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface)));
       background: var(--surface); color: var(--gray-700, var(--gray-700)); outline: none;
     }
-    .pd-ms-search:focus { border-color: var(--orange, #3BAA5D); }
+    .pd-ms-search:focus { border-color: var(--orange, var(--orange-strong)); }
     .pd-ms-actions {
       display: flex; gap: 4px; padding: 0 8px 6px;
       border-bottom: 1px solid var(--gray-100, var(--gray-100));
@@ -511,7 +511,7 @@ function maxOf(rows: BarRow[]): number {
       color: var(--gray-600, var(--gray-600)); white-space: nowrap; font-family: inherit; font-weight: 500;
     }
     .pd-ptab.active {
-      background: rgba(59,170,93,.18); color: var(--orange-dark, oklch(from #2f8f4d max(l, var(--text-min-l)) c h)); border-color: rgba(59,170,93,.45);
+      background: color-mix(in srgb, var(--orange-strong) 18%, transparent); color: var(--orange-dark, oklch(from #2f8f4d max(l, var(--text-min-l)) c h)); border-color: color-mix(in srgb, var(--orange-strong) 45%, transparent);
     }
 
     /* ── Słupki ────────────────────────────────────────────────── */
@@ -569,7 +569,7 @@ function maxOf(rows: BarRow[]): number {
       background: var(--surface); color: var(--gray-800, var(--gray-800));
       width: 220px; outline: none;
     }
-    .pd-search-input:focus { border-color: var(--orange, #3BAA5D); box-shadow: 0 5px 16px rgba(0,0,0,0.099), 0 0 2px 4px rgba(59,170,93,.2); }
+    .pd-search-input:focus { border-color: var(--orange, var(--orange-strong)); box-shadow: 0 5px 16px rgba(0,0,0,0.099), 0 0 2px 4px color-mix(in srgb, var(--orange-strong) 20%, transparent); }
     .pd-search-clear {
       position: absolute; right: 12px; background: none; border: none; display: inline-flex;
       font-size: 12px; color: var(--gray-400, var(--gray-400)); cursor: pointer; line-height: 1; padding: 0;

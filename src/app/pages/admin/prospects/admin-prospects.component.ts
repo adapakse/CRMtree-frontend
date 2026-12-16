@@ -1632,7 +1632,7 @@ interface DiscoveredCompany {
 
         <label style="display:flex;align-items:center;gap:8px;margin-bottom:16px;cursor:pointer">
           <input type="checkbox" [(ngModel)]="reprocessDoLinkedin"
-            style="width:14px;height:14px;accent-color:#3BAA5D;cursor:pointer">
+            style="width:14px;height:14px;accent-color:var(--orange-strong);cursor:pointer">
           <span style="font-size:12px;color:var(--gray-700)">
             {{ t('admin.reprocess.analyzeLinkedin') }}
             <span style="color:var(--gray-500)">{{ t('admin.reprocess.analyzeLinkedinHint') }}</span>
@@ -1904,7 +1904,7 @@ interface DiscoveredCompany {
     .fld label { font-size:12px; font-weight:500; color:var(--gray-500); }
     .inp { box-sizing:border-box; height:36px; border:1px solid var(--gray-200); border-radius:12px;
            padding:0 14px; font-size:14px; background:var(--surface); box-shadow:0 1px 2px rgba(0,0,0,.05); }
-    .inp:focus { outline:none; border-color:var(--orange); box-shadow:0 0 0 3px rgba(59,170,93,.2); }
+    .inp:focus { outline:none; border-color:var(--orange); box-shadow:var(--ring-field); }
     .filter-card { margin-bottom:16px; padding:12px 18px; border-radius:14px; }
     .inp-sm { height:28px; font-size:12px; padding:0 8px; border-radius:8px; }
 
@@ -2156,7 +2156,7 @@ interface DiscoveredCompany {
     .log-expand-btn {
       background: none; border: none; padding: 0 0 0 4px; margin: 0;
       color: var(--gray-500); font-size: 12px; font-style: italic; cursor: pointer;
-      &:hover { color: oklch(from #3baa5d max(l, var(--text-min-l)) c h); text-decoration: underline; }
+      &:hover { color: var(--orange-text); text-decoration: underline; }
     }
 
     /* Sekcja sygnałów w logu Claude */

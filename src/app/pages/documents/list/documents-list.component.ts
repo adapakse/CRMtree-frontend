@@ -212,7 +212,7 @@ const GRID = '36px 1fr 148px 110px 95px 105px 150px 96px 50px';
     .srch-wrap { position: relative; display: flex; align-items: center; }
     .srch-wrap svg { position: absolute; left: 10px; width: 15px; height: 15px; color: var(--gray-400); pointer-events: none; }
     .srch { background: var(--gray-100); border: 1px solid var(--gray-200); border-radius: 8px; padding: 8px 14px 8px 34px; font-size: 14px; color: var(--gray-800); width: 260px; outline: none; font-family: inherit; }
-    .srch:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(59,170,93,.1); background: var(--surface); }
+    .srch:focus { border-color: var(--orange); box-shadow: var(--ring-field); background: var(--surface); }
     #content { flex: 1; overflow-y: auto; padding: 20px 24px 24px; }
     .toolbar { background: var(--surface); border-radius: 14px; padding: 12px 18px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px 12px; box-shadow: var(--shadow-sm); flex-wrap: wrap; }
     .sel { appearance:none; -webkit-appearance:none; background:var(--gray-100) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>") no-repeat right 10px center; border:1px solid var(--gray-200); border-radius:8px; padding:6px 30px 6px 10px; font-size:12px; color:var(--gray-700); outline:none; font-family:inherit; cursor:pointer; }

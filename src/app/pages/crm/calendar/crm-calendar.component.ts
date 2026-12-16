@@ -109,7 +109,7 @@ interface CalendarDay {
 
 <!-- CONTENT -->
 <div style="flex:1;overflow:hidden;display:flex;flex-direction:column">
-  <div *ngIf="loading" style="height:3px;background:#3BAA5D;flex-shrink:0"></div>
+  <div *ngIf="loading" style="height:3px;background:var(--orange-strong);flex-shrink:0"></div>
 
   <!-- ══ WIDOK MIESIĄCA ══ -->
   <div *ngIf="view === 'month'" style="flex:1;overflow:auto;padding:0">
@@ -239,7 +239,7 @@ interface CalendarDay {
         <div *ngIf="bulkSelectMode && task.type==='task' && task.source_type !== 'project'"
              style="display:flex;align-items:center;padding-right:10px;flex-shrink:0"
              (click)="$event.stopPropagation()">
-          <input type="checkbox" style="width:16px;height:16px;cursor:pointer;accent-color:#3BAA5D"
+          <input type="checkbox" style="width:16px;height:16px;cursor:pointer;accent-color:var(--orange-strong)"
                  [checked]="selectedTaskKeys.has(taskKey(task))"
                  (change)="toggleTaskSelect(task)">
         </div>
@@ -278,7 +278,7 @@ interface CalendarDay {
             {{stripHtml(task.body)}}
           </div>
           <wt-entity-attachments *ngIf="task.type==='task' || task.type==='note'" [sourceType]="task.source_type==='project' ? 'project-task' : task.source_type==='lead' ? 'lead-activity' : 'partner-activity'" [sourceId]="task.source_type==='project' ? (task.project_task_id || task.id) : task.id" [compact]="true" [attachmentCount]="task.attachment_count ?? null" (fileCountChange)="task.attachment_count = $event"></wt-entity-attachments>
-          <span *ngIf="isExpanded(task)" style="font-size:12px;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h);margin-top:2px;display:block">✎ {{ t('calendar.tasks.editMode') }}</span>
+          <span *ngIf="isExpanded(task)" style="font-size:12px;color:var(--orange-text);margin-top:2px;display:block">✎ {{ t('calendar.tasks.editMode') }}</span>
         </div>
 
         <!-- Przyciski akcji (tylko dla zadań) -->
@@ -401,7 +401,7 @@ interface CalendarDay {
     .opt-ini { width:20px; height:20px; border-radius:50%; flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; font-size:10px; font-weight:600; background:var(--gray-100); color:var(--gray-700); }
     .opt-team { width:16px; height:16px; flex-shrink:0; fill:none; stroke:var(--gray-500); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
     .ctl { background:var(--gray-50);border:1px solid var(--gray-200);border-radius:8px;padding:4px 10px;font-size:12px;outline:none;cursor:pointer;font-family:inherit }
-    .ctl:focus { border-color:#3BAA5D }
+    .ctl:focus { border-color:var(--orange-strong) }
     @media (max-width: 767px) {
       .cal-title { flex: 1 1 100%; }
       .cal-title + span { display: none; }
@@ -420,7 +420,7 @@ interface CalendarDay {
     .month-cell.other-month { background:var(--gray-50) }
     .month-cell.today { background:color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface)) }
     .day-num { font-size:12px;font-weight:700;color:var(--gray-800);margin-bottom:4px }
-    .month-cell.today .day-num { width:22px;height:22px;background:#3BAA5D;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center }
+    .month-cell.today .day-num { width:22px;height:22px;background:var(--orange-strong);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center }
     .month-cell.other-month .day-num { color:#d1d5db }
     .day-events { display:flex;flex-direction:column;gap:2px }
     .event-chip { display:flex;gap:4px;align-items:center;border-radius:4px;padding:2px 4px;font-size:10px;cursor:pointer;overflow:hidden }
@@ -430,7 +430,7 @@ interface CalendarDay {
     .event-time { font-weight:700;flex-shrink:0 }
     .event-title { overflow:hidden;text-overflow:ellipsis;white-space:nowrap }
     .event-more { font-size:10px;color:var(--gray-400);cursor:pointer;padding:1px 4px }
-    .event-more:hover { color:oklch(from #3baa5d max(l, var(--text-min-l)) c h) }
+    .event-more:hover { color:var(--orange-text) }
 
     /* Week */
     .week-grid { display:grid;grid-template-columns:50px repeat(7,minmax(0,1fr));border-left:1px solid var(--gray-200) }
@@ -439,13 +439,13 @@ interface CalendarDay {
     .wh-day.today { background:color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface)) }
     .wh-dayname { font-size:10px;font-weight:700;color:var(--gray-400);text-transform:uppercase }
     .wh-daynum { font-size:18px;font-weight:700;color:var(--gray-800);margin-top:2px }
-    .today-circle { width:32px;height:32px;background:#3BAA5D;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:16px }
+    .today-circle { width:32px;height:32px;background:var(--orange-strong);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:16px }
     .wt-hour { padding:8px 4px;font-size:10px;color:var(--gray-400);text-align:right;border-right:1px solid var(--gray-200);border-bottom:1px solid var(--gray-100);min-height:60px;background:var(--gray-50) }
     .wt-cell { border-right:1px solid var(--gray-200);border-bottom:1px solid var(--gray-100);min-height:60px;padding:2px;position:relative }
     .wt-cell.today-col { background:color-mix(in srgb, #f0fdf4 var(--tint-mix), var(--surface)) }
     .week-event { border-radius:6px;padding:4px 8px;margin-bottom:2px;cursor:pointer;font-size:12px }
     .lead-event { background:color-mix(in srgb, #eff6ff var(--tint-mix), var(--surface));border-left:3px solid #3b82f6 }
-    .partner-event { background:color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface));border-left:3px solid #3BAA5D }
+    .partner-event { background:color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface));border-left:3px solid var(--orange-strong) }
     .week-event:hover { opacity:.85 }
     .we-time { font-weight:700;font-size:10px }
     .we-title { font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
@@ -459,7 +459,7 @@ interface CalendarDay {
     .ds-line { position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--gray-100) }
     .day-event { border-radius:8px;padding:8px 12px;cursor:pointer }
     .day-event.lead-event { background:color-mix(in srgb, #eff6ff var(--tint-mix), var(--surface));border-left:4px solid #3b82f6 }
-    .day-event.partner-event { background:color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface));border-left:4px solid #3BAA5D }
+    .day-event.partner-event { background:color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface));border-left:4px solid var(--orange-strong) }
     .day-event:hover { opacity:.85 }
     .de-header { display:flex;align-items:center;justify-content:space-between;margin-bottom:2px }
     .de-time { font-size:12px;font-weight:700;color:var(--gray-700) }
@@ -478,15 +478,15 @@ interface CalendarDay {
     .dp-close { background:none;border:none;font-size:18px;color:var(--gray-400);cursor:pointer;margin-left:4px }
     .dp-body { padding:18px 20px;display:flex;flex-direction:column;gap:12px }
     .dp-title { font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:var(--gray-800) }
-    .dp-source { font-size:14px;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h) }
-    .dp-link { color:oklch(from #3baa5d max(l, var(--text-min-l)) c h);font-weight:600;text-decoration:none }
+    .dp-source { font-size:14px;color:var(--orange-text) }
+    .dp-link { color:var(--orange-text);font-weight:600;text-decoration:none }
     .dp-link:hover { text-decoration:underline }
     .dp-row { display:flex;gap:12px;font-size:14px;align-items:flex-start }
     .dp-lbl { color:var(--gray-400);font-size:12px;min-width:100px;flex-shrink:0 }
     .ef-row { display:flex;flex-direction:column;gap:4px }
     .ef-lbl { font-size:12px;font-weight:600;color:var(--gray-500) }
     .ef-input { border:1px solid var(--gray-300);border-radius:7px;padding:8px 10px;font-size:14px;outline:none;font-family:inherit;background:var(--surface);width:100%;box-sizing:border-box }
-    .ef-input:focus { border-color:#3BAA5D }
+    .ef-input:focus { border-color:var(--orange-strong) }
 
     /* Tasks view */
     .task-item { border:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));border-radius:10px;padding:12px 14px;margin-bottom:8px;background:var(--surface);border-left:4px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));transition:box-shadow .15s; }
@@ -497,11 +497,11 @@ interface CalendarDay {
     .task-item.task-overdue { background:color-mix(in srgb, #fef2f2 var(--tint-mix), var(--surface));border-left-color:#dc2626; }
     .task-item.task-closed { opacity:.6;background:var(--gray-50); }
     .task-item.task-readonly { opacity:.55;background:var(--gray-50);cursor:default; }
-    .task-item.task-expanded { border-left-color:#3BAA5D;box-shadow:0 2px 12px rgba(59,170,93,.12); }
+    .task-item.task-expanded { border-left-color:var(--orange-strong);box-shadow:0 2px 12px color-mix(in srgb, var(--orange-strong) 12%, transparent); }
     .task-date-col { display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:52px;padding-right:12px;border-right:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));flex-shrink:0;text-align:center; }
     .task-date-day { font-size:22px;font-weight:800;color:var(--gray-800);line-height:1; }
     .task-date-mon { font-size:10px;color:var(--gray-500);text-transform:uppercase;letter-spacing:.04em;margin-top:1px; }
-    .task-date-time { font-size:12px;font-weight:700;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h);margin-top:4px; }
+    .task-date-time { font-size:12px;font-weight:700;color:var(--orange-text);margin-top:4px; }
     .task-date-none { font-size:10px;color:#d1d5db;font-style:italic;text-align:center; }
     .task-status-badge { font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;text-transform:uppercase;letter-spacing:.04em; }
     .task-st-new { background:var(--gray-100);color:var(--gray-500); }
@@ -515,7 +515,7 @@ interface CalendarDay {
     .priority-important { background:color-mix(in srgb, #ffedd5 var(--tint-mix), var(--surface));color:oklch(from #c2410c max(l, var(--text-min-l)) c h); }
     .priority-medium { background:color-mix(in srgb, #fef9c3 var(--tint-mix), var(--surface));color:oklch(from #854d0e max(l, var(--text-min-l)) c h); }
     .priority-low { background:color-mix(in srgb, #dbeafe var(--tint-mix), var(--surface));color:oklch(from #1e40af max(l, var(--text-min-l)) c h); }
-    .task-link { color:oklch(from #3baa5d max(l, var(--text-min-l)) c h);font-weight:600;text-decoration:none; }
+    .task-link { color:var(--orange-text);font-weight:600;text-decoration:none; }
     .task-link:hover { text-decoration:underline; }
   `],
 })

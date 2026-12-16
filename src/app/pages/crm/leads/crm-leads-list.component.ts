@@ -914,8 +914,8 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
     .kol-empty { font-size:12px; color:var(--gray-300); text-align:center; padding:16px 8px; border:1.5px dashed var(--gray-200); border-radius:8px; }
 
     .lead-card { background:var(--surface); border:1px solid var(--gray-200); border-radius:10px; padding:10px 12px; cursor:pointer; transition:all .15s; }
-    .lead-card:hover { border-color:#a8d9b6; box-shadow:0 4px 12px rgba(59,170,93,.1); transform:translateY(-1px); }
-    .lead-card.selected { border-color:var(--orange); box-shadow:0 0 0 2px rgba(59,170,93,.15); }
+    .lead-card:hover { border-color:#a8d9b6; box-shadow:0 4px 12px color-mix(in srgb, var(--orange-strong) 10%, transparent); transform:translateY(-1px); }
+    .lead-card.selected { border-color:var(--orange); box-shadow:var(--ring-field); }
     .logo-circle { display:inline-block;width:22px;height:22px;border-radius:50%;background-size:cover;background-position:center;background-repeat:no-repeat;flex-shrink:0;border:1px solid var(--gray-200);background-color:var(--gray-50); }
     .lead-company { font-size:12px; font-weight:700; color:var(--gray-900); margin-bottom:2px; display:flex; align-items:center; gap:4px; }
     .lead-contact { font-size:12px; color:var(--gray-500); margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }

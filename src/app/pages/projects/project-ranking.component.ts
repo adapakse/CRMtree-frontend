@@ -308,16 +308,16 @@ function monthRange(offset: number): { from: string; to: string } {
     .week { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px; height:100%; }
     .week-total { font-size:12px; font-weight:700; color:var(--gray-700); }
     .bar { width:100%; max-width:72px; display:flex; flex-direction:column; border-radius:6px 6px 0 0; overflow:hidden; background:var(--gray-100); min-height:2px; }
-    .bar-on-time { background:#3BAA5D; }
+    .bar-on-time { background:var(--orange-strong); }
     .bar-late { background:#DC2626; }
     .week-label { font-size:12px; color:var(--gray-500); white-space:nowrap; }
     .trend-legend { display:flex; gap:16px; margin-top:12px; font-size:12px; color:var(--gray-600); }
     .dot { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; }
-    .dot.on-time { background:#3BAA5D; }
+    .dot.on-time { background:var(--orange-strong); }
     .dot.late { background:#DC2626; }
     .progress { display:flex; align-items:center; gap:8px; min-width:140px; }
     .progress-track { flex:1; height:6px; border-radius:4px; background:var(--gray-100); overflow:hidden; }
-    .progress-fill { height:100%; background:#3BAA5D; }
+    .progress-fill { height:100%; background:var(--orange-strong); }
     .pill-delayed { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; font-weight:600; color:#B91C1C; background:#FEE2E2; border:var(--pill-border); }
     .legend { margin:0; display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--gray-600); max-width:900px; }
     .legend div { display:flex; gap:8px; }

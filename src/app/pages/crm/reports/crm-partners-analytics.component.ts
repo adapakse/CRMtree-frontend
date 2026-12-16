@@ -95,7 +95,7 @@ type CompareMode = 'yoy' | 'qoq' | 'mom' | 'custom';
     </div>
   </div>
 
-  <div *ngIf="loading" style="height:3px;background:linear-gradient(90deg,#3BAA5D,#86efac);border-radius:2px;margin-bottom:16px"></div>
+  <div *ngIf="loading" style="height:3px;background:linear-gradient(90deg,var(--orange-strong),#86efac);border-radius:2px;margin-bottom:16px"></div>
 
   <div *ngIf="!loading && !data" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;color:var(--gray-400)">
     <div class="ico-tile ico-tile--lg" style="margin:0 auto 12px"><i class="ei ei-chart"></i></div>
@@ -173,7 +173,7 @@ type CompareMode = 'yoy' | 'qoq' | 'mom' | 'custom';
           </select>
           <div style="display:flex;gap:12px;font-size:12px">
             <span style="display:flex;align-items:center;gap:4px">
-              <span style="width:9px;height:9px;background:#3BAA5D;border-radius:2px;display:inline-block"></span>
+              <span style="width:9px;height:9px;background:var(--orange-strong);border-radius:2px;display:inline-block"></span>
               {{labelA}}
             </span>
             <span *ngIf="data.b" style="display:flex;align-items:center;gap:4px">
@@ -392,7 +392,7 @@ type CompareMode = 'yoy' | 'qoq' | 'mom' | 'custom';
     .btn-sm { height:36px; }
     .seg { display:flex;align-items:center;height:36px;box-sizing:border-box;background:var(--gray-100);border-radius:12px;padding:4px;gap:4px }
     .mode-btn { height:28px;background:none;border:none;padding:0 12px;border-radius:9px;font-size:12px;font-weight:600;color:var(--gray-500);cursor:pointer;font-family:inherit }
-    .mode-active  { background:var(--surface);color:oklch(from #3baa5d max(l, var(--text-min-l)) c h);box-shadow:0 1px 3px rgba(0,0,0,.1) }
+    .mode-active  { background:var(--surface);color:var(--orange-text);box-shadow:0 1px 3px rgba(0,0,0,.1) }
     .mode-year-b  { background:var(--surface);color:oklch(from #3b82f6 max(l, var(--text-min-l)) c h);box-shadow:0 1px 3px rgba(0,0,0,.1) }
     .kpi-card { background:var(--surface);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow-sm) }
     .kpi-lbl { font-size:12px;color:var(--gray-400);font-weight:500;margin-bottom:6px }

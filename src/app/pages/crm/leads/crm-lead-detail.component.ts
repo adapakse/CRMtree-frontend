@@ -296,7 +296,7 @@ interface WhatsappConvUiState {
 
         <!-- Nowa aktywność form -->
         <div *ngIf="showNewActivity" class="lead-form-box" style="margin-bottom:12px">
-          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h);display:flex;align-items:center;gap:4px">
+          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--orange-text);display:flex;align-items:center;gap:4px">
             <wt-act-type-icon [type]="actForm.type"></wt-act-type-icon> {{actTypeName(actForm.type)}}
           </div>
           <!-- Edytowalny tytuł tylko dla Spotkania i Maila (Mail ma osobny formularz w zakładce „Maile") -->
@@ -320,12 +320,12 @@ interface WhatsappConvUiState {
                   <div *ngFor="let p of computedDueDatePresets"
                        style="padding:8px 12px;font-size:12px;cursor:pointer;border-bottom:1px solid var(--gray-100);white-space:nowrap"
                        [style.background]="actDueDatePreset===p.value ? 'color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface))' : 'var(--surface)'"
-                       [style.color]="actDueDatePreset===p.value ? 'oklch(from #3baa5d max(l, var(--text-min-l)) c h)' : 'var(--gray-700)'"
+                       [style.color]="actDueDatePreset===p.value ? 'var(--orange-text)' : 'var(--gray-700)'"
                        [style.fontWeight]="actDueDatePreset===p.value ? '600' : '400'"
                        (mousedown)="selectDueDatePreset(p.value)">{{p.label}}</div>
                   <div style="padding:8px 12px;font-size:12px;cursor:pointer;white-space:nowrap"
                        [style.background]="actDueDatePreset==='custom' ? 'color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface))' : 'var(--surface)'"
-                       [style.color]="actDueDatePreset==='custom' ? 'oklch(from #3baa5d max(l, var(--text-min-l)) c h)' : 'var(--gray-700)'"
+                       [style.color]="actDueDatePreset==='custom' ? 'var(--orange-text)' : 'var(--gray-700)'"
                        [style.fontWeight]="actDueDatePreset==='custom' ? '600' : '400'"
                        (mousedown)="selectDueDatePreset('custom')"><i class="ei ei-calendar"></i> {{ t('activity.customDate') }}</div>
                 </div>
@@ -472,7 +472,7 @@ interface WhatsappConvUiState {
         <!-- INLINE COMPOSE -->
         <div *ngIf="showEmailCompose" class="lead-form-box" style="margin-bottom:16px">
           <div style="display:flex;align-items:center;justify-content:space-between">
-            <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h);display:flex;align-items:center;gap:4px"><i class="ei ei-mail"></i> {{ t('email.new') }}</div>
+            <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--orange-text);display:flex;align-items:center;gap:4px"><i class="ei ei-mail"></i> {{ t('email.new') }}</div>
             <button class="close-btn" style="font-size:14px" [disabled]="sendingEmail" (click)="showEmailCompose=false" [attr.aria-label]="'actions.close' | transloco">✕</button>
           </div>
           <!-- Provider row — always visible when compose is open. Every user connects
@@ -669,10 +669,10 @@ interface WhatsappConvUiState {
         </div>
 
         <div *ngIf="whatsappConfigured===true" id="wa-new-message" class="lead-form-box">
-          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h);display:flex;align-items:center;gap:4px"><i class="ei ei-message"></i> {{ t('whatsapp.newMessage') }}</div>
+          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--orange-text);display:flex;align-items:center;gap:4px"><i class="ei ei-message"></i> {{ t('whatsapp.newMessage') }}</div>
 
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <div style="display:inline-flex;align-items:center;border:1.5px solid #3BAA5D;background:color-mix(in srgb, #f0fdf4 var(--tint-mix), var(--surface));border-radius:8px;overflow:hidden">
+            <div style="display:inline-flex;align-items:center;border:1.5px solid var(--orange-strong);background:color-mix(in srgb, #f0fdf4 var(--tint-mix), var(--surface));border-radius:8px;overflow:hidden">
               <span style="padding:4px 10px;font-size:12px;color:var(--gray-700)">{{ t('whatsapp.from') }} <strong>{{whatsappFromDisplay}}</strong> · WhatsApp</span>
             </div>
           </div>
@@ -816,7 +816,7 @@ interface WhatsappConvUiState {
             <div [id]="'sms-scroll-lead-' + smsDomId(conv.number)" style="max-height:360px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--gray-50)">
               <div *ngIf="!conv.messages.length" style="font-size:12px;color:var(--gray-400);text-align:center;padding:12px 0">{{ t('sms.emptyConversation') }}</div>
               <div *ngFor="let m of conv.messages" style="display:flex" [style.justify-content]="m.direction==='outbound' ? 'flex-end' : 'flex-start'">
-                <div [style.background]="m.direction==='outbound' ? '#3BAA5D' : 'var(--surface)'"
+                <div [style.background]="m.direction==='outbound' ? 'var(--orange-strong)' : 'var(--surface)'"
                      [style.color]="m.direction==='outbound' ? 'white' : 'var(--ink-strong)'"
                      [style.border]="m.direction==='outbound' ? 'none' : '1px solid #e5e7eb'"
                      style="max-width:75%;border-radius:12px;padding:8px 12px;font-size:14px;white-space:pre-wrap;box-shadow:0 1px 2px rgba(0,0,0,.06)">
@@ -1759,17 +1759,17 @@ interface WhatsappConvUiState {
     .act-item:hover { background:color-mix(in srgb, #f0fdf4 var(--tint-mix), var(--surface)); }
     .act-item.act-closed { opacity:.6; }
     .act-item.act-overdue { border-left:3px solid #ef4444; padding-left:8px; }
-    .act-item.act-today { border-left:3px solid #3BAA5D; padding-left:8px; }
+    .act-item.act-today { border-left:3px solid var(--orange-strong); padding-left:8px; }
     /* Cienka obwódka: biały kafelek na białym panelu odcinał się samym cieniem i ginął w tle. */
     .act-card { background:var(--surface); border:1px solid var(--gray-200); border-radius:14px; box-shadow:var(--shadow-sm); padding:12px 16px; margin-bottom:12px; position:relative; transition:box-shadow .15s; flex-shrink:0; }
     .act-card:hover { box-shadow:0 7px 18px rgba(0,0,0,0.099); }
     .act-card.act-card-editable { cursor:pointer; }
     .act-card.act-card-closed { opacity:.65; }
     .act-card.act-card-overdue { border-left:3px solid #ef4444; }
-    .act-card.act-card-today { border-left:3px solid #3BAA5D; }
+    .act-card.act-card-today { border-left:3px solid var(--orange-strong); }
     .act-card-body { margin-top:4px; font-size:12px; color:var(--gray-500); overflow-wrap:break-word; }
     .act-body-clamp { display:-webkit-box; -webkit-line-clamp:7; -webkit-box-orient:vertical; overflow:hidden; }
-    .act-expand-btn { background:none; border:none; cursor:pointer; font-size:10px; color:oklch(from #3baa5d max(l, var(--text-min-l)) c h); padding:2px 0; font-weight:600; display:inline-flex; align-items:center; gap:4px; }
+    .act-expand-btn { background:none; border:none; cursor:pointer; font-size:10px; color:var(--orange-text); padding:2px 0; font-weight:600; display:inline-flex; align-items:center; gap:4px; }
     .act-type-name { font-size:12px; font-weight:600; color:var(--gray-700); }
     .act-card-controls { display:flex; gap:4px; margin-top:8px; opacity:0; transition:opacity .15s; }
     .act-card:hover .act-card-controls { opacity:1; }
@@ -1801,7 +1801,7 @@ interface WhatsappConvUiState {
     .act-sel:focus, .act-input:focus { border-color:var(--orange); box-shadow:var(--ring-field); }
     .empty-act { color:var(--gray-400); font-size:12px; text-align:center; padding:24px 0; }
     .wa-body-clamp { display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden; }
-    .wa-expand-btn { background:none; border:none; cursor:pointer; font-size:10px; color:oklch(from #3baa5d max(l, var(--text-min-l)) c h); padding:2px 0; font-weight:600; margin-top:4px; }
+    .wa-expand-btn { background:none; border:none; cursor:pointer; font-size:10px; color:var(--orange-text); padding:2px 0; font-weight:600; margin-top:4px; }
     .wa-mode-switch { display:inline-flex; align-self:flex-start; gap:6px; }
     .wa-window-hint { font-size:12px; color:oklch(from #92400e max(l, var(--text-min-l)) c h); background:color-mix(in srgb, #fffbeb var(--tint-mix), var(--surface)); border-radius:10px; padding:8px 12px; }
     .wa-window-note { font-size:12px; color:oklch(from #92400e max(l, var(--text-min-l)) c h); }

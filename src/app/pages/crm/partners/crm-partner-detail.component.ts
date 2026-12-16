@@ -493,7 +493,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
                                  sourceType="partner" [sourceId]="partnerRouteId" [sourceName]="partner.company"></wt-linked-project-tasks>
         <div class="new-activity-form" *ngIf="showNewActivity">
           <!-- Typ (ustalany kontekstem zakładki, nie wybierany ręcznie — jak w crm-lead-detail.component.ts) -->
-          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h)">
+          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--orange-text)">
             <wt-act-type-icon [type]="actForm.type"></wt-act-type-icon> {{actTypeName(actForm.type)}}
           </div>
           <!-- Edytowalny tytuł tylko dla Spotkania i Maila (Mail ma osobny formularz w zakładce „Maile") -->
@@ -518,12 +518,12 @@ function getMonthRange(preset: string): { from: string; to: string } {
                   <div *ngFor="let p of computedDueDatePresets"
                        style="padding:8px 12px;font-size:12px;cursor:pointer;border-bottom:1px solid var(--gray-100);white-space:nowrap"
                        [style.background]="actDueDatePreset===p.value ? 'color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface))' : 'var(--surface)'"
-                       [style.color]="actDueDatePreset===p.value ? 'oklch(from #3baa5d max(l, var(--text-min-l)) c h)' : 'var(--gray-700)'"
+                       [style.color]="actDueDatePreset===p.value ? 'var(--orange-text)' : 'var(--gray-700)'"
                        [style.fontWeight]="actDueDatePreset===p.value ? '600' : '400'"
                        (mousedown)="selectDueDatePreset(p.value)">{{p.label}}</div>
                   <div style="padding:8px 12px;font-size:12px;cursor:pointer;white-space:nowrap"
                        [style.background]="actDueDatePreset==='custom' ? 'color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface))' : 'var(--surface)'"
-                       [style.color]="actDueDatePreset==='custom' ? 'oklch(from #3baa5d max(l, var(--text-min-l)) c h)' : 'var(--gray-700)'"
+                       [style.color]="actDueDatePreset==='custom' ? 'var(--orange-text)' : 'var(--gray-700)'"
                        [style.fontWeight]="actDueDatePreset==='custom' ? '600' : '400'"
                        (mousedown)="selectDueDatePreset('custom')"><i class="ei ei-calendar"></i> {{ t('activity.customDate') }}</div>
                 </div>
@@ -718,7 +718,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
         <!-- INLINE COMPOSE -->
         <div *ngIf="showEmailCompose" style="background:var(--gray-50);border:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));border-radius:10px;padding:14px;margin-bottom:14px;display:flex;flex-direction:column;gap:8px">
           <div style="display:flex;align-items:center;justify-content:space-between">
-            <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h)"><i class="ei ei-mail"></i> {{ t('email.new') }}</div>
+            <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--orange-text)"><i class="ei ei-mail"></i> {{ t('email.new') }}</div>
             <button style="background:none;border:none;cursor:pointer;color:var(--gray-400);font-size:14px" (click)="showEmailCompose=false" [attr.aria-label]="'actions.close' | transloco">✕</button>
           </div>
           <!-- Provider row — always visible when compose is open. Every user connects
@@ -912,10 +912,10 @@ function getMonthRange(preset: string): { from: string; to: string } {
         </div>
 
         <div *ngIf="whatsappConfigured===true" id="wa-new-message" style="background:var(--gray-50);border:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px">
-          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h)"><i class="ei ei-message"></i> {{ t('whatsapp.newMessage') }}</div>
+          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--orange-text)"><i class="ei ei-message"></i> {{ t('whatsapp.newMessage') }}</div>
 
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <div style="display:inline-flex;align-items:center;border:1.5px solid #3BAA5D;background:color-mix(in srgb, #f0fdf4 var(--tint-mix), var(--surface));border-radius:6px;overflow:hidden">
+            <div style="display:inline-flex;align-items:center;border:1.5px solid var(--orange-strong);background:color-mix(in srgb, #f0fdf4 var(--tint-mix), var(--surface));border-radius:6px;overflow:hidden">
               <span style="padding:4px 10px;font-size:12px;color:var(--gray-700)">{{ t('whatsapp.from') }} <strong>{{whatsappFromDisplay}}</strong> · WhatsApp</span>
             </div>
           </div>
@@ -1059,7 +1059,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
             <div [id]="'sms-scroll-partner-' + smsDomId(conv.number)" style="max-height:360px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--gray-50)">
               <div *ngIf="!conv.messages.length" style="font-size:12px;color:var(--gray-400);text-align:center;padding:12px 0">{{ t('sms.emptyConversation') }}</div>
               <div *ngFor="let m of conv.messages" style="display:flex" [style.justify-content]="m.direction==='outbound' ? 'flex-end' : 'flex-start'">
-                <div [style.background]="m.direction==='outbound' ? '#3BAA5D' : 'var(--surface)'"
+                <div [style.background]="m.direction==='outbound' ? 'var(--orange-strong)' : 'var(--surface)'"
                      [style.color]="m.direction==='outbound' ? 'white' : 'var(--ink-strong)'"
                      [style.border]="m.direction==='outbound' ? 'none' : '1px solid #e5e7eb'"
                      style="max-width:75%;border-radius:12px;padding:8px 12px;font-size:14px;white-space:pre-wrap;box-shadow:0 1px 2px rgba(0,0,0,.06)">
@@ -1184,7 +1184,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
         </div>
         <div *ngIf="linkedDocs.length===0 && partner.crm_uuid"
              style="display:flex;align-items:center;gap:6px;background:color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface));border:1px solid #a7d7b5;border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:12px;color:oklch(from #166534 max(l, var(--text-min-l)) c h)">
-          <span style="font-size:14px;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h)"><i class="ei ei-warn"></i></span>
+          <span style="font-size:14px;color:var(--orange-text)"><i class="ei ei-warn"></i></span>
           <span><strong>{{ t('partnerDetail.documents.noContractTitle') }}</strong> {{ t('partnerDetail.documents.noContractHint') }}</span>
         </div>
         <div *ngIf="linkedDocs.length===0" style="font-size:12px;color:var(--gray-400);text-align:center;padding:8px 0">{{ t('partnerDetail.documents.empty') }}</div>
@@ -1885,10 +1885,10 @@ function getMonthRange(preset: string): { from: string; to: string } {
     .step { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; position:relative; padding-bottom:12px; }
     .step:not(:last-child)::after { content:''; position:absolute; top:14px; left:calc(50% + 16px); right:0; height:2px; background:color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface)); }
     .step-circle { width:28px; height:28px; border-radius:50%; border:2px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface)); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; background:var(--surface); position:relative; z-index:1; transition:all .2s; }
-    .step.done .step-circle { background:#3BAA5D; border-color:#3BAA5D; color:white; }
-    .step.current .step-circle { border-color:#3BAA5D; color:oklch(from #3baa5d max(l, var(--text-min-l)) c h); box-shadow:0 0 0 3px rgba(59,170,93,.15); }
+    .step.done .step-circle { background:var(--orange-strong); border-color:var(--orange-strong); color:white; }
+    .step.current .step-circle { border-color:var(--orange-strong); color:var(--orange-text); box-shadow:var(--ring-field); }
     .step-label { font-size:10px; color:var(--gray-400); text-align:center; }
-    .step.current .step-label { color:oklch(from #3baa5d max(l, var(--text-min-l)) c h); font-weight:700; }
+    .step.current .step-label { color:var(--orange-text); font-weight:700; }
     .step.done .step-label { color:var(--gray-500); }
     .step-tasks-count { font-size:10px; font-weight:700; padding:1px 4px; border-radius:8px; background:var(--gray-100); color:var(--gray-500); }
     .step-tasks-count .all-done { color:oklch(from #22c55e max(l, var(--text-min-l)) c h); }
@@ -1914,7 +1914,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
     .task-item.task-done .task-title { text-decoration:line-through; color:var(--gray-400); }
     .task-check { width:22px; height:22px; border-radius:50%; border:2px solid var(--gray-300); background:var(--surface); display:flex; align-items:center; justify-content:center; font-size:12px; cursor:pointer; flex-shrink:0; font-weight:700; transition:all .15s; }
     .task-item.task-done .task-check { background:#22c55e; border-color:#22c55e; color:white; }
-    .task-check:hover { border-color:#3BAA5D; }
+    .task-check:hover { border-color:var(--orange-strong); }
     .task-body { flex:1; min-width:0; }
     .task-title { font-size:12px; font-weight:600; color:var(--gray-800); display:flex; align-items:center; gap:4px; }
     .task-type-icon { font-size:14px; }
@@ -1960,7 +1960,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
     .prod-row { display:flex; align-items:center; gap:8px; margin-bottom:8px; font-size:12px; }
     .prod-name { width:90px; color:var(--gray-700); font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex-shrink:0; }
     .prod-bar-wrap { flex:1; background:var(--gray-100); border-radius:4px; height:6px; overflow:hidden; }
-    .prod-bar { height:100%; background:#3BAA5D; border-radius:4px; transition:width .4s; }
+    .prod-bar { height:100%; background:var(--orange-strong); border-radius:4px; transition:width .4s; }
     .prod-val { width:64px; text-align:right; color:var(--gray-400); flex-shrink:0; }
     .churn-widget { background:var(--surface); border:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface)); border-radius:12px; padding:14px; flex-shrink:0; }
     .churn-widget-title { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:var(--gray-400); margin-bottom:10px; display:flex; align-items:center; gap:6px; }
@@ -1995,7 +1995,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
     .tab-btn:hover:not(.active) { color:var(--gray-700); }
     .info-grid { font-size:14px; }
     .sub { color:var(--gray-400); }
-    .accent { color:oklch(from #3baa5d max(l, var(--text-min-l)) c h); font-weight:700; }
+    .accent { color:var(--orange-text); font-weight:700; }
     .notes { white-space:pre-line; }
     .dwh-note { white-space:normal; }
     .dwh-note-full { grid-column:1 / -1; }
@@ -2003,12 +2003,12 @@ function getMonthRange(preset: string): { from: string; to: string } {
     .dwh-note ul, .dwh-note ol { margin:4px 0 4px 18px; padding:0; }
     .dwh-note li { margin-bottom:2px; }
     .dwh-note strong, .dwh-note b { font-weight:700; }
-    .dwh-note a { color:oklch(from #3baa5d max(l, var(--text-min-l)) c h); text-decoration:underline; }
+    .dwh-note a { color:var(--orange-text); text-decoration:underline; }
     .opp-section { margin-top:16px; padding-top:12px; border-top:1px solid var(--gray-100); }
     .opp-section h4 { font-size:12px; font-weight:700; margin:0 0 8px; }
     .opp-item { font-size:12px; margin-bottom:6px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
     .opp-title { flex:1; font-weight:600; }
-    .opp-value { font-weight:700; color:oklch(from #3baa5d max(l, var(--text-min-l)) c h); }
+    .opp-value { font-weight:700; color:var(--orange-text); }
     .opp-due { color:var(--gray-400); font-size:12px; }
     .opp-status-badge { font-size:10px; font-weight:700; padding:1px 8px; border-radius:8px; white-space:nowrap; }
     .opp-st-new { background:color-mix(in srgb, #dbeafe var(--tint-mix), var(--surface)); color:oklch(from #1e40af max(l, var(--text-min-l)) c h); }
@@ -2016,7 +2016,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
     .opp-st-closed { background:var(--gray-100); color:var(--gray-500); }
     .opp-type { font-size:10px; font-weight:700; padding:1px 6px; border-radius:6px; background:var(--gray-100); margin-right:4px; }
     .opp-type.upsell { background:color-mix(in srgb, #fef3c7 var(--tint-mix), var(--surface)); color:oklch(from #92400e max(l, var(--text-min-l)) c h); }
-    .opp-value { color:oklch(from #3baa5d max(l, var(--text-min-l)) c h); font-weight:700; }
+    .opp-value { color:var(--orange-text); font-weight:700; }
     .card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
     .card-header h3 { margin:0; }
     .new-activity-form { background:var(--gray-50); border-radius:8px; padding:10px; margin-bottom:12px; margin-top:4px; display:flex; flex-direction:column; gap:8px; }
@@ -2025,7 +2025,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
     .act-actions { display:flex; gap:6px; justify-content:flex-end; }
     .activity-list { display:flex; flex-direction:column; gap:10px; overflow-y:auto; }
     .act-item { display:flex; gap:10px; border-left:3px solid transparent; padding-left:6px; }
-    .act-item.act-today { border-left-color:#3BAA5D; background:color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface)); border-radius:6px; }
+    .act-item.act-today { border-left-color:var(--orange-strong); background:color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface)); border-radius:6px; }
     .act-item.act-overdue { border-left-color:#fca5a5; background:color-mix(in srgb, #fef2f2 var(--tint-mix), var(--surface)); border-radius:6px; }
     .act-item.act-closed { opacity:.65; }
     .act-status-badge { font-size:10px; font-weight:700; padding:1px 8px; border-radius:9px; white-space:nowrap; }
@@ -2059,7 +2059,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
     .suggestion-item:hover { background:var(--gray-50); }
     .empty-act { color:var(--gray-400); font-size:12px; text-align:center; padding:16px; }
     .wa-body-clamp { display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden; }
-    .wa-expand-btn { background:none; border:none; cursor:pointer; font-size:10px; color:oklch(from #3baa5d max(l, var(--text-min-l)) c h); padding:2px 0; font-weight:600; margin-top:4px; }
+    .wa-expand-btn { background:none; border:none; cursor:pointer; font-size:10px; color:var(--orange-text); padding:2px 0; font-weight:600; margin-top:4px; }
     .wa-mode-switch { display:inline-flex; align-self:flex-start; border:1px solid var(--gray-300); border-radius:6px; overflow:hidden; }
     .wa-mode-switch button { background:var(--surface); border:none; padding:4px 12px; font-size:12px; font-weight:600; color:var(--gray-500); cursor:pointer; font-family:inherit; }
     .wa-mode-switch button + button { border-left:1px solid var(--gray-300); }
@@ -2116,10 +2116,10 @@ function getMonthRange(preset: string): { from: string; to: string } {
     .act-sel:focus, .act-input:focus { border-color:var(--orange); box-shadow:var(--shadow-field), var(--ring-field); }
     .act-card { border:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface)); border-radius:10px; padding:12px 14px; background:var(--surface); cursor:pointer; transition:box-shadow .15s; position:relative; }
     .act-card:hover { box-shadow:0 2px 8px rgba(0,0,0,.08); }
-    .act-card.act-card-expanded { border-color:#3BAA5D; }
+    .act-card.act-card-expanded { border-color:var(--orange-strong); }
     .act-card-title { font-size:12px; font-weight:600; color:var(--gray-800); margin-bottom:2px; }
     .act-body-clamp { font-size:12px; color:var(--gray-500); margin-top:6px; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
-    .act-expand-btn { background:none; border:none; cursor:pointer; font-size:10px; color:oklch(from #3baa5d max(l, var(--text-min-l)) c h); padding:2px 0; margin-top:4px; font-weight:600; display:inline-flex; align-items:center; gap:4px; }
+    .act-expand-btn { background:none; border:none; cursor:pointer; font-size:10px; color:var(--orange-text); padding:2px 0; margin-top:4px; font-weight:600; display:inline-flex; align-items:center; gap:4px; }
     .act-type-name { font-size:12px; font-weight:600; color:var(--gray-700); }
     .act-card-body { overflow-wrap:break-word; }
     .act-card-controls { display:flex; gap:4px; align-items:center; flex-shrink:0; margin-top:8px; }

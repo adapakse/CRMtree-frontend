@@ -1664,7 +1664,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
       width: 100%; padding: 8px 10px; border: 1px solid var(--gray-300);
       border-radius: 6px; font-size: 14px; background: var(--surface); box-sizing: border-box;
     }
-    .field input:focus, .field textarea:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 2px rgba(59,170,93,.15); }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--orange); box-shadow: var(--ring-field); }
     .field textarea {
       width: 100%; padding: 8px 10px; border: 1px solid var(--gray-300);
       border-radius: 6px; font-size: 14px; background: var(--surface); box-sizing: border-box;

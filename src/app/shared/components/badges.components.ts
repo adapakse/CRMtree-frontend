@@ -116,7 +116,7 @@ export class GroupPillComponent {
     .av {
       display: flex; align-items: center; justify-content: center;
       border-radius: 50%;
-      background: rgba(59,170,93,.16);
+      background: color-mix(in srgb, var(--orange-strong) 16%, transparent);
       color: var(--orange-dark, #2F8F4D);
       font-weight: 600;
       line-height: 1;

@@ -35,7 +35,7 @@ export interface TabItem {
     .tab:hover { color: var(--gray-800); }
     .tab.active { color: var(--orange-dark); font-weight: 600; border-bottom-color: var(--orange); }
     .count { background: var(--gray-100); color: var(--gray-500); border-radius: 999px; padding: 1px 8px; font-size: 12px; font-weight: 600; }
-    .tab.active .count { background: rgba(59,170,93,.16); color: var(--orange-dark); }
+    .tab.active .count { background: color-mix(in srgb, var(--orange-strong) 16%, transparent); color: var(--orange-dark); }
   `],
 })
 export class TabsComponent {

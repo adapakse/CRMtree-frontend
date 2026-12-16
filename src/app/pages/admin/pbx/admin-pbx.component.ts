@@ -221,7 +221,7 @@ interface PbxUserRow {
     .ap-uemail { font-size: 12px; color: var(--text-muted, var(--gray-500)); margin-top: 2px; }
     .ap-role   { font-size: 12px; background: var(--bg-muted, var(--gray-100));
                  padding: 2px 8px; border-radius: 10px; color: var(--text, var(--ink-strong)); }
-    .ap-phone  { font-weight: 600; color: var(--orange, oklch(from #3baa5d max(l, var(--text-min-l)) c h)); font-family: monospace; }
+    .ap-phone  { font-weight: 600; color: var(--orange, var(--orange-text)); font-family: monospace; }
     .ap-none   { color: var(--text-muted, var(--gray-500)); }
     .ap-date   { font-size: 12px; color: var(--text-muted, var(--gray-500)); }
 
@@ -250,7 +250,7 @@ interface PbxUserRow {
     .ap-modal-footer { padding: 16px 24px; border-top: 1px solid var(--border, var(--gray-200));
                        display: flex; justify-content: flex-end; gap: 8px; }
 
-    .ap-hint { background: var(--orange-pale, color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface))); border-left: 3px solid var(--orange, #3BAA5D);
+    .ap-hint { background: var(--orange-pale, color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface))); border-left: 3px solid var(--orange, var(--orange-strong));
                padding: 10px 14px; font-size: 12px; color: var(--text, var(--ink-strong));
                border-radius: 10px; margin-bottom: 20px; line-height: 1.6; }
 

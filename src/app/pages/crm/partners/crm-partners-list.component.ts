@@ -70,7 +70,7 @@ type SortDir = 'asc' | 'desc';
     <button (click)="clearFilters()" style="background:none;border:none;cursor:pointer;color:var(--orange-dark);font-size:12px;margin-left:4px">✕ {{ t('partnersList.reportFilter.clear') }}</button>
   </div>
 
-  <div *ngIf="loading" style="height:3px;background:linear-gradient(90deg,#3BAA5D,#86efac)"></div>
+  <div *ngIf="loading" style="height:3px;background:linear-gradient(90deg,var(--orange-strong),#86efac)"></div>
 
   <!-- ══ KARTY ══ -->
   <div *ngIf="!loading && viewMode==='cards'" class="cards-grid">

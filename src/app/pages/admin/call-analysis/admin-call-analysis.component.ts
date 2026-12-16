@@ -98,7 +98,7 @@ interface CallAnalysisRow {
     </div>
     <div style="height:6px;background:color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));border-radius:3px;overflow:hidden">
       <div [style.width.%]="batchProgress.total ? ((batchProgress.done + batchProgress.errors) / batchProgress.total * 100) : 0"
-           style="height:100%;background:#3BAA5D;border-radius:3px;transition:width 0.3s ease"></div>
+           style="height:100%;background:var(--orange-strong);border-radius:3px;transition:width 0.3s ease"></div>
     </div>
   </div>
 
@@ -510,7 +510,7 @@ interface CallAnalysisRow {
     <div style="display:flex;align-items:flex-start;justify-content:space-between;padding:14px 18px 12px;border-bottom:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));flex-shrink:0">
       <div style="display:flex;flex-direction:column;gap:4px">
         <span style="font-size:10px;color:var(--gray-400);font-weight:700;text-transform:uppercase;letter-spacing:.6px"><i class="ei ei-search"></i> {{ t('callAnalysis.inspect.title') }}</span>
-        <span style="font-size:16px;font-weight:700;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h)">
+        <span style="font-size:16px;font-weight:700;color:var(--orange-text)">
           {{inspectRow.company_name || '—'}}
           <span style="font-size:12px;font-weight:400;color:var(--gray-400);font-family:monospace"> · {{inspectRow.nip}}</span>
         </span>
@@ -681,7 +681,7 @@ interface CallAnalysisRow {
       .ca-total { margin-left:0; }
     }
     .ca-num { width:64px; height:36px; box-sizing:border-box; padding:0 12px; font-family:inherit; font-size:12px; border:1px solid var(--gray-200); border-radius:12px; background:var(--surface); box-shadow:0 1px 2px rgba(0,0,0,.05); color:var(--gray-800); }
-    .ca-num:focus { outline:none; border-color:var(--orange); box-shadow:0 0 0 3px rgba(59,170,93,.2); }
+    .ca-num:focus { outline:none; border-color:var(--orange); box-shadow:var(--ring-field); }
     .ca-bulk-btn { display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 14px; background:rgba(255,255,255,0.15); color:white; border:1px solid rgba(255,255,255,0.3); border-radius:10px; font-size:12px; font-weight:500; font-family:inherit; cursor:pointer; }
     .ca-bulk-btn:hover { background:rgba(255,255,255,0.25); }
     .ca-bulk-del { background:rgba(239,68,68,0.3); color:#fca5a5; border-color:rgba(239,68,68,0.4); }
@@ -712,7 +712,7 @@ interface CallAnalysisRow {
       display: inline-flex; align-items: center; justify-content: center;
       padding: 0; line-height: 1;
     }
-    .ca-info:hover { background: color-mix(in srgb, #f0f9ff var(--tint-mix), var(--surface)); border-color: #3BAA5D; color: oklch(from #3baa5d max(l, var(--text-min-l)) c h); }
+    .ca-info:hover { background: color-mix(in srgb, #f0f9ff var(--tint-mix), var(--surface)); border-color: var(--orange-strong); color: var(--orange-text); }
     .ca-info-tip {
       display: none;
       position: absolute;
@@ -758,7 +758,7 @@ interface CallAnalysisRow {
       margin-bottom: 8px;
       user-select: none;
     }
-    .transcript-toggle:hover { color: oklch(from #3baa5d max(l, var(--text-min-l)) c h); }
+    .transcript-toggle:hover { color: var(--orange-text); }
     .transcript-body {
       padding: 12px 14px;
       font-size: 12px;
@@ -776,7 +776,7 @@ interface CallAnalysisRow {
       display: inline-block;
       width: 16px; height: 16px;
       border: 2px solid color-mix(in srgb, #bbf7d0 var(--tint-mix), var(--surface));
-      border-top-color: #3BAA5D;
+      border-top-color: var(--orange-strong);
       border-radius: 50%;
       animation: ca-spin-kf 0.75s linear infinite;
       vertical-align: middle;

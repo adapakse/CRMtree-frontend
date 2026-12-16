@@ -71,7 +71,7 @@ interface ThemeOption {
     .dark  { --m-frame: #202124; --m-page: #27282C; --m-card: #313237; --m-line: #45464C; --m-ink: #55565C; --m-on: rgba(255,255,255,.1); --m-shadow: none; }
     .m-app { display: flex; flex: 1; background: var(--m-frame); }
     .m-side { width: 28%; padding: 8px 6px; display: flex; flex-direction: column; gap: 4px; }
-    .m-logo { height: 8px; width: 60%; border-radius: 4px; background: #3BAA5D; margin: 0 0 4px 4px; }
+    .m-logo { height: 8px; width: 60%; border-radius: 4px; background: var(--orange-strong); margin: 0 0 4px 4px; }
     .m-item { height: 6px; border-radius: 4px; background: var(--m-ink); margin: 0 4px; opacity: .8; }
     .m-item.on { height: 10px; margin: 0; background: var(--m-on); border-radius: 4px; position: relative; opacity: 1; }
     .m-item.on::before { content: ''; position: absolute; left: 4px; top: 4px; width: 4px; height: 2px; border-radius: 2px; background: #46B467; }
