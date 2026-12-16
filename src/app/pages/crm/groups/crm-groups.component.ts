@@ -9,11 +9,12 @@ import { ToastService } from '../../../core/services/toast.service';
 import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summary.component';
 import { ConfirmService } from '../../../core/services/confirm.service';
+import { ActivateDirective } from '../../../shared/utils/activate.directive';
 
 @Component({
   selector: 'wt-crm-groups',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
+  imports: [ActivateDirective, CommonModule, RouterModule, FormsModule, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
   providers: [provideTranslocoScope('crm')],
   template: `
 <ng-container *transloco="let t; prefix: 'crm'">
@@ -28,7 +29,7 @@ import { ConfirmService } from '../../../core/services/confirm.service';
   <div *ngIf="!loading" class="groups-grid">
     <div *ngFor="let g of groups" class="group-card"
          [class.highlighted]="g.id === highlightedId"
-         (click)="viewGroup(g)">
+         (click)="viewGroup(g)" wtActivate>
       <div class="gc-header">
         <div class="ico-tile"><i class="ei ei-building"></i></div>
         <div class="gc-title">

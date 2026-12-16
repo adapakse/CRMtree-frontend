@@ -48,6 +48,7 @@ import { describeHttpError } from '../../../core/services/http-error-message';
 import { amountError, scrollToFirstFieldError } from '../../../shared/utils/field-error.util';
 import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../../core/i18n/tenant-default-label.pipe';
 import { ConfirmService } from '../../../core/services/confirm.service';
+import { ActivateDirective } from '../../../shared/utils/activate.directive';
 
 // One WhatsApp conversation = all messages with a single counterpart phone
 // number. Numbers are never merged into each other's history.
@@ -67,7 +68,7 @@ interface WhatsappConvUiState {
 @Component({
   selector: 'wt-crm-lead-detail',
   standalone: true,
-  imports: [PhonePipe, CommonModule, RouterModule, FormsModule, PhoneInputComponent, ActTypeIconComponent, ContactBlockComponent, ActivityCountBadgeComponent, PhoneCallSimulatorComponent, QuillModule,
+  imports: [ActivateDirective, PhonePipe, CommonModule, RouterModule, FormsModule, PhoneInputComponent, ActTypeIconComponent, ContactBlockComponent, ActivityCountBadgeComponent, PhoneCallSimulatorComponent, QuillModule,
             AddToCalendarComponent, LinkedProjectTasksComponent, EntityAttachmentsComponent, PendingAttachmentsComponent, CustomFieldsComponent, WhatsappTemplatePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent, PersonConsentsComponent, TenantDefaultLabelPipe],
   providers: [EmailOauthListenerService, provideTranslocoScope('crm')],
   template: `
@@ -392,7 +393,7 @@ interface WhatsappConvUiState {
              [class.act-card-overdue]="a.status!=='closed' && a.activity_at && isActOverdue(a.activity_at)"
              [class.act-card-today]="a.status!=='closed' && a.activity_at && isActToday(a.activity_at)"
              [class.act-card-editable]="canEdit && inlineEditActId !== a.id"
-             (click)="canEdit && inlineEditActId !== a.id && startInlineEdit(a)">
+             (click)="canEdit && inlineEditActId !== a.id && startInlineEdit(a)" wtActivate>
           <!-- View mode -->
           <ng-container *ngIf="inlineEditActId !== a.id">
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">

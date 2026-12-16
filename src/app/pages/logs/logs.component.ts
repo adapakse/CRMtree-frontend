@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { AuditService } from '../../core/services/api.services';
 import { AuditLog } from '../../core/models/models';
 import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
+import { ActivateDirective } from '../../shared/utils/activate.directive';
 
 const ACTION_ICONS: Record<string, string> = {
   document_created:   'file', document_viewed:    'eye', document_downloaded: 'download',
@@ -20,7 +21,7 @@ const ACTION_ICONS: Record<string, string> = {
 @Component({
   selector: 'wt-logs',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslocoDirective, TranslocoPipe],
+  imports: [ActivateDirective, CommonModule, FormsModule, TranslocoDirective, TranslocoPipe],
   providers: [provideTranslocoScope('admin')],
   template: `
 <ng-container *transloco="let t; prefix: 'admin'">
@@ -78,7 +79,7 @@ const ACTION_ICONS: Record<string, string> = {
         }
 
         @for (log of logs(); track log.id) {
-          <div class="tr" style="grid-template-columns:160px 100px 1fr 180px 120px" (click)="openLog(log)">
+          <div class="tr" style="grid-template-columns:160px 100px 1fr 180px 120px" (click)="openLog(log)" wtActivate>
             <div class="td" style="font-size:12px;color:var(--gray-500);font-family:'Sora',monospace">
               {{ log.created_at | date:'d MMM y, HH:mm:ss' }}
             </div>

@@ -41,6 +41,7 @@ import { LeadStagesService } from '../../../core/services/lead-stages.service';
 import { withdrawOnboardingErrorMessage } from '../onboarding/withdraw-onboarding-error.util';
 import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../../core/i18n/tenant-default-label.pipe';
 import { ConfirmService } from '../../../core/services/confirm.service';
+import { ActivateDirective } from '../../../shared/utils/activate.directive';
 
 // One WhatsApp conversation = all messages with a single counterpart phone
 // number. Numbers are never merged into each other's history.
@@ -73,7 +74,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
 @Component({
   selector: 'wt-crm-partner-detail',
   standalone: true,
-  imports: [PhonePipe, CommonModule, RouterModule, FormsModule, PhoneInputComponent, ActivityCountBadgeComponent, ActTypeIconComponent, ContactBlockComponent, QuillModule,
+  imports: [ActivateDirective, PhonePipe, CommonModule, RouterModule, FormsModule, PhoneInputComponent, ActivityCountBadgeComponent, ActTypeIconComponent, ContactBlockComponent, QuillModule,
             AddToCalendarComponent, LinkedProjectTasksComponent, EntityAttachmentsComponent, PendingAttachmentsComponent, CustomFieldsComponent, WhatsappTemplatePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent, PersonConsentsComponent, TenantDefaultLabelPipe],
   providers: [EmailOauthListenerService, provideTranslocoScope('crm')],
   template: `
@@ -610,7 +611,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
              [class.act-card-expanded]="isActExpanded(a.id)"
              [class.act-card-editable]="canEdit && inlineEditActId!==a.id"
              [class.act-today]="a.status!=='closed' && a.activity_at && isActToday(a.activity_at)"
-             (click)="canEdit && inlineEditActId!==a.id && startInlineEdit(a)">
+             (click)="canEdit && inlineEditActId!==a.id && startInlineEdit(a)" wtActivate>
           <ng-container *ngIf="inlineEditActId!==a.id">
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
               <span style="font-size:16px;display:inline-flex"><wt-act-type-icon [type]="a.type"></wt-act-type-icon></span>

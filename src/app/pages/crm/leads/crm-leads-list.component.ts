@@ -22,6 +22,7 @@ import { amountError, scrollToFirstFieldError } from '../../../shared/utils/fiel
 import { formatCompactAmount } from '../../../shared/utils/amount-format.util';
 import { TenantDefaultLabelPipe } from '../../../core/i18n/tenant-default-label.pipe';
 import { PhonePipe } from '../../../shared/utils/phone-format.util';
+import { ActivateDirective } from '../../../shared/utils/activate.directive';
 
 const ACTIVITY_TYPES_WITH_LABEL = ['task', 'call', 'email', 'meeting', 'note', 'training', 'qbr', 'doc_sent', 'opportunity'];
 const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketing' };
@@ -30,7 +31,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
   selector: 'wt-crm-leads-list',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PhonePipe, CommonModule, RouterModule, FormsModule, ActTypeIconComponent, PhoneInputComponent, TranslocoDirective, TranslocoPipe, TenantDefaultLabelPipe],
+  imports: [ActivateDirective, PhonePipe, CommonModule, RouterModule, FormsModule, ActTypeIconComponent, PhoneInputComponent, TranslocoDirective, TranslocoPipe, TenantDefaultLabelPipe],
   providers: [provideTranslocoScope('crm')],
   template: `
 <ng-container *transloco="let t; prefix: 'crm'">
@@ -179,7 +180,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
         <div class="kol-cards">
           <div *ngFor="let lead of leadsFor(col.key); trackBy:trackById"
                class="lead-card" [class.selected]="selected?.id===lead.id" [class.lead-card-held]="lead.hold_active"
-               (click)="selectLead(lead)">
+               (click)="selectLead(lead)" wtActivate>
             <div class="lead-company" style="display:flex;align-items:center;gap:6px">
               <span *ngIf="hasLogo(lead)" class="logo-circle" [style.background-image]="logoSasMap[lead.id] || ''"></span>
               {{ lead.company }}<span *ngIf="lead.hot" class="hot-dot">🔥</span><span *ngIf="lead.hold_active" class="hold-badge" [title]="lead.hold_reason | tenantLabel:'holdReasons'">⏸️ {{ t('leadsList.kanban.holdBadge') }}</span><span *ngIf="lead.stage==='onboarded'" [title]="t('leadsList.kanban.onboardedTitle')" style="font-size:10px;background:color-mix(in srgb, #dcfce7 var(--tint-mix), var(--surface));color:oklch(from #15803d max(l, var(--text-min-l)) c h);border-radius:6px;padding:1px 4px;margin-left:4px;font-weight:700;vertical-align:middle">✓ {{ t('leadsList.kanban.partnerBadge') }}</span>
@@ -223,7 +224,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
         <div class="kol-cards">
           <div *ngFor="let lead of closedLeads(); trackBy:trackById"
                class="lead-card" [class.selected]="selected?.id===lead.id"
-               (click)="selectLead(lead)">
+               (click)="selectLead(lead)" wtActivate>
             <div class="lead-company">{{ lead.company }}</div>
             <div class="lead-contact" *ngIf="lead.contact_name">{{ lead.contact_name }}</div>
             <div class="lead-value" *ngIf="lead.value_pln">{{ lead.value_pln | number:'1.0-0' }} {{ lead.annual_turnover_currency || 'PLN' }}</div>
@@ -685,7 +686,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
                class="tl-item"
                [class.tl-item-past]="group.isPast"
                [class.tl-item-today]="group.isToday"
-               (click)="openMeetingDetail(m)">
+               (click)="openMeetingDetail(m)" wtActivate>
 
             <!-- Time column -->
             <div class="tl-item-time-col">

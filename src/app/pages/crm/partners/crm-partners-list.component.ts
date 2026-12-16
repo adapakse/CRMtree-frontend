@@ -9,13 +9,14 @@ import { scrollToFirstError } from '../../../shared/forms/form-errors';
 import { CrmApiService, Partner, PartnerStatus, PARTNER_STATUS_LABELS, CrmUser, PartnersReportPartner } from '../../../core/services/crm-api.service';
 import { AuthService } from '../../../core/auth/auth.service';
 import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
+import { ActivateDirective } from '../../../shared/utils/activate.directive';
 
 type SortDir = 'asc' | 'desc';
 
 @Component({
   selector: 'wt-crm-partners-list',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
+  imports: [ActivateDirective, CommonModule, RouterModule, FormsModule, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
   providers: [provideTranslocoScope('crm')],
   template: `
 <ng-container *transloco="let t; prefix: 'crm'">
@@ -74,7 +75,7 @@ type SortDir = 'asc' | 'desc';
 
   <!-- ══ KARTY ══ -->
   <div *ngIf="!loading && viewMode==='cards'" class="cards-grid">
-    <div *ngFor="let p of partners" class="partner-card" (click)="goPartner(p.id, p.crm_uuid)">
+    <div *ngFor="let p of partners" class="partner-card" (click)="goPartner(p.id, p.crm_uuid)" wtActivate>
       <div class="pc-top">
         <div class="pc-company">
           {{p.dwh_company_name || p.company}}

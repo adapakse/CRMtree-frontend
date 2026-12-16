@@ -13,6 +13,7 @@ import {
 import { AuthService } from '../../../core/auth/auth.service';
 import { TooltipComponent } from '../../../shared/components/tooltip/tooltip.component';
 import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
+import { ActivateDirective } from '../../../shared/utils/activate.directive';
 
 const CHURN_RISK_LEVELS = ['critical', 'high', 'medium', 'low'];
 
@@ -55,7 +56,7 @@ function healthColor(engagement: number): string {
   selector: 'wt-crm-reports-partners',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, FormsModule, RouterModule, TooltipComponent, TranslocoDirective, TranslocoPipe],
+  imports: [ActivateDirective, CommonModule, FormsModule, RouterModule, TooltipComponent, TranslocoDirective, TranslocoPipe],
   providers: [provideTranslocoScope('crm')],
   template: `
 <ng-container *transloco="let t; prefix: 'crm'">
@@ -116,29 +117,29 @@ function healthColor(engagement: number): string {
 
   <!-- KPI ROW -->
   <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px">
-    <div class="stat-card stat-clickable" (click)="goToPartners()" [title]="t('reports.partners.kpi.showPartnersTooltip')">
+    <div class="stat-card stat-clickable" (click)="goToPartners()" [title]="t('reports.partners.kpi.showPartnersTooltip')" wtActivate>
       <div class="stat-val" style="color:var(--orange-text);font-size:20px">{{ kpi.gross_turnover_pln | number:'1.0-0' }}</div>
       <div class="stat-lbl">{{ t('reports.partners.grossTurnoverPln') }}<wt-tooltip key="crm.partners.kpi.gross_turnover"></wt-tooltip></div>
       <div class="stat-trend" *ngIf="prevKpi" [style.color]="kpi.gross_turnover_pln >= prevKpi.gross_turnover_pln ? 'oklch(from #16a34a max(l, var(--text-min-l)) c h)' : 'oklch(from #dc2626 max(l, var(--text-min-l)) c h)'">
         {{ kpi.gross_turnover_pln >= (prevKpi?.gross_turnover_pln||0) ? '↑' : '↓' }} {{ t('reports.partners.kpi.vsPrevious', { delta: deltaLabel(kpi.gross_turnover_pln, prevKpi?.gross_turnover_pln||0) }) }}
       </div>
     </div>
-    <div class="stat-card stat-clickable" (click)="goToPartners()" [title]="t('reports.partners.kpi.showPartnersTooltip')">
+    <div class="stat-card stat-clickable" (click)="goToPartners()" [title]="t('reports.partners.kpi.showPartnersTooltip')" wtActivate>
       <div class="stat-val" style="color:oklch(from #22c55e max(l, var(--text-min-l)) c h);font-size:20px">{{ kpi.revenue_pln | number:'1.0-0' }}</div>
       <div class="stat-lbl">{{ t('reports.partners.kpi.revenueMarginPln') }}<wt-tooltip key="crm.partners.kpi.revenue"></wt-tooltip></div>
       <div class="stat-trend" style="color:var(--gray-400)">{{ t('reports.partners.marginShare', { percent: (kpi.margin_pct | number:'1.0-1') }) }}</div>
     </div>
-    <div class="stat-card stat-clickable" (click)="goToPartners()" [title]="t('reports.partners.kpi.showPartnersTooltip')">
+    <div class="stat-card stat-clickable" (click)="goToPartners()" [title]="t('reports.partners.kpi.showPartnersTooltip')" wtActivate>
       <div class="stat-val" style="color:oklch(from #3b82f6 max(l, var(--text-min-l)) c h);font-size:20px">{{ kpi.fees_pln | number:'1.0-0' }}</div>
       <div class="stat-lbl">{{ t('reports.partners.kpi.feesPln') }}<wt-tooltip key="crm.partners.kpi.fees"></wt-tooltip></div>
       <div class="stat-trend" style="color:var(--gray-400)">{{ t('reports.partners.kpi.feeRateShare', { percent: (kpi.fee_rate_pct | number:'1.0-1') }) }}</div>
     </div>
-    <div class="stat-card stat-clickable" (click)="goToPartners()" [title]="t('reports.partners.kpi.showPartnersTooltip')">
+    <div class="stat-card stat-clickable" (click)="goToPartners()" [title]="t('reports.partners.kpi.showPartnersTooltip')" wtActivate>
       <div class="stat-val" style="color:#A855F7;font-size:20px">{{ kpi.transactions_count | number }}</div>
       <div class="stat-lbl">{{ t('partnerDetail.sales.kpi.transactions') }}<wt-tooltip key="crm.partners.kpi.transactions"></wt-tooltip></div>
       <div class="stat-trend" style="color:var(--gray-400)">{{ t('reports.partners.kpi.productsCount', { count: (kpi.pax_count | number) }) }}</div>
     </div>
-    <div class="stat-card stat-clickable" (click)="goToPartners()" [title]="t('reports.partners.kpi.showPartnersTooltip')">
+    <div class="stat-card stat-clickable" (click)="goToPartners()" [title]="t('reports.partners.kpi.showPartnersTooltip')" wtActivate>
       <div class="stat-val" style="color:oklch(from #f59e0b max(l, var(--text-min-l)) c h);font-size:20px">{{ kpi.partners_count }}</div>
       <div class="stat-lbl">{{ t('reports.partners.kpi.activePartners') }}<wt-tooltip key="crm.partners.kpi.active_partners"></wt-tooltip></div>
       <div class="stat-trend" *ngIf="prevKpi" [style.color]="kpi.gross_turnover_pln >= (prevKpi?.gross_turnover_pln||0) ? 'oklch(from #16a34a max(l, var(--text-min-l)) c h)' : 'oklch(from #dc2626 max(l, var(--text-min-l)) c h)'">

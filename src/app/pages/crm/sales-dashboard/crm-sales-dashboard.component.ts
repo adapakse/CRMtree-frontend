@@ -15,6 +15,7 @@ import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoSc
 import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summary.component';
 import { LocaleService } from '../../../core/i18n/locale.service';
 import { LeadStagesService } from '../../../core/services/lead-stages.service';
+import { ActivateDirective } from '../../../shared/utils/activate.directive';
 
 const CHURN_RISK_LEVELS = ['critical', 'high', 'medium', 'low'];
 // This dashboard words some stages differently than the shared CRM labels (e.g. "Lead", "Wygrane").
@@ -51,7 +52,7 @@ const TODAY_CALLS_GOAL = 37;
 @Component({
   selector: 'wt-crm-sales-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, TooltipComponent, AddToCalendarComponent, PeriodFilterComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
+  imports: [ActivateDirective, CommonModule, RouterModule, FormsModule, TooltipComponent, AddToCalendarComponent, PeriodFilterComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent],
   providers: [provideTranslocoScope('crm')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -126,7 +127,7 @@ const TODAY_CALLS_GOAL = 37;
           {{ t('salesDashboard.churn.empty') }}
         </div>
 
-        <div class="churn-item" *ngFor="let p of churnFiltered" (click)="goToPartner(p.partner_id)">
+        <div class="churn-item" *ngFor="let p of churnFiltered" (click)="goToPartner(p.partner_id)" wtActivate>
           <div class="churn-risk-bar" [class]="'risk-' + p.risk_level"></div>
 
           <div class="churn-main">
@@ -216,7 +217,7 @@ const TODAY_CALLS_GOAL = 37;
   <!-- ── KPI ── -->
   <div class="kpi-row">
 
-    <div class="kpi-card clickable" (click)="goToLeads({ created_from: weekNavStart, created_to: weekNavEnd, label: t('salesDashboard.kpi.filters.newLeadsThisWeek') })">
+    <div class="kpi-card clickable" (click)="goToLeads({ created_from: weekNavStart, created_to: weekNavEnd, label: t('salesDashboard.kpi.filters.newLeadsThisWeek') })" wtActivate>
       <div class="kpi-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
           <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
@@ -236,7 +237,7 @@ const TODAY_CALLS_GOAL = 37;
       </div>
     </div>
 
-    <div class="kpi-card clickable" (click)="goToLeads({ created_from: weekNavStart, created_to: weekNavEnd, label: t('salesDashboard.kpi.filters.newLeadsValueThisWeek') })">
+    <div class="kpi-card clickable" (click)="goToLeads({ created_from: weekNavStart, created_to: weekNavEnd, label: t('salesDashboard.kpi.filters.newLeadsValueThisWeek') })" wtActivate>
       <div class="kpi-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
           <line x1="12" y1="1" x2="12" y2="23"/>
@@ -254,7 +255,7 @@ const TODAY_CALLS_GOAL = 37;
       </div>
     </div>
 
-    <div class="kpi-card clickable" (click)="goToLeads({ label: t('salesDashboard.kpi.filters.activeOpportunities') })">
+    <div class="kpi-card clickable" (click)="goToLeads({ label: t('salesDashboard.kpi.filters.activeOpportunities') })" wtActivate>
       <div class="kpi-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
           <line x1="12" y1="1" x2="12" y2="23"/>
@@ -270,7 +271,7 @@ const TODAY_CALLS_GOAL = 37;
       </div>
     </div>
 
-    <div class="kpi-card clickable" (click)="goToLeads({ label: t('salesDashboard.kpi.filters.pipelineValue') })">
+    <div class="kpi-card clickable" (click)="goToLeads({ label: t('salesDashboard.kpi.filters.pipelineValue') })" wtActivate>
       <div class="kpi-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
           <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26 12,2"/>
@@ -287,7 +288,7 @@ const TODAY_CALLS_GOAL = 37;
 
     <!-- Kafelek wygranych ma sens tylko u tenanta, który ma etap wygranej -->
     <div class="kpi-card clickable" *ngIf="stages.wonKey() as wonKey"
-         (click)="goToLeads({ stage: wonKey, label: t('salesDashboard.kpi.wonOpportunities') })">
+         (click)="goToLeads({ stage: wonKey, label: t('salesDashboard.kpi.wonOpportunities') })" wtActivate>
       <div class="kpi-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
           <polyline points="22,7 13.5,15.5 8.5,10.5 2,17"/>
@@ -518,7 +519,7 @@ const TODAY_CALLS_GOAL = 37;
 
       <div class="activity-feed" *ngIf="recentActivities.length; else emptyAct"
            (scroll)="onActivityScroll($event)">
-        <div class="act-item clickable" *ngFor="let a of recentActivities" (click)="goToSource(a)">
+        <div class="act-item clickable" *ngFor="let a of recentActivities" (click)="goToSource(a)" wtActivate>
           <div class="act-icon-wrap">
             <ng-container [ngSwitch]="a.type">
               <svg *ngSwitchCase="'task'" class="ic" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>

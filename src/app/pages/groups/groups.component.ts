@@ -10,11 +10,12 @@ import { FormErrorSummaryComponent } from '../../shared/forms/form-error-summary
 import { scrollToFirstError } from '../../shared/forms/form-errors';
 import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../core/i18n/tenant-default-label.pipe';
 import { ConfirmService } from '../../core/services/confirm.service';
+import { ActivateDirective } from '../../shared/utils/activate.directive';
 
 @Component({
   selector: 'wt-groups',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent, TenantDefaultLabelPipe],
+  imports: [ActivateDirective, CommonModule, FormsModule, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent, TenantDefaultLabelPipe],
   providers: [provideTranslocoScope('admin')],
   template: `
 <ng-container *transloco="let t; prefix: 'admin'">
@@ -33,7 +34,7 @@ import { ConfirmService } from '../../core/services/confirm.service';
 
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
         @for (g of groups(); track g.id) {
-          <div class="card" style="padding:20px;cursor:pointer" (click)="select(g)">
+          <div class="card" style="padding:20px;cursor:pointer" (click)="select(g)" wtActivate>
             <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
               <div class="group-tile" aria-hidden="true">{{ groupIcon(g.name) }}</div>
               <div>

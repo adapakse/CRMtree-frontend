@@ -18,6 +18,7 @@ import { LocaleService } from '../../../core/i18n/locale.service';
 import { DetailPanelComponent } from '../detail-panel/detail-panel.component';
 import { NewDocumentPanelComponent } from '../new-panel/new-document-panel.component';
 import { TenantDefaultLabelPipe } from '../../../core/i18n/tenant-default-label.pipe';
+import { ActivateDirective } from '../../../shared/utils/activate.directive';
 
 const STATUSES: { key: DocStatus | 'all'; labelKey: string }[] = [
   { key: 'all',          labelKey: 'list.statusFilters.all' },
@@ -42,7 +43,7 @@ const GRID = '36px 1fr 148px 110px 95px 105px 150px 96px 50px';
 @Component({
   selector: 'wt-documents-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslocoDirective, StatusBadgeComponent, TypeBadgeComponent, GdprBadgeComponent, GroupPillComponent, AvatarComponent, DetailPanelComponent, NewDocumentPanelComponent, PaymentStatusBadgeComponent, TenantDefaultLabelPipe],
+  imports: [ActivateDirective, CommonModule, FormsModule, TranslocoDirective, StatusBadgeComponent, TypeBadgeComponent, GdprBadgeComponent, GroupPillComponent, AvatarComponent, DetailPanelComponent, NewDocumentPanelComponent, PaymentStatusBadgeComponent, TenantDefaultLabelPipe],
   providers: [provideTranslocoScope('documents')],
   template: `
     <ng-container *transloco="let t; prefix: 'documents'">
@@ -117,7 +118,7 @@ const GRID = '36px 1fr 148px 110px 95px 105px 150px 96px 50px';
 
         @for (doc of displayedDocuments(); track doc.id) {
           <div class="tr" [style.grid-template-columns]="grid" [style.align-items]="doc.active_task_details?.length ? 'start' : 'center'"
-               (click)="openDocument(doc)">
+               (click)="openDocument(doc)" wtActivate>
             <div class="td"><input type="checkbox" class="chk" (click)="$event.stopPropagation()"></div>
             <div class="td td-n-wrap">
               <span class="td-n" [title]="doc.name">{{ doc.name }}</span>

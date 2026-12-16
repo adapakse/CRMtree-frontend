@@ -14,11 +14,12 @@ import { LocaleService } from '../../core/i18n/locale.service';
 import { localizedApiErrorMessage } from '../../core/services/api-error.util';
 import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../core/i18n/tenant-default-label.pipe';
 import { PhoneInputComponent } from '../../shared/components/phone-input/phone-input.component';
+import { ActivateDirective } from '../../shared/utils/activate.directive';
 
 @Component({
   selector: 'wt-users',
   standalone: true,
-  imports: [PhoneInputComponent, CommonModule, FormsModule, AvatarComponent, GroupPillComponent, TranslocoDirective, TranslocoPipe, TenantDefaultLabelPipe],
+  imports: [ActivateDirective, PhoneInputComponent, CommonModule, FormsModule, AvatarComponent, GroupPillComponent, TranslocoDirective, TranslocoPipe, TenantDefaultLabelPipe],
   providers: [provideTranslocoScope('admin')],
   template: `
 <ng-container *transloco="let t; prefix: 'admin'">
@@ -68,7 +69,7 @@ import { PhoneInputComponent } from '../../shared/components/phone-input/phone-i
         }
 
         @for (user of sortedUsers(); track user.id) {
-          <div class="tr" style="grid-template-columns:40px 1fr 200px 1fr 110px 120px 80px" (click)="openUser(user)">
+          <div class="tr" style="grid-template-columns:40px 1fr 200px 1fr 110px 120px 80px" (click)="openUser(user)" wtActivate>
             <div class="td"><wt-avatar [name]="user.display_name" [size]="28" /></div>
             <div class="td">
               <div style="font-weight:500;color:var(--gray-900)">{{ user.display_name }}</div>

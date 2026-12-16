@@ -20,6 +20,7 @@ import { localizedApiErrorMessage } from '../../../core/services/api-error.util'
 import { LeadStagesService } from '../../../core/services/lead-stages.service';
 import { withdrawOnboardingErrorMessage } from './withdraw-onboarding-error.util';
 import { ConfirmService } from '../../../core/services/confirm.service';
+import { ActivateDirective } from '../../../shared/utils/activate.directive';
 
 // Translation keys relative to the `crm` scope.
 const STEP_LABELS = [
@@ -44,7 +45,7 @@ const TYPE_LABELS: Record<string, string> = {
   selector: 'wt-crm-onboarding',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, FormsModule, RouterModule, AddToCalendarComponent, TranslocoDirective, TranslocoPipe],
+  imports: [ActivateDirective, CommonModule, FormsModule, RouterModule, AddToCalendarComponent, TranslocoDirective, TranslocoPipe],
   providers: [provideTranslocoScope('crm')],
   template: `
 <ng-container *transloco="let t; prefix: 'crm'">
@@ -111,7 +112,7 @@ const TYPE_LABELS: Record<string, string> = {
     } @else if (partnersView === 'cards') {
       <div class="partners-grid">
         @for (p of filteredPartners(); track p.id) {
-          <div class="partner-card" (click)="selectPartner(p)">
+          <div class="partner-card" (click)="selectPartner(p)" wtActivate>
             <div class="pc-header">
               <div class="pc-icon">🤝</div>
               <div style="flex:1;min-width:0">
@@ -234,7 +235,7 @@ const TYPE_LABELS: Record<string, string> = {
             </div>
             <div class="kb-cards">
               @for (task of tasksForStep(step); track task.id) {
-                <div class="kb-card" [class.done]="task.done" (click)="openTask(task)">
+                <div class="kb-card" [class.done]="task.done" (click)="openTask(task)" wtActivate>
                   <div class="kb-card-top">
                     <span class="type-icon">{{ TYPE_ICONS[task.type] }}</span>
                     <span class="kb-partner">{{ task.partner_name }}</span>
@@ -292,7 +293,7 @@ const TYPE_LABELS: Record<string, string> = {
               @if (g.isToday) { <span class="today-tag">{{ t('leadsList.timeline.todayTag') }}</span> }
             </div>
             @for (task of g.tasks; track task.id) {
-              <div class="tl-item" [class.tl-done]="task.done" (click)="openTask(task)">
+              <div class="tl-item" [class.tl-done]="task.done" (click)="openTask(task)" wtActivate>
                 <div class="tl-time">
                   {{ task.due_time ? task.due_time.slice(0,5) : '09:00' }}
                 </div>
