@@ -452,13 +452,16 @@ router-outlet + * {
   font-weight: 500;
   box-shadow: var(--shadow-lg);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   pointer-events: all;
   animation: toastIn .2s ease;
   max-width: 340px;
   &.toast-success::before { content: '✓'; background: #22C55E; }
   &.toast-error::before   { content: '✕'; background: #EF4444; }
+  &.toast-info::before    { content: 'i'; background: #3B82F6; }
+  .toast-text { flex: 1; min-width: 0; padding-top: 1px; overflow-wrap: anywhere; }
+  .toast-close { flex-shrink: 0; min-width: 24px; height: 24px; margin: -2px -8px -2px 0; padding: 0; border: none; border-radius: 6px; background: transparent; color: rgba(255,255,255,.7); font: inherit; font-size: 12px; cursor: pointer; &:hover { color: white; } &:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; color: white; } }
   &::before {
     width: 20px;
     height: 20px;
