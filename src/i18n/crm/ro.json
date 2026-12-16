@@ -455,6 +455,7 @@
     "unlinkFailed": "Asocierea nu a putut fi eliminată."
   },
   "email": {
+    "addAttachment": "Adaugă atașamente",
     "addressTooltip": "E-mail: {email}",
     "attachments": {
       "download": "Descărcare",

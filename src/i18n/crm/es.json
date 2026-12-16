@@ -455,6 +455,7 @@
     "unlinkFailed": "No se pudo quitar el vínculo."
   },
   "email": {
+    "addAttachment": "Añadir adjuntos",
     "addressTooltip": "Correo: {email}",
     "attachments": {
       "download": "Descargar",

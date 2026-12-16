@@ -455,6 +455,7 @@
     "unlinkFailed": "Verknüpfung konnte nicht entfernt werden."
   },
   "email": {
+    "addAttachment": "Anhänge hinzufügen",
     "addressTooltip": "E-Mail: {email}",
     "attachments": {
       "download": "Herunterladen",

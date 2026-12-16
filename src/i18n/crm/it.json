@@ -455,6 +455,7 @@
     "unlinkFailed": "Impossibile rimuovere il collegamento."
   },
   "email": {
+    "addAttachment": "Aggiungi allegati",
     "addressTooltip": "E-mail: {email}",
     "attachments": {
       "download": "Scarica",

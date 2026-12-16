@@ -773,7 +773,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
             </label>
             <quill-editor [(ngModel)]="emailForm.body" [modules]="quillModules" [placeholder]="t('email.placeholders.body')" style="display:block" theme="snow"></quill-editor>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-              <input type="file" multiple (change)="onAttachmentChange($event)" style="font-size:12px;color:var(--gray-500);flex:1;min-width:0">
+              <input #attFileA type="file" multiple hidden (change)="onAttachmentChange($event); attFileA.value=''"><button type="button" class="btn btn-g btn-sm" (click)="attFileA.click()">{{ t('email.addAttachment') }}</button>
               <button *ngIf="emailProviderKey==='gmail' && emailConnected && !driveNeedsReauth" class="btn btn-g btn-sm" style="flex-shrink:0" (click)="openDrivePicker()" [disabled]="drivePickerLoading">@if (drivePickerLoading) { {{ 'states.loading' | transloco }} } @else { <i class="ei ei-folder"></i> {{ t('email.fromGoogleDrive') }} }</button>
             </div>
             <div *ngIf="driveNeedsReauth" style="font-size:12px;color:oklch(from #9a3412 max(l, var(--text-min-l)) c h);background:color-mix(in srgb, #fff7ed var(--tint-mix), var(--surface));border:1px solid color-mix(in srgb, #fed7aa var(--tint-mix), var(--surface));border-radius:6px;padding:6px 10px">
@@ -877,7 +877,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
                             [class.fi-err]="inlineReplySubmitted && !inlineReplyForm.body?.trim()"></quill-editor>
               @if (inlineReplySubmitted && !inlineReplyForm.body?.trim()) { <span class="ferr">{{ t('fieldErrors.message') }}</span> }
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                <input type="file" multiple (change)="onInlineReplyAttachmentChange($event)" style="font-size:12px;color:var(--gray-500);flex:1;min-width:0">
+                <input #attFileB type="file" multiple hidden (change)="onInlineReplyAttachmentChange($event); attFileB.value=''"><button type="button" class="btn btn-g btn-sm" (click)="attFileB.click()">{{ t('email.addAttachment') }}</button>
               </div>
               <div *ngIf="inlineReplyAttachments.length>0" style="display:flex;flex-wrap:wrap;gap:4px">
                 <span *ngFor="let f of inlineReplyAttachments; let i=index" style="background:color-mix(in srgb, #eff6ff var(--tint-mix), var(--surface));color:oklch(from #1d4ed8 max(l, var(--text-min-l)) c h);border-radius:12px;padding:2px 8px;font-size:12px;display:flex;align-items:center;gap:4px"><i class="ei ei-paperclip"></i> {{f.name}}<button (click)="removeInlineReplyAttachment(i)" style="background:none;border:none;cursor:pointer;color:var(--gray-400);font-size:12px" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
@@ -1835,7 +1835,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
       <div style="display:flex;flex-direction:column;gap:4px">
         <span style="font-size:12px;font-weight:600">{{ t('email.fields.attachments') }}</span>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <input type="file" multiple (change)="onMsgReplyAttachmentChange($event)" style="font-size:12px;color:var(--gray-500);flex:1;min-width:0">
+          <input #attFileC type="file" multiple hidden (change)="onMsgReplyAttachmentChange($event); attFileC.value=''"><button type="button" class="btn btn-g btn-sm" (click)="attFileC.click()">{{ t('email.addAttachment') }}</button>
           <button *ngIf="emailProviderKey==='gmail' && emailConnected && !driveNeedsReauth"
                   (click)="openDrivePicker('reply')" [disabled]="drivePickerLoading"
                   class="btn btn-g btn-sm" style="flex-shrink:0">

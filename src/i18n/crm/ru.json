@@ -455,6 +455,7 @@
     "unlinkFailed": "Не удалось удалить связь."
   },
   "email": {
+    "addAttachment": "Добавить вложения",
     "addressTooltip": "E-mail: {email}",
     "attachments": {
       "download": "Скачать",

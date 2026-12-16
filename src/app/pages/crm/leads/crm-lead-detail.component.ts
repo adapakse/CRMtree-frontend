@@ -529,7 +529,7 @@ interface WhatsappConvUiState {
             </label>
             <quill-editor [(ngModel)]="emailForm.body" [modules]="quillModules" [placeholder]="t('email.placeholders.body')" style="display:block" theme="snow"></quill-editor>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-              <input type="file" multiple (change)="onAttachmentChange($event)" style="font-size:12px;color:var(--gray-500);flex:1;min-width:0">
+              <input #attFileA type="file" multiple hidden (change)="onAttachmentChange($event); attFileA.value=''"><button type="button" class="btn btn-g btn-sm" (click)="attFileA.click()">{{ t('email.addAttachment') }}</button>
               <button *ngIf="emailProviderKey==='gmail' && emailConnected && !driveNeedsReauth" class="btn btn-g btn-sm" style="flex-shrink:0" (click)="openDrivePicker()" [disabled]="drivePickerLoading">@if (drivePickerLoading) { {{ ('states.loading' | transloco) }} } @else { <i class="ei ei-folder"></i> {{ t('email.fromGoogleDrive') }} }</button>
             </div>
             <div *ngIf="driveNeedsReauth" class="lead-note lead-note-warn">
@@ -633,7 +633,7 @@ interface WhatsappConvUiState {
                             [class.fi-err]="inlineReplySubmitted && !inlineReplyForm.body?.trim()"></quill-editor>
               @if (inlineReplySubmitted && !inlineReplyForm.body?.trim()) { <span class="ferr">{{ t('fieldErrors.message') }}</span> }
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                <input type="file" multiple (change)="onInlineReplyAttachmentChange($event)" style="font-size:12px;color:var(--gray-500);flex:1;min-width:0">
+                <input #attFileB type="file" multiple hidden (change)="onInlineReplyAttachmentChange($event); attFileB.value=''"><button type="button" class="btn btn-g btn-sm" (click)="attFileB.click()">{{ t('email.addAttachment') }}</button>
                 <button *ngIf="emailProviderKey==='gmail' && emailConnected && !driveNeedsReauth" class="btn btn-g btn-sm" style="flex-shrink:0" (click)="openDrivePicker('reply')" [disabled]="drivePickerLoading">@if (drivePickerLoading) { {{ ('states.loading' | transloco) }} } @else { <i class="ei ei-folder"></i> {{ t('email.fromDrive') }} }</button>
               </div>
               <div *ngIf="inlineReplyAttachments.length>0" style="display:flex;flex-wrap:wrap;gap:4px">
@@ -1129,7 +1129,7 @@ interface WhatsappConvUiState {
         <div style="display:flex;flex-direction:column;gap:4px">
           <span style="font-size:12px;font-weight:600">{{ t('email.fields.attachments') }}</span>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <input type="file" multiple (change)="onMsgReplyAttachmentChange($event)" style="font-size:12px;color:var(--gray-500);flex:1;min-width:0">
+            <input #attFileC type="file" multiple hidden (change)="onMsgReplyAttachmentChange($event); attFileC.value=''"><button type="button" class="btn btn-g btn-sm" (click)="attFileC.click()">{{ t('email.addAttachment') }}</button>
             <button *ngIf="emailProviderKey==='gmail' && emailConnected && !driveNeedsReauth" class="btn btn-g btn-sm" style="flex-shrink:0"
                     (click)="openDrivePicker('reply')" [disabled]="drivePickerLoading">
               <span *ngIf="!drivePickerLoading"><i class="ei ei-folder"></i> {{ t('email.fromGoogleDrive') }}</span>
