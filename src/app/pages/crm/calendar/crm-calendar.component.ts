@@ -364,7 +364,8 @@ interface CalendarDay {
     <div *ngIf="editMode" class="dp-body">
       <div class="ef-row">
         <label class="ef-lbl">{{ t('activity.modal.title') }} <span class="req">*</span></label>
-        <input class="ef-input" [(ngModel)]="editForm.title">
+        <input class="ef-input" [(ngModel)]="editForm.title" [class.fi-err]="editSubmitted && !editForm.title?.trim()">
+        @if (editSubmitted && !editForm.title?.trim()) { <span class="ferr">{{ 'form.errors.title' | transloco }}</span> }
       </div>
       <div class="ef-row">
         <label class="ef-lbl">{{ t('activity.modal.dateTime') }}</label>
@@ -561,6 +562,7 @@ export class CrmCalendarComponent implements OnInit {
   // Spotkanie modal
   selectedMeeting: CalendarMeeting | null = null;
   editMode = false;
+  editSubmitted = false;
   editForm: any = {};
 
   // DAY_SHORT is indexed by Date.getDay() (Sunday first); dayNames starts on Monday like the month grid.
@@ -989,11 +991,13 @@ export class CrmCalendarComponent implements OnInit {
       meeting_location: m.meeting_location || '',
       participants: m.participants || '',
     };
+    this.editSubmitted = false;
     this.editMode = true;
   }
 
   saveEdit(): void {
-    if (!this.selectedMeeting || !this.editForm.title) return;
+    if (!this.selectedMeeting) return;
+    if (!this.editForm.title?.trim()) { this.editSubmitted = true; this.cdr.markForCheck(); return; }
     this.saving = true;
     const payload: any = {
       title:            this.editForm.title,
