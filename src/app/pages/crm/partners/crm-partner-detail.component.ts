@@ -21,7 +21,7 @@ import { ToastService } from '../../../core/services/toast.service';
 import { LinkedProjectTasksComponent } from '../../../shared/components/linked-project-tasks/linked-project-tasks.component';
 import { CustomFieldsComponent } from '../../../shared/components/custom-fields/custom-fields.component';
 import { CalendarEntry, activityCalendarEntry } from '../../../shared/utils/calendar-export.util';
-import { formatAddressDisplay, formatAddressListDisplay, countExtraAddresses, isSameMailboxAddress, decodeAddressEntities } from '../../../shared/utils/email-address.util';
+import { formatAddressDisplay, formatAddressListDisplay, countExtraAddresses, isSameMailboxAddress, decodeAddressEntities, takeTypedAddresses } from '../../../shared/utils/email-address.util';
 import { trimEdgeEmptyHtml, softenNonBreakingSpaces } from '../../../shared/utils/email-body.util';
 import { ActTypeIconComponent } from '../leads/act-type-icon.component';
 import { ContactBlockComponent } from '../../../shared/components/contact-block/contact-block.component';
@@ -444,7 +444,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
               <span *ngIf="d.doc_type">{{d.doc_type}}</span>
             </div>
           </div>
-          <button class="act-ctrl-btn del" (click)="$event.stopPropagation(); unlinkDoc(d)" [title]="t('partnerDetail.documents.unlink')">✕</button>
+          <button class="act-ctrl-btn del" (click)="$event.stopPropagation(); unlinkDoc(d)" [title]="t('partnerDetail.documents.unlink')" [attr.aria-label]="'actions.remove' | transloco">✕</button>
         </div>
       </div>
 
@@ -573,7 +573,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
               <div class="participant-input-wrap">
                 <div class="participant-chips">
                   <span *ngFor="let e of actForm.participantList; let i = index" class="participant-chip">
-                    {{e}} <button (click)="removeParticipant(actForm, i)" type="button">✕</button>
+                    {{e}} <button (click)="removeParticipant(actForm, i)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button>
                   </span>
                   <input class="participant-input" [(ngModel)]="participantQuery"
                          (ngModelChange)="filterSuggestions()"
@@ -719,7 +719,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
         <div *ngIf="showEmailCompose" style="background:var(--gray-50);border:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));border-radius:10px;padding:14px;margin-bottom:14px;display:flex;flex-direction:column;gap:8px">
           <div style="display:flex;align-items:center;justify-content:space-between">
             <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:oklch(from #3baa5d max(l, var(--text-min-l)) c h)"><i class="ei ei-mail"></i> {{ t('email.new') }}</div>
-            <button style="background:none;border:none;cursor:pointer;color:var(--gray-400);font-size:14px" (click)="showEmailCompose=false">✕</button>
+            <button style="background:none;border:none;cursor:pointer;color:var(--gray-400);font-size:14px" (click)="showEmailCompose=false" [attr.aria-label]="'actions.close' | transloco">✕</button>
           </div>
           <!-- Provider row — always visible when compose is open. Every user connects
                their OWN mailbox (triggered from "Nowy email"); this shows which
@@ -750,8 +750,8 @@ function getMonthRange(preset: string): { from: string; to: string } {
             </div>
             <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.to') }}
               <div class="participant-chips" [class.fi-err]="emailSubmitted && !emailForm.recipientList?.length">
-                <span *ngFor="let r of emailForm.recipientList; let i=index" class="participant-chip">{{r}}<button (click)="emailForm.recipientList.splice(i,1)" type="button">✕</button></span>
-                <input class="participant-input" [(ngModel)]="recipientQuery" (input)="onRecipientInput()" (keydown.enter)="addRecipient()" (keydown.Tab)="addRecipient()" (blur)="showRecipientSug=false" [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
+                <span *ngFor="let r of emailForm.recipientList; let i=index" class="participant-chip">{{r}}<button (click)="emailForm.recipientList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
+                <input class="participant-input" [(ngModel)]="recipientQuery" (input)="onRecipientInput()" (keydown.enter)="addRecipient()" (keydown.Tab)="addRecipient()" (blur)="addRecipient(); showRecipientSug=false" [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
                 <div *ngIf="showRecipientSug" class="suggest-dropdown">
                   <div *ngFor="let s of recipientSuggestions" class="suggest-item" (mousedown)="pickRecipientSug(s)"><span style="font-weight:600">{{s.name||s.email}}</span><span style="color:var(--gray-400);font-size:10px;margin-left:4px">{{s.name ? s.email : ''}}</span></div>
                 </div>
@@ -760,8 +760,8 @@ function getMonthRange(preset: string): { from: string; to: string } {
             </label>
             <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.cc') }}
               <div class="participant-chips">
-                <span *ngFor="let r of emailForm.ccList; let i=index" class="participant-chip">{{r}}<button (click)="emailForm.ccList.splice(i,1)" type="button">✕</button></span>
-                <input class="participant-input" [(ngModel)]="ccQuery" (input)="onCcInput()" (keydown.enter)="addCc()" (keydown.Tab)="addCc()" (blur)="showCcSug=false" [placeholder]="t('email.placeholders.cc')" autocomplete="off">
+                <span *ngFor="let r of emailForm.ccList; let i=index" class="participant-chip">{{r}}<button (click)="emailForm.ccList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
+                <input class="participant-input" [(ngModel)]="ccQuery" (input)="onCcInput()" (keydown.enter)="addCc()" (keydown.Tab)="addCc()" (blur)="addCc(); showCcSug=false" [placeholder]="t('email.placeholders.cc')" autocomplete="off">
                 <div *ngIf="showCcSug" class="suggest-dropdown">
                   <div *ngFor="let s of ccSuggestions" class="suggest-item" (mousedown)="pickCcSug(s)"><span style="font-weight:600">{{s.name||s.email}}</span><span style="color:var(--gray-400);font-size:10px;margin-left:4px">{{s.name ? s.email : ''}}</span></div>
                 </div>
@@ -780,12 +780,12 @@ function getMonthRange(preset: string): { from: string; to: string } {
               <i class="ei ei-warn"></i> {{ t('email.driveReauthRequired') }}
             </div>
             <div *ngIf="emailAttachments.length>0" style="display:flex;flex-wrap:wrap;gap:4px">
-              <span *ngFor="let f of emailAttachments; let i=index" style="background:color-mix(in srgb, #eff6ff var(--tint-mix), var(--surface));color:oklch(from #1d4ed8 max(l, var(--text-min-l)) c h);border-radius:12px;padding:2px 8px;font-size:12px;display:flex;align-items:center;gap:4px"><i class="ei ei-paperclip"></i> {{f.name}}<button (click)="removeAttachment(i)" style="background:none;border:none;cursor:pointer;color:var(--gray-400);font-size:12px">✕</button></span>
+              <span *ngFor="let f of emailAttachments; let i=index" style="background:color-mix(in srgb, #eff6ff var(--tint-mix), var(--surface));color:oklch(from #1d4ed8 max(l, var(--text-min-l)) c h);border-radius:12px;padding:2px 8px;font-size:12px;display:flex;align-items:center;gap:4px"><i class="ei ei-paperclip"></i> {{f.name}}<button (click)="removeAttachment(i)" style="background:none;border:none;cursor:pointer;color:var(--gray-400);font-size:12px" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
             </div>
             <div *ngIf="emailError" style="color:oklch(from #ef4444 max(l, var(--text-min-l)) c h);font-size:12px;background:color-mix(in srgb, #fef2f2 var(--tint-mix), var(--surface));border-radius:6px;padding:6px 10px"><i class="ei ei-warn"></i> {{emailError}}</div>
             <div style="display:flex;gap:6px;justify-content:flex-end">
               @if (emailSubmitted) { <wt-form-error-summary [count]="emailErrorCount()" /> }
-              <button class="btn btn-g" (click)="showEmailCompose=false">{{ 'actions.cancel' | transloco }}</button>
+              <button class="btn btn-g" [disabled]="sendingEmail" (click)="showEmailCompose=false">{{ 'actions.cancel' | transloco }}</button>
               <button class="btn btn-p" (click)="sendEmail()" [disabled]="sendingEmail">@if (sendingEmail) { {{ t('email.sending') }} } @else { <i class="ei ei-send"></i> {{ t('email.sendAction') }} }</button>
             </div>
           </ng-container>
@@ -857,15 +857,15 @@ function getMonthRange(preset: string): { from: string; to: string } {
               <ng-container *ngIf="showReplyDetails">
                 <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.to') }}
                   <div class="participant-chips" [class.fi-err]="inlineReplySubmitted && !inlineReplyForm.recipientList?.length">
-                    <span *ngFor="let r of inlineReplyForm.recipientList; let i=index" class="participant-chip">{{r}}<button (click)="inlineReplyForm.recipientList.splice(i,1)" type="button">✕</button></span>
-                    <input class="participant-input" [(ngModel)]="inlineReplyRecipientQuery" (keydown.enter)="addInlineReplyRecipient()" (keydown.Tab)="addInlineReplyRecipient()" [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
+                    <span *ngFor="let r of inlineReplyForm.recipientList; let i=index" class="participant-chip">{{r}}<button (click)="inlineReplyForm.recipientList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
+                    <input class="participant-input" [(ngModel)]="inlineReplyRecipientQuery" (keydown.enter)="addInlineReplyRecipient()" (keydown.Tab)="addInlineReplyRecipient()" (blur)="addInlineReplyRecipient()" [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
                   </div>
                   @if (inlineReplySubmitted && !inlineReplyForm.recipientList?.length) { <span class="ferr">{{ t('fieldErrors.recipients') }}</span> }
                 </label>
                 <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.cc') }}
                   <div class="participant-chips">
-                    <span *ngFor="let r of inlineReplyForm.ccList; let i=index" class="participant-chip">{{r}}<button (click)="inlineReplyForm.ccList.splice(i,1)" type="button">✕</button></span>
-                    <input class="participant-input" [(ngModel)]="inlineReplyCcQuery" (keydown.enter)="addInlineReplyCc()" (keydown.Tab)="addInlineReplyCc()" [placeholder]="t('email.placeholders.cc')" autocomplete="off">
+                    <span *ngFor="let r of inlineReplyForm.ccList; let i=index" class="participant-chip">{{r}}<button (click)="inlineReplyForm.ccList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
+                    <input class="participant-input" [(ngModel)]="inlineReplyCcQuery" (keydown.enter)="addInlineReplyCc()" (keydown.Tab)="addInlineReplyCc()" (blur)="addInlineReplyCc()" [placeholder]="t('email.placeholders.cc')" autocomplete="off">
                   </div>
                 </label>
                 <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.subject') }}
@@ -880,12 +880,12 @@ function getMonthRange(preset: string): { from: string; to: string } {
                 <input type="file" multiple (change)="onInlineReplyAttachmentChange($event)" style="font-size:12px;color:var(--gray-500);flex:1;min-width:0">
               </div>
               <div *ngIf="inlineReplyAttachments.length>0" style="display:flex;flex-wrap:wrap;gap:4px">
-                <span *ngFor="let f of inlineReplyAttachments; let i=index" style="background:color-mix(in srgb, #eff6ff var(--tint-mix), var(--surface));color:oklch(from #1d4ed8 max(l, var(--text-min-l)) c h);border-radius:12px;padding:2px 8px;font-size:12px;display:flex;align-items:center;gap:4px"><i class="ei ei-paperclip"></i> {{f.name}}<button (click)="removeInlineReplyAttachment(i)" style="background:none;border:none;cursor:pointer;color:var(--gray-400);font-size:12px">✕</button></span>
+                <span *ngFor="let f of inlineReplyAttachments; let i=index" style="background:color-mix(in srgb, #eff6ff var(--tint-mix), var(--surface));color:oklch(from #1d4ed8 max(l, var(--text-min-l)) c h);border-radius:12px;padding:2px 8px;font-size:12px;display:flex;align-items:center;gap:4px"><i class="ei ei-paperclip"></i> {{f.name}}<button (click)="removeInlineReplyAttachment(i)" style="background:none;border:none;cursor:pointer;color:var(--gray-400);font-size:12px" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
               </div>
               <div *ngIf="inlineReplyError" style="color:oklch(from #ef4444 max(l, var(--text-min-l)) c h);font-size:12px;background:color-mix(in srgb, #fef2f2 var(--tint-mix), var(--surface));border-radius:6px;padding:4px 10px"><i class="ei ei-warn"></i> {{inlineReplyError}}</div>
               <div style="display:flex;gap:6px;justify-content:flex-end">
                 @if (inlineReplySubmitted) { <wt-form-error-summary [count]="inlineReplyErrorCount()" /> }
-                <button class="btn btn-g" (click)="cancelInlineReply()">{{ 'actions.cancel' | transloco }}</button>
+                <button class="btn btn-g" [disabled]="inlineReplySending" (click)="cancelInlineReply()">{{ 'actions.cancel' | transloco }}</button>
                 <button class="btn btn-p" (click)="sendInlineReply()" [disabled]="inlineReplySending">@if (inlineReplySending) { {{ t('email.sending') }} } @else { <i class="ei ei-send"></i> {{ t('email.reply.send') }} }</button>
               </div>
             </div>
@@ -1196,7 +1196,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
             <div style="font-size:12px;font-weight:600;color:var(--gray-700);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{d.document_title || d.doc_number || t('partnerDetail.documents.fallbackTitle', { id: d.document_id })}}</div>
             <div style="font-size:10px;color:var(--gray-400)"><span *ngIf="d.doc_number">#{{d.doc_number}} · </span><span *ngIf="d.doc_type">{{d.doc_type}}</span></div>
           </div>
-          <button class="act-ctrl-btn del" (click)="$event.stopPropagation(); unlinkDoc(d)">✕</button>
+          <button class="act-ctrl-btn del" (click)="$event.stopPropagation(); unlinkDoc(d)" [attr.aria-label]="'actions.remove' | transloco">✕</button>
         </div>
       </div>
 
@@ -1255,7 +1255,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
       <div style="padding:16px 20px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;gap:10px;position:sticky;top:0;background:var(--surface);z-index:1">
         <span style="font-size:14px;font-weight:700;color:var(--gray-800)"><i class="ei ei-clock"></i> {{ t('history.title') }}</span>
         <input type="search" [(ngModel)]="historySearch" [placeholder]="t('partnerDetail.history.searchPlaceholder')">
-        <button (click)="showHistoryModal=false" style="background:none;border:none;font-size:18px;color:var(--gray-400);cursor:pointer">✕</button>
+        <button (click)="showHistoryModal=false" style="background:none;border:none;font-size:18px;color:var(--gray-400);cursor:pointer" [attr.aria-label]="'actions.close' | transloco">✕</button>
       </div>
       <div style="overflow-y:auto;padding:12px 20px;display:flex;flex-direction:column;gap:0">
         <div *ngFor="let h of filteredHistory" class="hist-item">
@@ -1280,7 +1280,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
     <div class="modal-wide" (click)="$event.stopPropagation()" style="width:min(640px,100%);background:var(--surface);border-radius:14px">
       <div class="modal-header">
         <h3><i class="ei ei-paperclip"></i> {{ t('documents.picker.title') }}</h3>
-        <button class="close-btn" (click)="showDocPicker = false">✕</button>
+        <button class="close-btn" (click)="showDocPicker = false" [attr.aria-label]="'actions.close' | transloco">✕</button>
       </div>
       <div class="modal-body" style="gap:10px">
         <div style="font-size:12px;color:var(--gray-500)">{{ t('partnerDetail.documents.pickerHint') }}</div>
@@ -1326,7 +1326,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
     <div class="modal modal-wide" (click)="$event.stopPropagation()">
       <div class="modal-header">
         <h3>{{ t('partnerDetail.edit.title') }}</h3>
-        <button class="close-btn" (click)="showEdit = false">✕</button>
+        <button class="close-btn" (click)="showEdit = false" [attr.aria-label]="'actions.close' | transloco">✕</button>
       </div>
       <div class="modal-body">
 
@@ -1447,7 +1447,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
             <button type="button" style="background:none;border:1px solid var(--orange-muted);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer;color: var(--orange-text)" (click)="addExtraContact()">+ {{ t('partnerDetail.edit.addContact') }}</button>
           </div>
           <div *ngFor="let ec of extraContacts; let i = index" style="border:1px solid var(--gray-200);border-radius:8px;padding:10px 12px;margin-bottom:8px;position:relative">
-            <button type="button" style="position:absolute;top:6px;right:8px;background:none;border:none;color:var(--gray-400);font-size:14px;cursor:pointer;line-height:1" (click)="removeExtraContact(i)" [title]="t('partnerDetail.edit.removeContact')">✕</button>
+            <button type="button" style="position:absolute;top:6px;right:8px;background:none;border:none;color:var(--gray-400);font-size:14px;cursor:pointer;line-height:1" (click)="removeExtraContact(i)" [title]="t('partnerDetail.edit.removeContact')" [attr.aria-label]="'actions.remove' | transloco">✕</button>
             <div class="edit-row">
               <label>{{ t('partnerDetail.fields.fullName') }}<input [(ngModel)]="ec.contact_name" [placeholder]="t('partnerDetail.edit.placeholders.fullName')"></label>
               <label>{{ t('partnerDetail.fields.contactTitle') }}<input [(ngModel)]="ec.contact_title" placeholder="CEO"></label>
@@ -1765,7 +1765,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
   <div class="modal-wide" (click)="$event.stopPropagation()" style="width:min(620px,100%);max-height:88vh;overflow-y:auto;display:flex;flex-direction:column">
     <div class="modal-header">
       <h3><i class="ei ei-mail"></i> {{msgModalMsg?.subject || t('email.messageFallbackTitle')}}</h3>
-      <button class="close-btn" (click)="closeMsgModal()">✕</button>
+      <button class="close-btn" (click)="closeMsgModal()" [attr.aria-label]="'actions.close' | transloco">✕</button>
     </div>
     <div class="modal-body" style="gap:10px" *ngIf="msgModalMsg && !msgModalReply">
       <div style="display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:12px">
@@ -1780,14 +1780,14 @@ function getMonthRange(preset: string): { from: string; to: string } {
       <!-- Attachments -->
       <div *ngIf="(msgModalMsg.attachments?.length||0)+(msgModalMsg.sentAttachments?.length||0)>0"
            style="display:flex;flex-wrap:wrap;gap:4px">
-        <span *ngFor="let att of msgModalMsg.attachments" class="att-chip" style="background:color-mix(in srgb, #eff6ff var(--tint-mix), var(--surface));border:1px solid color-mix(in srgb, #bfdbfe var(--tint-mix), var(--surface));color:oklch(from #1d4ed8 max(l, var(--text-min-l)) c h);font-size:12px;padding:4px 10px">
+        <span *ngFor="let att of msgModalMsg.attachments" class="att-chip" tabindex="0" style="background:color-mix(in srgb, #eff6ff var(--tint-mix), var(--surface));border:1px solid color-mix(in srgb, #bfdbfe var(--tint-mix), var(--surface));color:oklch(from #1d4ed8 max(l, var(--text-min-l)) c h);font-size:12px;padding:4px 10px">
           <i class="ei ei-paperclip"></i> {{att.filename}}
           <span class="att-chip-actions">
             <button class="att-action-btn view" (click)="$event.stopPropagation();viewAttachment(att,msgModalMsg)" [title]="t('email.attachments.previewTooltip')">{{ t('email.attachments.preview') }}</button>
             <button class="att-action-btn dl" (click)="$event.stopPropagation();downloadAtt(att,msgModalMsg)" [title]="t('email.attachments.downloadTooltip')">{{ t('email.attachments.download') }}</button>
           </span>
         </span>
-        <span *ngFor="let att of msgModalMsg.sentAttachments" class="att-chip" style="background:var(--gray-50);border:1px solid color-mix(in srgb, #bbf7d0 var(--tint-mix), var(--surface));color:oklch(from #166534 max(l, var(--text-min-l)) c h);font-size:12px;padding:4px 10px">
+        <span *ngFor="let att of msgModalMsg.sentAttachments" class="att-chip" tabindex="0" style="background:var(--gray-50);border:1px solid color-mix(in srgb, #bbf7d0 var(--tint-mix), var(--surface));color:oklch(from #166534 max(l, var(--text-min-l)) c h);font-size:12px;padding:4px 10px">
           <i class="ei ei-paperclip"></i> {{att.filename}}
           <span class="att-chip-actions">
             <button class="att-action-btn view" (click)="$event.stopPropagation();viewAttachment(att,msgModalMsg)" [title]="t('email.attachments.previewTooltip')">{{ t('email.attachments.preview') }}</button>
@@ -1803,10 +1803,10 @@ function getMonthRange(preset: string): { from: string; to: string } {
         {{ t('email.fields.to') }}
         <div class="participant-chips" [class.fi-err]="msgReplySubmitted && !msgModalForm.recipientList?.length">
           <span *ngFor="let r of msgModalForm.recipientList; let i=index" class="participant-chip">
-            {{r}}<button (click)="msgModalForm.recipientList.splice(i,1)" type="button">✕</button>
+            {{r}}<button (click)="msgModalForm.recipientList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button>
           </span>
           <input class="participant-input" [(ngModel)]="msgModalRecipientQuery"
-                 (keydown.enter)="pushMsgRecipient()" (keydown.Tab)="pushMsgRecipient()"
+                 (keydown.enter)="pushMsgRecipient()" (keydown.Tab)="pushMsgRecipient()" (blur)="pushMsgRecipient()"
                  [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
         </div>
         @if (msgReplySubmitted && !msgModalForm.recipientList?.length) { <span class="ferr">{{ t('fieldErrors.recipients') }}</span> }
@@ -1815,10 +1815,10 @@ function getMonthRange(preset: string): { from: string; to: string } {
         {{ t('email.fields.cc') }}
         <div class="participant-chips">
           <span *ngFor="let r of msgModalForm.ccList; let i=index" class="participant-chip">
-            {{r}}<button (click)="msgModalForm.ccList.splice(i,1)" type="button">✕</button>
+            {{r}}<button (click)="msgModalForm.ccList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button>
           </span>
           <input class="participant-input" [(ngModel)]="msgModalCcQuery"
-                 (keydown.enter)="pushMsgCc()" (keydown.Tab)="pushMsgCc()"
+                 (keydown.enter)="pushMsgCc()" (keydown.Tab)="pushMsgCc()" (blur)="pushMsgCc()"
                  [placeholder]="t('email.placeholders.cc')" autocomplete="off">
         </div>
       </label>
@@ -1847,7 +1847,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
           <span *ngFor="let f of msgModalAttachments; let i=index"
                 style="background:color-mix(in srgb, #eff6ff var(--tint-mix), var(--surface));color:oklch(from #1d4ed8 max(l, var(--text-min-l)) c h);border-radius:12px;padding:2px 8px;font-size:12px;display:flex;align-items:center;gap:4px">
             <i class="ei ei-paperclip"></i> {{f.name}}
-            <button (click)="removeMsgReplyAttachment(i)" style="background:none;border:none;cursor:pointer;color:var(--gray-400);font-size:12px">✕</button>
+            <button (click)="removeMsgReplyAttachment(i)" style="background:none;border:none;cursor:pointer;color:var(--gray-400);font-size:12px" [attr.aria-label]="'actions.remove' | transloco">✕</button>
           </span>
         </div>
       </div>
@@ -1900,10 +1900,10 @@ function getMonthRange(preset: string): { from: string; to: string } {
     /* Task form */
     .task-form { background:var(--gray-50); border-radius:8px; padding:10px; margin-bottom:10px; display:flex; flex-direction:column; gap:8px; }
     .task-form-row { display:flex; gap:8px; align-items:center; }
-    .tf-sel { border:1px solid var(--gray-300); border-radius:6px; padding:4px 8px; font-size:12px; background:var(--surface); outline:none; font-family:inherit; }
-    .tf-sel:focus { border-color:#3BAA5D; }
-    .tf-input { border:1px solid var(--gray-300); border-radius:6px; padding:6px 10px; font-size:12px; font-family:inherit; outline:none; }
-    .tf-input:focus { border-color:#3BAA5D; }
+    .tf-sel { border:1.5px solid var(--gray-200); border-radius:10px; padding:4px 8px; font-size:12px; background:var(--surface); outline:none; font-family:inherit; color:var(--gray-800); }
+    .tf-sel:focus { border-color:var(--orange); box-shadow:var(--shadow-field), var(--ring-field); }
+    .tf-input { border:1.5px solid var(--gray-200); border-radius:10px; padding:8px 12px; font-size:12px; font-family:inherit; outline:none; background:var(--surface); color:var(--gray-800); box-sizing:border-box; }
+    .tf-input:focus { border-color:var(--orange); box-shadow:var(--shadow-field), var(--ring-field); }
     .tf-textarea { resize:vertical; width:100%; box-sizing:border-box; }
     .task-form-actions { display:flex; gap:6px; justify-content:flex-end; }
     /* Task list */
@@ -2020,8 +2020,8 @@ function getMonthRange(preset: string): { from: string; to: string } {
     .card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
     .card-header h3 { margin:0; }
     .new-activity-form { background:var(--gray-50); border-radius:8px; padding:10px; margin-bottom:12px; margin-top:4px; display:flex; flex-direction:column; gap:8px; }
-    .act-sel { border:1px solid var(--gray-300); border-radius:6px; padding:4px 8px; font-size:12px; }
-    .act-input { border:1px solid var(--gray-300); border-radius:6px; padding:6px 10px; font-size:12px; font-family:inherit; resize:vertical; }
+    .act-sel, .act-input { border:1.5px solid var(--gray-200); border-radius:10px; padding:8px 12px; font-size:12px; font-family:inherit; outline:none; background:var(--surface); color:var(--gray-800); transition:border-color .15s; box-sizing:border-box; }
+    .act-input { resize:vertical; }
     .act-actions { display:flex; gap:6px; justify-content:flex-end; }
     .activity-list { display:flex; flex-direction:column; gap:10px; overflow-y:auto; }
     .act-item { display:flex; gap:10px; border-left:3px solid transparent; padding-left:6px; }
@@ -2048,7 +2048,8 @@ function getMonthRange(preset: string): { from: string; to: string } {
     .act-ctrl-btn:hover { background:var(--gray-100);color:var(--gray-700); }
     .act-ctrl-btn.del:hover { color:oklch(from #ef4444 max(l, var(--text-min-l)) c h); }
     .participant-input-wrap { position:relative; }
-    .participant-chips { display:flex;flex-wrap:wrap;gap:4px;align-items:center;border:1px solid var(--gray-300);border-radius:6px;padding:4px 8px;min-height:32px;background:var(--surface); }
+    .participant-chips { display:flex;flex-wrap:wrap;gap:4px;align-items:center;border:1.5px solid var(--gray-200);border-radius:10px;padding:4px 8px;min-height:36px;background:var(--surface);position:relative;box-sizing:border-box; }
+    .participant-chips:focus-within { border-color:var(--orange); box-shadow:var(--shadow-field), var(--ring-field); }
     .participant-chip { display:inline-flex;align-items:center;gap:4px;background:color-mix(in srgb, #eff6ff var(--tint-mix), var(--surface));color:oklch(from #1d4ed8 max(l, var(--text-min-l)) c h);border-radius:12px;padding:1px 8px;font-size:12px; border:var(--pill-border); }
     .participant-chip button { background:none;border:none;cursor:pointer;color:var(--gray-400);font-size:12px;padding:0;line-height:1; }
     .participant-chip button:hover { color:oklch(from #ef4444 max(l, var(--text-min-l)) c h); }
@@ -2072,7 +2073,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
     .modal-wide { background:var(--surface); border-radius:14px; width:min(720px,100%); max-height:88vh; overflow-y:auto; display:flex; flex-direction:column; }
     .modal-header { display:flex; align-items:center; justify-content:space-between; padding:18px 24px 14px; border-bottom:1px solid var(--gray-100); position:sticky; top:0; background:var(--surface); z-index:1; }
     .modal-header h3 { margin:0; font-size:16px; font-weight:700; }
-    .close-btn { background:none; border:none; font-size:18px; color:var(--gray-400); cursor:pointer; }
+    .close-btn { background:none; border:none; font-size:18px; line-height:1; padding:4px; color:var(--gray-400); cursor:pointer; border-radius:8px; }
     .modal-body { padding:20px 24px; display:flex; flex-direction:column; gap:16px; }
     .modal-footer { padding:16px 24px; border-top:1px solid var(--gray-100); display:flex; justify-content:flex-end; gap:8px; position:sticky; bottom:0; background:var(--surface); }
     .edit-section { display:flex; flex-direction:column; gap:10px; }
@@ -2080,10 +2081,10 @@ function getMonthRange(preset: string): { from: string; to: string } {
     .edit-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
     .edit-row label { display:flex; flex-direction:column; gap:4px; font-size:12px; font-weight:600; color:var(--gray-700); }
     .edit-row label.full { grid-column:1/-1; }
-    .edit-row label input, .edit-row label select { border:1px solid var(--gray-300); border-radius:6px; padding:8px 10px; font-size:14px; outline:none; font-family:inherit; background:var(--surface); }
-    .edit-row label input:focus, .edit-row label select:focus { border-color:#3BAA5D; }
-    .edit-textarea { width:100%; border:1px solid var(--gray-300); border-radius:6px; padding:8px 10px; font-size:14px; font-family:inherit; resize:vertical; outline:none; box-sizing:border-box; }
-    .edit-textarea:focus { border-color:#3BAA5D; }
+    .edit-row label input, .edit-row label select { border:1.5px solid var(--gray-200); border-radius:10px; padding:8px 12px; font-size:14px; outline:none; font-family:inherit; background:var(--surface); color:var(--gray-800); transition:border-color .15s; }
+    .edit-row label input:focus, .edit-row label select:focus { border-color:var(--orange); box-shadow:var(--shadow-field), var(--ring-field); }
+    .edit-textarea { width:100%; border:1.5px solid var(--gray-200); border-radius:10px; padding:8px 12px; font-size:14px; font-family:inherit; resize:vertical; outline:none; box-sizing:border-box; color:var(--gray-800); }
+    .edit-textarea:focus { border-color:var(--orange); box-shadow:var(--shadow-field), var(--ring-field); }
     .info-section { margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--gray-100); }
     .info-section:last-child { border-bottom:none; }
     .info-section-title { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--gray-400); margin-bottom:8px; display:flex; align-items:center; gap:4px; }
@@ -2106,13 +2107,13 @@ function getMonthRange(preset: string): { from: string; to: string } {
     .att-chip { position:relative; display:inline-flex; align-items:center; gap:4px; border-radius:5px; padding:2px 8px; font-size:10px; cursor:default; user-select:none; }
     .att-chip::after { content:''; position:absolute; top:100%; left:0; right:0; height:6px; }
     .att-chip-actions { display:none; position:absolute; top:calc(100% + 2px); left:0; background:var(--surface); border:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface)); border-radius:7px; box-shadow:0 3px 10px rgba(0,0,0,.13); padding:4px; gap:2px; z-index:30; white-space:nowrap; align-items:center; min-width:max-content; }
-    .att-chip:hover .att-chip-actions { display:flex; }
+    .att-chip:hover .att-chip-actions, .att-chip:focus-within .att-chip-actions { display:flex; }
     .att-chip-actions:hover { display:flex; }
     .att-action-btn { background:none; border:none; cursor:pointer; padding:4px 10px; border-radius:5px; font-size:12px; white-space:nowrap; }
     .att-action-btn:hover { background:var(--gray-100); }
     .att-action-btn.dl { color:oklch(from #1d4ed8 max(l, var(--text-min-l)) c h); }
     .att-action-btn.view { color:var(--gray-700); }
-    .act-input:focus { border-color:#3BAA5D; outline:none; }
+    .act-sel:focus, .act-input:focus { border-color:var(--orange); box-shadow:var(--shadow-field), var(--ring-field); }
     .act-card { border:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface)); border-radius:10px; padding:12px 14px; background:var(--surface); cursor:pointer; transition:box-shadow .15s; position:relative; }
     .act-card:hover { box-shadow:0 2px 8px rgba(0,0,0,.08); }
     .act-card.act-card-expanded { border-color:#3BAA5D; }
@@ -4065,13 +4066,11 @@ export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
   }
 
   addRecipient(): void {
-    const val = this.recipientQuery.trim();
+    const { added, rest } = takeTypedAddresses(this.recipientQuery);
     this.showRecipientSug = false;
-    if (!val || !val.includes('@')) return;
-    if (!this.emailForm.recipientList.includes(val)) {
-      this.emailForm.recipientList.push(val);
-    }
-    this.recipientQuery = '';
+    if (!added.length) return;
+    for (const v of added) if (!this.emailForm.recipientList.includes(v)) this.emailForm.recipientList.push(v);
+    this.recipientQuery = rest;
     this.cdr.markForCheck();
   }
 
@@ -4096,13 +4095,11 @@ export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
   }
 
   addCc(): void {
-    const val = this.ccQuery.trim();
+    const { added, rest } = takeTypedAddresses(this.ccQuery);
     this.showCcSug = false;
-    if (!val || !val.includes('@')) return;
-    if (!this.emailForm.ccList.includes(val)) {
-      this.emailForm.ccList.push(val);
-    }
-    this.ccQuery = '';
+    if (!added.length) return;
+    for (const v of added) if (!this.emailForm.ccList.includes(v)) this.emailForm.ccList.push(v);
+    this.ccQuery = rest;
     this.cdr.markForCheck();
   }
 
@@ -4526,18 +4523,18 @@ export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
   }
 
   addInlineReplyRecipient(): void {
-    const val = this.inlineReplyRecipientQuery.trim();
-    if (!val || !val.includes('@')) return;
-    if (!this.inlineReplyForm.recipientList.includes(val)) this.inlineReplyForm.recipientList.push(val);
-    this.inlineReplyRecipientQuery = '';
+    const { added, rest } = takeTypedAddresses(this.inlineReplyRecipientQuery);
+    if (!added.length) return;
+    for (const v of added) if (!this.inlineReplyForm.recipientList.includes(v)) this.inlineReplyForm.recipientList.push(v);
+    this.inlineReplyRecipientQuery = rest;
     this.cdr.markForCheck();
   }
 
   addInlineReplyCc(): void {
-    const val = this.inlineReplyCcQuery.trim();
-    if (!val || !val.includes('@')) return;
-    if (!this.inlineReplyForm.ccList.includes(val)) this.inlineReplyForm.ccList.push(val);
-    this.inlineReplyCcQuery = '';
+    const { added, rest } = takeTypedAddresses(this.inlineReplyCcQuery);
+    if (!added.length) return;
+    for (const v of added) if (!this.inlineReplyForm.ccList.includes(v)) this.inlineReplyForm.ccList.push(v);
+    this.inlineReplyCcQuery = rest;
     this.cdr.markForCheck();
   }
 
@@ -4933,17 +4930,17 @@ export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
   }
 
   pushMsgRecipient(): void {
-    const val = this.msgModalRecipientQuery.trim();
-    if (!val || !val.includes('@')) return;
-    if (!this.msgModalForm.recipientList.includes(val)) this.msgModalForm.recipientList.push(val);
-    this.msgModalRecipientQuery = '';
+    const { added, rest } = takeTypedAddresses(this.msgModalRecipientQuery);
+    if (!added.length) return;
+    for (const v of added) if (!this.msgModalForm.recipientList.includes(v)) this.msgModalForm.recipientList.push(v);
+    this.msgModalRecipientQuery = rest;
   }
 
   pushMsgCc(): void {
-    const val = this.msgModalCcQuery.trim();
-    if (!val || !val.includes('@')) return;
-    if (!this.msgModalForm.ccList.includes(val)) this.msgModalForm.ccList.push(val);
-    this.msgModalCcQuery = '';
+    const { added, rest } = takeTypedAddresses(this.msgModalCcQuery);
+    if (!added.length) return;
+    for (const v of added) if (!this.msgModalForm.ccList.includes(v)) this.msgModalForm.ccList.push(v);
+    this.msgModalCcQuery = rest;
   }
 
   // ─────────────────────────────────────────────────────────────────────────────
