@@ -4,6 +4,7 @@ import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoSc
 import { CrmSeoService, SeoPillar, SeoCompetitor, SeoBacklink } from '../../../core/services/crm-seo.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summary.component';
+import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
 
 @Component({
   selector: 'wt-seo-strategy-panel',
@@ -284,7 +285,7 @@ export class SeoStrategyPanelComponent implements OnInit {
         this.toast.info(found.length ? this.transloco.translate('crm.seo.strategy.toasts.candidatesFound', { count: found.length }) : this.transloco.translate('crm.seo.strategy.toasts.noCandidates'));
         this.loadBacklinks();
       },
-      error: (err) => { this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.strategy.toasts.candidatesSearchFailed')); this.findingCandidates.set(false); },
+      error: (err) => { this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.strategy.toasts.candidatesSearchFailed')); this.findingCandidates.set(false); },
     });
   }
 
@@ -334,7 +335,7 @@ export class SeoStrategyPanelComponent implements OnInit {
       },
       error: (err) => {
         this.savingEdit.set(false);
-        this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.strategy.toasts.pillarSaveFailed'));
+        this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.strategy.toasts.pillarSaveFailed'));
       },
     });
   }
@@ -342,7 +343,7 @@ export class SeoStrategyPanelComponent implements OnInit {
   removePillar(id: number): void {
     this.seoService.deletePillar(id).subscribe({
       next: () => { this.toast.info(this.transloco.translate('crm.seo.strategy.toasts.pillarRemoved')); this.pillarsChanged.emit(); },
-      error: (err) => this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.strategy.toasts.pillarRemoveFailed')),
+      error: (err) => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.strategy.toasts.pillarRemoveFailed')),
     });
   }
 
@@ -365,7 +366,7 @@ export class SeoStrategyPanelComponent implements OnInit {
       },
       error: (err) => {
         this.savingNewPillar.set(false);
-        this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.strategy.toasts.pillarAddFailed'));
+        this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.strategy.toasts.pillarAddFailed'));
       },
     });
   }

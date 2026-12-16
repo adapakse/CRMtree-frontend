@@ -6,6 +6,7 @@ import { CrmSeoService, SeoScreenshot } from '../../../core/services/crm-seo.ser
 import { ToastService } from '../../../core/services/toast.service';
 import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summary.component';
 import { ConfirmService } from '../../../core/services/confirm.service';
+import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
 
 @Component({
   selector: 'wt-seo-screenshots-panel',
@@ -138,7 +139,7 @@ export class SeoScreenshotsPanelComponent implements OnInit {
         this.load();
       },
       error: (err) => {
-        this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.screenshots.toasts.uploadFailed'));
+        this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.screenshots.toasts.uploadFailed'));
         this.uploading.set(false);
       },
     });
@@ -167,7 +168,7 @@ export class SeoScreenshotsPanelComponent implements OnInit {
       if (!ok) return;
       this.seoService.deleteScreenshot(id).subscribe({
         next: () => { this.toast.success(this.transloco.translate('crm.seo.screenshots.toasts.deleted')); this.load(); },
-        error: (err) => this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.screenshots.toasts.deleteFailed')),
+        error: (err) => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.screenshots.toasts.deleteFailed')),
       });
     });
   }

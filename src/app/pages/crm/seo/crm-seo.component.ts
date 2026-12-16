@@ -13,6 +13,7 @@ import { SeoPublishingCalendarComponent } from './seo-publishing-calendar.compon
 import { SeoScreenshotsPanelComponent } from './seo-screenshots-panel.component';
 import { SeoContentSlotsComponent } from './seo-content-slots.component';
 import { ConfirmService } from '../../../core/services/confirm.service';
+import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
 
 const STATUS_LABEL_KEYS: Record<SeoContentStatus, string> = {
   draft: 'crm.seo.main.statuses.draft',
@@ -613,14 +614,14 @@ export class CrmSeoComponent implements OnInit {
   requestRefresh(id: number): void {
     this.seoService.requestRefresh(id).subscribe({
       next: () => { this.toast.success(this.transloco.translate('crm.seo.main.toasts.refreshMarked')); this.select(id); this.loadList(); },
-      error: (err) => this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.main.toasts.refreshMarkFailed')),
+      error: (err) => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.main.toasts.refreshMarkFailed')),
     });
   }
 
   generateRefresh(id: number): void {
     this.seoService.generateRefresh(id).subscribe({
       next: () => { this.toast.success(this.transloco.translate('crm.seo.main.toasts.refreshGenerating')); this.select(id); },
-      error: (err) => this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.main.toasts.generationStartFailed')),
+      error: (err) => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.main.toasts.generationStartFailed')),
     });
   }
 
@@ -629,7 +630,7 @@ export class CrmSeoComponent implements OnInit {
       if (!ok) return;
       this.seoService.applyRefresh(id).subscribe({
         next: () => { this.toast.success(this.transloco.translate('crm.seo.main.toasts.refreshApplied')); this.select(id); this.loadList(); },
-        error: (err) => this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.main.toasts.refreshApplyFailed')),
+        error: (err) => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.main.toasts.refreshApplyFailed')),
       });
     });
   }
@@ -637,7 +638,7 @@ export class CrmSeoComponent implements OnInit {
   dismissRefresh(id: number): void {
     this.seoService.dismissRefresh(id).subscribe({
       next: () => { this.toast.success(this.transloco.translate('crm.seo.main.toasts.refreshDismissed')); this.select(id); this.loadList(); },
-      error: (err) => this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.main.toasts.refreshDismissFailed')),
+      error: (err) => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.main.toasts.refreshDismissFailed')),
     });
   }
 
@@ -715,7 +716,7 @@ export class CrmSeoComponent implements OnInit {
   saveAuthor(id: number): void {
     this.seoService.update(id, { author_id: this.editAuthorId }).subscribe({
       next: (d) => { this.toast.success(this.transloco.translate('crm.seo.main.toasts.authorSaved')); this.detail.set(d); this.loadList(); },
-      error: (err) => { this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.main.toasts.authorSaveFailed')); },
+      error: (err) => { this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.main.toasts.authorSaveFailed')); },
     });
   }
 
@@ -742,7 +743,7 @@ export class CrmSeoComponent implements OnInit {
         this.editImageUrl = d.header_image_url ?? '';
         this.rerolling.set(false);
       },
-      error: (err) => { this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.main.toasts.imageRerollFailed')); this.rerolling.set(false); },
+      error: (err) => { this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.main.toasts.imageRerollFailed')); this.rerolling.set(false); },
     });
   }
 
@@ -757,7 +758,7 @@ export class CrmSeoComponent implements OnInit {
         this.detail.set(null);
         this.loadList();
       },
-      error: (err) => this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.main.toasts.approveFailed')),
+      error: (err) => this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.main.toasts.approveFailed')),
     });
   }
 
@@ -783,7 +784,7 @@ export class CrmSeoComponent implements OnInit {
         this.trackGenerationJob(job);
       },
       error: (err) => {
-        this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.main.toasts.generationStartFailed'));
+        this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.main.toasts.generationStartFailed'));
         // 409 = a job is already running (e.g. started in another tab) — follow that one.
         if (err?.error?.job) this.trackGenerationJob(err.error.job);
       },
@@ -845,7 +846,7 @@ export class CrmSeoComponent implements OnInit {
         this.loadList();
         if (this.detail()) this.select(this.detail()!.id);
       },
-      error: (err) => { this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.main.toasts.gscSyncFailed')); this.syncingGsc.set(false); },
+      error: (err) => { this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.main.toasts.gscSyncFailed')); this.syncingGsc.set(false); },
     });
   }
 

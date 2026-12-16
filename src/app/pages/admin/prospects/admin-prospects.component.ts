@@ -3010,7 +3010,7 @@ export class AdminProspectsComponent implements OnInit, OnDestroy {
         if (err.status === 409 && (err.error?.code === 'PROSPECT_DUPLICATE_COMPANY' || err.error?.error === 'duplicate_company')) {
           this.toLeadDuplicateError.set(err.error.existing);
         } else if (err.status === 409 && err.error?.nip_conflict) {
-          this.toast.error(err.error.error);
+          this.toast.error(localizedApiErrorMessage(err.error.error, this.transloco) || this.tr('errors.taxIdConflict'));
         } else if (err.status === 409) {
           this.toLeadDialog.set(null);
           this.load();

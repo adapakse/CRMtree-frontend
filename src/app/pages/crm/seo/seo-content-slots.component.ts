@@ -7,6 +7,7 @@ import {
 import { ToastService } from '../../../core/services/toast.service';
 import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summary.component';
 import { ConfirmService } from '../../../core/services/confirm.service';
+import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
 
 const SLOT_TYPE_LABELS: Record<SeoSlotType, string> = {
   expert_comment: 'crm.seo.contentSlots.types.expert_comment',
@@ -238,7 +239,7 @@ export class SeoContentSlotsComponent {
         this.screenshotAdded.emit();
         this.toast.success(this.transloco.translate('crm.seo.contentSlots.toasts.screenshotUploaded'));
       },
-      error: (err) => { this.busy.set(false); this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.contentSlots.toasts.screenshotUploadFailed')); },
+      error: (err) => { this.busy.set(false); this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.contentSlots.toasts.screenshotUploadFailed')); },
     });
   }
 
@@ -257,7 +258,7 @@ export class SeoContentSlotsComponent {
         this.busy.set(false);
         this.toast.error(err?.error?.details?.[0]?.field
           ? this.transloco.translate('crm.seo.contentSlots.toasts.checkField', { field: err.error.details[0].field })
-          : err?.error?.error ?? this.transloco.translate('crm.seo.contentSlots.toasts.insertFailed'));
+          : localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.contentSlots.toasts.insertFailed'));
       },
     });
   }
@@ -268,7 +269,7 @@ export class SeoContentSlotsComponent {
       this.busy.set(true);
       this.seoService.removeSlot(this.content().id, slot.id).subscribe({
         next: (updated) => { this.busy.set(false); this.contentChanged.emit(updated); },
-        error: (err) => { this.busy.set(false); this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.contentSlots.toasts.removeFailed')); },
+        error: (err) => { this.busy.set(false); this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.contentSlots.toasts.removeFailed')); },
       });
     });
   }

@@ -4,6 +4,7 @@ import { TranslocoDirective, TranslocoService, provideTranslocoScope } from '@js
 import { CrmSeoService } from '../../../core/services/crm-seo.service';
 import { AuthService } from '../../../core/auth/auth.service';
 import { ToastService } from '../../../core/services/toast.service';
+import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
 
 @Component({
   selector: 'wt-seo-tenant-settings',
@@ -117,7 +118,7 @@ export class SeoTenantSettingsComponent implements OnInit {
     }).subscribe({
       next: () => { this.toast.success(this.transloco.translate('crm.seo.tenantSettings.toasts.saved')); this.saving.set(false); },
       error: (err) => {
-        this.toast.error(err?.error?.details?.[0]?.message ?? err?.error?.error ?? this.transloco.translate('crm.seo.tenantSettings.toasts.saveFailed'));
+        this.toast.error(localizedApiErrorMessage(err?.error?.details?.[0]?.message ?? err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.tenantSettings.toasts.saveFailed'));
         this.saving.set(false);
       },
     });

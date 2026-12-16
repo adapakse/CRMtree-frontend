@@ -978,7 +978,7 @@ export class CrmOnboardingComponent implements OnInit {
       }),
       error: (err: any) => this.zone.run(() => {
         this.saving.set(false);
-        this.toast.error(err?.error?.error || this.transloco.translate('crm.onboardingBoard.toasts.taskSaveFailed'));
+        this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) || this.transloco.translate('crm.onboardingBoard.toasts.taskSaveFailed'));
         this.cdr.markForCheck();
       }),
     });

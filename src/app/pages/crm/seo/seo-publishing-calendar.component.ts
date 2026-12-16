@@ -7,6 +7,7 @@ import { ToastService } from '../../../core/services/toast.service';
 import { LocaleService } from '../../../core/i18n/locale.service';
 import { mondayOf, addDays, toDateStr } from '../../../shared/utils/iso-week.util';
 import { ConfirmService } from '../../../core/services/confirm.service';
+import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
 
 const WEEKDAY_FIELDS = ['monday_count', 'tuesday_count', 'wednesday_count', 'thursday_count', 'friday_count', 'saturday_count', 'sunday_count'] as const;
 // 2024-01-01 was a Monday, so adding the index of a WEEKDAY_FIELDS entry gives a date on that weekday.
@@ -236,7 +237,7 @@ export class SeoPublishingCalendarComponent implements OnInit {
         },
         error: (err) => {
           this.savingConfig.set(false);
-          this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.publishingCalendar.toasts.saveFailed'));
+          this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.publishingCalendar.toasts.saveFailed'));
         },
       });
     };
@@ -263,7 +264,7 @@ export class SeoPublishingCalendarComponent implements OnInit {
       },
       error: (err) => {
         this.savingConfig.set(false);
-        this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.publishingCalendar.toasts.configSaveFailed'));
+        this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.publishingCalendar.toasts.configSaveFailed'));
       },
     });
   }
@@ -285,7 +286,7 @@ export class SeoPublishingCalendarComponent implements OnInit {
           : this.transloco.translate('crm.seo.publishingCalendar.toasts.movedToUnassigned'));
       },
       error: (err) => {
-        this.toast.error(err?.error?.error ?? this.transloco.translate('crm.seo.publishingCalendar.toasts.moveFailed'));
+        this.toast.error(localizedApiErrorMessage(err?.error?.error, this.transloco) ?? this.transloco.translate('crm.seo.publishingCalendar.toasts.moveFailed'));
         transferArrayItem(event.container.data, previousContainer.data, currentIndex, previousIndex);
       },
     });
