@@ -1214,6 +1214,7 @@ input[type="file"] {
 }
 /* Composite fields (recipient chips, rich-text editor) get the same red frame. */
 .participant-chips.fi-err, quill-editor.fi-err .ql-toolbar, quill-editor.fi-err .ql-container { border-color: #DC2626 !important; }
+.participant-chips.fi-err:focus-within:not([data-n1]):not([data-n2]) { box-shadow: var(--shadow-field), 0 0 0 3px rgba(220,38,38,.15); }
 
 /* Summary next to a submit button after a click with errors: "Fix the fields marked in red (N)". */
 .pf-err {

@@ -368,6 +368,8 @@ export class CrmInboxComponent implements OnInit {
     this.loadStatus();
     this.oauthListener.result$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(status => {
       // 'recheck' = back on this tab after the OAuth popup (its signal may not arrive across subdomains).
+      // Once the mailbox is connected, stop rechecking and do not reload the open message.
+      if (status === 'recheck' && this.isConnected()) { this.oauthListener.disarm(); return; }
       if (status === 'connected' || status === 'recheck') this.loadStatus();
     });
   }

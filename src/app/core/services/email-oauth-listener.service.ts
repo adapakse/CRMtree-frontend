@@ -28,9 +28,12 @@ export class EmailOauthListenerService implements OnDestroy {
   private resultSubject = new Subject<string>();
   readonly result$ = this.resultSubject.asObservable();
   private armed = false;
+  private armedUntil = 0;
+  private lastRecheckAt = 0;
 
-  /** Call right before opening the OAuth popup. */
-  arm(): void { this.armed = true; }
+  /** Call right before opening the OAuth popup. Rechecks stop after 10 minutes
+   *  (user closed the popup without logging in) or on the first real result. */
+  arm(): void { this.armed = true; this.armedUntil = Date.now() + 10 * 60_000; }
   disarm(): void { this.armed = false; }
 
   private emit(status: string): void {
@@ -39,7 +42,13 @@ export class EmailOauthListenerService implements OnDestroy {
   }
 
   private returnHandler = (): void => {
-    if (this.armed && document.visibilityState === 'visible') this.resultSubject.next('recheck');
+    if (!this.armed || document.visibilityState !== 'visible') return;
+    const now = Date.now();
+    if (now > this.armedUntil) { this.armed = false; return; }
+    // focus and visibilitychange both fire on one return to the tab: one recheck is enough.
+    if (now - this.lastRecheckAt < 1000) return;
+    this.lastRecheckAt = now;
+    this.resultSubject.next('recheck');
   };
 
   private storageHandler = (e: StorageEvent): void => {
