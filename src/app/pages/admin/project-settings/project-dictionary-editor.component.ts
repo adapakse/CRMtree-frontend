@@ -38,8 +38,8 @@ const TENANT_DICTIONARY_OF: Record<ProjectDictionary, TenantDictionary> = {
         @for (item of items(); track item.id; let index = $index; let isFirst = $first; let isLast = $last) {
           <div class="row" [class.inactive]="!item.is_active">
             <div class="order">
-              <button class="order-btn" [disabled]="isFirst" (click)="move(index, -1)" [title]="t('settings.dictionary.moveUp')">▲</button>
-              <button class="order-btn" [disabled]="isLast" (click)="move(index, 1)" [title]="t('settings.dictionary.moveDown')">▼</button>
+              <button class="order-btn" [disabled]="isFirst" (click)="move(index, -1)" [title]="t('settings.dictionary.moveUp')" [attr.aria-label]="t('settings.dictionary.moveUp')">▲</button>
+              <button class="order-btn" [disabled]="isLast" (click)="move(index, 1)" [title]="t('settings.dictionary.moveDown')" [attr.aria-label]="t('settings.dictionary.moveDown')">▼</button>
             </div>
             @if (hasColor()) {
               <input type="color" class="color" [ngModel]="storedColorOf(item)" (change)="update(item, { color: colorOf($event) })">

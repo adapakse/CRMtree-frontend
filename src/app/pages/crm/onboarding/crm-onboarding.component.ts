@@ -200,7 +200,7 @@ const TYPE_LABELS: Record<string, string> = {
                 <a class="btn btn-sm btn-g" style="text-decoration:none" [routerLink]="['/crm/leads', p.lead_id]" [title]="t('onboardingBoard.partners.leadData')">🎯</a>
               }
               @if (isManager && p.lead_id) {
-                <button class="btn btn-sm btn-d" (click)="openWithdraw(p)" [title]="t('onboardingBoard.withdraw.hint')">🔄</button>
+                <button class="btn btn-sm btn-d" (click)="openWithdraw(p)" [title]="t('onboardingBoard.withdraw.hint')" [attr.aria-label]="t('onboardingBoard.withdraw.hint')">🔄</button>
               }
               <button class="btn btn-sm"
                       [class.btn-p]="p.done_count >= p.task_count" [class.btn-g]="p.done_count < p.task_count"
@@ -253,7 +253,7 @@ const TYPE_LABELS: Record<string, string> = {
                   }
                   <div class="kb-card-actions">
                     <button class="kb-del-btn" (click)="$event.stopPropagation(); quickDeleteTask(task)"
-                            [title]="t('onboardingBoard.tasks.delete')">🗑</button>
+                            [title]="t('onboardingBoard.tasks.delete')" [attr.aria-label]="t('onboardingBoard.tasks.delete')">🗑</button>
                   </div>
                 </div>
               }

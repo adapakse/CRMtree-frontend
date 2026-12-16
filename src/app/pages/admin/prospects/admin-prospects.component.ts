@@ -587,8 +587,8 @@ interface DiscoveredCompany {
                   <div style="display:flex;align-items:center;gap:4px" (click)="$event.stopPropagation()">
                     <input class="inp inp-sm" type="number" min="0" max="100" step="1" style="width:60px"
                       [(ngModel)]="scoreDraft" (keydown.enter)="saveScore(p)" (keydown.escape)="cancelEditScore()">
-                    <button class="icon-btn" [title]="t('admin.edit.save')" (click)="saveScore(p, $event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
-                    <button class="icon-btn" [title]="t('admin.edit.cancel')" (click)="cancelEditScore($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                    <button class="icon-btn" [title]="t('admin.edit.save')" (click)="saveScore(p, $event)" [attr.aria-label]="t('admin.edit.save')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+                    <button class="icon-btn" [title]="t('admin.edit.cancel')" (click)="cancelEditScore($event)" [attr.aria-label]="t('admin.edit.cancel')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
                   </div>
                 } @else {
                   <div style="display:flex;align-items:center;gap:6px">
@@ -604,7 +604,7 @@ interface DiscoveredCompany {
                     } @else {
                       <span style="color:#d1d5db">—</span>
                     }
-                    <button class="icon-btn" [title]="t('admin.edit.editScore')" (click)="startEditScore(p, $event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+                    <button class="icon-btn" [title]="t('admin.edit.editScore')" (click)="startEditScore(p, $event)" [attr.aria-label]="t('admin.edit.editScore')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
                   </div>
                 }
               </td>
@@ -849,13 +849,13 @@ interface DiscoveredCompany {
                               <input class="inp inp-sm" style="flex:1" [maxlength]="contactTextMaxLength"
                                 [placeholder]="t('admin.edit.contactName')"
                                 [(ngModel)]="contactFieldDraft" (keydown.enter)="saveContactField(p)" (keydown.escape)="cancelEditContactField()">
-                              <button class="icon-btn" [title]="t('admin.edit.save')" (click)="saveContactField(p, $event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
-                              <button class="icon-btn" [title]="t('admin.edit.cancel')" (click)="cancelEditContactField($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                              <button class="icon-btn" [title]="t('admin.edit.save')" (click)="saveContactField(p, $event)" [attr.aria-label]="t('admin.edit.save')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+                              <button class="icon-btn" [title]="t('admin.edit.cancel')" (click)="cancelEditContactField($event)" [attr.aria-label]="t('admin.edit.cancel')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
                             </div>
                           } @else {
                             <div style="font-weight:600;display:flex;align-items:center;gap:6px">
                               {{ p.decision_maker_name || '—' }}
-                              <button class="icon-btn" [title]="t('admin.edit.editName')" (click)="startEditContactField(p, 'name', $event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+                              <button class="icon-btn" [title]="t('admin.edit.editName')" (click)="startEditContactField(p, 'name', $event)" [attr.aria-label]="t('admin.edit.editName')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
                             </div>
                           }
                           @if (p.decision_maker_title) {
@@ -867,8 +867,8 @@ interface DiscoveredCompany {
                                 <input class="inp inp-sm" type="email" style="width:180px" [maxlength]="contactTextMaxLength"
                                   [placeholder]="t('admin.edit.contactEmail')"
                                   [(ngModel)]="contactFieldDraft" (keydown.enter)="saveContactField(p)" (keydown.escape)="cancelEditContactField()">
-                                <button class="icon-btn" [title]="t('admin.edit.save')" (click)="saveContactField(p, $event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
-                                <button class="icon-btn" [title]="t('admin.edit.cancel')" (click)="cancelEditContactField($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                                <button class="icon-btn" [title]="t('admin.edit.save')" (click)="saveContactField(p, $event)" [attr.aria-label]="t('admin.edit.save')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+                                <button class="icon-btn" [title]="t('admin.edit.cancel')" (click)="cancelEditContactField($event)" [attr.aria-label]="t('admin.edit.cancel')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
                               </div>
                             } @else {
                               <span style="display:inline-flex;align-items:center;gap:4px">
@@ -881,7 +881,7 @@ interface DiscoveredCompany {
                                 } @else {
                                   <span style="color:var(--gray-400)"><i class="ei ei-mail"></i> —</span>
                                 }
-                                <button class="icon-btn" [title]="t('admin.edit.editEmail')" (click)="startEditContactField(p, 'email', $event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+                                <button class="icon-btn" [title]="t('admin.edit.editEmail')" (click)="startEditContactField(p, 'email', $event)" [attr.aria-label]="t('admin.edit.editEmail')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
                               </span>
                             }
                             @if (isEditingContactField(p, 'phone')) {
@@ -889,13 +889,13 @@ interface DiscoveredCompany {
                                 <input class="inp inp-sm" type="tel" style="width:140px" [maxlength]="contactPhoneMaxLength"
                                   [placeholder]="t('admin.edit.contactPhone')"
                                   [(ngModel)]="contactFieldDraft" (keydown.enter)="saveContactField(p)" (keydown.escape)="cancelEditContactField()">
-                                <button class="icon-btn" [title]="t('admin.edit.save')" (click)="saveContactField(p, $event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
-                                <button class="icon-btn" [title]="t('admin.edit.cancel')" (click)="cancelEditContactField($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                                <button class="icon-btn" [title]="t('admin.edit.save')" (click)="saveContactField(p, $event)" [attr.aria-label]="t('admin.edit.save')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+                                <button class="icon-btn" [title]="t('admin.edit.cancel')" (click)="cancelEditContactField($event)" [attr.aria-label]="t('admin.edit.cancel')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
                               </div>
                             } @else {
                               <span style="display:inline-flex;align-items:center;gap:4px">
                                 <span style="color:var(--gray-700);font-size:12px"><i class="ei ei-phone"></i> {{ (p.decision_maker_phone | phone) || '—' }}</span>
-                                <button class="icon-btn" [title]="t('admin.edit.editPhone')" (click)="startEditContactField(p, 'phone', $event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+                                <button class="icon-btn" [title]="t('admin.edit.editPhone')" (click)="startEditContactField(p, 'phone', $event)" [attr.aria-label]="t('admin.edit.editPhone')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
                               </span>
                             }
                             @if (p.decision_maker_linkedin) {
@@ -919,7 +919,7 @@ interface DiscoveredCompany {
                       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
                         <div class="detail-label" style="margin-bottom:0">{{ t('admin.detail.keyContacts', { count: p.key_contacts?.length ?? 0 }) }}</div>
                         @if (editingKeyContactsId() !== p.id) {
-                          <button class="icon-btn" [title]="t('admin.edit.editKeyContacts')" (click)="startEditKeyContacts(p, $event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+                          <button class="icon-btn" [title]="t('admin.edit.editKeyContacts')" (click)="startEditKeyContacts(p, $event)" [attr.aria-label]="t('admin.edit.editKeyContacts')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
                         }
                       </div>
                       @if (editingKeyContactsId() === p.id) {
@@ -929,7 +929,7 @@ interface DiscoveredCompany {
                               <div style="display:flex;gap:6px">
                                 <input class="inp inp-sm" style="flex:1" [maxlength]="contactTextMaxLength"
                                   [placeholder]="t('admin.edit.contactName')" [(ngModel)]="c.name">
-                                <button class="icon-btn icon-btn-danger" [title]="t('admin.edit.removeContact')" (click)="removeKeyContactDraft($index, $event)"><i class="ei ei-trash"></i></button>
+                                <button class="icon-btn icon-btn-danger" [title]="t('admin.edit.removeContact')" (click)="removeKeyContactDraft($index, $event)" [attr.aria-label]="t('admin.edit.removeContact')"><i class="ei ei-trash"></i></button>
                               </div>
                               <input class="inp inp-sm" [maxlength]="contactTextMaxLength"
                                 [placeholder]="t('admin.edit.contactTitle')" [(ngModel)]="c.title">

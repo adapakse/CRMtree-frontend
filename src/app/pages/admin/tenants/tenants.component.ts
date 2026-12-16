@@ -187,20 +187,20 @@ import { PhonePipe } from '../../../shared/utils/phone-format.util';
                   </td>
                   <td>
                     <div class="td-actions">
-                      <button class="btn-icon" (click)="toggleExpand(t)" title="Edytuj / Użytkownicy">
+                      <button class="btn-icon" (click)="toggleExpand(t)" title="Edytuj / Użytkownicy" aria-label="Edytuj / Użytkownicy">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                              [style.transform]="expandedId() === t.id ? 'rotate(180deg)' : 'rotate(0)'">
                           <polyline points="6,9 12,15 18,9"/>
                         </svg>
                       </button>
-                      <button class="btn-icon btn-imp" (click)="impersonate(t)" title="Impersonuj admina">
+                      <button class="btn-icon btn-imp" (click)="impersonate(t)" title="Impersonuj admina" aria-label="Impersonuj admina">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                           <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
                           <polyline points="10,17 15,12 10,7"/>
                           <line x1="15" y1="12" x2="3" y2="12"/>
                         </svg>
                       </button>
-                      <button class="btn-icon btn-danger-icon" (click)="openDeleteTenant(t); $event.stopPropagation()" title="Usuń tenant">
+                      <button class="btn-icon btn-danger-icon" (click)="openDeleteTenant(t); $event.stopPropagation()" title="Usuń tenant" aria-label="Usuń tenant">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                           <polyline points="3,6 5,6 21,6"/>
                           <path d="M19,6v14a2,2 0 0 1-2,2H7a2,2 0 0 1-2-2V6m3,0V4a2,2 0 0 1 2,-2h4a2,2 0 0 1 2,2v2"/>

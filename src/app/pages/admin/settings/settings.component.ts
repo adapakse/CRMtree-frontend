@@ -593,7 +593,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                         <span class="stage-row-spacer"></span>
                         @if (isStageRowDirty(row)) {
                           <button class="stage-save" [disabled]="stagesSaving()"
-                                  [title]="t('settings.actions.saveChanges')" (click)="saveStageRow(row)">✓</button>
+                                  [title]="t('settings.actions.saveChanges')" (click)="saveStageRow(row)" [attr.aria-label]="t('settings.actions.saveChanges')">✓</button>
                         }
                         @if (canDeleteStage(row)) {
                           <button class="stage-del" [disabled]="stagesSaving()"
@@ -1371,7 +1371,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                   <div class="icp-row-side">
                     <input type="number" min="0" class="icp-points-input" [(ngModel)]="row.points">
                     @if (isIcpRowDirty(row)) {
-                      <button class="icp-save-check" [disabled]="icpSaving()" [title]="t('settings.actions.saveChanges')" (click)="saveIcpRowQuickFields(row)">✓</button>
+                      <button class="icp-save-check" [disabled]="icpSaving()" [title]="t('settings.actions.saveChanges')" (click)="saveIcpRowQuickFields(row)" [attr.aria-label]="t('settings.actions.saveChanges')">✓</button>
                     }
                     <button class="btn btn-g" style="padding:4px 10px;font-size:12px" [disabled]="icpSaving()" (click)="openIcpEditModal(row.signal)">{{ t('settings.icp.edit') }}</button>
                     <button class="btn btn-d btn-sm" style="padding:4px 10px;font-size:12px" [disabled]="icpSaving()" (click)="deleteIcpRow(row)">{{ t('settings.actions.delete') }}</button>

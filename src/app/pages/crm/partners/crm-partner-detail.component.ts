@@ -639,7 +639,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
               <button *ngIf="a.status==='closed'" class="btn-task-reopen" (click)="reopenActivity(a)" [disabled]="savingActivity">↩ {{ t('activity.card.reopen') }}</button>
             </div>
             <div class="act-card-controls">
-              <button *ngIf="canEdit" class="act-ctrl-btn del" (click)="$event.stopPropagation(); deleteActivity(a)" [title]="t('activity.card.delete')"><i class="ei ei-trash"></i></button>
+              <button *ngIf="canEdit" class="act-ctrl-btn del" (click)="$event.stopPropagation(); deleteActivity(a)" [title]="t('activity.card.delete')" [attr.aria-label]="t('activity.card.delete')"><i class="ei ei-trash"></i></button>
             </div>
           </ng-container>
           <!-- Inline edit — layout matches crm-lead-detail.component.ts's inline edit 1:1 -->

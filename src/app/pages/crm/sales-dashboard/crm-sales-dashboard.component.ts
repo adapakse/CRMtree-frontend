@@ -513,7 +513,7 @@ const TODAY_CALLS_GOAL = 37;
     <div class="panel">
       <div class="panel-head">
         <span class="panel-title">{{ t('salesDashboard.activity.title') }} <wt-tooltip key="crm.sales.activity"></wt-tooltip></span>
-        <button class="panel-refresh-btn" (click)="refreshActivities()" [title]="t('salesDashboard.activity.refresh')"><svg class="ic" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button>
+        <button class="panel-refresh-btn" (click)="refreshActivities()" [title]="t('salesDashboard.activity.refresh')" [attr.aria-label]="t('salesDashboard.activity.refresh')"><svg class="ic" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button>
       </div>
 
       <div class="activity-feed" *ngIf="recentActivities.length; else emptyAct"

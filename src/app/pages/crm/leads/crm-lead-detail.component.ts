@@ -244,7 +244,7 @@ interface WhatsappConvUiState {
         </ng-container>
         <!-- Normal stepper mode -->
         <ng-container *ngIf="!stages.isLost(lead.stage) && lead.stage!=='onboarded' && lead.stage!=='onboarding'">
-          <button class="stage-arrow-btn" [disabled]="!prevStage()" (click)="canEdit ? quickChangeStage(prevStage()!) : explainNoPermission()" [title]="t('leadDetail.stage.previous')">‹</button>
+          <button class="stage-arrow-btn" [disabled]="!prevStage()" (click)="canEdit ? quickChangeStage(prevStage()!) : explainNoPermission()" [title]="t('leadDetail.stage.previous')" [attr.aria-label]="t('leadDetail.stage.previous')">‹</button>
           <div class="stepper-track" style="flex:1;display:flex;align-items:flex-start;padding-top:2px">
             <ng-container *ngFor="let s of orderedStageOptions; let last=last">
               <div class="stepper-step" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
@@ -258,9 +258,9 @@ interface WhatsappConvUiState {
                    [style.background]="isStageCompleted(s.key) ? '#22c55e' : 'var(--gray-300)'"></div>
             </ng-container>
           </div>
-          <button class="stage-arrow-btn" [disabled]="!nextStage()" (click)="canEdit ? quickChangeStage(nextStage()!) : explainNoPermission()" [title]="t('leadDetail.stage.next')">›</button>
+          <button class="stage-arrow-btn" [disabled]="!nextStage()" (click)="canEdit ? quickChangeStage(nextStage()!) : explainNoPermission()" [title]="t('leadDetail.stage.next')" [attr.aria-label]="t('leadDetail.stage.next')">›</button>
           <!-- Awaryjne wyjście w przegraną istnieje tylko, gdy tenant ma taki etap -->
-          <button *ngIf="canEdit && !stages.isWon(lead.stage) && stages.lostKey() as lostKey" class="stage-arrow-btn" style="color:oklch(from #dc2626 max(l, var(--text-min-l)) c h);border-color:color-mix(in srgb, #fecaca var(--tint-mix), var(--surface))" (click)="quickChangeStage(lostKey)" [title]="stageLabel(lostKey)"><i class="ei ei-ban"></i></button>
+          <button *ngIf="canEdit && !stages.isWon(lead.stage) && stages.lostKey() as lostKey" class="stage-arrow-btn" style="color:oklch(from #dc2626 max(l, var(--text-min-l)) c h);border-color:color-mix(in srgb, #fecaca var(--tint-mix), var(--surface))" (click)="quickChangeStage(lostKey)" [title]="stageLabel(lostKey)" [attr.aria-label]="stageLabel(lostKey)"><i class="ei ei-ban"></i></button>
         </ng-container>
       </div>
 
@@ -422,7 +422,7 @@ interface WhatsappConvUiState {
               <button *ngIf="a.status==='closed'" class="btn btn-g btn-sm" (click)="reopenActivity(a)" [disabled]="savingActivity">↩{{ t('activity.card.reopen') }}</button>
             </div>
             <div class="act-card-controls">
-              <button *ngIf="canEdit" class="act-ctrl-btn del" (click)="$event.stopPropagation(); deleteActivity(a)" [title]="t('activity.card.delete')"><i class="ei ei-trash"></i></button>
+              <button *ngIf="canEdit" class="act-ctrl-btn del" (click)="$event.stopPropagation(); deleteActivity(a)" [title]="t('activity.card.delete')" [attr.aria-label]="t('activity.card.delete')"><i class="ei ei-trash"></i></button>
             </div>
           </ng-container>
           <!-- Inline edit mode -->

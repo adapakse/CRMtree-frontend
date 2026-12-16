@@ -365,7 +365,7 @@ interface CallAnalysisRow {
                       style="background:none;border:none;color:var(--gray-400);cursor:pointer;font-size:16px;padding:2px 8px;border-radius:4px;line-height:1"
                       onmouseenter="this.style.color='var(--gray-700)';this.style.background='var(--gray-100)'"
                       onmouseleave="this.style.color='var(--gray-400)';this.style.background='none'"
-                      [title]="t('callAnalysis.table.actions')">⋮</button>
+                      [title]="t('callAnalysis.table.actions')" [attr.aria-label]="t('callAnalysis.table.actions')">⋮</button>
             </td>
           </tr>
 
