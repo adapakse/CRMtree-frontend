@@ -134,6 +134,7 @@
       "saved": "Dokument spremljen"
     },
     "versions": {
+      "autoLabel": "Verzija {n}",
       "empty": "Nema verzija",
       "signedBy": "Potpis: {name}",
       "uploadNew": "Učitaj novu verziju",

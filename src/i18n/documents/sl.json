@@ -134,6 +134,7 @@
       "saved": "Dokument shranjen"
     },
     "versions": {
+      "autoLabel": "Različica {n}",
       "empty": "Ni različic",
       "signedBy": "Podpis: {name}",
       "uploadNew": "Naloži novo različico",

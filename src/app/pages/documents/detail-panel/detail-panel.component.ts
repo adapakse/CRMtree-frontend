@@ -1044,7 +1044,7 @@ export class DetailPanelComponent implements OnChanges {
   uploadNewVersion(event: Event): void {
     const file = (event.target as HTMLInputElement).files?.[0];
     if (!file) return;
-    const label = 'Version ' + ((this.doc.versions?.length ?? 0) + 1);
+    const label = this.transloco.translate('documents.detail.versions.autoLabel', { n: (this.doc.versions?.length ?? 0) + 1 });
     this.docSvc.uploadFile(this.doc.id, file, label).subscribe(() => {
       this.toast.success(this.transloco.translate('documents.detail.versions.uploaded'));
       this.reloadHistory();

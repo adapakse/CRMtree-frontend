@@ -134,6 +134,7 @@
       "saved": "Documento guardado"
     },
     "versions": {
+      "autoLabel": "Versión {n}",
       "empty": "Sin versiones",
       "signedBy": "Firmado por {name}",
       "uploadNew": "Subir nueva versión",
