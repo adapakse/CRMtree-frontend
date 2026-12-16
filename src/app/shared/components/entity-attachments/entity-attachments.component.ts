@@ -26,7 +26,7 @@ import { ConfirmService } from '../../../core/services/confirm.service';
               @for (file of list.result()?.items ?? []; track file.id) {
                 <span class="chip" [class.busy]="busyIds().includes(file.id)">
                   <span class="file-kind" aria-hidden="true">{{ fileExtension(file.filename) }}</span>
-                  <button type="button" class="chip-name" (click)="download(file)" [disabled]="busyIds().includes(file.id)" [attr.title]="file.filename + ' · ' + (file.author_name || '—') + ' · ' + (file.created_at | date:'dd.MM.yyyy HH:mm')">{{ file.filename }}</button>
+                  <button type="button" class="chip-name" (click)="download(file)" [disabled]="busyIds().includes(file.id)" [attr.title]="file.filename + ' · ' + (file.author_name || '—') + ' · ' + (file.created_at | date:'d MMM y, HH:mm')">{{ file.filename }}</button>
                   <span class="chip-size">{{ formatSize(file.file_size) }}</span>
                   @if (list.result()?.can_write && canUpload()) {
                     <button type="button" class="chip-remove" (click)="remove(file)" [disabled]="busyIds().includes(file.id)" [attr.aria-label]="t('delete') + ': ' + file.filename" [attr.title]="t('delete')">×</button>
@@ -130,7 +130,7 @@ import { ConfirmService } from '../../../core/services/confirm.service';
                     </td>
                     }
                     <td>{{ file.author_name || '—' }}</td>
-                    <td>{{ file.created_at | date:'dd.MM.yyyy HH:mm' }}</td>
+                    <td>{{ file.created_at | date:'d MMM y, HH:mm' }}</td>
                     <td class="actions">
                       <button type="button" class="btn btn-g btn-sm" (click)="download(file)" [disabled]="busyIds().includes(file.id)">{{ t('download') }}</button>
                       @if (file.source_type === sourceType() && file.source_id === '' + sourceId() && canUpload() && list.result()?.can_write) {

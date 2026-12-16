@@ -46,7 +46,7 @@ const PAGE_SIZE = 12;
             <b>{{ template.name }}</b>
             <div class="ec-tpl-subj">{{ template.subject || t('templates.noSubject') }}</div>
           </div>
-          <div class="ec-tpl-meta ec-muted">{{ t('templates.changedAt', { date: (template.updated_at | date:'d.MM.yyyy HH:mm') }) }}</div>
+          <div class="ec-tpl-meta ec-muted">{{ t('templates.changedAt', { date: (template.updated_at | date:'d MMM y, HH:mm') }) }}</div>
           <div><a class="btn btn-g btn-sm" [href]="editUrl(template)" target="_blank" rel="noopener">{{ t('templates.editInSendgrid') }} <i class="ei ei-link"></i></a></div>
         </div>
       }

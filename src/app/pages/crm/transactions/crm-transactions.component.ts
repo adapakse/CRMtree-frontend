@@ -71,7 +71,7 @@ import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoSc
       <tbody>
         <ng-container *ngFor="let txn of transactions">
           <tr class="txn-row" [class.expanded]="expandedId === txn.id">
-            <td class="muted">{{txn.transaction_date | date:'dd.MM.yyyy'}}</td>
+            <td class="muted">{{txn.transaction_date | date:'d MMM y'}}</td>
             <td><code>{{txn.booking_ref || txn.external_id}}</code></td>
             <td>{{txn.partner_company || '—'}}</td>
             <td>
@@ -114,8 +114,8 @@ import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoSc
                       <div class="row-sub" *ngIf="p.pickup_location">{{p.pickup_location}}</div>
                     </td>
                     <td class="muted">
-                      <span *ngIf="p.departure_at">{{p.departure_at | date:'dd.MM HH:mm'}}</span>
-                      <span *ngIf="p.check_in">{{p.check_in | date:'dd.MM'}} – {{p.check_out | date:'dd.MM'}}</span>
+                      <span *ngIf="p.departure_at">{{p.departure_at | date:'d MMM, HH:mm'}}</span>
+                      <span *ngIf="p.check_in">{{p.check_in | date:'d MMM'}} – {{p.check_out | date:'d MMM'}}</span>
                     </td>
                     <td class="num">{{p.net_cost | number:'1.0-0'}}</td>
                     <td class="num">{{p.gross_cost | number:'1.0-0'}}</td>

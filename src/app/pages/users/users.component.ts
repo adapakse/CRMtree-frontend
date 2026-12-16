@@ -106,7 +106,7 @@ import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../core/i18n/ten
               }
             </div>
             <div class="td" style="font-size:12px;color:var(--gray-400)">
-              {{ user.last_login_at ? (user.last_login_at | date:'dd.MM.yy HH:mm') : t('users.neverLoggedIn') }}
+              {{ user.last_login_at ? (user.last_login_at | date:'d MMM y, HH:mm') : t('users.neverLoggedIn') }}
             </div>
             <div class="td">
               <span class="badge" [class]="user.is_active ? 's-signed' : 's-rejected'">

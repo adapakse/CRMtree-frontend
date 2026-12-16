@@ -304,10 +304,10 @@ interface CallAnalysisRow {
               {{r.calls_count}}
             </td>
             <td style="padding:10px 8px;text-align:center;color:var(--gray-500);font-size:12px;white-space:nowrap">
-              {{r.first_call_date ? (r.first_call_date | date:'dd.MM.yyyy') : '—'}}
+              {{r.first_call_date ? (r.first_call_date | date:'d MMM y') : '—'}}
             </td>
             <td style="padding:10px 8px;text-align:center;color:var(--gray-500);font-size:12px;white-space:nowrap">
-              {{r.last_call_end_date ? (r.last_call_end_date | date:'dd.MM.yyyy') : '—'}}
+              {{r.last_call_end_date ? (r.last_call_end_date | date:'d MMM y') : '—'}}
             </td>
             <td style="padding:10px 16px;text-align:center">
               <span *ngIf="r.score !== null"
@@ -327,18 +327,18 @@ interface CallAnalysisRow {
                       (click)="toggleFollowUpDone(r, $event)"
                       [title]="t('callAnalysis.followUp.markDoneTitle')"
                       style="font-size:12px;padding:2px 8px;border-radius:10px;font-weight:600;background:color-mix(in srgb, #fef3c7 var(--tint-mix), var(--surface));color:oklch(from #92400e max(l, var(--text-min-l)) c h);border:1px solid #fde68a;white-space:nowrap;cursor:pointer">
-                <svg viewBox="0 0 24 24" aria-hidden="true" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-1px;margin-right:4px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>{{ t('callAnalysis.followUp.label') }}<span *ngIf="r.follow_up_date"> · {{r.follow_up_date | date:'dd.MM'}}</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-1px;margin-right:4px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>{{ t('callAnalysis.followUp.label') }}<span *ngIf="r.follow_up_date"> · {{r.follow_up_date | date:'d MMM'}}</span>
               </button>
               <button *ngIf="r.follow_up_done"
                       (click)="toggleFollowUpDone(r, $event)"
                       [title]="t('callAnalysis.followUp.undoTitle')"
                       style="font-size:12px;padding:2px 8px;border-radius:10px;font-weight:600;background:var(--gray-100);color:var(--gray-400);border:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));white-space:nowrap;cursor:pointer;text-decoration:line-through">
-                <svg viewBox="0 0 24 24" aria-hidden="true" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-1px;margin-right:4px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>{{ t('callAnalysis.followUp.label') }}<span *ngIf="r.follow_up_date"> · {{r.follow_up_date | date:'dd.MM'}}</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-1px;margin-right:4px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>{{ t('callAnalysis.followUp.label') }}<span *ngIf="r.follow_up_date"> · {{r.follow_up_date | date:'d MMM'}}</span>
               </button>
               </div>
             </td>
             <td style="padding:10px 16px;color:var(--gray-400);font-size:12px">
-              {{r.analyzed_at ? (r.analyzed_at | date:'dd.MM.yyyy HH:mm') : '—'}}
+              {{r.analyzed_at ? (r.analyzed_at | date:'d MMM y, HH:mm') : '—'}}
             </td>
             <td style="padding:6px 8px;text-align:center">
               <div style="display:flex;flex-direction:column;gap:4px;align-items:center">
@@ -402,8 +402,8 @@ interface CallAnalysisRow {
                 </div>
                 <div style="margin-top:10px;font-size:12px;color:var(--gray-400);display:flex;gap:16px">
                   <span>{{ t('callAnalysis.details.callsLabel') }} {{r.calls_count}}</span>
-                  <span *ngIf="r.last_call_date">{{ t('callAnalysis.details.lastCallLabel') }} {{r.last_call_date | date:'dd.MM.yyyy'}}</span>
-                  <span *ngIf="r.imported_at">{{ t('callAnalysis.details.importedLabel') }} {{r.imported_at | date:'dd.MM.yyyy HH:mm'}}</span>
+                  <span *ngIf="r.last_call_date">{{ t('callAnalysis.details.lastCallLabel') }} {{r.last_call_date | date:'d MMM y'}}</span>
+                  <span *ngIf="r.imported_at">{{ t('callAnalysis.details.importedLabel') }} {{r.imported_at | date:'d MMM y, HH:mm'}}</span>
                 </div>
 
                 <!-- Transkrypcja rozmów -->
@@ -572,7 +572,7 @@ interface CallAnalysisRow {
                 {{inspectRow.follow_up_required ? '✓ ' + t('callAnalysis.followUp.required') : '— ' + t('callAnalysis.followUp.notRequired')}}
               </span>
               <span *ngIf="inspectRow.follow_up_date" style="color:var(--gray-700)">
-                <i class="ei ei-calendar"></i> {{inspectRow.follow_up_date | date:'dd.MM.yyyy'}}
+                <i class="ei ei-calendar"></i> {{inspectRow.follow_up_date | date:'d MMM y'}}
               </span>
               <span *ngIf="inspectRow.follow_up_done" style="color:var(--gray-400);text-decoration:line-through;font-size:12px">✓ {{ t('callAnalysis.followUp.done') }}</span>
             </div>
@@ -585,7 +585,7 @@ interface CallAnalysisRow {
                 {{statusLabel(inspectRow.analysis_status)}}
               </span>
               <span *ngIf="inspectRow.analyzed_at" style="font-size:12px;color:var(--gray-400)">
-                {{inspectRow.analyzed_at | date:'dd.MM.yyyy HH:mm'}}
+                {{inspectRow.analyzed_at | date:'d MMM y, HH:mm'}}
               </span>
             </div>
           </div>

@@ -93,7 +93,7 @@ interface PbxUserRow {
                 </td>
                 <td>
                   @if (u.creds_updated_at) {
-                    <span class="ap-date">{{ u.creds_updated_at | date:'dd.MM.yyyy HH:mm' }}</span>
+                    <span class="ap-date">{{ u.creds_updated_at | date:'d MMM y, HH:mm' }}</span>
                   } @else {
                     <span class="ap-none">—</span>
                   }

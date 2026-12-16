@@ -86,7 +86,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
       <h1 [title]="headerName">{{headerName}}</h1>
     </div>
     <span *ngIf="partner.switched_to_prod_at" style="font-size:12px;color:var(--gray-500);margin-left:8px;align-self:center">
-      {{ t('partnerDetail.header.activeSince', { date: (partner.switched_to_prod_at | date:'dd.MM.yyyy') }) }}
+      {{ t('partnerDetail.header.activeSince', { date: (partner.switched_to_prod_at | date:'d MMM y') }) }}
     </span>
     <span class="pbadge pbadge-{{partner.status}}">{{statusLabel(partner.status)}}</span>
     <span class="group-badge" *ngIf="partner.group_name"><i class="ei ei-building"></i> {{partner.group_name}}</span>
@@ -204,7 +204,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
             <div class="task-meta">
               <span *ngIf="task.assigned_to_name"><i class="ei ei-user"></i> {{task.assigned_to_name}}</span>
               <span *ngIf="task.due_date" [class.overdue]="isOverdue(task)">
-                <i class="ei ei-calendar"></i> {{task.due_date | date:'dd.MM.yyyy'}}
+                <i class="ei ei-calendar"></i> {{task.due_date | date:'d MMM y'}}
                 <span *ngIf="isOverdue(task)" class="overdue-badge">{{ t('partnerDetail.onboarding.overdue') }}</span>
               </span>
               <span *ngIf="task.done && task.done_by_name" style="color:oklch(from #22c55e max(l, var(--text-min-l)) c h)">✓ {{task.done_by_name}}</span>
@@ -273,10 +273,10 @@ function getMonthRange(preset: string): { from: string; to: string } {
         </span>
         <span class="lbl">{{ t('partnerDetail.fields.source') }}</span><span>{{partner.source || '—'}}</span>
         <span class="lbl">{{ t('partnerDetail.fields.firstContact') }}</span>
-        <span>{{partner.first_contact_date ? (partner.first_contact_date | date:'dd.MM.yyyy') : '—'}}</span>
+        <span>{{partner.first_contact_date ? (partner.first_contact_date | date:'d MMM y') : '—'}}</span>
         <span class="lbl">{{ t('partnerDetail.fields.manager') }}</span><span>{{partner.manager_name || '—'}}</span>
-        <span class="lbl">{{ t('partnerDetail.fields.contractFrom') }}</span><span>{{partner.contract_signed ? (partner.contract_signed | date:'dd.MM.yyyy') : '—'}}</span>
-        <span class="lbl">{{ t('partnerDetail.fields.contractTo') }}</span><span>{{partner.contract_expires ? (partner.contract_expires | date:'dd.MM.yyyy') : '—'}}</span>
+        <span class="lbl">{{ t('partnerDetail.fields.contractFrom') }}</span><span>{{partner.contract_signed ? (partner.contract_signed | date:'d MMM y') : '—'}}</span>
+        <span class="lbl">{{ t('partnerDetail.fields.contractTo') }}</span><span>{{partner.contract_expires ? (partner.contract_expires | date:'d MMM y') : '—'}}</span>
         <span class="lbl">{{ t('partnerDetail.fields.annualTurnover') }}</span><span class="accent">{{(partner.contract_value || 0) | number:'1.0-0'}} {{partner.annual_turnover_currency || 'PLN'}}</span>
         </div>
         <div class="info-row" *ngIf="partner.tags?.length">
@@ -356,9 +356,9 @@ function getMonthRange(preset: string): { from: string; to: string } {
             <span class="lbl">{{ t('partnerDetail.fields.depositAmount') }}</span>
             <span>{{partner.deposit_value | number:'1.0-2'}} {{partner.deposit_currency}}</span>
             <span class="lbl">{{ t('partnerDetail.fields.depositDateIn') }}</span>
-            <span>{{partner.deposit_date_in ? (partner.deposit_date_in | date:'dd.MM.yyyy') : '—'}}</span>
+            <span>{{partner.deposit_date_in ? (partner.deposit_date_in | date:'d MMM y') : '—'}}</span>
             <span class="lbl">{{ t('partnerDetail.fields.depositDateOut') }}</span>
-            <span>{{partner.deposit_date_out ? (partner.deposit_date_out | date:'dd.MM.yyyy') : '—'}}</span>
+            <span>{{partner.deposit_date_out ? (partner.deposit_date_out | date:'d MMM y') : '—'}}</span>
           </ng-container>
           <ng-container *ngIf="partner.commission_value != null">
             <span class="lbl">{{ t('partnerDetail.fields.commission') }}</span>
@@ -455,7 +455,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
           <span class="opp-status-badge opp-st-{{o.opp_status}}">{{oppStatusLabel(o.opp_status)}}</span>
           <span class="opp-title">{{o.title}}</span>
           <span class="opp-value" *ngIf="o.opp_value">{{o.opp_value | number:'1.0-0'}} {{o.opp_currency}}</span>
-          <span class="opp-due" *ngIf="o.opp_due_date">{{ t('partnerDetail.opportunities.dueBy', { date: (o.opp_due_date | date:'dd.MM.yy') }) }}</span>
+          <span class="opp-due" *ngIf="o.opp_due_date">{{ t('partnerDetail.opportunities.dueBy', { date: (o.opp_due_date | date:'d MMM y') }) }}</span>
         </div>
       </div>
       </ng-container>
@@ -617,8 +617,8 @@ function getMonthRange(preset: string): { from: string; to: string } {
               <span class="act-type-name">{{actTypeName(a.type)}}</span>
               <span class="act-status-badge act-status-{{a.status||'new'}}">{{actStatusLabel(a.status||'new')}}</span>
               <span *ngIf="a.type==='task' && a.priority" class="priority-badge priority-{{a.priority}}">{{priorityLabel(a.priority)}}</span>
-              <span *ngIf="a.activity_at" style="font-size:10px;color:var(--gray-400);margin-left:auto;white-space:nowrap">{{a.activity_at | date:'dd.MM.yyyy HH:mm'}}</span>
-              <span *ngIf="!a.activity_at && a.created_at" style="font-size:10px;color:var(--gray-400);margin-left:auto;white-space:nowrap">{{ t('activity.card.createdAt', { date: (a.created_at|date:'dd.MM.yyyy HH:mm') }) }}</span>
+              <span *ngIf="a.activity_at" style="font-size:10px;color:var(--gray-400);margin-left:auto;white-space:nowrap">{{a.activity_at | date:'d MMM y, HH:mm'}}</span>
+              <span *ngIf="!a.activity_at && a.created_at" style="font-size:10px;color:var(--gray-400);margin-left:auto;white-space:nowrap">{{ t('activity.card.createdAt', { date: (a.created_at|date:'d MMM y, HH:mm') }) }}</span>
               <wt-add-to-calendar *ngIf="a.activity_at && a.type !== 'email' && a.type !== 'marketing_email' && a.type !== 'note'"
                                   [entry]="calendarEntryOf(a)" (click)="$event.stopPropagation()"></wt-add-to-calendar>
             </div>
@@ -807,7 +807,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
                 <span *ngIf="hasUnreadInActivity(a)" style="width:8px;height:8px;border-radius:50%;background:#ef4444;flex-shrink:0"></span>
               </div>
               <div style="font-size:10px;color:var(--gray-400);margin-top:1px">
-                <span *ngIf="a.activity_at">{{a.activity_at|date:'dd.MM.yyyy HH:mm'}}</span>
+                <span *ngIf="a.activity_at">{{a.activity_at|date:'d MMM y, HH:mm'}}</span>
                 <span *ngIf="a.created_by_name"> · {{a.created_by_name}}</span>
                 <span *ngIf="!a.created_by_name && !a.assigned_to_name" style="color:oklch(from #ef4444 max(l, var(--text-min-l)) c h)"> ↩ {{ t('email.incomingReply') }}</span>
               </div>
@@ -828,7 +828,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
                     <span style="font-weight:600">{{m.created_by ? firstAddressDisplay(m.to) : firstAddressDisplay(m.from)}}</span>
                     <span *ngIf="m.created_by && extraAddressCount(m.to) > 0" style="font-size:10px;color:var(--gray-400)">+{{extraAddressCount(m.to)}}</span>
                   </span>
-                  <span>{{m.date | date:'dd.MM.yyyy HH:mm'}}</span>
+                  <span>{{m.date | date:'d MMM y, HH:mm'}}</span>
                 </div>
                 <div *ngIf="m.cleanBody || m.snippet" style="font-size:12px;line-height:1.6;color:var(--gray-700);background:var(--gray-50);border-radius:6px;padding:8px;max-height:200px;overflow-y:auto" [innerHTML]="m.cleanBody || m.snippet"></div>
                 <ng-container *ngIf="m.quotedBody">
@@ -973,7 +973,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
                   <strong style="font-size:12px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ t('whatsapp.conversation') }}</strong>
                 </div>
                 <div style="font-size:10px;color:var(--gray-400);margin-top:1px">
-                  {{formatWhatsappHistoryPhone(conv.phone)}} · {{ t('whatsapp.lastMessage') }} {{conv.messages[conv.messages.length-1].created_at | date:'dd.MM.yyyy HH:mm'}}
+                  {{formatWhatsappHistoryPhone(conv.phone)}} · {{ t('whatsapp.lastMessage') }} {{conv.messages[conv.messages.length-1].created_at | date:'d MMM y, HH:mm'}}
                 </div>
               </div>
               <span style="font-size:12px;color:var(--gray-400);flex-shrink:0">{{getWhatsappConvState(conv.phone).expanded ? '▲' : '▾'}}</span>
@@ -991,7 +991,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
                   </span>
                   <span style="display:flex;align-items:center;gap:6px">
                     <span *ngIf="h.direction==='outgoing' && h.status==='failed'" class="wa-failed" [title]="t('whatsapp.status.failedHint')"><i class="ei ei-warn"></i> {{ t('whatsapp.status.failed') }}</span>
-                    <span>{{h.created_at | date:'dd.MM.yyyy HH:mm'}}</span>
+                    <span>{{h.created_at | date:'d MMM y, HH:mm'}}</span>
                   </span>
                 </div>
                 <div style="font-size:12px;line-height:1.6;color:var(--gray-700);background:var(--gray-50);border-radius:6px;padding:8px;max-height:200px;overflow-y:auto;white-space:pre-wrap">
@@ -1049,7 +1049,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
             <div style="display:flex;flex-direction:column;gap:2px;overflow:hidden">
               <strong style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><i class="ei ei-message"></i> {{conv.label}}</strong>
               <span style="font-size:12px;color:var(--gray-400)" *ngIf="conv.messages.length">
-                {{ t('sms.last') }} {{conv.messages[conv.messages.length-1].created_at | date:'dd.MM.yyyy HH:mm'}}
+                {{ t('sms.last') }} {{conv.messages[conv.messages.length-1].created_at | date:'d MMM y, HH:mm'}}
               </span>
               <span style="font-size:12px;color:var(--gray-400)" *ngIf="!conv.messages.length">{{ t('sms.noMessages') }}</span>
             </div>
@@ -1171,7 +1171,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
               <span *ngIf="h.user_name">{{h.user_name}}</span>
               <span *ngIf="!h.user_name && h.user_email">{{h.user_email}}</span>
               <span *ngIf="!h.user_name && !h.user_email">{{ t('history.systemUser') }}</span>
-              · {{h.created_at | date:'dd.MM HH:mm'}}
+              · {{h.created_at | date:'d MMM, HH:mm'}}
             </div>
           </div>
         </div>
@@ -1222,7 +1222,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
                style="font-size:12px;color:var(--gray-500);background:var(--gray-50);border-radius:8px;padding:8px 12px;margin-bottom:8px;line-height:1.55">
             {{ct.description | tenantLabel:'consentDescriptions'}}
             <div *ngIf="ct.updated_at" style="margin-top:4px;font-size:10px;color:var(--gray-400)">
-              {{ t('consents.lastChange') }} {{ct.updated_at | date:'dd.MM.yyyy HH:mm'}}
+              {{ t('consents.lastChange') }} {{ct.updated_at | date:'d MMM y, HH:mm'}}
               <span *ngIf="ct.updated_by_name"> · {{ct.updated_by_name}}</span>
             </div>
           </div>
@@ -1266,7 +1266,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
               <span *ngIf="h.user_name">{{h.user_name}}</span>
               <span *ngIf="!h.user_name && h.user_email">{{h.user_email}}</span>
               <span *ngIf="!h.user_name && !h.user_email">{{ t('history.systemUser') }}</span>
-              · {{h.created_at | date:'dd.MM.yyyy HH:mm'}}
+              · {{h.created_at | date:'d MMM y, HH:mm'}}
             </div>
           </div>
         </div>
@@ -1774,7 +1774,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
         <span style="color:var(--gray-400)">{{ t('email.to') }}</span><span>{{decodeAddress(msgModalMsg.to)}}</span>
         <span *ngIf="msgModalMsg.cc" style="color:var(--gray-400)">{{ t('email.cc') }}</span>
         <span *ngIf="msgModalMsg.cc">{{decodeAddress(msgModalMsg.cc)}}</span>
-        <span style="color:var(--gray-400)">{{ t('email.date') }}</span><span>{{msgModalMsg.date|date:'dd.MM.yyyy HH:mm'}}</span>
+        <span style="color:var(--gray-400)">{{ t('email.date') }}</span><span>{{msgModalMsg.date|date:'d MMM y, HH:mm'}}</span>
       </div>
       <div style="border-top:1px solid var(--gray-100);padding-top:10px;font-size:14px;color:var(--gray-700);max-height:320px;overflow-y:auto"
            [innerHTML]="msgModalMsg.body || msgModalMsg.snippet"></div>

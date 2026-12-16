@@ -86,13 +86,13 @@ interface WhatsappConvUiState {
           [style.background]="stages.pillBackground(lead.stage)"
           [style.color]="stages.color(lead.stage)">{{stageLabel(lead.stage)}}</span>
     <span *ngIf="lead.hot" style="background:color-mix(in srgb, #fef3c7 var(--tint-mix), var(--surface));color:oklch(from #92400e max(l, var(--text-min-l)) c h);font-size:12px;padding:2px 8px;border-radius:10px;font-weight:700;display:inline-flex;align-items:center;gap:4px">🔥 {{ t('leadDetail.header.hot') }}</span>
-    <span *ngIf="lead.hold_active" style="background:color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));color:var(--gray-700);font-size:12px;padding:2px 8px;border-radius:10px;font-weight:700;display:inline-flex;align-items:center;gap:4px" title="{{lead.hold_reason | tenantLabel:'holdReasons'}}">⏸️{{ t('leadDetail.hold.until', { date: (lead.hold_until | date:'dd.MM.yyyy') }) }}</span>
+    <span *ngIf="lead.hold_active" style="background:color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));color:var(--gray-700);font-size:12px;padding:2px 8px;border-radius:10px;font-weight:700;display:inline-flex;align-items:center;gap:4px" title="{{lead.hold_reason | tenantLabel:'holdReasons'}}">⏸️{{ t('leadDetail.hold.until', { date: (lead.hold_until | date:'d MMM y') }) }}</span>
     <div class="card-hdr-actions" style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn btn-quiet btn-sm hdr-btn" *ngIf="canEdit && (lead.hold_active || isHoldEligibleStage(lead.stage))"
               [style.background]="lead.hold_active ? 'color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface))' : ''"
               [style.color]="lead.hold_active ? 'var(--gray-700)' : ''"
               (click)="openHoldModal()"
-              [title]="lead.hold_active ? t('leadDetail.hold.editTooltip', { date: (lead.hold_until | date:'dd.MM.yyyy') }) : t('leadDetail.hold.set')">
+              [title]="lead.hold_active ? t('leadDetail.hold.editTooltip', { date: (lead.hold_until | date:'d MMM y') }) : t('leadDetail.hold.set')">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>{{ lead.hold_active ? t('leadDetail.hold.active') : t('leadDetail.hold.label') }}
       </button>
       <button class="btn btn-quiet btn-sm hdr-btn" *ngIf="canEdit && lead.stage !== 'archived'" (click)="archiveLead()" [title]="t('leadDetail.archive.tooltip')">
@@ -136,7 +136,7 @@ interface WhatsappConvUiState {
         <div class="info-kv kv-row" *ngIf="lead.industry"><span class="lbl">{{ t('leadDetail.fields.industry') }}</span><span class="val">{{lead.industry}}</span></div>
         <div *ngIf="lead.hot" style="display:inline-flex;align-items:center;gap:4px;background:color-mix(in srgb, #fef3c7 var(--tint-mix), var(--surface));color:oklch(from #92400e max(l, var(--text-min-l)) c h);font-size:12px;padding:2px 10px;border-radius:10px;font-weight:700;margin-top:4px">🔥 {{ t('leadDetail.fields.hotLead') }}</div>
         <div *ngIf="lead.hold_active" style="display:inline-flex;flex-direction:column;gap:4px;background:var(--gray-100);color:var(--gray-700);font-size:12px;padding:8px 12px;border-radius:10px;font-weight:600;margin-top:4px">
-          <span style="display:inline-flex;align-items:center;gap:4px">⏸️{{ t('leadDetail.hold.until', { date: (lead.hold_until | date:'dd.MM.yyyy') }) }}</span>
+          <span style="display:inline-flex;align-items:center;gap:4px">⏸️{{ t('leadDetail.hold.until', { date: (lead.hold_until | date:'d MMM y') }) }}</span>
           <span style="font-weight:400;color:var(--gray-500)">{{lead.hold_reason | tenantLabel:'holdReasons'}}</span>
         </div>
       </div>
@@ -187,9 +187,9 @@ interface WhatsappConvUiState {
         </div>
         <div class="info-kv kv-row" *ngIf="lead.online_pct!=null"><span class="lbl">{{ t('leadDetail.fields.onlinePct') }}</span><span class="val">{{lead.online_pct}}%</span></div>
         <div class="info-kv kv-row" *ngIf="lead.source"><span class="lbl">{{ t('leadDetail.fields.source') }}</span><span class="val">{{sourceLabel(lead.source)}}</span></div>
-        <div class="info-kv kv-row" *ngIf="lead.created_at"><span class="lbl">{{ t('leadDetail.fields.addedOn') }}</span><span class="val">{{lead.created_at|date:'dd.MM.yyyy HH:mm'}}</span></div>
-        <div class="info-kv kv-row" *ngIf="lead.first_contact_date"><span class="lbl">{{ t('leadDetail.fields.firstContact') }}</span><span class="val">{{lead.first_contact_date|date:'dd.MM.yyyy'}}</span></div>
-        <div class="info-kv kv-row" *ngIf="lead.close_date"><span class="lbl">{{ t('leadDetail.fields.closeDate') }}</span><span class="val">{{lead.close_date|date:'dd.MM.yyyy'}}</span></div>
+        <div class="info-kv kv-row" *ngIf="lead.created_at"><span class="lbl">{{ t('leadDetail.fields.addedOn') }}</span><span class="val">{{lead.created_at|date:'d MMM y, HH:mm'}}</span></div>
+        <div class="info-kv kv-row" *ngIf="lead.first_contact_date"><span class="lbl">{{ t('leadDetail.fields.firstContact') }}</span><span class="val">{{lead.first_contact_date|date:'d MMM y'}}</span></div>
+        <div class="info-kv kv-row" *ngIf="lead.close_date"><span class="lbl">{{ t('leadDetail.fields.closeDate') }}</span><span class="val">{{lead.close_date|date:'d MMM y'}}</span></div>
         <div class="info-kv kv-row" *ngIf="lead.assigned_to_name"><span class="lbl">{{ t('leadDetail.fields.salesperson') }}</span><span class="val fw">{{lead.assigned_to_name}}</span></div>
       </div>
 
@@ -400,8 +400,8 @@ interface WhatsappConvUiState {
               <span class="act-type-name">{{actTypeName(a.type)}}</span>
               <span class="act-status-badge act-status-{{a.status||'new'}}">{{actStatusLabel(a.status||'new')}}</span>
               <span *ngIf="a.type==='task' && a.priority" class="priority-badge priority-{{a.priority}}">{{priorityLabel(a.priority)}}</span>
-              <span *ngIf="a.activity_at" style="font-size:10px;color:var(--gray-400);margin-left:auto;white-space:nowrap">{{a.activity_at|date:'dd.MM.yyyy HH:mm'}}</span>
-              <span *ngIf="!a.activity_at && a.created_at" style="font-size:10px;color:var(--gray-400);margin-left:auto;white-space:nowrap">{{ t('activity.card.createdAt', { date: (a.created_at|date:'dd.MM.yyyy HH:mm') }) }}</span>
+              <span *ngIf="a.activity_at" style="font-size:10px;color:var(--gray-400);margin-left:auto;white-space:nowrap">{{a.activity_at|date:'d MMM y, HH:mm'}}</span>
+              <span *ngIf="!a.activity_at && a.created_at" style="font-size:10px;color:var(--gray-400);margin-left:auto;white-space:nowrap">{{ t('activity.card.createdAt', { date: (a.created_at|date:'d MMM y, HH:mm') }) }}</span>
               <wt-add-to-calendar *ngIf="a.activity_at && a.type !== 'email' && a.type !== 'marketing_email' && a.type !== 'note'"
                                   [entry]="calendarEntryOf(a)" (click)="$event.stopPropagation()"></wt-add-to-calendar>
             </div>
@@ -563,7 +563,7 @@ interface WhatsappConvUiState {
                 <span *ngIf="hasUnreadInActivity(a)" style="width:8px;height:8px;border-radius:50%;background:#ef4444;flex-shrink:0"></span>
               </div>
               <div style="font-size:10px;color:var(--gray-400);margin-top:1px">
-                <span *ngIf="a.activity_at">{{a.activity_at|date:'dd.MM.yyyy HH:mm'}}</span>
+                <span *ngIf="a.activity_at">{{a.activity_at|date:'d MMM y, HH:mm'}}</span>
                 <span *ngIf="a.created_by_name"> · {{a.created_by_name}}</span>
               </div>
             </div>
@@ -583,7 +583,7 @@ interface WhatsappConvUiState {
                     <span style="font-weight:600">{{m.created_by ? firstAddressDisplay(m.to) : firstAddressDisplay(m.from)}}</span>
                     <span *ngIf="m.created_by && extraAddressCount(m.to) > 0" style="font-size:10px;color:var(--gray-400)">+{{extraAddressCount(m.to)}}</span>
                   </span>
-                  <span>{{m.date | date:'dd.MM.yyyy HH:mm'}}</span>
+                  <span>{{m.date | date:'d MMM y, HH:mm'}}</span>
                 </div>
                 <div *ngIf="m.cleanBody || m.snippet" style="font-size:12px;line-height:1.6;color:var(--gray-700);background:var(--gray-50);border-radius:8px;padding:8px 12px;max-height:200px;overflow-y:auto" [innerHTML]="m.cleanBody || m.snippet"></div>
                 <ng-container *ngIf="m.quotedBody">
@@ -730,7 +730,7 @@ interface WhatsappConvUiState {
                   <strong style="font-size:12px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ t('whatsapp.conversation') }}</strong>
                 </div>
                 <div style="font-size:10px;color:var(--gray-400);margin-top:1px">
-                  {{formatWhatsappHistoryPhone(conv.phone)}} · {{ t('whatsapp.lastMessage') }} {{conv.messages[conv.messages.length-1].created_at | date:'dd.MM.yyyy HH:mm'}}
+                  {{formatWhatsappHistoryPhone(conv.phone)}} · {{ t('whatsapp.lastMessage') }} {{conv.messages[conv.messages.length-1].created_at | date:'d MMM y, HH:mm'}}
                 </div>
               </div>
               <span style="font-size:12px;color:var(--gray-400);flex-shrink:0">{{getWhatsappConvState(conv.phone).expanded ? '▲' : '▾'}}</span>
@@ -748,7 +748,7 @@ interface WhatsappConvUiState {
                   </span>
                   <span style="display:flex;align-items:center;gap:8px">
                     <span *ngIf="h.direction==='outgoing' && h.status==='failed'" class="wa-failed" [title]="t('whatsapp.status.failedHint')"><i class="ei ei-warn"></i> {{ t('whatsapp.status.failed') }}</span>
-                    <span>{{h.created_at | date:'dd.MM.yyyy HH:mm'}}</span>
+                    <span>{{h.created_at | date:'d MMM y, HH:mm'}}</span>
                   </span>
                 </div>
                 <div style="font-size:12px;line-height:1.6;color:var(--gray-700);background:var(--gray-50);border-radius:8px;padding:8px 12px;max-height:200px;overflow-y:auto;white-space:pre-wrap">
@@ -806,7 +806,7 @@ interface WhatsappConvUiState {
             <div style="display:flex;flex-direction:column;gap:2px;overflow:hidden">
               <strong style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><i class="ei ei-message"></i> {{conv.label}}</strong>
               <span style="font-size:12px;color:var(--gray-400)" *ngIf="conv.messages.length">
-                {{ t('sms.last') }} {{conv.messages[conv.messages.length-1].created_at | date:'dd.MM.yyyy HH:mm'}}
+                {{ t('sms.last') }} {{conv.messages[conv.messages.length-1].created_at | date:'d MMM y, HH:mm'}}
               </span>
               <span style="font-size:12px;color:var(--gray-400)" *ngIf="!conv.messages.length">{{ t('sms.noMessages') }}</span>
             </div>
@@ -907,7 +907,7 @@ interface WhatsappConvUiState {
                style="font-size:12px;color:var(--gray-500);background:var(--gray-50);border-radius:8px;padding:8px 12px;margin-bottom:8px;line-height:1.55">
             {{ct.description | tenantLabel:'consentDescriptions'}}
             <div *ngIf="ct.updated_at" style="margin-top:4px;font-size:10px;color:var(--gray-400)">
-              {{ t('consents.lastChange') }} {{ct.updated_at | date:'dd.MM.yyyy HH:mm'}}
+              {{ t('consents.lastChange') }} {{ct.updated_at | date:'d MMM y, HH:mm'}}
               <span *ngIf="ct.updated_by_name"> · {{ct.updated_by_name}}</span>
             </div>
           </div>
@@ -944,7 +944,7 @@ interface WhatsappConvUiState {
           <div class="hist-dot" [style.background]="histColor(h.action)"></div>
           <div style="flex:1;min-width:0">
             <div style="font-size:12px;font-weight:600;color:var(--gray-700);line-height:1.35">{{histLabel(h)}}</div>
-            <div style="font-size:10px;color:var(--gray-400);margin-top:1px">{{h.created_at|date:'dd.MM.yyyy HH:mm'}} · {{h.user_name||h.user_email|| t('history.systemUser')}}</div>
+            <div style="font-size:10px;color:var(--gray-400);margin-top:1px">{{h.created_at|date:'d MMM y, HH:mm'}} · {{h.user_name||h.user_email|| t('history.systemUser')}}</div>
           </div>
         </div>
       </div>
@@ -957,13 +957,13 @@ interface WhatsappConvUiState {
       </div>
       <div *ngIf="lead.converted_at && lead.stage==='onboarding'" class="side-box" style="background:color-mix(in srgb, #eff6ff var(--tint-mix), var(--surface))">
         <div style="font-size:12px;font-weight:700;color:oklch(from #1d4ed8 max(l, var(--text-min-l)) c h);margin-bottom:4px;display:flex;align-items:center;gap:4px"><i class="ei ei-hourglass"></i> {{ t('leadDetail.onboarding.inProgress') }}</div>
-        <div style="font-size:12px;color:var(--gray-400);margin-bottom:6px">{{ t('leadDetail.onboarding.startedAt') }} {{lead.converted_at|date:'dd.MM.yyyy'}}</div>
+        <div style="font-size:12px;color:var(--gray-400);margin-bottom:6px">{{ t('leadDetail.onboarding.startedAt') }} {{lead.converted_at|date:'d MMM y'}}</div>
         <div style="font-size:12px;color:var(--gray-500);margin-bottom:8px">{{ t('leadDetail.onboarding.inProgressHint') }}</div>
         <a routerLink="/crm/onboarding" style="font-size:12px;color:oklch(from #2563eb max(l, var(--text-min-l)) c h);font-weight:600;text-decoration:none">→ {{ t('leadDetail.onboarding.goTo') }}</a>
       </div>
       <div *ngIf="lead.stage==='onboarded'" class="side-box" style="background:color-mix(in srgb, #f0fdf4 var(--tint-mix), var(--surface))">
         <div style="font-size:12px;font-weight:700;color:oklch(from #15803d max(l, var(--text-min-l)) c h);margin-bottom:4px">✓ {{ t('leadDetail.onboarding.completed') }}</div>
-        <div style="font-size:12px;color:var(--gray-400);margin-bottom:4px">{{lead.converted_at|date:'dd.MM.yyyy'}}</div>
+        <div style="font-size:12px;color:var(--gray-400);margin-bottom:4px">{{lead.converted_at|date:'d MMM y'}}</div>
         <div style="font-size:12px;color:var(--gray-500)">{{ t('leadDetail.onboarding.partnerAfterSync') }}</div>
       </div>
     </div>
@@ -990,7 +990,7 @@ interface WhatsappConvUiState {
         <div class="hist-dot" [style.background]="histColor(h.action)"></div>
         <div style="flex:1;min-width:0">
           <div style="font-size:12px;font-weight:600;color:var(--gray-700)">{{histLabel(h)}}</div>
-          <div style="font-size:10px;color:var(--gray-400);margin-top:1px">{{h.created_at|date:'dd.MM.yyyy HH:mm'}} · {{h.user_name||h.user_email|| t('history.systemUser')}}</div>
+          <div style="font-size:10px;color:var(--gray-400);margin-top:1px">{{h.created_at|date:'d MMM y, HH:mm'}} · {{h.user_name||h.user_email|| t('history.systemUser')}}</div>
           <div *ngIf="histDetail(h)" style="font-size:12px;color:var(--gray-500);margin-top:4px;background:var(--gray-50);border-radius:8px;padding:4px 8px">{{histDetail(h)}}</div>
         </div>
       </div>
@@ -1017,7 +1017,7 @@ interface WhatsappConvUiState {
            (mouseleave)="$any($event.currentTarget).style.background=(!m.is_read && !m.created_by) ? '#fffbeb' : 'white'">
         <div style="display:flex;justify-content:space-between;margin-bottom:4px">
           <span [style.font-weight]="!m.is_read && !m.created_by ? '700' : '600'" style="color:var(--gray-700)">{{firstAddressDisplay(m.from)}}</span>
-          <span style="color:var(--gray-400);font-size:12px">{{m.date|date:'dd.MM.yyyy HH:mm'}}</span>
+          <span style="color:var(--gray-400);font-size:12px">{{m.date|date:'d MMM y, HH:mm'}}</span>
         </div>
         <div style="color:var(--gray-500);font-size:12px;margin-bottom:1px">{{ t('email.to') }} {{decodeAddress(m.to)}}</div>
         <div *ngIf="m.cc" style="color:var(--gray-500);font-size:12px;margin-bottom:4px">{{ t('email.cc') }} {{decodeAddress(m.cc)}}</div>
@@ -1064,7 +1064,7 @@ interface WhatsappConvUiState {
         <div style="display:flex;gap:8px"><span style="color:var(--gray-400);min-width:40px">{{ t('email.from') }}</span><span style="color:var(--gray-700);font-weight:600">{{firstAddressDisplay(msgModalMsg.from)}}</span></div>
         <div style="display:flex;gap:8px"><span style="color:var(--gray-400);min-width:40px">{{ t('email.to') }}</span><span style="color:var(--gray-700)">{{decodeAddress(msgModalMsg.to)}}</span></div>
         <div *ngIf="msgModalMsg.cc" style="display:flex;gap:8px"><span style="color:var(--gray-400);min-width:40px">{{ t('email.cc') }}</span><span style="color:var(--gray-700)">{{decodeAddress(msgModalMsg.cc)}}</span></div>
-        <div style="display:flex;gap:8px"><span style="color:var(--gray-400);min-width:40px">{{ t('email.date') }}</span><span style="color:var(--gray-700)">{{msgModalMsg.date|date:'dd.MM.yyyy HH:mm'}}</span></div>
+        <div style="display:flex;gap:8px"><span style="color:var(--gray-400);min-width:40px">{{ t('email.date') }}</span><span style="color:var(--gray-700)">{{msgModalMsg.date|date:'d MMM y, HH:mm'}}</span></div>
       </div>
       <!-- Treść -->
       <div style="border:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));border-radius:12px;padding:12px 16px;font-size:14px;line-height:1.6;color:var(--gray-700);overflow-wrap:anywhere;max-height:320px;overflow-y:auto"
@@ -1589,7 +1589,7 @@ interface WhatsappConvUiState {
       <div style="font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:var(--gray-800)">{{selectedAct.title}}</div>
       <div *ngIf="selectedAct.activity_at" style="display:flex;gap:12px;font-size:14px;align-items:flex-start">
         <span class="act-modal-lbl"><i class="ei ei-calendar"></i> {{ t('activity.modal.dateTime') }}</span>
-        <span>{{selectedAct.activity_at | date:'dd.MM.yyyy HH:mm'}}</span>
+        <span>{{selectedAct.activity_at | date:'d MMM y, HH:mm'}}</span>
       </div>
       <div *ngIf="selectedAct.assigned_to_name" style="display:flex;gap:12px;font-size:14px;align-items:flex-start">
         <span class="act-modal-lbl"><i class="ei ei-user"></i> {{ t('activity.modal.assignedTo') }}</span>
@@ -4707,7 +4707,7 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
     if (a === 'crm_lead_delete')    return this.transloco.translate('crm.leadDetail.history.deleted');
     if (a === 'crm_lead_converted') return this.transloco.translate('crm.leadDetail.history.converted');
     if (a === 'crm_lead_hold_set') {
-      const date = after.hold_until ? new Date(after.hold_until).toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '—';
+      const date = after.hold_until ? new Date(after.hold_until).toLocaleDateString(this.locale.activeLocale(), { day: '2-digit', month: '2-digit', year: 'numeric' }) : '—';
       const label = this.transloco.translate('crm.leadDetail.history.holdSet', { date });
       return after.hold_reason ? `${label} · ${this.tenantLabels.label('holdReasons', after.hold_reason)}` : label;
     }

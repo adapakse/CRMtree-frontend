@@ -146,7 +146,7 @@ const GRID = '36px 1fr 148px 110px 95px 105px 150px 96px 50px';
                     <span class="task-assignee">{{ task.assignee_name }}</span>
                     @if (task.due_date) {
                       <span class="task-due" [class.overdue]="isDue(task.due_date)">
-                        {{ task.due_date | date:'dd.MM' }}
+                        {{ task.due_date | date:'d MMM' }}
                       </span>
                     }
                   </div>
@@ -158,7 +158,7 @@ const GRID = '36px 1fr 148px 110px 95px 105px 150px 96px 50px';
 
             <div class="td" [style.color]="isExpiring(doc.expiration_date) || doc.is_payment_overdue ? 'oklch(from #dc2626 max(l, var(--text-min-l)) c h)' : ''"
                  [title]="doc.doc_type === invoiceDocType ? t('labels.fields.paymentDueDate') : ''">
-              {{ doc.expiration_date ? (doc.expiration_date | date:'dd.MM.yy') : '—' }}
+              {{ doc.expiration_date ? (doc.expiration_date | date:'d MMM y') : '—' }}
             </div>
             <div class="td">
               <wt-avatar [name]="doc.owner_name ?? ''" [size]="24" />

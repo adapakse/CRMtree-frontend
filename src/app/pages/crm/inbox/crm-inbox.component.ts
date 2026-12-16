@@ -109,7 +109,7 @@ const SCREEN_PARAMS = ['message'];
                         (click)="open(message.id)">
                   <span class="ib-row-top">
                     <span class="ib-from">{{ message.from_name || message.from_email }}</span>
-                    <span class="ib-date">{{ message.received_at | date:'d.MM.yyyy HH:mm' }}</span>
+                    <span class="ib-date">{{ message.received_at | date:'d MMM y, HH:mm' }}</span>
                   </span>
                   <span class="ib-subject">{{ message.subject || t('list.noSubject') }}</span>
                   <span class="ib-snippet">{{ message.snippet }}</span>
@@ -146,7 +146,7 @@ const SCREEN_PARAMS = ['message'];
                 <div class="ib-meta">
                   <b>{{ message.from_name || message.from_email }}</b>
                   @if (message.from_name) { <span class="ib-muted">{{ message.from_email }}</span> }
-                  <span class="ib-muted">{{ message.received_at | date:'d.MM.yyyy HH:mm' }}</span>
+                  <span class="ib-muted">{{ message.received_at | date:'d MMM y, HH:mm' }}</span>
                 </div>
 
                 <div class="ib-sender">

@@ -206,7 +206,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
               <span *ngIf="hasPbxFeature && (lead.unread_sms_count ?? 0) > 0" style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><i class="ei ei-message" style="width:10px;height:10px"></i>{{lead.unread_sms_count}}</span>
               <span *ngIf="hasWhatsappFeature && (lead.unread_whatsapp_count ?? 0) > 0" style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><svg width="10" height="10" viewBox="0 0 24 24" fill="#25D366" style="flex-shrink:0"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.9.53 3.68 1.44 5.2L2 22l4.94-1.3A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>{{lead.unread_whatsapp_count}}</span>
               <span *ngIf="hasUnreadReply(lead)" style="background:#DC2626;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><i class="ei ei-mail" style="width:10px;height:10px"></i>{{unreadReplyCount(lead)}}</span>
-              <span *ngIf="lead.created_at" class="lead-added">{{ t('leadsList.fields.addedOn') }} {{ lead.created_at | date:'dd.MM.yy' }}</span>
+              <span *ngIf="lead.created_at" class="lead-added">{{ t('leadsList.fields.addedOn') }} {{ lead.created_at | date:'d MMM y' }}</span>
             </div>
           </div>
           <div *ngIf="leadsFor(col.key).length===0" class="kol-empty">{{ t('leadsList.kanban.empty') }}</div>
@@ -231,7 +231,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
               <span class="tag" [class]="stages.isWon(lead.stage) ? 'tag-green' : 'tag-red'">
                 {{ (stages.isWon(lead.stage) ? '✓ ' : '✗ ') + stages.label(lead.stage) }}
               </span>
-              <span *ngIf="lead.created_at" class="lead-added">{{ t('leadsList.fields.addedOn') }} {{ lead.created_at | date:'dd.MM.yy' }}</span>
+              <span *ngIf="lead.created_at" class="lead-added">{{ t('leadsList.fields.addedOn') }} {{ lead.created_at | date:'d MMM y' }}</span>
             </div>
           </div>
           <div *ngIf="closedLeads().length===0" class="kol-empty">{{ t('leadsList.kanban.closedEmpty') }}</div>
@@ -288,7 +288,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
             <span class="info-label">{{ t('leadsList.detail.industry') }}</span><span class="info-val">{{ selected.industry }}</span>
           </div>
           <div class="info-row" *ngIf="selected.created_at">
-            <span class="info-label">{{ t('leadsList.fields.addedOn') }}</span><span class="info-val">{{ selected.created_at | date:'dd.MM.yyyy HH:mm' }}</span>
+            <span class="info-label">{{ t('leadsList.fields.addedOn') }}</span><span class="info-val">{{ selected.created_at | date:'d MMM y, HH:mm' }}</span>
           </div>
 
           <div class="sec-title">{{ t('leadsList.detail.pipeline') }}</div>
@@ -310,7 +310,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
           </div>
           <div class="info-row" *ngIf="selected.close_date">
             <span class="info-label">{{ t('leadsList.detail.closeDate') }}</span>
-            <span class="info-val">{{ selected.close_date | date:'dd.MM.yyyy' }}</span>
+            <span class="info-val">{{ selected.close_date | date:'d MMM y' }}</span>
           </div>
           <div class="pipe-bar" style="margin-top:6px">
             <div class="pipe-fill" [style.width.%]="stages.probability(selected.stage)"
@@ -344,7 +344,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
               <div class="act-dot" [class]="a.type"><wt-act-type-icon [type]="a.type"></wt-act-type-icon></div>
               <div class="act-text">
                 <div class="act-title">{{ a.title }}</div>
-                <div class="act-date">{{ a.activity_at | date:'dd.MM.yyyy HH:mm' }} · {{ a.created_by_name }}</div>
+                <div class="act-date">{{ a.activity_at | date:'d MMM y, HH:mm' }} · {{ a.created_by_name }}</div>
                 <div class="act-body" *ngIf="a.body">{{ a.body }}</div>
               </div>
             </div>
@@ -399,7 +399,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
           </div>
         </div>
       </div>
-      <div class="td" style="font-size:12px;text-align:center;color:var(--gray-400)">{{ lead.first_contact_date ? (lead.first_contact_date | date:'dd.MM.yy') : '—' }}</div>
+      <div class="td" style="font-size:12px;text-align:center;color:var(--gray-400)">{{ lead.first_contact_date ? (lead.first_contact_date | date:'d MMM y') : '—' }}</div>
       <div class="td">
         <span class="stage-pill"
               [style.background]="stages.pillBackground(lead.stage)"
@@ -413,7 +413,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
       <div class="td" style="font-size:12px">{{ lead.assigned_to_name||'—' }}</div>
       <div class="td" style="font-size:12px">{{ lead.source ? srcLabel(lead.source) : '—' }}</div>
       <div class="td" style="font-size:12px;color:var(--gray-400)">
-        {{ lead.close_date ? (lead.close_date | date:'dd.MM.yy') : '—' }}
+        {{ lead.close_date ? (lead.close_date | date:'d MMM y') : '—' }}
       </div>
     </div>
     <div *ngIf="allLeads.length===0" class="empty-state">

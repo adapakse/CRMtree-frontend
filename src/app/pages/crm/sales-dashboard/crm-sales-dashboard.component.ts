@@ -486,7 +486,7 @@ const TODAY_CALLS_GOAL = 37;
               </span>
             </td>
             <td class="text-muted">
-              {{ lead.close_date ? (lead.close_date | date:'dd.MM.yyyy') : '—' }}
+              {{ lead.close_date ? (lead.close_date | date:'d MMM y') : '—' }}
             </td>
             <td>
               <div class="prob-wrap" *ngIf="lead.probability !== null && lead.probability !== undefined">

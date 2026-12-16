@@ -64,7 +64,7 @@ const EMAIL_CONSENT_PATTERN = /e-?mail|newsletter/i;
               </div>
             } @else if (consent.updated_at) {
               <div class="pc-meta">
-                {{ consent.updated_at | date:'dd.MM.yyyy HH:mm' }}
+                {{ consent.updated_at | date:'d MMM y, HH:mm' }}
                 @if (isKnownSource(consent.source)) { · {{ t('sources.' + consent.source) }} }
                 @else if (consent.updated_by_name) { · {{ consent.updated_by_name }} }
               </div>

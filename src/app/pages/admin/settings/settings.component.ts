@@ -432,7 +432,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                     <div class="field-label">{{ fieldLabel(field) }}</div>
                     <div class="field-desc">{{ fieldDescription(field) }}</div>
                     @if (field.updated_by_name) {
-                      <div class="field-meta">{{ t('settings.fields.changedBy') }} <strong>{{ field.updated_by_name }}</strong> · {{ field.updated_at | date:'dd.MM.yyyy HH:mm' }}</div>
+                      <div class="field-meta">{{ t('settings.fields.changedBy') }} <strong>{{ field.updated_by_name }}</strong> · {{ field.updated_at | date:'d MMM y, HH:mm' }}</div>
                     }
                   </div>
                   <div style="display:flex;flex-direction:column;gap:4px">
@@ -547,7 +547,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
 
                 @if (field.updated_by_name) {
                   <div class="field-meta" style="margin-top:12px">
-                    {{ t('settings.fields.changedBy') }} <strong>{{ field.updated_by_name }}</strong> · {{ field.updated_at | date:'dd.MM.yyyy HH:mm' }}
+                    {{ t('settings.fields.changedBy') }} <strong>{{ field.updated_by_name }}</strong> · {{ field.updated_at | date:'d MMM y, HH:mm' }}
                   </div>
                 }
               </div>
@@ -852,7 +852,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
 
                 @if (field.updated_by_name) {
                   <div class="field-meta" style="margin-top:12px">
-                    {{ t('settings.fields.changedBy') }} <strong>{{ field.updated_by_name }}</strong> · {{ field.updated_at | date:'dd.MM.yyyy HH:mm' }}
+                    {{ t('settings.fields.changedBy') }} <strong>{{ field.updated_by_name }}</strong> · {{ field.updated_at | date:'d MMM y, HH:mm' }}
                   </div>
                 }
               </div>
@@ -1001,7 +1001,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                 @if (field.dirty) { <span class="field-dirty" style="margin-left:8px">● {{ t('settings.fields.changed') }}</span> }
                 @if (field.updated_by_name) {
                   <span class="field-meta" style="margin-left:auto;font-size:12px;color:var(--gray-400)">
-                    {{ t('settings.fields.changedBy') }} {{ field.updated_by_name }} · {{ field.updated_at | date:'dd.MM.yyyy' }}
+                    {{ t('settings.fields.changedBy') }} {{ field.updated_by_name }} · {{ field.updated_at | date:'d MMM y' }}
                   </span>
                 }
               </div>
@@ -1231,7 +1231,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                     <code style="font-size:10px;font-family:monospace;color:#a78bfa;background:color-mix(in srgb, #f3f0ff var(--tint-mix), var(--surface));padding:1px 6px;border-radius:4px">{{ tip.key }}</code>
                     <span style="flex:1"></span>
                     @if (tip.updated_by_name) {
-                      <span class="field-meta">{{ tip.updated_by_name }} · {{ tip.updated_at | date:'dd.MM.yy HH:mm' }}</span>
+                      <span class="field-meta">{{ tip.updated_by_name }} · {{ tip.updated_at | date:'d MMM y, HH:mm' }}</span>
                     }
                     <button class="btn btn-d btn-sm" style="flex-shrink:0"
                             (click)="deleteTooltip(tip.key)">🗑 {{ t('settings.actions.delete') }}</button>
@@ -1264,7 +1264,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                   <span class="cat-title" style="font-size:12px;color:var(--gray-600);font-weight:500">{{ tip.label }}</span>
                   <span style="flex:1"></span>
                   @if (tip.updated_by_name) {
-                    <span class="field-meta">{{ tip.updated_by_name }} · {{ tip.updated_at | date:'dd.MM.yy HH:mm' }}</span>
+                    <span class="field-meta">{{ tip.updated_by_name }} · {{ tip.updated_at | date:'d MMM y, HH:mm' }}</span>
                   }
                   <button class="btn btn-d btn-sm" style="flex-shrink:0"
                           (click)="deleteTooltip(tip.key)">🗑 {{ t('settings.actions.delete') }}</button>
@@ -1346,7 +1346,7 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
             <div class="field-meta" style="margin-top:6px">
               @if (cfg.current_version) {
                 {{ t('settings.icp.lastUpdateVersion') }} <strong>{{ cfg.current_version }}</strong>
-                @if (cfg.current_version_published_at) { · {{ cfg.current_version_published_at | date:'dd.MM.yyyy HH:mm' }} }
+                @if (cfg.current_version_published_at) { · {{ cfg.current_version_published_at | date:'d MMM y, HH:mm' }} }
                 @if (cfg.current_version_author) {
                   · {{ cfg.current_version_author }}
                 } @else {

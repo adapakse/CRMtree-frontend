@@ -182,7 +182,7 @@ type SortDir = 'asc' | 'desc';
         <span *ngIf="!p.churn_risk || p.churn_risk === 'none' || p.churn_exempt" style="color:#d1d5db;font-size:12px">—</span>
       </div>
       <div class="td td-sm" [class.expiring]="isExpiring(p.contract_expires)">
-        {{p.contract_expires?(p.contract_expires|date:'dd.MM.yy'):'—'}}
+        {{p.contract_expires?(p.contract_expires|date:'d MMM y'):'—'}}
       </div>
     </div>
     <div class="no-data" style="grid-column:1/-1" *ngIf="partners.length===0">{{ t('partnersList.empty') }}</div>

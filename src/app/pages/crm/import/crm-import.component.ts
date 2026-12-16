@@ -261,7 +261,7 @@ import { localizedApiErrorMessage } from '../../../core/services/api-error.util'
           <td><span class="status-dot" [class.done]="log.status==='done'" [class.error]="log.status==='error'">
             {{log.status}}</span></td>
           <td>{{log.imported_by_name}}</td>
-          <td class="muted">{{log.started_at | date:'dd.MM.yyyy HH:mm'}}</td>
+          <td class="muted">{{log.started_at | date:'d MMM y, HH:mm'}}</td>
         </tr>
       </tbody>
     </table>

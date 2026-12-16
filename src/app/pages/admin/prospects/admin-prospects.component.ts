@@ -624,11 +624,11 @@ interface DiscoveredCompany {
                 </td>
               }
               <td style="font-size:12px;white-space:nowrap">
-                {{ p.imported_at | date:'dd.MM.yyyy' }}
+                {{ p.imported_at | date:'d MMM y' }}
               </td>
               <td style="font-size:12px;white-space:nowrap">
                 @if (p.enriched_at) {
-                  {{ p.enriched_at | date:'dd.MM.yyyy' }}
+                  {{ p.enriched_at | date:'d MMM y' }}
                 } @else { <span style="color:#d1d5db">—</span> }
               </td>
               <td>
@@ -692,7 +692,7 @@ interface DiscoveredCompany {
                       <span style="font-size:12px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.04em">{{ t('admin.note.heading') }}</span>
                       @if (p.note_author) {
                         <span style="font-size:12px;color:var(--gray-400)">
-                          {{ p.note_author }} · {{ p.note_updated_at | date:'dd.MM.yyyy HH:mm' }}
+                          {{ p.note_author }} · {{ p.note_updated_at | date:'d MMM y, HH:mm' }}
                         </span>
                       }
                     </div>
@@ -1008,7 +1008,7 @@ interface DiscoveredCompany {
                       <div class="detail-label" style="margin-bottom:10px">
                         {{ t('admin.log.heading') }}
                         <span style="font-weight:400;color:var(--gray-400);margin-left:8px;text-transform:none;letter-spacing:0">
-                          {{ p.enrichment_log.timestamp | date:'dd.MM.yyyy HH:mm' }}
+                          {{ p.enrichment_log.timestamp | date:'d MMM y, HH:mm' }}
                         </span>
                       </div>
 

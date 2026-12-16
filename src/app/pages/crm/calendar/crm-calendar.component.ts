@@ -350,7 +350,7 @@ interface CalendarDay {
         <a *ngIf="selectedMeeting.source_type === 'lead'"    [routerLink]="['/crm/leads',    selectedMeeting.source_id]" class="dp-link">{{ selectedMeeting.source_name }}</a>
         <a *ngIf="selectedMeeting.source_type === 'partner'" [routerLink]="['/crm/partners', selectedMeeting.source_id]" class="dp-link">{{ selectedMeeting.source_name }}</a>
       </div>
-      <div class="dp-row"><span class="dp-lbl"><i class="ei ei-calendar"></i> {{ t('activity.modal.dateTime') }}</span><span>{{ selectedMeeting.activity_at | date:'dd.MM.yyyy HH:mm' }}</span></div>
+      <div class="dp-row"><span class="dp-lbl"><i class="ei ei-calendar"></i> {{ t('activity.modal.dateTime') }}</span><span>{{ selectedMeeting.activity_at | date:'d MMM y, HH:mm' }}</span></div>
       <div class="dp-row" *ngIf="selectedMeeting.duration_min"><span class="dp-lbl">⏱ {{ t('calendar.meeting.duration') }}</span><span>{{ t('calendar.durationMinutes', { minutes: selectedMeeting.duration_min }) }}</span></div>
       <div class="dp-row" *ngIf="selectedMeeting.meeting_location"><span class="dp-lbl"><i class="ei ei-map-pin"></i> {{ t('meetings.location') }}</span><span>{{ selectedMeeting.meeting_location }}</span></div>
       <div class="dp-row" *ngIf="selectedMeeting.participants"><span class="dp-lbl"><i class="ei ei-users"></i> {{ t('meetings.participants') }}</span><span style="word-break:break-all">{{ selectedMeeting.participants }}</span></div>

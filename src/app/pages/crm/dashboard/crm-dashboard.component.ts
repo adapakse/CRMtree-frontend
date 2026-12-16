@@ -85,7 +85,7 @@ const PARTNER_STATUSES = ['onboarding', 'active', 'inactive', 'churned'];
         <tbody>
           <tr *ngFor="let r of renewals.slice(0,8)">
             <td>{{r.company}}</td>
-            <td class="muted">{{r.contract_expires | date:'dd.MM.yyyy'}}</td>
+            <td class="muted">{{r.contract_expires | date:'d MMM y'}}</td>
             <td [class.urgent]="r.days_until_expiry <= 30">{{ t('crmDashboard.renewals.daysShort', { days: r.days_until_expiry }) }}</td>
             <td>{{r.adoption_pct}}%</td>
           </tr>
@@ -123,7 +123,7 @@ const PARTNER_STATUSES = ['onboarding', 'active', 'inactive', 'churned'];
           <span class="act-icon"><i class="ei ei-{{ actIcon(a.type) }}"></i></span>
           <div class="act-body">
             <span class="act-title">{{a.title}}</span>
-            <div class="act-sub">{{a.source_name}} · {{a.activity_at | date:'dd.MM HH:mm'}}</div>
+            <div class="act-sub">{{a.source_name}} · {{a.activity_at | date:'d MMM, HH:mm'}}</div>
           </div>
         </div>
       </div>

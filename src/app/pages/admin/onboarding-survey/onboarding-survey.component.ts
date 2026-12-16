@@ -25,7 +25,7 @@ const SURVEY_URL = `${environment.apiUrl}/admin/onboarding-survey`;
     <div id="topbar">
       <span class="page-title">{{ t('onboardingSurvey.page.title') }}</span>
       @if (status() === 'submitted') {
-        <span class="status-badge status-submitted">{{ t('onboardingSurvey.page.statusSubmitted', { date: (submittedAt() | date:'dd.MM.yyyy HH:mm') }) }}</span>
+        <span class="status-badge status-submitted">{{ t('onboardingSurvey.page.statusSubmitted', { date: (submittedAt() | date:'d MMM y, HH:mm') }) }}</span>
       } @else if (status() === 'draft') {
         <span class="status-badge status-draft">{{ t('onboardingSurvey.page.statusDraft') }}</span>
       }

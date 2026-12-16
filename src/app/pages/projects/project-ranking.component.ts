@@ -173,7 +173,7 @@ function monthRange(offset: number): { from: string; to: string } {
                       @if (week.late) { <div class="bar-late" [style.flex]="week.late"></div> }
                       @if (week.on_time) { <div class="bar-on-time" [style.flex]="week.on_time"></div> }
                     </div>
-                    <div class="week-label">{{ week.week_start | date:'dd.MM' }}–{{ week.week_end | date:'dd.MM' }}</div>
+                    <div class="week-label">{{ week.week_start | date:'d MMM' }}–{{ week.week_end | date:'d MMM' }}</div>
                   </div>
                 }
               </div>
@@ -242,7 +242,7 @@ function monthRange(offset: number): { from: string; to: string } {
                       </a>
                     </td>
                     <td>{{ move.user_name ?? '—' }}</td>
-                    <td class="nowrap">{{ move.previous_end_date | date:'dd.MM.yyyy' }} → {{ move.new_end_date | date:'dd.MM.yyyy' }}</td>
+                    <td class="nowrap">{{ move.previous_end_date | date:'d MMM y' }} → {{ move.new_end_date | date:'d MMM y' }}</td>
                     <td class="num" [class.bad]="move.days_moved > 0">{{ move.days_moved > 0 ? '+' : '' }}{{ move.days_moved }}</td>
                     <td>@if (move.reason) { {{ move.reason }} } @else { <span class="muted">{{ t('ranking.noReason') }}</span> }</td>
                   </tr>

@@ -80,7 +80,7 @@ const ACTION_ICONS: Record<string, string> = {
         @for (log of logs(); track log.id) {
           <div class="tr" style="grid-template-columns:160px 100px 1fr 180px 120px" (click)="openLog(log)">
             <div class="td" style="font-size:12px;color:var(--gray-500);font-family:'Sora',monospace">
-              {{ log.created_at | date:'dd.MM.yy HH:mm:ss' }}
+              {{ log.created_at | date:'d MMM y, HH:mm:ss' }}
             </div>
             <div class="td">
               <span style="font-size:14px"><i class="ei ei-{{ actionIcon(log.action) }}"></i></span>
@@ -125,7 +125,7 @@ const ACTION_ICONS: Record<string, string> = {
             <div class="moico" style="background:var(--gray-100);font-size:20px"><i class="ei ei-{{ actionIcon(selectedLog()!.action) }}"></i></div>
             <div>
               <div class="mot">{{ formatAction(selectedLog()!.action) }}</div>
-              <div class="mos">{{ selectedLog()!.created_at | date:'dd.MM.yyyy HH:mm:ss' }} · {{ selectedLog()!.user_email }}</div>
+              <div class="mos">{{ selectedLog()!.created_at | date:'d MMM y, HH:mm:ss' }} · {{ selectedLog()!.user_email }}</div>
             </div>
           </div>
           <div style="padding:20px 24px;font-size:14px;line-height:1.7">

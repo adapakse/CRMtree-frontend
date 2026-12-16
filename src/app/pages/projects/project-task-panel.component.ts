@@ -141,7 +141,7 @@ const CREATE_PERMISSIONS: ProjectTaskPermissions = {
                       <div class="returned-line">
                         <strong>{{ saved.last_return.reviewer_name ?? t('panel.history.systemUser') }}</strong>
                         <span>{{ t('panel.review.returnedBy') }}</span>
-                        <span class="returned-time">· {{ saved.last_return.created_at | date:'dd.MM.yyyy HH:mm' }}</span>
+                        <span class="returned-time">· {{ saved.last_return.created_at | date:'d MMM y, HH:mm' }}</span>
                       </div>
                       <div class="returned-bubble">{{ saved.last_return.comment }}</div>
                       <div><span class="returned-count">{{ t('panel.review.returnedCount', { count: saved.return_count ?? 1 }) }}</span></div>
@@ -339,7 +339,7 @@ const CREATE_PERMISSIONS: ProjectTaskPermissions = {
                   <ul class="history">
                     @for (entry of history(); track entry.id) {
                       <li>
-                        <span class="muted">{{ entry.created_at | date:'dd.MM.yyyy HH:mm' }}</span>
+                        <span class="muted">{{ entry.created_at | date:'d MMM y, HH:mm' }}</span>
                         <strong>{{ entry.user_name ?? t('panel.history.systemUser') }}</strong>
                         {{ describeHistoryEntry(entry) }}
                         @if (entry.review_comment; as comment) {

@@ -203,7 +203,7 @@ interface SelectOption { value: string; label: string; }
                   }
                 } @else {
                   <div class="fi" style="background:var(--gray-100);color:var(--gray-600)">
-                    {{ draft.expiration_date ? (draft.expiration_date | date:'dd.MM.yyyy') : (isInvoice ? '—' : t('labels.options.indefinite')) }}
+                    {{ draft.expiration_date ? (draft.expiration_date | date:'d MMM y') : (isInvoice ? '—' : t('labels.options.indefinite')) }}
                   </div>
                 }
               </div>
@@ -438,7 +438,7 @@ interface SelectOption { value: string; label: string; }
                 <div style="flex:1">
                   <div style="font-size:14px;font-weight:600;color:var(--gray-900)">v{{ v.version_number }} · {{ v.label }}</div>
                   <div style="font-size:12px;color:var(--gray-400)">
-                    {{ v.created_at | date:'dd.MM.yyyy HH:mm' }}
+                    {{ v.created_at | date:'d MMM y, HH:mm' }}
                     @if (v.signatory_name) { · {{ t('detail.versions.signedBy', { name: v.signatory_name }) }} }
                     @if (v.blob_size_bytes) { · {{ formatSize(v.blob_size_bytes) }} }
                   </div>
@@ -488,7 +488,7 @@ interface SelectOption { value: string; label: string; }
                       <div style="display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--gray-100);font-size:12px">
                         <span style="color:var(--gray-500);min-width:24px">v{{ ver.version_number }}</span>
                         <span style="flex:1;color:var(--gray-700)">{{ ver.label }}</span>
-                        <span style="color:var(--gray-400)">{{ ver.created_at | date:'dd.MM.yyyy HH:mm' }}</span>
+                        <span style="color:var(--gray-400)">{{ ver.created_at | date:'d MMM y, HH:mm' }}</span>
                         @if (ver.blob_size_bytes) { <span style="color:var(--gray-400)">{{ formatSize(ver.blob_size_bytes) }}</span> }
                         <button class="btn btn-g btn-sm" (click)="downloadAttachmentVersion(att, ver)"><svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></button>
                       </div>
@@ -523,7 +523,7 @@ interface SelectOption { value: string; label: string; }
                     <div>
                       <div class="tlt">{{ historyLabel(entry) }}</div>
                       <div class="tlm">
-                        {{ entry.created_at | date:'dd.MM.yyyy HH:mm' }}
+                        {{ entry.created_at | date:'d MMM y, HH:mm' }}
                         @if (entry.user_name) { · {{ entry.user_name }} }
                       </div>
                     </div>
@@ -606,7 +606,7 @@ interface SelectOption { value: string; label: string; }
                   <wt-task-badge [taskType]="task.task_type" />
                   <wt-avatar [name]="task.assignee_name ?? ''" [size]="24" />
                   <span style="font-size:14px;flex:1">{{ task.assignee_name }}</span>
-                  <span style="font-size:12px;color:var(--gray-400)">{{ task.created_at | date:'dd.MM.yy' }}</span>
+                  <span style="font-size:12px;color:var(--gray-400)">{{ task.created_at | date:'d MMM y' }}</span>
                   @if (doc._access === 'full') {
                     <button class="btn btn-d btn-sm" (click)="cancelTask(task.id)">{{ 'actions.cancel' | transloco }}</button>
                   }

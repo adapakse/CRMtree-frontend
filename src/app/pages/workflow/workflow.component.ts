@@ -81,7 +81,7 @@ const COLUMNS: { id: 'pending'|'in_progress'|'completed'|'cancelled'; labelKey: 
                   @if (task.group_name) { <span>· {{ task.group_name }}</span> }
                   @if (task.due_date) {
                     <span [style.color]="isDue(task.due_date) ? 'oklch(from #dc2626 max(l, var(--text-min-l)) c h)' : 'oklch(from #065f46 max(l, var(--text-min-l)) c h)'">
-                      · <i class="ei ei-clock"></i> {{ task.due_date | date:'dd.MM.yy' }}
+                      · <i class="ei ei-clock"></i> {{ task.due_date | date:'d MMM y' }}
                     </span>
                     <wt-add-to-calendar [entry]="calendarEntryOf(task)" (click)="$event.stopPropagation(); $event.preventDefault()" />
                   }
@@ -158,7 +158,7 @@ const COLUMNS: { id: 'pending'|'in_progress'|'completed'|'cancelled'; labelKey: 
                         @if (isExpired(doc.expiration_date)) {
                           <span [title]="t(doc.doc_type === 'invoice' ? 'workflow.kanban.paymentOverdue' : 'workflow.kanban.expired')"><i class="ei ei-warn"></i></span>
                         }
-                        {{ t(doc.doc_type === 'invoice' ? 'workflow.kanban.paymentDue' : 'workflow.kanban.expires', { date: (doc.expiration_date | date:'dd.MM.yy') }) }}
+                        {{ t(doc.doc_type === 'invoice' ? 'workflow.kanban.paymentDue' : 'workflow.kanban.expires', { date: (doc.expiration_date | date:'d MMM y') }) }}
                         @if (isExpiringSoon(doc.expiration_date) && !isExpired(doc.expiration_date)) {
                           <span style="font-size:10px;background:color-mix(in srgb, #fef3c7 var(--tint-mix), var(--surface));color:oklch(from #92400e max(l, var(--text-min-l)) c h);border-radius:999px;padding:1px 6px;font-weight:600">{{ t('workflow.kanban.soon') }}</span>
                         }
@@ -178,7 +178,7 @@ const COLUMNS: { id: 'pending'|'in_progress'|'completed'|'cancelled'; labelKey: 
                             }
                             @if (activeTask.due_date) {
                               <span class="ktask-due" [class.overdue]="isDue(activeTask.due_date)">
-                                {{ activeTask.due_date | date:'dd.MM' }}
+                                {{ activeTask.due_date | date:'d MMM' }}
                               </span>
                             }
                           </div>

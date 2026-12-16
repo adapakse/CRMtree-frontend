@@ -33,7 +33,7 @@ const HISTORY_TIP_MAX_HEIGHT_PX = 240;
           <div class="message" [class.own]="message.author_id === currentUserId" [class.editing]="editingId() === message.id">
             <div class="meta">
               <strong>{{ message.author_name ?? t('chat.deletedUser') }}</strong>
-              <span>{{ message.created_at | date:'dd.MM.yyyy HH:mm' }}</span>
+              <span>{{ message.created_at | date:'d MMM y, HH:mm' }}</span>
               @if (message.edited_at && !message.is_deleted) {
                 @if (message.previous_versions?.length) {
                   <span class="edited-history" tabindex="0"
@@ -45,7 +45,7 @@ const HISTORY_TIP_MAX_HEIGHT_PX = 240;
                     <span class="history-tip" role="tooltip" [style.left.px]="tip.left" [style.top.px]="tip.top" [style.bottom.px]="tip.bottom">
                       @for (version of message.previous_versions; track version.replaced_at) {
                         <span class="history-version">
-                          <span class="history-when">{{ t('chat.own.previousVersion') }} · {{ version.written_at | date:'dd.MM.yyyy HH:mm' }}</span>
+                          <span class="history-when">{{ t('chat.own.previousVersion') }} · {{ version.written_at | date:'d MMM y, HH:mm' }}</span>
                           {{ version.body }}
                         </span>
                       }

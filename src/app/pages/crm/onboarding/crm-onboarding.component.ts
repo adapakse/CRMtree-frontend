@@ -194,7 +194,7 @@ const TYPE_LABELS: Record<string, string> = {
             <!-- Handlowiec -->
             <div class="pt-td">{{ p.manager_name || '—' }}</div>
             <!-- Dodano -->
-            <div class="pt-td pt-date">{{ p.created_at | date:'dd.MM.yy' }}</div>
+            <div class="pt-td pt-date">{{ p.created_at | date:'d MMM y' }}</div>
             <!-- Akcja -->
             <div class="pt-td pt-act" (click)="$event.stopPropagation()">
               @if (p.lead_id) {
@@ -243,7 +243,7 @@ const TYPE_LABELS: Record<string, string> = {
                   <div class="kb-card-title">{{ task.title }}</div>
                   @if (task.due_date) {
                     <div class="kb-due" [class.overdue]="isOverdue(task)">
-                      📅 {{ task.due_date | date:'dd.MM' }}
+                      📅 {{ task.due_date | date:'d MMM' }}
                       @if (task.due_time) { {{ task.due_time.slice(0,5) }} }
                       @else { 09:00 }
                       <wt-add-to-calendar [entry]="calendarEntryOf(task)" (click)="$event.stopPropagation()" />
