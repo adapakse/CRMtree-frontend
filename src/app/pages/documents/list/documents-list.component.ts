@@ -229,7 +229,7 @@ const GRID = '36px 1fr 148px 110px 95px 105px 150px 96px 50px';
     .td-n-wrap { display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
     .td-n { font-weight: 600; color: var(--gray-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .td-sub-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
-    .no-partner-tri { flex-shrink: 0; font-size: 14px; color: oklch(from #f97316 max(l, var(--text-min-l)) c h); cursor: default; line-height: 1; width: fit-content; }
+    .no-partner-tri { flex-shrink: 0; font-size: 14px; color: oklch(from #92400e max(l, var(--text-min-l)) c h); cursor: default; line-height: 1; width: fit-content; }
     .td-sub { font-size: 12px; color: var(--gray-400); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .td-muted { color: var(--gray-500); font-size: 13px; }
     .td-status { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }

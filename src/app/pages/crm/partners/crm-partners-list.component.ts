@@ -79,7 +79,7 @@ type SortDir = 'asc' | 'desc';
         <div class="pc-company">
           {{p.dwh_company_name || p.company}}
           <span *ngIf="p.dwh_partner_id" style="background:color-mix(in srgb, #ede9fe var(--tint-mix), var(--surface));color:oklch(from #7c3aed max(l, var(--text-min-l)) c h);font-size:10px;font-weight:700;padding:1px 4px;border-radius:4px;margin-left:4px;vertical-align:middle">DWH</span>
-          <span *ngIf="(p.doc_count??0)===0" [title]="t('partnersList.documents.noContract')" style="color:oklch(from #f97316 max(l, var(--text-min-l)) c h);font-size:14px;margin-left:4px;vertical-align:middle"><i class="ei ei-file"></i> <i class="ei ei-warn"></i></span>
+          <span *ngIf="(p.doc_count??0)===0" [title]="t('partnersList.documents.noContract')" style="color:oklch(from #92400e max(l, var(--text-min-l)) c h);font-size:14px;margin-left:4px;vertical-align:middle"><i class="ei ei-file"></i> <i class="ei ei-warn"></i></span>
           <span *ngIf="p.crm_uuid && (p.doc_count??0)>0"
                 [title]="t('partnersList.documents.linkedCount', { count: p.doc_count })"
                 style="color:var(--gray-500);font-size:14px;margin-left:4px;vertical-align:middle;cursor:pointer"
@@ -112,7 +112,7 @@ type SortDir = 'asc' | 'desc';
       </div>
       <ng-container *ngIf="partnerSales(p) as s">
         <div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
-          <span style="font-size:12px;font-weight:700;color:oklch(from #f97316 max(l, var(--text-min-l)) c h)"><i class="ei ei-trending-up"></i> {{s.gross_turnover_pln|number:'1.0-0'}} PLN</span>
+          <span style="font-size:12px;font-weight:700;color:var(--orange-text)"><i class="ei ei-trending-up"></i> {{s.gross_turnover_pln|number:'1.0-0'}} PLN</span>
           <span style="font-size:12px;font-weight:600;color:oklch(from #16a34a max(l, var(--text-min-l)) c h)">▲ {{ t('partnersList.card.marginAmount', { amount: (s.revenue_pln|number:'1.0-0') }) }}</span>
           <span style="font-size:10px;color:var(--gray-400)">YTD</span>
         </div>
@@ -153,7 +153,7 @@ type SortDir = 'asc' | 'desc';
                 style="background:#ef4444;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:4px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><svg width="10" height="10" viewBox="0 0 24 24" fill="#25D366" style="flex-shrink:0"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.9.53 3.68 1.44 5.2L2 22l4.94-1.3A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>{{p.unread_whatsapp_count}}</span>
           <span *ngIf="hasUnreadReply(p)"
                 style="background:#ef4444;color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:4px;line-height:16px;display:inline-flex;align-items:center;gap:2px"><i class="ei ei-mail" style="width:10px;height:10px"></i>{{unreadReplyCount(p)}}</span>
-          <span *ngIf="(p.doc_count??0)===0" [title]="t('partnersList.documents.noContract')" style="color:oklch(from #f97316 max(l, var(--text-min-l)) c h);font-size:14px;margin-left:4px;vertical-align:middle"><i class="ei ei-file"></i> <i class="ei ei-warn"></i></span>
+          <span *ngIf="(p.doc_count??0)===0" [title]="t('partnersList.documents.noContract')" style="color:oklch(from #92400e max(l, var(--text-min-l)) c h);font-size:14px;margin-left:4px;vertical-align:middle"><i class="ei ei-file"></i> <i class="ei ei-warn"></i></span>
           <span *ngIf="p.crm_uuid && (p.doc_count??0)>0"
                 [title]="t('partnersList.documents.linkedCount', { count: p.doc_count })"
                 style="color:var(--gray-500);font-size:14px;margin-left:4px;vertical-align:middle;cursor:pointer"
@@ -165,9 +165,9 @@ type SortDir = 'asc' | 'desc';
       <div class="td td-sm">{{p.industry||'—'}}</div>
       <div class="td td-sm">{{p.group_name||'—'}}</div>
       <div class="td td-sm">{{p.manager_name||'—'}}</div>
-      <div class="td" style="font-weight:600;color:oklch(from #f97316 max(l, var(--text-min-l)) c h);font-size:12px">{{p.contract_value?(p.contract_value|number:'1.0-0')+' '+(p.annual_turnover_currency||'PLN'):'—'}}</div>
+      <div class="td" style="font-weight:600;color:var(--orange-text);font-size:12px">{{p.contract_value?(p.contract_value|number:'1.0-0')+' '+(p.annual_turnover_currency||'PLN'):'—'}}</div>
       <ng-container *ngIf="partnerSales(p) as s; else noSales">
-        <div class="td" style="font-weight:700;color:oklch(from #f97316 max(l, var(--text-min-l)) c h);font-size:12px">{{s.gross_turnover_pln|number:'1.0-0'}}</div>
+        <div class="td" style="font-weight:700;color:var(--orange-text);font-size:12px">{{s.gross_turnover_pln|number:'1.0-0'}}</div>
         <div class="td" style="font-weight:600;color:oklch(from #16a34a max(l, var(--text-min-l)) c h);font-size:12px">{{s.revenue_pln|number:'1.0-0'}}</div>
       </ng-container>
       <ng-template #noSales>
@@ -293,7 +293,7 @@ type SortDir = 'asc' | 'desc';
     .pc-meta { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:6px; }
     .pc-tag { font-size:10px; color:var(--gray-500); background:var(--gray-100); padding:1px 6px; border-radius:4px; border:var(--pill-border); }
     .pc-financials { display:flex; gap:8px; align-items:center; }
-    .pc-arr { font-size:12px; font-weight:700; color:oklch(from #f97316 max(l, var(--text-min-l)) c h); }
+    .pc-arr { font-size:12px; font-weight:700; color:var(--orange-text); }
     .pc-online { font-size:10px; font-weight:600; color:oklch(from #3b82f6 max(l, var(--text-min-l)) c h); }
     .pc-opp { font-size:10px; background:color-mix(in srgb, #dbeafe var(--tint-mix), var(--surface)); color:oklch(from #1e40af max(l, var(--text-min-l)) c h); padding:2px 8px; border-radius:6px; font-weight:600; }
     .pc-opp-valued { background:color-mix(in srgb, #fff7ed var(--tint-mix), var(--surface)); color:oklch(from #c2410c max(l, var(--text-min-l)) c h); }

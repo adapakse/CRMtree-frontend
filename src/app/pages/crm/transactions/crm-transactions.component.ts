@@ -153,13 +153,13 @@ import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoSc
     .kpi { }
     .kpi-val { font-size:18px; font-weight:800; }
     .kpi-lbl { font-size:10px; color:var(--gray-400); text-transform:uppercase; }
-    .kpi.accent .kpi-val { color:oklch(from #f97316 max(l, var(--text-min-l)) c h); }
+    .kpi.accent .kpi-val { color:var(--orange-text); }
     .kpi.green .kpi-val { color:oklch(from #16a34a max(l, var(--text-min-l)) c h); }
     .product-mix { display:flex; gap:6px; flex-wrap:wrap; }
     .mix-chip { background:var(--gray-100); border-radius:8px; padding:4px 10px; font-size:12px; font-weight:600; border:var(--pill-border); }
     .txn-filters { display:flex; gap:10px; padding:10px 20px; border-bottom:1px solid var(--gray-100); align-items:center; flex-wrap:wrap; }
     .filter-input { border:1px solid var(--gray-300); border-radius:8px; padding:6px 10px; font-size:12px; outline:none; }
-    .filter-input:focus { border-color:#f97316; }
+    .filter-input:focus { border-color:var(--orange); }
     .result-count { font-size:12px; color:var(--gray-400); margin-left:auto; }
     .loading { padding:40px; text-align:center; color:var(--gray-400); }
     .txn-table-wrap { flex:1; overflow:auto; }

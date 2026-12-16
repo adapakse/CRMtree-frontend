@@ -2152,7 +2152,7 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
   stepperDotStyle(key: string): Record<string, string> {
     const cur = this.lead?.stage;
     if (key === cur) {
-      const color = this.stages.isWon(key) ? '#22c55e' : '#f26522';
+      const color = this.stages.isWon(key) ? '#22c55e' : 'var(--orange-strong)';
       return { background: color, borderColor: color, transform: 'scale(1.3)' };
     }
     if (this.isStageCompleted(key)) return { background: '#22c55e', borderColor: '#22c55e' };
@@ -2161,7 +2161,7 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
 
   stepperLabelStyle(key: string): Record<string, string> {
     const cur = this.lead?.stage;
-    if (key === cur) return { color: this.stages.isWon(key) ? '#15803d' : '#f26522', fontWeight: '700' };
+    if (key === cur) return { color: this.stages.isWon(key) ? '#15803d' : 'var(--orange-text)', fontWeight: '700' };
     if (this.isStageCompleted(key)) return { color: '#15803d' };
     return {};
   }

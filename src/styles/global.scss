@@ -1267,7 +1267,7 @@ svg.ic.ic-amber  { color: oklch(from #f59e0b max(l, var(--text-min-l)) c h); }
 svg.ic.ic-blue   { color: oklch(from #3b82f6 max(l, var(--text-min-l)) c h); }
 svg.ic.ic-green  { color: oklch(from #16a34a max(l, var(--text-min-l)) c h); }
 svg.ic.ic-red    { color: oklch(from #dc2626 max(l, var(--text-min-l)) c h); }
-svg.ic.ic-orange { color: oklch(from #f97316 max(l, var(--text-min-l)) c h); }
+svg.ic.ic-orange { color: var(--orange-text); }
 svg.ic.ic-brown  { color: oklch(from #b45309 max(l, var(--text-min-l)) c h); }
 svg.ic.ic-gray   { color: var(--gray-500); }
 svg.ic.ic-purple { color: #8B5CF6; }

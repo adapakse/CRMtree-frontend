@@ -141,7 +141,7 @@ const PARTNER_STATUSES = ['onboarding', 'active', 'inactive', 'churned'];
     .kpi-card { background:var(--surface); box-shadow:var(--shadow-sm); border-radius:12px; padding:14px 18px; min-width:140px; }
     .kpi-card.accent { border-color:color-mix(in srgb, #bbf7d0 var(--tint-mix), var(--surface)); background:var(--gray-50); }
     .kv { font-size:20px; font-weight:800; }
-    .kpi-card.accent .kv { color:oklch(from #f97316 max(l, var(--text-min-l)) c h); }
+    .kpi-card.accent .kv { color:var(--orange-text); }
     .kl { font-size:10px; color:var(--gray-400); text-transform:uppercase; margin-top:2px; }
     .dash-body { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
     .dash-panel { background:var(--surface); border:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface)); border-radius:12px; padding:16px; }
@@ -153,7 +153,7 @@ const PARTNER_STATUSES = ['onboarding', 'active', 'inactive', 'churned'];
     .pipe-row { display:flex; align-items:center; gap:8px; }
     .pipe-label { font-size:12px; color:var(--gray-500); min-width:90px; }
     .pipe-bar-wrap { flex:1; height:8px; background:var(--gray-100); border-radius:4px; overflow:hidden; }
-    .pipe-bar { height:100%; background:#f97316; border-radius:4px; transition:width .3s; }
+    .pipe-bar { height:100%; background:var(--orange); border-radius:4px; transition:width .3s; }
     .pipe-count { font-size:12px; font-weight:700; min-width:22px; text-align:right; }
     .pipe-value { font-size:10px; color:var(--gray-400); min-width:80px; text-align:right; }
     /* Mix */
@@ -162,7 +162,7 @@ const PARTNER_STATUSES = ['onboarding', 'active', 'inactive', 'churned'];
     .mix-icon { font-size:16px; }
     .mix-name { font-size:12px; min-width:100px; }
     .mix-bar-wrap { flex:1; height:6px; background:var(--gray-100); border-radius:4px; overflow:hidden; }
-    .mix-bar { height:100%; background:#f97316; border-radius:4px; }
+    .mix-bar { height:100%; background:var(--orange); border-radius:4px; }
     .mix-val { font-size:10px; color:var(--gray-500); min-width:80px; text-align:right; }
     /* Renewals */
     .mini-table { width:100%; border-collapse:collapse; font-size:12px; }
