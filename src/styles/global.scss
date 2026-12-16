@@ -1199,6 +1199,13 @@ input[type="file"] {
   &:focus { outline: none; border-color: var(--orange); box-shadow: var(--shadow-field), var(--ring-field); }
 }
 
+/* Recipient fields („Do”, „DW”, participants): the chip frame is the field, so it carries the
+   field shadow and focus ring; the borderless input inside it must not draw its own shadow
+   (it used to show as a cut-off strip next to the chips). */
+.participant-chips:not([data-n1]):not([data-n2]) { box-shadow: var(--shadow-field); }
+.participant-chips:focus-within:not([data-n1]):not([data-n2]) { box-shadow: var(--shadow-field), var(--ring-field); }
+.participant-chips input.participant-input { box-shadow: none !important; background: transparent; }
+
 /* A field with an error, anywhere in the CRM: red frame (red ring on focus)
    and a short message directly under the field. */
 :is(input, textarea, select).fi-err:not([data-n1]):not([data-n2]) {
