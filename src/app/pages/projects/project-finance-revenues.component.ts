@@ -81,19 +81,19 @@ interface RevenueForm {
             <div class="mob">
               <div class="fgrid">
                 <div class="fg">
-                  <label class="fl">{{ t('finance.revenues.columns.date') }} <span class="req">*</span></label>
-                  <input class="fi" type="date" [(ngModel)]="form.date" [class.fi-err]="submitted && !form.date">
+                  <label class="fl" for="f-projectfinance-1">{{ t('finance.revenues.columns.date') }} <span class="req">*</span></label>
+                  <input id="f-projectfinance-1" class="fi" type="date" [(ngModel)]="form.date" [class.fi-err]="submitted && !form.date">
                   @if (submitted && !form.date) { <span class="ferr">{{ t('finance.errors.date') }}</span> }
                 </div>
                 <div class="fg">
-                  <label class="fl">{{ t('finance.revenues.amountIn', { currency: currency() }) }} <span class="req">*</span></label>
-                  <input class="fi" type="number" min="0.01" step="0.01" [(ngModel)]="form.amount" [class.fi-err]="submitted && !isAmountValid()">
+                  <label class="fl" for="f-projectfinance-2">{{ t('finance.revenues.amountIn', { currency: currency() }) }} <span class="req">*</span></label>
+                  <input id="f-projectfinance-2" class="fi" type="number" min="0.01" step="0.01" [(ngModel)]="form.amount" [class.fi-err]="submitted && !isAmountValid()">
                   @if (submitted && !isAmountValid()) { <span class="ferr">{{ t('finance.errors.amount') }}</span> }
                 </div>
               </div>
               <div class="fg">
-                <label class="fl">{{ t('finance.revenues.columns.status') }}</label>
-                <select class="fsel" [(ngModel)]="form.status">
+                <label class="fl" for="f-projectfinance-3">{{ t('finance.revenues.columns.status') }}</label>
+                <select id="f-projectfinance-3" class="fsel" [(ngModel)]="form.status">
                   @for (status of statuses; track status) {
                     <option [ngValue]="status">{{ t('finance.revenueStatuses.' + status) }}</option>
                   }
@@ -101,8 +101,8 @@ interface RevenueForm {
                 <p class="hint">{{ t('finance.revenues.statusHint') }}</p>
               </div>
               <div class="fg">
-                <label class="fl">{{ t('finance.revenues.columns.description') }}</label>
-                <textarea class="fta" rows="3" [(ngModel)]="form.description" maxlength="2000"></textarea>
+                <label class="fl" for="f-projectfinance-4">{{ t('finance.revenues.columns.description') }}</label>
+                <textarea id="f-projectfinance-4" class="fta" rows="3" [(ngModel)]="form.description" maxlength="2000"></textarea>
               </div>
             </div>
             <div class="mof">

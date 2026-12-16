@@ -389,8 +389,8 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                 <!-- Ten sam pasek co w zakładce ICP: nazwa tenanta jest też POZA
                      selectem, żeby nie wpisać klucza złemu klientowi. -->
                 <div class="icp-tenant-bar">
-                  <label class="fl" style="margin:0;white-space:nowrap">{{ t('settings.icp.tenantConfig') }}</label>
-                  <select class="fsel" style="min-width:240px"
+                  <label class="fl" for="f-settings-1" style="margin:0;white-space:nowrap">{{ t('settings.icp.tenantConfig') }}</label>
+                  <select id="f-settings-1" class="fsel" style="min-width:240px"
                           [ngModel]="aiTenantId()"
                           (ngModelChange)="switchAiTenant($event)"
                           [disabled]="aiLoading()">
@@ -1303,8 +1303,8 @@ const AI_ASSISTANT_PURPOSE = 'assistant';
                  łatwo opublikować zmianę u złego klienta, bo cały ekran wygląda
                  identycznie dla każdego tenanta. -->
             <div class="icp-tenant-bar">
-              <label class="fl" style="margin:0;white-space:nowrap">{{ t('settings.icp.tenantConfig') }}</label>
-              <select class="fsel" style="min-width:240px"
+              <label class="fl" for="f-settings-2" style="margin:0;white-space:nowrap">{{ t('settings.icp.tenantConfig') }}</label>
+              <select id="f-settings-2" class="fsel" style="min-width:240px"
                       [ngModel]="icpTenantId()"
                       (ngModelChange)="switchIcpTenant($event)"
                       [disabled]="icpLoading() || icpSaving()">

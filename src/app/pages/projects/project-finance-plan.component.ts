@@ -23,8 +23,8 @@ import { localizedApiErrorMessage } from '../../core/services/api-error.util';
       <div class="sec-title">{{ t('finance.plan.title') }}</div>
       <div class="plan-grid">
         <div class="fg">
-          <label class="fl">{{ t('finance.plan.currency') }}</label>
-          <select class="fsel" [disabled]="!canWrite() || summary().is_currency_locked" (change)="changeCurrency($event)">
+          <label class="fl" for="f-projectfinance-1">{{ t('finance.plan.currency') }}</label>
+          <select id="f-projectfinance-1" class="fsel" [disabled]="!canWrite() || summary().is_currency_locked" (change)="changeCurrency($event)">
             @for (currency of currencies(); track currency) {
               <option [value]="currency" [selected]="currency === summary().currency">{{ currency }}</option>
             }
@@ -33,8 +33,8 @@ import { localizedApiErrorMessage } from '../../core/services/api-error.util';
         </div>
 
         <div class="fg">
-          <label class="fl">{{ t('finance.plan.plannedRevenue', { currency: summary().currency }) }}</label>
-          <input class="fi" type="number" min="0" step="0.01" [disabled]="!canWrite()"
+          <label class="fl" for="f-projectfinance-2">{{ t('finance.plan.plannedRevenue', { currency: summary().currency }) }}</label>
+          <input id="f-projectfinance-2" class="fi" type="number" min="0" step="0.01" [disabled]="!canWrite()"
                  [value]="summary().revenue.planned ?? ''" (change)="changePlannedRevenue($event)">
           @if (canWrite() && summary().suggested_planned_revenue !== null) {
             <button class="link" (click)="save({ planned_revenue: summary().suggested_planned_revenue })">

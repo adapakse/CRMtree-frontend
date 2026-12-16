@@ -199,8 +199,8 @@ const BASE = environment.apiUrl;
       <h3 style="font-size:14px;font-weight:700;margin:0 0 16px;color:var(--gray-800)">
         {{ tplEditingId ? t('mySettings.templates.editTitle') : t('mySettings.templates.new') }}
       </h3>
-      <label class="fl" style="display:block;margin-bottom:8px">{{ t('mySettings.templates.nameLabel') }} <span class="req">*</span></label>
-      <input [(ngModel)]="tplForm.name" [placeholder]="t('mySettings.templates.namePlaceholder')"
+      <label class="fl" for="f-mysettings-1" style="display:block;margin-bottom:8px">{{ t('mySettings.templates.nameLabel') }} <span class="req">*</span></label>
+      <input id="f-mysettings-1" [(ngModel)]="tplForm.name" [placeholder]="t('mySettings.templates.namePlaceholder')"
              class="fi" [style.margin-bottom.px]="tplSubmitted && !tplForm.name.trim() ? 0 : 16" [class.fi-err]="tplSubmitted && !tplForm.name.trim()">
       @if (tplSubmitted && !tplForm.name.trim()) { <span class="ferr" style="margin-bottom:16px">{{ t('mySettings.errors.templateName') }}</span> }
       <label class="fl" style="display:block;margin-bottom:8px">{{ t('mySettings.templates.bodyLabel') }} <span class="req">*</span></label>

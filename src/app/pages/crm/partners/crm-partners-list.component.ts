@@ -213,27 +213,27 @@ type SortDir = 'asc' | 'desc';
       <div class="modal-body">
         <div class="fgrid2">
           <div class="fg" style="grid-column:1/-1">
-            <label class="fl">{{ t('partnersList.fields.company') }} <span class="req">*</span></label>
-            <input class="fi" [(ngModel)]="newP.company" [placeholder]="t('partnersList.create.companyPlaceholder')" [class.fi-err]="createSubmitted && !newP.company?.trim()">
+            <label class="fl" for="f-crmpartnerslis-1">{{ t('partnersList.fields.company') }} <span class="req">*</span></label>
+            <input id="f-crmpartnerslis-1" class="fi" [(ngModel)]="newP.company" [placeholder]="t('partnersList.create.companyPlaceholder')" [class.fi-err]="createSubmitted && !newP.company?.trim()">
             @if (createSubmitted && !newP.company?.trim()) { <span class="ferr">{{ t('fieldErrors.company') }}</span> }
           </div>
           <div class="fg">
-            <label class="fl">{{ t('partnersList.fields.taxId') }} <span class="req">*</span></label>
-            <input class="fi" [(ngModel)]="newP.nip" placeholder="PL1234567890" maxlength="14"
+            <label class="fl" for="f-crmpartnerslis-2">{{ t('partnersList.fields.taxId') }} <span class="req">*</span></label>
+            <input id="f-crmpartnerslis-2" class="fi" [(ngModel)]="newP.nip" placeholder="PL1234567890" maxlength="14"
                    (ngModelChange)="onPartnerNipChange()" [class.fi-err]="!!partnerNipError">
             @if (partnerNipError) { <span class="ferr">{{ partnerNipError }}</span> }
           </div>
           <div class="fg">
-            <label class="fl">{{ t('partnersList.fields.industry') }}</label>
-            <input class="fi" [(ngModel)]="newP.industry">
+            <label class="fl" for="f-crmpartnerslis-3">{{ t('partnersList.fields.industry') }}</label>
+            <input id="f-crmpartnerslis-3" class="fi" [(ngModel)]="newP.industry">
           </div>
           <div class="fg">
-            <label class="fl">{{ t('partnersList.fields.contact') }}</label>
-            <input class="fi" [(ngModel)]="newP.contact_name">
+            <label class="fl" for="f-crmpartnerslis-4">{{ t('partnersList.fields.contact') }}</label>
+            <input id="f-crmpartnerslis-4" class="fi" [(ngModel)]="newP.contact_name">
           </div>
           <div class="fg">
-            <label class="fl">{{ t('partnersList.fields.email') }}</label>
-            <input class="fi" [(ngModel)]="newP.email" type="email">
+            <label class="fl" for="f-crmpartnerslis-5">{{ t('partnersList.fields.email') }}</label>
+            <input id="f-crmpartnerslis-5" class="fi" [(ngModel)]="newP.email" type="email">
           </div>
           <div class="fg">
             <label class="fl">{{ t('partnersList.fields.annualTurnover') }}</label>
@@ -243,12 +243,12 @@ type SortDir = 'asc' | 'desc';
             </div>
           </div>
           <div class="fg">
-            <label class="fl">{{ t('partnersList.fields.licenseCount') }}</label>
-            <input class="fi" [(ngModel)]="newP.license_count" type="number" min="0">
+            <label class="fl" for="f-crmpartnerslis-6">{{ t('partnersList.fields.licenseCount') }}</label>
+            <input id="f-crmpartnerslis-6" class="fi" [(ngModel)]="newP.license_count" type="number" min="0">
           </div>
           <div class="fg" *ngIf="isManager" style="grid-column:1/-1">
-            <label class="fl">{{ t('partnersList.fields.accountManager') }}</label>
-            <select class="fsel" [(ngModel)]="newP.manager_id">
+            <label class="fl" for="f-crmpartnerslis-7">{{ t('partnersList.fields.accountManager') }}</label>
+            <select id="f-crmpartnerslis-7" class="fsel" [(ngModel)]="newP.manager_id">
               <option value="">{{ t('partnersList.create.unassigned') }}</option>
               <option *ngFor="let u of crmUsers" [value]="u.id">{{u.display_name}}</option>
             </select>

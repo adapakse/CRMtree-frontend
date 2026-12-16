@@ -53,17 +53,17 @@ export function describeKsefAdminError(err: ApiError, transloco: TranslocoServic
         </div>
         <div class="mob">
           <div class="fg">
-            <label class="fl">{{ t('ksef.nip') }} @if (!company()) { <span class="req">*</span> }</label>
-            <input class="fi" [(ngModel)]="nip" [disabled]="company() !== null" maxlength="13" inputmode="numeric" autocomplete="off" [class.fi-err]="submitted && isNipInvalid()">
+            <label class="fl" for="f-projectksefcom-1">{{ t('ksef.nip') }} @if (!company()) { <span class="req">*</span> }</label>
+            <input id="f-projectksefcom-1" class="fi" [(ngModel)]="nip" [disabled]="company() !== null" maxlength="13" inputmode="numeric" autocomplete="off" [class.fi-err]="submitted && isNipInvalid()">
             @if (submitted && isNipInvalid()) { <span class="ferr">{{ t('ksef.settings.companyForm.errors.nip') }}</span> }
           </div>
           <div class="fg">
-            <label class="fl">{{ t('ksef.settings.companyForm.name') }}</label>
-            <input class="fi" [(ngModel)]="name" maxlength="200" autocomplete="off">
+            <label class="fl" for="f-projectksefcom-2">{{ t('ksef.settings.companyForm.name') }}</label>
+            <input id="f-projectksefcom-2" class="fi" [(ngModel)]="name" maxlength="200" autocomplete="off">
           </div>
           <div class="fg">
-            <label class="fl">{{ t('ksef.settings.companyForm.token') }} @if (!company()) { <span class="req">*</span> }</label>
-            <input class="fi" type="password" [(ngModel)]="token" autocomplete="new-password" [class.fi-err]="submitted && isTokenMissing()">
+            <label class="fl" for="f-projectksefcom-3">{{ t('ksef.settings.companyForm.token') }} @if (!company()) { <span class="req">*</span> }</label>
+            <input id="f-projectksefcom-3" class="fi" type="password" [(ngModel)]="token" autocomplete="new-password" [class.fi-err]="submitted && isTokenMissing()">
             @if (submitted && isTokenMissing()) { <span class="ferr">{{ t('ksef.settings.companyForm.errors.token') }}</span> }
             <div class="hint">
               {{ company()

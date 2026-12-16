@@ -476,20 +476,20 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
         </div>
 
         <div class="fg" style="grid-column:1/-1">
-          <label class="fl">{{ t('leadsList.newLead.companyName') }} <span class="req">*</span></label>
-          <input class="fi" [(ngModel)]="newForm.company" [placeholder]="t('leadsList.newLead.companyPlaceholder')"
+          <label class="fl" for="f-crmleadslist-1">{{ t('leadsList.newLead.companyName') }} <span class="req">*</span></label>
+          <input id="f-crmleadslist-1" class="fi" [(ngModel)]="newForm.company" [placeholder]="t('leadsList.newLead.companyPlaceholder')"
                  [class.fi-err]="submitted&&!newForm.company">
           @if (submitted&&!newForm.company) { <span class="ferr">{{ t('fieldErrors.company') }}</span> }
         </div>
         <div class="fg">
-          <label class="fl" style="display:flex;align-items:center;gap:4px">{{ t('leadsList.newLead.contactName') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
-          <input class="fi" [(ngModel)]="newForm.contact_name" [placeholder]="t('leadsList.newLead.namePlaceholder')"
+          <label class="fl" for="f-crmleadslist-2" style="display:flex;align-items:center;gap:4px">{{ t('leadsList.newLead.contactName') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
+          <input id="f-crmleadslist-2" class="fi" [(ngModel)]="newForm.contact_name" [placeholder]="t('leadsList.newLead.namePlaceholder')"
                  [class.fi-err]="newMissing('contactName')">
           @if (newMissing('contactName')) { <span class="ferr">{{ t('fieldErrors.contactName') }}</span> }
         </div>
         <div class="fg">
-          <label class="fl" style="display:flex;align-items:center;gap:4px">{{ t('leadsList.fields.companyRole') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
-          <select class="fi" [(ngModel)]="newForm.contact_title"
+          <label class="fl" for="f-crmleadslist-3" style="display:flex;align-items:center;gap:4px">{{ t('leadsList.fields.companyRole') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
+          <select id="f-crmleadslist-3" class="fi" [(ngModel)]="newForm.contact_title"
                   [class.fi-err]="newMissing('contactTitle')">
             <option value="">{{ t('leadsList.newLead.select') }}</option>
             <option *ngFor="let t of dictTitles" [value]="t">{{ t }}</option>
@@ -497,8 +497,8 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
           @if (newMissing('contactTitle')) { <span class="ferr">{{ t('fieldErrors.contactTitle') }}</span> }
         </div>
         <div class="fg">
-          <label class="fl">{{ t('leadsList.fields.email') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
-          <input class="fi" type="email" [(ngModel)]="newForm.email" [placeholder]="t('leadsList.newLead.emailPlaceholder')" [class.fi-err]="newMissing('email')">
+          <label class="fl" for="f-crmleadslist-4">{{ t('leadsList.fields.email') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
+          <input id="f-crmleadslist-4" class="fi" type="email" [(ngModel)]="newForm.email" [placeholder]="t('leadsList.newLead.emailPlaceholder')" [class.fi-err]="newMissing('email')">
           @if (newMissing('email')) { <span class="ferr">{{ t('fieldErrors.email') }}</span> }
         </div>
         <div class="fg">
@@ -534,8 +534,8 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
           }
         </div>
         <div class="fg">
-          <label class="fl" style="display:flex;align-items:center;gap:4px">{{ t('leadsList.newLead.taxId') }} <span class="req">*</span></label>
-          <input class="fi" [(ngModel)]="newForm.nip"
+          <label class="fl" for="f-crmleadslist-5" style="display:flex;align-items:center;gap:4px">{{ t('leadsList.newLead.taxId') }} <span class="req">*</span></label>
+          <input id="f-crmleadslist-5" class="fi" [(ngModel)]="newForm.nip"
                  placeholder="PL1234567890"
                  maxlength="14"
                  (ngModelChange)="onNipChange('lead')"
@@ -543,14 +543,14 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
           @if (nipError) { <span class="ferr">{{ nipError }}</span> }
         </div>
         <div class="fg">
-          <label class="fl">{{ t('leadsList.newLead.value') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
-          <input class="fi" type="number" [(ngModel)]="newForm.value_pln" placeholder="0" min="0" [class.fi-err]="newMissing('value') || !!amountError(newForm.value_pln)">
+          <label class="fl" for="f-crmleadslist-6">{{ t('leadsList.newLead.value') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
+          <input id="f-crmleadslist-6" class="fi" type="number" [(ngModel)]="newForm.value_pln" placeholder="0" min="0" [class.fi-err]="newMissing('value') || !!amountError(newForm.value_pln)">
           @if (amountError(newForm.value_pln); as amountKey) { <span class="ferr">{{ t('fieldErrors.' + amountKey) }}</span> }
           @if (newMissing('value')) { <span class="ferr">{{ t('fieldErrors.value') }}</span> }
         </div>
         <div class="fg">
-          <label class="fl">{{ t('leadsList.fields.source') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
-          <select class="fsel" [(ngModel)]="newForm.source" [class.fi-err]="newMissing('source')">
+          <label class="fl" for="f-crmleadslist-7">{{ t('leadsList.fields.source') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
+          <select id="f-crmleadslist-7" class="fsel" [(ngModel)]="newForm.source" [class.fi-err]="newMissing('source')">
             <option value="">{{ t('leadsList.newLead.select') }}</option>
             @for (s of sourcesWithoutGroup(); track s.value) {
               <option [value]="s.value">{{ sourceOptionLabel(s) }}</option>
@@ -566,29 +566,29 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
           @if (newMissing('source')) { <span class="ferr">{{ t('fieldErrors.source') }}</span> }
         </div>
         <div class="fg">
-          <label class="fl">{{ t('leadsList.fields.firstContact') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
-          <input class="fi" type="date" [(ngModel)]="newForm.first_contact_date" [class.fi-err]="newMissing('firstContact')">
+          <label class="fl" for="f-crmleadslist-8">{{ t('leadsList.fields.firstContact') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
+          <input id="f-crmleadslist-8" class="fi" type="date" [(ngModel)]="newForm.first_contact_date" [class.fi-err]="newMissing('firstContact')">
           @if (newMissing('firstContact')) { <span class="ferr">{{ t('fieldErrors.firstContact') }}</span> }
         </div>
         <div class="fg">
-          <label class="fl">{{ t('leadsList.fields.stage') }}</label>
-          <select class="fsel" [(ngModel)]="newForm.stage">
+          <label class="fl" for="f-crmleadslist-9">{{ t('leadsList.fields.stage') }}</label>
+          <select id="f-crmleadslist-9" class="fsel" [(ngModel)]="newForm.stage">
             @for (s of stages.creatable(); track s.key) {
               <option [value]="s.key"><span class="opt-dot" [style.background]="stages.color(s.key)"></span>{{ stages.label(s.key) }}</option>
             }
           </select>
         </div>
         <div class="fg" *ngIf="isManager">
-          <label class="fl">{{ t('leadsList.fields.salesRep') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
-          <select class="fsel" [(ngModel)]="newForm.assigned_to" [class.fi-err]="newMissing('salesperson')">
+          <label class="fl" for="f-crmleadslist-10">{{ t('leadsList.fields.salesRep') }} <span *ngIf="newFormRequiresFull" class="req">*</span></label>
+          <select id="f-crmleadslist-10" class="fsel" [(ngModel)]="newForm.assigned_to" [class.fi-err]="newMissing('salesperson')">
             <option value="">{{ t('leadsList.newLead.unassigned') }}</option>
             <option *ngFor="let u of crmUsers" [value]="u.id"><span class="opt-ini">{{ initials(u.display_name) }}</span>{{ u.display_name }}</option>
           </select>
           @if (newMissing('salesperson')) { <span class="ferr">{{ t('fieldErrors.salesperson') }}</span> }
         </div>
         <div class="fg" style="grid-column:1/-1">
-          <label class="fl">{{ t('leadsList.newLead.notes') }}</label>
-          <textarea class="fta" [(ngModel)]="newForm.notes" rows="2" [placeholder]="t('leadsList.newLead.notesPlaceholder')"></textarea>
+          <label class="fl" for="f-crmleadslist-11">{{ t('leadsList.newLead.notes') }}</label>
+          <textarea id="f-crmleadslist-11" class="fta" [(ngModel)]="newForm.notes" rows="2" [placeholder]="t('leadsList.newLead.notesPlaceholder')"></textarea>
         </div>
       </div>
     </div>
@@ -814,28 +814,28 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
     <div *ngIf="meetingEditMode" class="modal-body">
       <div class="fgrid2">
         <div class="fg" style="grid-column:1/-1">
-          <label class="fl">{{ t('leadsList.meeting.meetingTitle') }} <span class="req">*</span></label>
-          <input class="fi" [(ngModel)]="meetingForm.title" [placeholder]="t('leadsList.meeting.titlePlaceholder')">
+          <label class="fl" for="f-crmleadslist-12">{{ t('leadsList.meeting.meetingTitle') }} <span class="req">*</span></label>
+          <input id="f-crmleadslist-12" class="fi" [(ngModel)]="meetingForm.title" [placeholder]="t('leadsList.meeting.titlePlaceholder')">
         </div>
         <div class="fg">
-          <label class="fl">{{ t('leadsList.meeting.dateTime') }}</label>
-          <input class="fi" type="datetime-local" [(ngModel)]="meetingForm.activity_at">
+          <label class="fl" for="f-crmleadslist-13">{{ t('leadsList.meeting.dateTime') }}</label>
+          <input id="f-crmleadslist-13" class="fi" type="datetime-local" [(ngModel)]="meetingForm.activity_at">
         </div>
         <div class="fg">
-          <label class="fl">{{ t('leadsList.meeting.durationMinutes') }}</label>
-          <input class="fi" type="number" [(ngModel)]="meetingForm.duration_min" placeholder="60" min="0">
+          <label class="fl" for="f-crmleadslist-14">{{ t('leadsList.meeting.durationMinutes') }}</label>
+          <input id="f-crmleadslist-14" class="fi" type="number" [(ngModel)]="meetingForm.duration_min" placeholder="60" min="0">
         </div>
         <div class="fg" style="grid-column:1/-1">
-          <label class="fl">{{ t('leadsList.meeting.location') }}</label>
-          <input class="fi" [(ngModel)]="meetingForm.meeting_location" [placeholder]="t('leadsList.meeting.locationPlaceholder')">
+          <label class="fl" for="f-crmleadslist-15">{{ t('leadsList.meeting.location') }}</label>
+          <input id="f-crmleadslist-15" class="fi" [(ngModel)]="meetingForm.meeting_location" [placeholder]="t('leadsList.meeting.locationPlaceholder')">
         </div>
         <div class="fg" style="grid-column:1/-1">
-          <label class="fl">{{ t('leadsList.meeting.participants') }}</label>
-          <input class="fi" [(ngModel)]="meetingForm.participants" [placeholder]="t('leadsList.meeting.participantsPlaceholder')">
+          <label class="fl" for="f-crmleadslist-16">{{ t('leadsList.meeting.participants') }}</label>
+          <input id="f-crmleadslist-16" class="fi" [(ngModel)]="meetingForm.participants" [placeholder]="t('leadsList.meeting.participantsPlaceholder')">
         </div>
         <div class="fg" style="grid-column:1/-1">
-          <label class="fl">{{ t('leadsList.meeting.notes') }}</label>
-          <textarea class="fta" [(ngModel)]="meetingForm.body" rows="3" [placeholder]="t('leadsList.meeting.notesPlaceholder')"></textarea>
+          <label class="fl" for="f-crmleadslist-17">{{ t('leadsList.meeting.notes') }}</label>
+          <textarea id="f-crmleadslist-17" class="fta" [(ngModel)]="meetingForm.body" rows="3" [placeholder]="t('leadsList.meeting.notesPlaceholder')"></textarea>
         </div>
       </div>
     </div>

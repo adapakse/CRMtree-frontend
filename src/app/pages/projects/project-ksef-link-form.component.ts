@@ -66,8 +66,8 @@ const OPTION_INDENT = '   ';
         } @else {
           <div class="fgrid">
             <div class="fg">
-              <label class="fl">{{ t('finance.costForm.category') }} <span class="req">*</span></label>
-              <select class="fsel" [ngModel]="categoryId()" (ngModelChange)="categoryId.set($event)" [class.fi-err]="submitted() && isCategoryMissing()">
+              <label class="fl" for="f-projectkseflin-1">{{ t('finance.costForm.category') }} <span class="req">*</span></label>
+              <select id="f-projectkseflin-1" class="fsel" [ngModel]="categoryId()" (ngModelChange)="categoryId.set($event)" [class.fi-err]="submitted() && isCategoryMissing()">
                 <option [ngValue]="null">{{ t('finance.costForm.selectCategory') }}</option>
                 @for (category of activeCategories(); track category.id) {
                   <option [ngValue]="category.id">{{ category.name | tenantLabel:'projectCostCategories' }}</option>
@@ -76,16 +76,16 @@ const OPTION_INDENT = '   ';
               @if (submitted() && isCategoryMissing()) { <span class="ferr">{{ t('finance.errors.category') }}</span> }
             </div>
             <div class="fg">
-              <label class="fl">{{ t('finance.costForm.status') }}</label>
-              <select class="fsel" [(ngModel)]="status">
+              <label class="fl" for="f-projectkseflin-2">{{ t('finance.costForm.status') }}</label>
+              <select id="f-projectkseflin-2" class="fsel" [(ngModel)]="status">
                 @for (option of statuses; track option) {
                   <option [ngValue]="option">{{ t('finance.costStatuses.' + option) }}</option>
                 }
               </select>
             </div>
             <div class="fg">
-              <label class="fl">{{ t('finance.costForm.task') }}</label>
-              <select class="fsel" [(ngModel)]="selectedTaskId" [disabled]="isTaskLocked()">
+              <label class="fl" for="f-projectkseflin-3">{{ t('finance.costForm.task') }}</label>
+              <select id="f-projectkseflin-3" class="fsel" [(ngModel)]="selectedTaskId" [disabled]="isTaskLocked()">
                 <option [ngValue]="null">{{ t('finance.costForm.noTask') }}</option>
                 @for (option of taskOptions(); track option.id) {
                   <option [ngValue]="option.id">{{ option.label }}</option>
@@ -113,8 +113,8 @@ const OPTION_INDENT = '   ';
             }
           </p>
           <div class="fg">
-            <label class="fl">{{ t('finance.costForm.description') }}</label>
-            <textarea class="fta" rows="2" [(ngModel)]="description" maxlength="2000"></textarea>
+            <label class="fl" for="f-projectkseflin-4">{{ t('finance.costForm.description') }}</label>
+            <textarea id="f-projectkseflin-4" class="fta" rows="2" [(ngModel)]="description" maxlength="2000"></textarea>
           </div>
         }
       </div>

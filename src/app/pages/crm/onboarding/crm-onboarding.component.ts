@@ -370,15 +370,15 @@ const TYPE_LABELS: Record<string, string> = {
         <div class="fgrid2">
           <!-- Tytuł -->
           <div class="fg full">
-            <label class="fl">{{ t('onboardingBoard.taskForm.title') }} <span class="req">*</span></label>
-            <input class="fi" [(ngModel)]="taskForm.title" [placeholder]="t('onboardingBoard.taskForm.titlePlaceholder')"
+            <label class="fl" for="f-crmonboarding-1">{{ t('onboardingBoard.taskForm.title') }} <span class="req">*</span></label>
+            <input id="f-crmonboarding-1" class="fi" [(ngModel)]="taskForm.title" [placeholder]="t('onboardingBoard.taskForm.titlePlaceholder')"
                    [class.fi-err]="taskSubmitted && !taskForm.title?.trim()">
             @if (taskSubmitted && !taskForm.title?.trim()) { <span class="ferr">{{ t('onboardingBoard.taskForm.titleRequired') }}</span> }
           </div>
           <!-- Typ -->
           <div class="fg">
-            <label class="fl">{{ t('activity.modal.type') }}</label>
-            <select class="fsel" [(ngModel)]="taskForm.type">
+            <label class="fl" for="f-crmonboarding-2">{{ t('activity.modal.type') }}</label>
+            <select id="f-crmonboarding-2" class="fsel" [(ngModel)]="taskForm.type">
               @for (taskType of taskTypes; track taskType.value) {
                 <option [value]="taskType.value">{{ taskType.icon }} {{ t(taskType.label) }}</option>
               }
@@ -386,8 +386,8 @@ const TYPE_LABELS: Record<string, string> = {
           </div>
           <!-- Krok -->
           <div class="fg">
-            <label class="fl">{{ t('onboardingBoard.taskForm.step') }}</label>
-            <select class="fsel" [(ngModel)]="taskForm.step">
+            <label class="fl" for="f-crmonboarding-3">{{ t('onboardingBoard.taskForm.step') }}</label>
+            <select id="f-crmonboarding-3" class="fsel" [(ngModel)]="taskForm.step">
               @for (s of [0,1,2,3]; track s) {
                 <option [value]="s">{{ STEP_ICONS[s] }} {{ t(STEP_LABELS[s]) }}</option>
               }
@@ -395,17 +395,17 @@ const TYPE_LABELS: Record<string, string> = {
           </div>
           <!-- Data + godzina -->
           <div class="fg">
-            <label class="fl">{{ t('onboardingBoard.taskForm.dueDate') }}</label>
-            <input class="fi" type="date" [(ngModel)]="taskForm.due_date">
+            <label class="fl" for="f-crmonboarding-4">{{ t('onboardingBoard.taskForm.dueDate') }}</label>
+            <input id="f-crmonboarding-4" class="fi" type="date" [(ngModel)]="taskForm.due_date">
           </div>
           <div class="fg">
-            <label class="fl">{{ t('onboardingBoard.taskForm.time') }} <span style="color:var(--gray-400);font-size:10px">{{ t('onboardingBoard.taskForm.timeHint') }}</span></label>
-            <input class="fi" type="time" [(ngModel)]="taskForm.due_time">
+            <label class="fl" for="f-crmonboarding-5">{{ t('onboardingBoard.taskForm.time') }} <span style="color:var(--gray-400);font-size:10px">{{ t('onboardingBoard.taskForm.timeHint') }}</span></label>
+            <input id="f-crmonboarding-5" class="fi" type="time" [(ngModel)]="taskForm.due_time">
           </div>
           <!-- Przypisany -->
           <div class="fg full">
-            <label class="fl">{{ t('onboardingBoard.taskForm.assignedTo') }}</label>
-            <select class="fsel" [(ngModel)]="taskForm.assigned_to">
+            <label class="fl" for="f-crmonboarding-6">{{ t('onboardingBoard.taskForm.assignedTo') }}</label>
+            <select id="f-crmonboarding-6" class="fsel" [(ngModel)]="taskForm.assigned_to">
               <option value="">{{ t('onboardingBoard.taskForm.choosePerson') }}</option>
               @for (u of crmUsers; track u.id) {
                 <option [value]="u.id">{{ u.display_name }}</option>
@@ -414,8 +414,8 @@ const TYPE_LABELS: Record<string, string> = {
           </div>
           <!-- Notatka -->
           <div class="fg full">
-            <label class="fl">{{ t('onboardingBoard.taskForm.note') }}</label>
-            <textarea class="fta" [(ngModel)]="taskForm.body" rows="2" [placeholder]="t('onboardingBoard.taskForm.notePlaceholder')"></textarea>
+            <label class="fl" for="f-crmonboarding-7">{{ t('onboardingBoard.taskForm.note') }}</label>
+            <textarea id="f-crmonboarding-7" class="fta" [(ngModel)]="taskForm.body" rows="2" [placeholder]="t('onboardingBoard.taskForm.notePlaceholder')"></textarea>
           </div>
           <!-- Status -->
           @if (editingTask) {
@@ -456,8 +456,8 @@ const TYPE_LABELS: Record<string, string> = {
           {{ t('onboardingBoard.withdraw.intro', { company: withdrawTarget.company }) }}
         </div>
         <div class="fg full">
-          <label class="fl">{{ t('onboardingBoard.withdraw.stageLabel') }} <span class="req">*</span></label>
-          <select class="fsel" [(ngModel)]="withdrawTargetStage" [class.fi-err]="withdrawSubmitted && !withdrawTargetStage">
+          <label class="fl" for="f-crmonboarding-8">{{ t('onboardingBoard.withdraw.stageLabel') }} <span class="req">*</span></label>
+          <select id="f-crmonboarding-8" class="fsel" [(ngModel)]="withdrawTargetStage" [class.fi-err]="withdrawSubmitted && !withdrawTargetStage">
             <option value="">{{ t('onboardingBoard.withdraw.stagePlaceholder') }}</option>
             @for (s of leadStages.selectable(); track s.key) {
               <option [value]="s.key">{{ leadStages.label(s.key) }}</option>

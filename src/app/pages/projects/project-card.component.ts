@@ -45,22 +45,22 @@ const ROLES_WITH_FIXED_ACCESS: ProjectRole[] = ['pm', 'controller'];
 
       @if (isEditing()) {
         <div class="fg">
-          <label class="fl">{{ t('card.name') }} <span class="req">*</span></label>
-          <input class="fi" [(ngModel)]="editedName" maxlength="200" [class.fi-err]="editSubmitted && !editedName.trim()">
+          <label class="fl" for="f-projectcard-1">{{ t('card.name') }} <span class="req">*</span></label>
+          <input id="f-projectcard-1" class="fi" [(ngModel)]="editedName" maxlength="200" [class.fi-err]="editSubmitted && !editedName.trim()">
           @if (editSubmitted && !editedName.trim()) { <span class="ferr">{{ t('card.errors.name') }}</span> }
         </div>
         <div class="fg">
-          <label class="fl">{{ t('card.description') }}</label>
-          <textarea class="fta" rows="5" [(ngModel)]="editedDescription"></textarea>
+          <label class="fl" for="f-projectcard-2">{{ t('card.description') }}</label>
+          <textarea id="f-projectcard-2" class="fta" rows="5" [(ngModel)]="editedDescription"></textarea>
         </div>
         <div class="fgrid dates-form">
           <div class="fg">
-            <label class="fl">{{ t('card.startDate') }}</label>
-            <input class="fi" type="date" [(ngModel)]="editedStartDate">
+            <label class="fl" for="f-projectcard-3">{{ t('card.startDate') }}</label>
+            <input id="f-projectcard-3" class="fi" type="date" [(ngModel)]="editedStartDate">
           </div>
           <div class="fg">
-            <label class="fl">{{ t('card.endDate') }}</label>
-            <input class="fi" type="date" [(ngModel)]="editedEndDate" [min]="editedStartDate" [class.fi-err]="hasInvalidDates()">
+            <label class="fl" for="f-projectcard-4">{{ t('card.endDate') }}</label>
+            <input id="f-projectcard-4" class="fi" type="date" [(ngModel)]="editedEndDate" [min]="editedStartDate" [class.fi-err]="hasInvalidDates()">
           </div>
         </div>
         @if (hasInvalidDates()) { <p class="date-error">{{ t('card.errors.endBeforeStart') }}</p> }

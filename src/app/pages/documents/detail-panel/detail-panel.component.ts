@@ -93,8 +93,8 @@ interface SelectOption { value: string; label: string; }
             <div class="sec-title">{{ t('detail.overview.metadata') }}</div>
             <div class="fgrid">
               <div class="fg">
-                <label class="fl">{{ t('labels.fields.documentName') }} <span class="req">*</span></label>
-                <input class="fi" [(ngModel)]="draft.name" [readOnly]="doc._access !== 'full'">
+                <label class="fl" for="f-detailpanel-1">{{ t('labels.fields.documentName') }} <span class="req">*</span></label>
+                <input id="f-detailpanel-1" class="fi" [(ngModel)]="draft.name" [readOnly]="doc._access !== 'full'">
               </div>
               <div class="fg">
                 <label class="fl">{{ t('labels.fields.status') }}</label>
@@ -179,13 +179,13 @@ interface SelectOption { value: string; label: string; }
                 }
               </div>
               <div class="fg">
-                <label class="fl">{{ t(isInvoice ? 'labels.fields.seller' : 'labels.fields.entity2') }}</label>
-                <input class="fi" [(ngModel)]="draft.entity2"
+                <label class="fl" for="f-detailpanel-2">{{ t(isInvoice ? 'labels.fields.seller' : 'labels.fields.entity2') }}</label>
+                <input id="f-detailpanel-2" class="fi" [(ngModel)]="draft.entity2"
                        [readOnly]="doc._access !== 'full'" [placeholder]="t('labels.placeholders.entity2')">
               </div>
               <div class="fg">
-                <label class="fl">{{ t(isInvoice ? 'labels.fields.issueDate' : 'labels.fields.signingDate') }}</label>
-                <input class="fi" type="date" [(ngModel)]="draft.signing_date"
+                <label class="fl" for="f-detailpanel-3">{{ t(isInvoice ? 'labels.fields.issueDate' : 'labels.fields.signingDate') }}</label>
+                <input id="f-detailpanel-3" class="fi" type="date" [(ngModel)]="draft.signing_date"
                        [readOnly]="doc._access !== 'full'"
                        [style.background]="doc._access !== 'full' ? 'var(--gray-100)' : ''">
               </div>
@@ -223,8 +223,8 @@ interface SelectOption { value: string; label: string; }
               </div>
               }
               <div class="fg">
-                <label class="fl">{{ t(isInvoice ? 'labels.fields.sellerTaxId' : 'labels.fields.counterpartyTaxId') }}</label>
-                <input class="fi" [(ngModel)]="draft.nip" maxlength="15"
+                <label class="fl" for="f-detailpanel-4">{{ t(isInvoice ? 'labels.fields.sellerTaxId' : 'labels.fields.counterpartyTaxId') }}</label>
+                <input id="f-detailpanel-4" class="fi" [(ngModel)]="draft.nip" maxlength="15"
                        [readOnly]="doc._access !== 'full'"
                        [style.background]="doc._access !== 'full' ? 'var(--gray-100)' : ''"
                        [placeholder]="t('labels.placeholders.taxId')">
@@ -261,22 +261,22 @@ interface SelectOption { value: string; label: string; }
             <div class="sec-title" style="margin-top:24px">{{ t('labels.fields.contactSection') }}</div>
             <div class="fgrid">
               <div class="fg full">
-                <label class="fl">{{ t('labels.fields.contactName') }}</label>
-                <input class="fi" [(ngModel)]="draft.contact_name"
+                <label class="fl" for="f-detailpanel-5">{{ t('labels.fields.contactName') }}</label>
+                <input id="f-detailpanel-5" class="fi" [(ngModel)]="draft.contact_name"
                        [readOnly]="doc._access !== 'full'"
                        [style.background]="doc._access !== 'full' ? 'var(--gray-100)' : ''"
                        [placeholder]="t('labels.placeholders.contactName')">
               </div>
               <div class="fg">
-                <label class="fl">{{ t('labels.fields.email') }}</label>
-                <input class="fi" type="email" [(ngModel)]="draft.contact_email"
+                <label class="fl" for="f-detailpanel-6">{{ t('labels.fields.email') }}</label>
+                <input id="f-detailpanel-6" class="fi" type="email" [(ngModel)]="draft.contact_email"
                        [readOnly]="doc._access !== 'full'"
                        [style.background]="doc._access !== 'full' ? 'var(--gray-100)' : ''"
                        [placeholder]="t('labels.placeholders.contactEmail')">
               </div>
               <div class="fg">
-                <label class="fl">{{ t('labels.fields.phone') }}</label>
-                <input class="fi" [(ngModel)]="draft.contact_phone"
+                <label class="fl" for="f-detailpanel-7">{{ t('labels.fields.phone') }}</label>
+                <input id="f-detailpanel-7" class="fi" [(ngModel)]="draft.contact_phone"
                        [readOnly]="doc._access !== 'full'"
                        [style.background]="doc._access !== 'full' ? 'var(--gray-100)' : ''"
                        [placeholder]="t('labels.placeholders.contactPhone')">
@@ -567,8 +567,8 @@ interface SelectOption { value: string; label: string; }
                   </div>
                 </div>
                 <div class="fg">
-                  <label class="fl">{{ t('detail.workflow.taskType') }} <span class="req">*</span></label>
-                  <select class="fsel" [(ngModel)]="wf.taskType">
+                  <label class="fl" for="f-detailpanel-8">{{ t('detail.workflow.taskType') }} <span class="req">*</span></label>
+                  <select id="f-detailpanel-8" class="fsel" [(ngModel)]="wf.taskType">
                     <option value="read">{{ t('labels.taskTypes.read') }}</option>
                     <option value="edit">{{ t('labels.taskTypes.edit') }}</option>
                     <option value="approve">{{ t('labels.taskTypes.approve') }}</option>
@@ -576,12 +576,12 @@ interface SelectOption { value: string; label: string; }
                   </select>
                 </div>
                 <div class="fg">
-                  <label class="fl">{{ t('detail.workflow.dueDate') }}</label>
-                  <input class="fi" type="date" [(ngModel)]="wf.dueDate">
+                  <label class="fl" for="f-detailpanel-9">{{ t('detail.workflow.dueDate') }}</label>
+                  <input id="f-detailpanel-9" class="fi" type="date" [(ngModel)]="wf.dueDate">
                 </div>
                 <div class="fg full">
-                  <label class="fl">{{ t('detail.workflow.message') }}</label>
-                  <textarea class="fta" [placeholder]="t('detail.workflow.messagePlaceholder')" [(ngModel)]="wf.message"></textarea>
+                  <label class="fl" for="f-detailpanel-10">{{ t('detail.workflow.message') }}</label>
+                  <textarea id="f-detailpanel-10" class="fta" [placeholder]="t('detail.workflow.messagePlaceholder')" [(ngModel)]="wf.message"></textarea>
                 </div>
               </div>
               <div style="margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
@@ -645,8 +645,8 @@ interface SelectOption { value: string; label: string; }
           </div>
           <div style="padding:24px">
             <div class="fg" style="margin-bottom:16px">
-              <label class="fl">{{ t('detail.signus.signatories') }} <span class="req">*</span></label>
-              <textarea class="fta" style="min-height:60px" [placeholder]="t('detail.signus.emailsPlaceholder')" [(ngModel)]="signusEmails"
+              <label class="fl" for="f-detailpanel-11">{{ t('detail.signus.signatories') }} <span class="req">*</span></label>
+              <textarea id="f-detailpanel-11" class="fta" style="min-height:60px" [placeholder]="t('detail.signus.emailsPlaceholder')" [(ngModel)]="signusEmails"
                         [class.fi-err]="signusSubmitted && !signusEmails.trim()"></textarea>
               @if (signusSubmitted && !signusEmails.trim()) { <span class="ferr">{{ t('detail.signus.errors.emails') }}</span> }
             </div>

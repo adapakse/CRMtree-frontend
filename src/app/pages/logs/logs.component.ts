@@ -38,23 +38,23 @@ const ACTION_ICONS: Record<string, string> = {
       <!-- Filters bar -->
       <div class="toolbar" style="flex-wrap:wrap;gap:10px">
         <div class="fg" style="min-width:140px">
-          <label class="fl">{{ t('logs.filters.dateFrom') }}</label>
-          <input class="fi" type="date" [(ngModel)]="filters.date_from" (change)="load()">
+          <label class="fl" for="f-logs-1">{{ t('logs.filters.dateFrom') }}</label>
+          <input id="f-logs-1" class="fi" type="date" [(ngModel)]="filters.date_from" (change)="load()">
         </div>
         <div class="fg" style="min-width:140px">
-          <label class="fl">{{ t('logs.filters.dateTo') }}</label>
-          <input class="fi" type="date" [(ngModel)]="filters.date_to" (change)="load()">
+          <label class="fl" for="f-logs-2">{{ t('logs.filters.dateTo') }}</label>
+          <input id="f-logs-2" class="fi" type="date" [(ngModel)]="filters.date_to" (change)="load()">
         </div>
         <div class="fg" style="min-width:160px">
-          <label class="fl">{{ t('logs.filters.actionType') }}</label>
-          <select class="sel" [(ngModel)]="filters.action" (change)="load()">
+          <label class="fl" for="f-logs-3">{{ t('logs.filters.actionType') }}</label>
+          <select id="f-logs-3" class="sel" [(ngModel)]="filters.action" (change)="load()">
             <option value="">{{ t('logs.filters.allActions') }}</option>
             @for (a of actions(); track a) { <option [value]="a">{{ formatAction(a) }}</option> }
           </select>
         </div>
         <div class="fg" style="min-width:160px">
-          <label class="fl">{{ t('logs.filters.userEmail') }}</label>
-          <input class="fi" type="text" [(ngModel)]="filters.user_email" (blur)="load()" [placeholder]="t('logs.filters.userEmailPlaceholder')">
+          <label class="fl" for="f-logs-4">{{ t('logs.filters.userEmail') }}</label>
+          <input id="f-logs-4" class="fi" type="text" [(ngModel)]="filters.user_email" (blur)="load()" [placeholder]="t('logs.filters.userEmailPlaceholder')">
         </div>
         <div style="margin-top:auto">
           <button type="button" class="btn-reset" (click)="clearFilters()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>{{ 'list.clearFilters' | transloco }}</button>

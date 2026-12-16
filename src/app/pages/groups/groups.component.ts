@@ -84,19 +84,19 @@ import { ConfirmService } from '../../core/services/confirm.service';
               <div class="sec-title">{{ t('userGroups.edit.title') }}</div>
               <div class="fgrid">
                 <div class="fg">
-                  <label class="fl">{{ t('userGroups.fields.displayName') }}</label>
-                  <input class="fi" [(ngModel)]="editName">
+                  <label class="fl" for="f-groups-1">{{ t('userGroups.fields.displayName') }}</label>
+                  <input id="f-groups-1" class="fi" [(ngModel)]="editName">
                 </div>
                 <div class="fg">
-                  <label class="fl">{{ t('userGroups.ownerRestriction') }}</label>
-                  <select class="fsel" [(ngModel)]="editOwnerRestriction">
+                  <label class="fl" for="f-groups-2">{{ t('userGroups.ownerRestriction') }}</label>
+                  <select id="f-groups-2" class="fsel" [(ngModel)]="editOwnerRestriction">
                     <option [value]="false">{{ t('userGroups.ownerRestrictionOptions.none') }}</option>
                     <option [value]="true">{{ t('userGroups.ownerRestrictionOptions.ownerOnly') }}</option>
                   </select>
                 </div>
                 <div class="fg full">
-                  <label class="fl">{{ t('userGroups.fields.description') }}</label>
-                  <textarea class="fta" [(ngModel)]="editDescription"></textarea>
+                  <label class="fl" for="f-groups-3">{{ t('userGroups.fields.description') }}</label>
+                  <textarea id="f-groups-3" class="fta" [(ngModel)]="editDescription"></textarea>
                 </div>
               </div>
               <button class="btn btn-p" style="margin-top:20px" (click)="saveGroup()">{{ t('userGroups.edit.saveChanges') }}</button>
@@ -141,18 +141,18 @@ import { ConfirmService } from '../../core/services/confirm.service';
           </div>
           <div style="padding:24px;display:flex;flex-direction:column;gap:16px">
             <div class="fg">
-              <label class="fl">{{ t('userGroups.fields.internalName') }} <span class="req">*</span></label>
-              <input class="fi" [placeholder]="t('userGroups.create.internalNamePlaceholder')" [(ngModel)]="newGroup.name"
+              <label class="fl" for="f-groups-4">{{ t('userGroups.fields.internalName') }} <span class="req">*</span></label>
+              <input id="f-groups-4" class="fi" [placeholder]="t('userGroups.create.internalNamePlaceholder')" [(ngModel)]="newGroup.name"
                      [class.fi-err]="newGroupSubmitted && !newGroup.name.trim()">
               @if (newGroupSubmitted && !newGroup.name.trim()) { <span class="ferr">{{ t('userGroups.errors.internalName') }}</span> }
             </div>
             <div class="fg">
-              <label class="fl">{{ t('userGroups.fields.displayName') }} <span class="req">*</span></label>
-              <input class="fi" [placeholder]="t('userGroups.create.displayNamePlaceholder')" [(ngModel)]="newGroup.display_name">
+              <label class="fl" for="f-groups-5">{{ t('userGroups.fields.displayName') }} <span class="req">*</span></label>
+              <input id="f-groups-5" class="fi" [placeholder]="t('userGroups.create.displayNamePlaceholder')" [(ngModel)]="newGroup.display_name">
             </div>
             <div class="fg">
-              <label class="fl">{{ t('userGroups.fields.description') }}</label>
-              <textarea class="fta" style="min-height:60px" [(ngModel)]="newGroup.description"></textarea>
+              <label class="fl" for="f-groups-6">{{ t('userGroups.fields.description') }}</label>
+              <textarea id="f-groups-6" class="fta" style="min-height:60px" [(ngModel)]="newGroup.description"></textarea>
             </div>
             <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer">
               <input type="checkbox" [(ngModel)]="newGroup.has_owner_restriction">
