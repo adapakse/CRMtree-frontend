@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { forkJoin } from 'rxjs';
-import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
+import { TranslocoDirective, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { DocumentService } from '../../../core/services/document.service';
 import { GroupService } from '../../../core/services/api.services';
 import { AuthService } from '../../../core/auth/auth.service';
@@ -42,7 +42,7 @@ const GRID = '36px 1fr 148px 110px 95px 105px 150px 96px 50px';
 @Component({
   selector: 'wt-documents-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslocoDirective, TranslocoPipe, StatusBadgeComponent, TypeBadgeComponent, GdprBadgeComponent, GroupPillComponent, AvatarComponent, DetailPanelComponent, NewDocumentPanelComponent, PaymentStatusBadgeComponent, TenantDefaultLabelPipe],
+  imports: [CommonModule, FormsModule, TranslocoDirective, StatusBadgeComponent, TypeBadgeComponent, GdprBadgeComponent, GroupPillComponent, AvatarComponent, DetailPanelComponent, NewDocumentPanelComponent, PaymentStatusBadgeComponent, TenantDefaultLabelPipe],
   providers: [provideTranslocoScope('documents')],
   template: `
     <ng-container *transloco="let t; prefix: 'documents'">
