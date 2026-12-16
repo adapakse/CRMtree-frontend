@@ -306,7 +306,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
           <div class="info-row">
             <span class="info-label">{{ t('leadsList.detail.weightedValue') }}</span>
             <span class="info-val">
-              {{ ((selected.value_pln||0) * (selected.probability ?? stages.probability(selected.stage)) / 100) | number:'1.0-0' }} PLN
+              {{ ((selected.value_pln||0) * (selected.probability ?? stages.probability(selected.stage)) / 100) | number:'1.0-0' }} {{ selected.annual_turnover_currency || 'PLN' }}
             </span>
           </div>
           <div class="info-row" *ngIf="selected.close_date">
