@@ -627,6 +627,7 @@
     "searchPlaceholder": "Traži u povijesti…",
     "showAll": "Prikaži sve",
     "stageChanged": "Promjena faze: {from} → {to}",
+    "ownerChanged": "Promjena prodajnog predstavnika: {from} → {to}",
     "systemUser": "Sustav",
     "title": "Povijest promjena",
     "yes": "Da"

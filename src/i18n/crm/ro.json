@@ -627,6 +627,7 @@
     "searchPlaceholder": "Căutare în istoric…",
     "showAll": "Afișare completă",
     "stageChanged": "Schimbare de etapă: {from} → {to}",
+    "ownerChanged": "Schimbare de agent de vânzări: {from} → {to}",
     "systemUser": "Sistem",
     "title": "Istoricul modificărilor",
     "yes": "Da"

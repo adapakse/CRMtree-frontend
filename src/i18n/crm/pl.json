@@ -627,6 +627,7 @@
     "searchPlaceholder": "Szukaj w historii…",
     "showAll": "Pokaż wszystko",
     "stageChanged": "Zmiana etapu: {from} → {to}",
+    "ownerChanged": "Zmiana handlowca: {from} → {to}",
     "systemUser": "System",
     "title": "Historia zmian",
     "yes": "Tak"

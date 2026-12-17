@@ -107,6 +107,7 @@
       "crm_lead_migrated": "Лид перенесён",
       "crm_lead_test_account": "Создан тестовый аккаунт для лида",
       "crm_lead_update": "Лид изменён",
+      "crm_lead_owner_changed": "Сменён менеджер лида",
       "crm_partner_consent_update": "Согласие партнёра изменено",
       "crm_partner_create": "Партнёр создан",
       "crm_partner_delete": "Партнёр удалён",

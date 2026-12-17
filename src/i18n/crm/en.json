@@ -627,6 +627,7 @@
     "searchPlaceholder": "Search history…",
     "showAll": "Show all",
     "stageChanged": "Stage change: {from} → {to}",
+    "ownerChanged": "Salesperson change: {from} → {to}",
     "systemUser": "System",
     "title": "Change history",
     "yes": "Yes"

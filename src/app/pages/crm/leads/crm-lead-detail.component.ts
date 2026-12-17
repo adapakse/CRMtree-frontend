@@ -491,9 +491,9 @@ interface WhatsappConvUiState {
             <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.to') }}
               <div class="participant-chips" [class.fi-err]="emailSubmitted && !emailForm.recipientList?.length">
                 <span *ngFor="let r of emailForm.recipientList; let i=index" class="participant-chip">{{r}}<button (click)="emailForm.recipientList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
-                <input #recipientQueryEl class="participant-input" [(ngModel)]="recipientQuery" (input)="onRecipientInput()" (keydown.enter)="recipientQuery = recipientQueryEl.value; addRecipient(); recipientQueryEl.value = recipientQuery" (keydown.Tab)="recipientQuery = recipientQueryEl.value; addRecipient(); recipientQueryEl.value = recipientQuery" (blur)="recipientQuery = recipientQueryEl.value; addRecipient(); recipientQueryEl.value = recipientQuery; showRecipientSug=false" [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
+                <input #recipientQueryEl class="participant-input" [(ngModel)]="recipientQuery" (input)="onRecipientInput()" (focus)="onRecipientInput()" (keydown.enter)="recipientQuery = recipientQueryEl.value; addRecipient(); recipientQueryEl.value = recipientQuery" (keydown.Tab)="recipientQuery = recipientQueryEl.value; addRecipient(); recipientQueryEl.value = recipientQuery" (blur)="recipientQuery = recipientQueryEl.value; addRecipient(); recipientQueryEl.value = recipientQuery; showRecipientSug=false" [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
                 <div *ngIf="showRecipientSug" class="suggest-dropdown">
-                  <div *ngFor="let s of recipientSuggestions" class="suggest-item" (mousedown)="pickRecipientSug(s)"><span style="font-weight:600">{{s.name||s.email}}</span><span style="color:var(--gray-400);font-size:10px;margin-left:4px">{{s.name ? s.email : ''}}</span></div>
+                  <div *ngFor="let s of recipientSuggestions" class="suggest-item" (mousedown)="pickRecipientSug(s)"><span style="font-weight:600">{{s.name||s.email}}</span><span style="color:var(--gray-400);font-size:10px;margin-left:4px">{{s.name && s.name!==s.email ? s.email : ''}}</span></div>
                 </div>
               </div>
               @if (emailSubmitted && !emailForm.recipientList?.length) { <span class="ferr">{{ t('fieldErrors.recipients') }}</span> }
@@ -501,9 +501,9 @@ interface WhatsappConvUiState {
             <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.cc') }}
               <div class="participant-chips">
                 <span *ngFor="let r of emailForm.ccList; let i=index" class="participant-chip">{{r}}<button (click)="emailForm.ccList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
-                <input #ccQueryEl class="participant-input" [(ngModel)]="ccQuery" (input)="onCcInput()" (keydown.enter)="ccQuery = ccQueryEl.value; addCc(); ccQueryEl.value = ccQuery" (keydown.Tab)="ccQuery = ccQueryEl.value; addCc(); ccQueryEl.value = ccQuery" (blur)="ccQuery = ccQueryEl.value; addCc(); ccQueryEl.value = ccQuery; showCcSug=false" [placeholder]="t('email.placeholders.cc')" autocomplete="crm-cc">
+                <input #ccQueryEl class="participant-input" [(ngModel)]="ccQuery" (input)="onCcInput()" (focus)="onCcInput()" (keydown.enter)="ccQuery = ccQueryEl.value; addCc(); ccQueryEl.value = ccQuery" (keydown.Tab)="ccQuery = ccQueryEl.value; addCc(); ccQueryEl.value = ccQuery" (blur)="ccQuery = ccQueryEl.value; addCc(); ccQueryEl.value = ccQuery; showCcSug=false" [placeholder]="t('email.placeholders.cc')" autocomplete="crm-cc">
                 <div *ngIf="showCcSug" class="suggest-dropdown">
-                  <div *ngFor="let s of ccSuggestions" class="suggest-item" (mousedown)="pickCcSug(s)"><span style="font-weight:600">{{s.name||s.email}}</span><span style="color:var(--gray-400);font-size:10px;margin-left:4px">{{s.name ? s.email : ''}}</span></div>
+                  <div *ngFor="let s of ccSuggestions" class="suggest-item" (mousedown)="pickCcSug(s)"><span style="font-weight:600">{{s.name||s.email}}</span><span style="color:var(--gray-400);font-size:10px;margin-left:4px">{{s.name && s.name!==s.email ? s.email : ''}}</span></div>
                 </div>
               </div>
             </label>
@@ -3277,11 +3277,10 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
 
   onRecipientInput(): void {
     const q = this.recipientQuery.toLowerCase();
-    if (q.length < 2) { this.showRecipientSug = false; return; }
     this.recipientSuggestions = this.allSuggestions.filter(
       s => (s.email.toLowerCase().includes(q) || (s.name||'').toLowerCase().includes(q))
         && !this.emailForm.recipientList.includes(s.email)
-    ).slice(0, 6);
+    ).slice(0, 50);
     this.showRecipientSug = this.recipientSuggestions.length > 0;
     this.cdr.markForCheck();
   }
@@ -3306,11 +3305,10 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
 
   onCcInput(): void {
     const q = this.ccQuery.toLowerCase();
-    if (q.length < 2) { this.showCcSug = false; return; }
     this.ccSuggestions = this.allSuggestions.filter(
       s => (s.email.toLowerCase().includes(q) || (s.name||'').toLowerCase().includes(q))
         && !this.emailForm.ccList.includes(s.email)
-    ).slice(0, 6);
+    ).slice(0, 50);
     this.showCcSug = this.ccSuggestions.length > 0;
     this.cdr.markForCheck();
   }
@@ -4704,6 +4702,10 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
         label: lbl, from: before.label || before.value || '—', to: after.label || after.value || '—',
       });
     }
+    if (a === 'crm_lead_owner_changed') {
+      const none = this.transloco.translate('crm.history.emptyValue');
+      return this.transloco.translate('crm.history.ownerChanged', { from: before.assigned_to_name || none, to: after.assigned_to_name || none });
+    }
     if (a === 'crm_activity_create') return this.transloco.translate('crm.history.activityAdded', { title: after.title || '' });
     if (a === 'crm_activity_close')  return this.transloco.translate('crm.history.activityClosed', { title: after.title || '' });
     if (a === 'crm_activity_update') return this.transloco.translate('crm.history.activityUpdated', { title: after.title || '' });
@@ -4752,6 +4754,8 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
     if (val === null || val === undefined || val === '') return emptyValue;
     if (typeof val === 'boolean') return this.transloco.translate(val ? 'crm.history.yes' : 'crm.history.no');
     if (Array.isArray(val)) return val.length ? val.join(', ') : emptyValue;
+    // Older entries stored the salesperson as an id: show the name when we know the user.
+    if (key === 'assigned_to') return this.crmUsers.find((u: any) => u.id === val)?.display_name || String(val);
     if (key === 'stage') return this.stageLabel(val);
     if (typeof val === 'string' && val.length > 60) return val.substring(0, 57) + '…';
     return String(val);

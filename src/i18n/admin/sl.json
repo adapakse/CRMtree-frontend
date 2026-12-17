@@ -107,6 +107,7 @@
       "crm_lead_migrated": "Lead preseljen",
       "crm_lead_test_account": "Ustvarjen preizkusni račun za lead",
       "crm_lead_update": "Lead spremenjen",
+      "crm_lead_owner_changed": "Spremenjen prodajalec leada",
       "crm_partner_consent_update": "Privolitev partnerja spremenjena",
       "crm_partner_create": "Partner ustvarjen",
       "crm_partner_delete": "Partner izbrisan",

@@ -107,6 +107,7 @@
       "crm_lead_migrated": "Lead migriert",
       "crm_lead_test_account": "Testkonto für Lead angelegt",
       "crm_lead_update": "Lead geändert",
+      "crm_lead_owner_changed": "Vertriebsmitarbeiter des Leads geändert",
       "crm_partner_consent_update": "Einwilligung des Partners geändert",
       "crm_partner_create": "Partner erstellt",
       "crm_partner_delete": "Partner gelöscht",

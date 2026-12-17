@@ -107,6 +107,7 @@
       "crm_lead_migrated": "Przeniesiono lead",
       "crm_lead_test_account": "Założono konto testowe dla leada",
       "crm_lead_update": "Zmieniono lead",
+      "crm_lead_owner_changed": "Zmiana handlowca leada",
       "crm_partner_consent_update": "Zmieniono zgodę partnera",
       "crm_partner_create": "Utworzono partnera",
       "crm_partner_delete": "Usunięto partnera",
