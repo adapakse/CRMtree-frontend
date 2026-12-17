@@ -624,10 +624,10 @@
     "lostReason": "Причина: {reason}",
     "no": "Нет",
     "noResults": "Нет результатов.",
+    "ownerChanged": "Смена менеджера по продажам: {from} → {to}",
     "searchPlaceholder": "Поиск в истории…",
     "showAll": "Показать всё",
     "stageChanged": "Смена этапа: {from} → {to}",
-    "ownerChanged": "Смена менеджера по продажам: {from} → {to}",
     "systemUser": "Система",
     "title": "История изменений",
     "yes": "Да"

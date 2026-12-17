@@ -624,10 +624,10 @@
     "lostReason": "Razlog: {reason}",
     "no": "Ne",
     "noResults": "Ni rezultatov.",
+    "ownerChanged": "Sprememba prodajalca: {from} → {to}",
     "searchPlaceholder": "Iščite po zgodovini…",
     "showAll": "Pokaži vse",
     "stageChanged": "Sprememba faze: {from} → {to}",
-    "ownerChanged": "Sprememba prodajalca: {from} → {to}",
     "systemUser": "Sistem",
     "title": "Zgodovina sprememb",
     "yes": "Da"

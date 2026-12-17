@@ -624,10 +624,10 @@
     "lostReason": "Motivo: {reason}",
     "no": "No",
     "noResults": "Nessun risultato.",
+    "ownerChanged": "Cambio di commerciale: {from} → {to}",
     "searchPlaceholder": "Cerca nella cronologia…",
     "showAll": "Mostra tutto",
     "stageChanged": "Cambio di fase: {from} → {to}",
-    "ownerChanged": "Cambio di commerciale: {from} → {to}",
     "systemUser": "Sistema",
     "title": "Cronologia delle modifiche",
     "yes": "Sì"

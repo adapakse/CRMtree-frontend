@@ -624,10 +624,10 @@
     "lostReason": "Motif : {reason}",
     "no": "Non",
     "noResults": "Aucun résultat.",
+    "ownerChanged": "Changement de commercial : {from} → {to}",
     "searchPlaceholder": "Rechercher dans l’historique…",
     "showAll": "Tout afficher",
     "stageChanged": "Changement d’étape : {from} → {to}",
-    "ownerChanged": "Changement de commercial : {from} → {to}",
     "systemUser": "Système",
     "title": "Historique des modifications",
     "yes": "Oui"

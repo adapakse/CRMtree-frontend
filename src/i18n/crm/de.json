@@ -624,10 +624,10 @@
     "lostReason": "Grund: {reason}",
     "no": "Nein",
     "noResults": "Keine Ergebnisse.",
+    "ownerChanged": "Wechsel des Vertriebsmitarbeiters: {from} → {to}",
     "searchPlaceholder": "Im Verlauf suchen…",
     "showAll": "Alle anzeigen",
     "stageChanged": "Phasenwechsel: {from} → {to}",
-    "ownerChanged": "Wechsel des Vertriebsmitarbeiters: {from} → {to}",
     "systemUser": "System",
     "title": "Änderungsverlauf",
     "yes": "Ja"

@@ -624,10 +624,10 @@
     "lostReason": "Powód: {reason}",
     "no": "Nie",
     "noResults": "Brak wyników.",
+    "ownerChanged": "Zmiana handlowca: {from} → {to}",
     "searchPlaceholder": "Szukaj w historii…",
     "showAll": "Pokaż wszystko",
     "stageChanged": "Zmiana etapu: {from} → {to}",
-    "ownerChanged": "Zmiana handlowca: {from} → {to}",
     "systemUser": "System",
     "title": "Historia zmian",
     "yes": "Tak"
