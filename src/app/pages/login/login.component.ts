@@ -88,6 +88,8 @@ import { localizedApiErrorMessage } from '../../core/services/api-error.util';
   `,
   styles: [`
     /* The login screen keeps the light look whatever theme the user picked. */
+    /* Fixed light values here on purpose: --x: var(--x) is a cycle and leaves the
+       variable empty (the Sign in button lost its colour). */
     :host {
       color-scheme: light;
       --gray-50: #FAFAFA; --gray-100: #F4F4F5; --gray-200: #E4E4E7; --gray-300: #D1D1D6;
@@ -95,13 +97,13 @@ import { localizedApiErrorMessage } from '../../core/services/api-error.util';
       --gray-800: #333333; --gray-900: #333333; --graphite: #28292D;
       --page-bg: #F8F9FB; --surface: #FFFFFF; --ink-strong: #333333;
       --control-bg: #FFFFFF; --control-border: var(--gray-200);
-      --shadow-sm: var(--shadow-sm); --shadow: var(--shadow);
+      --shadow-sm: 0 5px 14px rgba(0,0,0,.081); --shadow: 0 5px 16px rgba(0,0,0,.108);
       --shadow-lg: 0 5px 16px rgba(0,0,0,.126), 0 13px 31px rgba(0,0,0,.09);
-      --shadow-field: var(--shadow-field);
+      --shadow-field: 0 5px 16px rgba(0,0,0,.099);
       --tint-mix: 100%; --text-min-l: 0;
-      --orange: var(--orange-strong); --orange-light: #4DC671; --orange-dark: #34A055; --orange-pale: #E6F4EA; --orange-muted: #A8D9B6;
-      --orange-text: var(--orange-strong); --orange-strong: var(--orange-strong); --ring-field: var(--ring-field);
-      --green-gradient: linear-gradient(180deg, var(--orange-strong) 0%, #34A055 100%);
+      --orange: #3BAA5D; --orange-light: #4DC671; --orange-dark: #34A055; --orange-pale: #E6F4EA; --orange-muted: #A8D9B6;
+      --orange-text: #3BAA5D; --orange-strong: #3BAA5D; --ring-field: 0 0 0 3px rgba(59,170,93,.18);
+      --green-gradient: linear-gradient(180deg, #3BAA5D 0%, #34A055 100%);
     }
     #login-screen {
       position:fixed; top:var(--test-banner-height, 0px); right:0; bottom:0; left:0;
