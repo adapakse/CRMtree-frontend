@@ -509,7 +509,7 @@ interface WhatsappConvUiState {
             <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.to') }}
               <div class="participant-chips" [class.fi-err]="emailSubmitted && !emailForm.recipientList?.length">
                 <span *ngFor="let r of emailForm.recipientList; let i=index" class="participant-chip">{{r}}<button (click)="emailForm.recipientList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
-                <input class="participant-input" [(ngModel)]="recipientQuery" (input)="onRecipientInput()" (keydown.enter)="addRecipient()" (keydown.Tab)="addRecipient()" (blur)="addRecipient(); showRecipientSug=false" [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
+                <input #recipientQueryEl class="participant-input" [(ngModel)]="recipientQuery" (input)="onRecipientInput()" (keydown.enter)="recipientQuery = recipientQueryEl.value; addRecipient(); recipientQueryEl.value = recipientQuery" (keydown.Tab)="recipientQuery = recipientQueryEl.value; addRecipient(); recipientQueryEl.value = recipientQuery" (blur)="recipientQuery = recipientQueryEl.value; addRecipient(); recipientQueryEl.value = recipientQuery; showRecipientSug=false" [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
                 <div *ngIf="showRecipientSug" class="suggest-dropdown">
                   <div *ngFor="let s of recipientSuggestions" class="suggest-item" (mousedown)="pickRecipientSug(s)"><span style="font-weight:600">{{s.name||s.email}}</span><span style="color:var(--gray-400);font-size:10px;margin-left:4px">{{s.name ? s.email : ''}}</span></div>
                 </div>
@@ -519,7 +519,7 @@ interface WhatsappConvUiState {
             <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.cc') }}
               <div class="participant-chips">
                 <span *ngFor="let r of emailForm.ccList; let i=index" class="participant-chip">{{r}}<button (click)="emailForm.ccList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
-                <input class="participant-input" [(ngModel)]="ccQuery" (input)="onCcInput()" (keydown.enter)="addCc()" (keydown.Tab)="addCc()" (blur)="addCc(); showCcSug=false" [placeholder]="t('email.placeholders.cc')" autocomplete="off">
+                <input #ccQueryEl class="participant-input" [(ngModel)]="ccQuery" (input)="onCcInput()" (keydown.enter)="ccQuery = ccQueryEl.value; addCc(); ccQueryEl.value = ccQuery" (keydown.Tab)="ccQuery = ccQueryEl.value; addCc(); ccQueryEl.value = ccQuery" (blur)="ccQuery = ccQueryEl.value; addCc(); ccQueryEl.value = ccQuery; showCcSug=false" [placeholder]="t('email.placeholders.cc')" autocomplete="crm-cc">
                 <div *ngIf="showCcSug" class="suggest-dropdown">
                   <div *ngFor="let s of ccSuggestions" class="suggest-item" (mousedown)="pickCcSug(s)"><span style="font-weight:600">{{s.name||s.email}}</span><span style="color:var(--gray-400);font-size:10px;margin-left:4px">{{s.name ? s.email : ''}}</span></div>
                 </div>
@@ -616,14 +616,14 @@ interface WhatsappConvUiState {
                 <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.to') }}
                   <div class="participant-chips" [class.fi-err]="inlineReplySubmitted && !inlineReplyForm.recipientList?.length">
                     <span *ngFor="let r of inlineReplyForm.recipientList; let i=index" class="participant-chip">{{r}}<button (click)="inlineReplyForm.recipientList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
-                    <input class="participant-input" [(ngModel)]="inlineReplyRecipientQuery" (keydown.enter)="addInlineReplyRecipient()" (keydown.Tab)="addInlineReplyRecipient()" (blur)="addInlineReplyRecipient()" [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
+                    <input #inlineReplyRecipientQueryEl class="participant-input" [(ngModel)]="inlineReplyRecipientQuery" (keydown.enter)="inlineReplyRecipientQuery = inlineReplyRecipientQueryEl.value; addInlineReplyRecipient(); inlineReplyRecipientQueryEl.value = inlineReplyRecipientQuery" (keydown.Tab)="inlineReplyRecipientQuery = inlineReplyRecipientQueryEl.value; addInlineReplyRecipient(); inlineReplyRecipientQueryEl.value = inlineReplyRecipientQuery" (blur)="inlineReplyRecipientQuery = inlineReplyRecipientQueryEl.value; addInlineReplyRecipient(); inlineReplyRecipientQueryEl.value = inlineReplyRecipientQuery" [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
                   </div>
                   @if (inlineReplySubmitted && !inlineReplyForm.recipientList?.length) { <span class="ferr">{{ t('fieldErrors.recipients') }}</span> }
                 </label>
                 <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.cc') }}
                   <div class="participant-chips">
                     <span *ngFor="let r of inlineReplyForm.ccList; let i=index" class="participant-chip">{{r}}<button (click)="inlineReplyForm.ccList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
-                    <input class="participant-input" [(ngModel)]="inlineReplyCcQuery" (keydown.enter)="addInlineReplyCc()" (keydown.Tab)="addInlineReplyCc()" (blur)="addInlineReplyCc()" [placeholder]="t('email.placeholders.cc')" autocomplete="off">
+                    <input #inlineReplyCcQueryEl class="participant-input" [(ngModel)]="inlineReplyCcQuery" (keydown.enter)="inlineReplyCcQuery = inlineReplyCcQueryEl.value; addInlineReplyCc(); inlineReplyCcQueryEl.value = inlineReplyCcQuery" (keydown.Tab)="inlineReplyCcQuery = inlineReplyCcQueryEl.value; addInlineReplyCc(); inlineReplyCcQueryEl.value = inlineReplyCcQuery" (blur)="inlineReplyCcQuery = inlineReplyCcQueryEl.value; addInlineReplyCc(); inlineReplyCcQueryEl.value = inlineReplyCcQuery" [placeholder]="t('email.placeholders.cc')" autocomplete="crm-cc">
                   </div>
                 </label>
                 <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.subject') }}
@@ -1097,7 +1097,7 @@ interface WhatsappConvUiState {
             <span *ngFor="let r of msgModalForm.recipientList; let i=index" class="participant-chip">
               {{r}}<button (click)="msgModalForm.recipientList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button>
             </span>
-            <input class="participant-input" [(ngModel)]="msgModalRecipientQuery"
+            <input #msgModalRecipientQueryEl class="participant-input" [(ngModel)]="msgModalRecipientQuery"
                    (keydown.enter)="pushMsgRecipient()" (keydown.Tab)="pushMsgRecipient()" (blur)="pushMsgRecipient()"
                    [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
           </div>
@@ -1110,9 +1110,9 @@ interface WhatsappConvUiState {
             <span *ngFor="let r of msgModalForm.ccList; let i=index" class="participant-chip">
               {{r}}<button (click)="msgModalForm.ccList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button>
             </span>
-            <input class="participant-input" [(ngModel)]="msgModalCcQuery"
+            <input #msgModalCcQueryEl class="participant-input" [(ngModel)]="msgModalCcQuery"
                    (keydown.enter)="pushMsgCc()" (keydown.Tab)="pushMsgCc()" (blur)="pushMsgCc()"
-                   [placeholder]="t('email.placeholders.cc')" autocomplete="off">
+                   [placeholder]="t('email.placeholders.cc')" autocomplete="crm-cc">
           </div>
         </label>
         <!-- Temat -->
