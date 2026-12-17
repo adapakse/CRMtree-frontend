@@ -506,29 +506,11 @@ function getMonthRange(preset: string): { from: string; to: string } {
           <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));gap:6px;align-items:start">
             <label style="font-size:12px;color:var(--gray-400);font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('activity.form.dueDate') }}
               <div style="position:relative">
-                <div *ngIf="actDueDateOpen" style="position:fixed;inset:0;z-index:99" (click)="actDueDateOpen=false"></div>
-                <button type="button" class="act-input"
-                        style="display:flex;align-items:center;gap:4px;width:100%;text-align:left;cursor:pointer;background:var(--surface);padding:4px 8px"
-                        (click)="actDueDateOpen=!actDueDateOpen">
-                  <span style="flex:1;font-size:12px" [style.color]="actDueDatePreset ? 'var(--ink-strong)' : 'var(--gray-400)'">
-                    {{actDueDateSelectedLabel || t('activity.dueDate.none')}}
-                  </span>
-                  <span style="font-size:10px;color:var(--gray-400)">{{actDueDateOpen ? '▲' : '▾'}}</span>
-                </button>
-                <div *ngIf="actDueDateOpen"
-                     style="position:absolute;top:calc(100% + 2px);left:0;min-width:200px;background:var(--surface);border:1px solid var(--gray-300);border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.14);z-index:100;overflow:hidden">
-                  <div *ngFor="let p of computedDueDatePresets"
-                       style="padding:8px 12px;font-size:12px;cursor:pointer;border-bottom:1px solid var(--gray-100);white-space:nowrap"
-                       [style.background]="actDueDatePreset===p.value ? 'color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface))' : 'var(--surface)'"
-                       [style.color]="actDueDatePreset===p.value ? 'var(--orange-text)' : 'var(--gray-700)'"
-                       [style.fontWeight]="actDueDatePreset===p.value ? '600' : '400'"
-                       (mousedown)="selectDueDatePreset(p.value)">{{p.label}}</div>
-                  <div style="padding:8px 12px;font-size:12px;cursor:pointer;white-space:nowrap"
-                       [style.background]="actDueDatePreset==='custom' ? 'color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface))' : 'var(--surface)'"
-                       [style.color]="actDueDatePreset==='custom' ? 'var(--orange-text)' : 'var(--gray-700)'"
-                       [style.fontWeight]="actDueDatePreset==='custom' ? '600' : '400'"
-                       (mousedown)="selectDueDatePreset('custom')"><i class="ei ei-calendar"></i> {{ t('activity.customDate') }}</div>
-                </div>
+                <select class="act-input" style="font-size:12px;width:100%" [ngModel]="actDueDatePreset" (ngModelChange)="$event ? selectDueDatePreset($event) : clearDueDate()">
+                  <option value="">{{ t('activity.dueDate.none') }}</option>
+                  <option *ngFor="let p of computedDueDatePresets" [value]="p.value">{{p.label}}</option>
+                  <option value="custom">{{ t('activity.customDate') }}</option>
+                </select>
               </div>
               <div *ngIf="actDueDatePreset && actDueDatePreset!=='custom' && actForm.type!=='task'" style="display:flex;align-items:center;gap:4px;margin-top:2px">
                 <input type="time" [(ngModel)]="actDueDateHour" (change)="setActDueDateHour(actDueDateHour)" class="act-input" style="width:90px;font-size:12px;padding:4px 6px">
