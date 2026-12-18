@@ -983,7 +983,9 @@ interface DiscoveredCompany {
                                 <input class="inp inp-sm" style="flex:1" [maxlength]="contactTextMaxLength"
                                   [attr.data-key-contact-name]="$index"
                                   [placeholder]="t('admin.edit.contactName')" [(ngModel)]="c.name" (ngModelChange)="markKeyContactManual(c)">
-                                <button class="icon-btn icon-btn-danger" [title]="t('admin.edit.removeContact')" (click)="removeKeyContactDraft($index, $event)" [attr.aria-label]="t('admin.edit.removeContact')"><i class="ei ei-trash"></i></button>
+                                @if (!keyContactsAddOnly()) {
+                                  <button class="icon-btn icon-btn-danger" [title]="t('admin.edit.removeContact')" (click)="removeKeyContactDraft($index, $event)" [attr.aria-label]="t('admin.edit.removeContact')"><i class="ei ei-trash"></i></button>
+                                }
                               </div>
                               <input class="inp inp-sm" [maxlength]="contactTextMaxLength"
                                 [placeholder]="t('admin.edit.contactTitle')" [(ngModel)]="c.title" (ngModelChange)="markKeyContactManual(c)">
@@ -3272,8 +3274,6 @@ export class AdminProspectsComponent implements OnInit, AfterViewInit, OnDestroy
 
   removeKeyContactDraft(index: number, event?: MouseEvent) {
     event?.stopPropagation();
-    // In single-add mode the trash on the new contact means "don't add it".
-    if (this.keyContactsAddOnly()) { this.cancelEditKeyContacts(); return; }
     this.keyContactsDraft.update(contacts => contacts.filter((_, i) => i !== index));
   }
 
