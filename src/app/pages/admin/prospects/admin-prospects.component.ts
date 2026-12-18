@@ -1,4 +1,4 @@
-import { Component, inject, signal, computed, OnInit, OnDestroy, HostListener, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, signal, computed, OnInit, OnDestroy, AfterViewInit, HostListener, ChangeDetectionStrategy, ElementRef, viewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -57,6 +57,9 @@ interface KeyContact {
   email: string | null;
   phone: string | null;
   role?: 'decision_maker' | null;
+  // 'manual' / 'import' = dopisany ręcznie albo z pliku — zostaje po Re-process;
+  // bez source = znaleziony przez AI (AI podmienia go przy kolejnym przetworzeniu).
+  source?: 'manual' | 'import' | null;
 }
 
 type DecisionMakerField = 'name' | 'phone' | 'email';
@@ -70,7 +73,7 @@ const DECISION_MAKER_COLUMNS: Record<DecisionMakerField, 'decision_maker_name' |
 // Same limits as PATCH /admin/prospects/:id/key-contacts (decision_maker_* column sizes).
 const CONTACT_TEXT_MAX_LENGTH = 200;
 const CONTACT_PHONE_MAX_LENGTH = 50;
-const MAX_KEY_CONTACTS = 20;
+const MAX_KEY_CONTACTS = 200;
 
 interface EnrichmentLog {
   timestamp: string;
@@ -468,7 +471,7 @@ interface DiscoveredCompany {
         <div class="loading-overlay"><div class="spinner"></div></div>
       }
 
-      <div class="tbl-card">
+      <div class="tbl-card" #tblCard [class.tbl-card-scroll]="tableTooWide()">
       <table class="tbl">
         <thead>
           <tr>
@@ -921,7 +924,12 @@ interface DiscoveredCompany {
                       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
                         <div class="detail-label" style="margin-bottom:0">{{ t('admin.detail.keyContacts', { count: p.key_contacts?.length ?? 0 }) }}</div>
                         @if (editingKeyContactsId() !== p.id) {
-                          <button class="icon-btn" [title]="t('admin.edit.editKeyContacts')" (click)="startEditKeyContacts(p, $event)" [attr.aria-label]="t('admin.edit.editKeyContacts')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+                          <div style="display:flex;align-items:center;gap:4px">
+                            @if ((p.key_contacts?.length ?? 0) < maxKeyContacts) {
+                              <button class="btn btn-g btn-sm" (click)="addKeyContact(p, $event)">{{ t('admin.edit.addContact') }}</button>
+                            }
+                            <button class="icon-btn" [title]="t('admin.edit.editKeyContacts')" (click)="startEditKeyContacts(p, $event)" [attr.aria-label]="t('admin.edit.editKeyContacts')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+                          </div>
                         }
                       </div>
                       @if (editingKeyContactsId() === p.id) {
@@ -930,16 +938,17 @@ interface DiscoveredCompany {
                             <div style="border:1px solid var(--gray-300);border-radius:6px;padding:8px 10px;background:var(--gray-50);font-size:12px;display:flex;flex-direction:column;gap:5px">
                               <div style="display:flex;gap:6px">
                                 <input class="inp inp-sm" style="flex:1" [maxlength]="contactTextMaxLength"
-                                  [placeholder]="t('admin.edit.contactName')" [(ngModel)]="c.name">
+                                  [attr.data-key-contact-name]="$index"
+                                  [placeholder]="t('admin.edit.contactName')" [(ngModel)]="c.name" (ngModelChange)="markKeyContactManual(c)">
                                 <button class="icon-btn icon-btn-danger" [title]="t('admin.edit.removeContact')" (click)="removeKeyContactDraft($index, $event)" [attr.aria-label]="t('admin.edit.removeContact')"><i class="ei ei-trash"></i></button>
                               </div>
                               <input class="inp inp-sm" [maxlength]="contactTextMaxLength"
-                                [placeholder]="t('admin.edit.contactTitle')" [(ngModel)]="c.title">
+                                [placeholder]="t('admin.edit.contactTitle')" [(ngModel)]="c.title" (ngModelChange)="markKeyContactManual(c)">
                               <div style="display:flex;gap:6px">
                                 <input class="inp inp-sm" type="email" style="flex:1" [maxlength]="contactTextMaxLength"
-                                  [placeholder]="t('admin.edit.contactEmail')" [(ngModel)]="c.email">
+                                  [placeholder]="t('admin.edit.contactEmail')" [(ngModel)]="c.email" (ngModelChange)="markKeyContactManual(c)">
                                 <input class="inp inp-sm" type="tel" style="flex:1" [maxlength]="contactPhoneMaxLength"
-                                  [placeholder]="t('admin.edit.contactPhone')" [(ngModel)]="c.phone">
+                                  [placeholder]="t('admin.edit.contactPhone')" [(ngModel)]="c.phone" (ngModelChange)="markKeyContactManual(c)">
                               </div>
                               <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--gray-700);cursor:pointer">
                                 <input type="checkbox" [checked]="c.role === 'decision_maker'" (change)="setKeyContactDecisionMaker($index, $event)">
@@ -1904,7 +1913,7 @@ interface DiscoveredCompany {
 
     .fld { display:flex; flex-direction:column; gap:4px; }
     .fld label { font-size:12px; font-weight:500; color:var(--gray-500); }
-    .inp { box-sizing:border-box; height:36px; border:1px solid var(--gray-200); border-radius:12px;
+    .inp { box-sizing:border-box; height:36px; border:1px solid var(--gray-200); border-radius:10px;
            padding:0 14px; font-size:14px; background:var(--surface); box-shadow:0 1px 2px rgba(0,0,0,.05); }
     .inp:focus { outline:none; border-color:var(--orange); box-shadow:var(--ring-field); }
     .filter-card { margin-bottom:16px; padding:12px 18px; border-radius:14px; }
@@ -1935,6 +1944,9 @@ interface DiscoveredCompany {
     .tbl-card { background:var(--surface); border-radius:var(--radius); box-shadow:var(--shadow-sm); overflow:clip; }
     /* narrower than the table: it scrolls sideways in its card instead of being cut off */
     @media (max-width: 1279px) { .tbl-card { overflow-x:auto; } }
+    /* wider screens too, whenever the columns do not fit (open sidebar): the last
+       columns (actions, ⋮ menu) used to be cut off with no way to reach them */
+    .tbl-card.tbl-card-scroll { overflow-x:auto; }
     .tbl { width:100%; border-collapse:collapse; font-size:12px; }
     /* top:-20px cancels the 20px top padding of #content (the scroll box): with top:0
        the header stuck below that padding and rows showed through the gap above it. */
@@ -2345,7 +2357,24 @@ interface DiscoveredCompany {
     }
   `],
 })
-export class AdminProspectsComponent implements OnInit, OnDestroy {
+export class AdminProspectsComponent implements OnInit, AfterViewInit, OnDestroy {
+  // Tabela szersza niż jej karta (np. przy rozwiniętym menu): karta przewija się w bok,
+  // zamiast ucinać ostatnie kolumny (Akcje, ⋮). Gdy tabela się mieści, zostaje overflow:clip,
+  // dzięki któremu nagłówek tabeli przykleja się do przewijanej strony.
+  private readonly tblCard = viewChild<ElementRef<HTMLElement>>('tblCard');
+  readonly tableTooWide = signal(false);
+  private tableResizeObserver?: ResizeObserver;
+
+  ngAfterViewInit() {
+    const card = this.tblCard()?.nativeElement;
+    const table = card?.querySelector('table');
+    if (!card || !table) return;
+    this.tableResizeObserver = new ResizeObserver(() =>
+      this.tableTooWide.set(table.offsetWidth > card.clientWidth + 1));
+    this.tableResizeObserver.observe(card);
+    this.tableResizeObserver.observe(table);
+  }
+
   private http        = inject(HttpClient);
   private readonly confirmDialog = inject(ConfirmService);
   private router      = inject(Router);
@@ -2631,6 +2660,7 @@ export class AdminProspectsComponent implements OnInit, OnDestroy {
   }
   ngOnDestroy() {
     clearTimeout(this.pollTimer);
+    this.tableResizeObserver?.disconnect();
     // Strumień SSE żyje poza cyklem Angulara — bez tego zapytanie wisiałoby
     // po wyjściu z ekranu.
     this.discoveryAbort?.abort();
@@ -3169,8 +3199,14 @@ export class AdminProspectsComponent implements OnInit, OnDestroy {
         (!!p.decision_maker_phone && c.phone === p.decision_maker_phone) ||
         (!!p.decision_maker_name  && c.name  === p.decision_maker_name)
       );
-      if (match) match.role = 'decision_maker';
-      else draft.unshift({
+      if (match) {
+        // The AI copy often lacks the phone/e-mail from the import file; saving the list
+        // copies this contact into decision_maker_*, so empty fields would wipe them.
+        match.role  = 'decision_maker';
+        match.phone = match.phone || p.decision_maker_phone;
+        match.email = match.email || p.decision_maker_email;
+        match.title = match.title || p.decision_maker_title;
+      } else draft.unshift({
         name: p.decision_maker_name, title: p.decision_maker_title,
         email: p.decision_maker_email, phone: p.decision_maker_phone,
         role: 'decision_maker',
@@ -3188,9 +3224,32 @@ export class AdminProspectsComponent implements OnInit, OnDestroy {
 
   addKeyContactDraft(event?: MouseEvent) {
     event?.stopPropagation();
-    this.keyContactsDraft.update(contacts => contacts.length >= MAX_KEY_CONTACTS
-      ? contacts
-      : [...contacts, { name: null, title: null, email: null, phone: null, role: null }]);
+    if (this.keyContactsDraft().length >= MAX_KEY_CONTACTS) return;
+    this.keyContactsDraft.update(contacts =>
+      [...contacts, { name: null, title: null, email: null, phone: null, role: null, source: 'manual' }]);
+    this.focusKeyContactName(this.keyContactsDraft().length - 1);
+  }
+
+  // "+ Dodaj kontakt" przy nagłówku listy: otwiera edycję listy od razu z nowym,
+  // pustym kontaktem — bez szukania ołówka (prośba Adama z 17.12).
+  addKeyContact(p: Prospect, event: MouseEvent) {
+    event.stopPropagation();
+    if (this.editingKeyContactsId() !== p.id) this.startEditKeyContacts(p, event);
+    this.addKeyContactDraft();
+  }
+
+  // Poprawiony kontakt od AI staje się ręczny, żeby Re-process nie cofnął poprawki.
+  markKeyContactManual(contact: KeyContact) {
+    if (!contact.source) contact.source = 'manual';
+  }
+
+  private focusKeyContactName(index: number) {
+    // After the @for renders the new row.
+    setTimeout(() => {
+      const input = document.querySelector<HTMLInputElement>(`[data-key-contact-name="${index}"]`);
+      input?.scrollIntoView({ block: 'center' });
+      input?.focus({ preventScroll: true });
+    });
   }
 
   removeKeyContactDraft(index: number, event?: MouseEvent) {
@@ -3216,6 +3275,7 @@ export class AdminProspectsComponent implements OnInit, OnDestroy {
         email: (c.email || '').trim() || null,
         phone: (c.phone || '').trim() || null,
         role:  c.role ?? null,
+        source: c.source ?? null,
       }))
       .filter(c => c.name || c.title || c.email || c.phone);
     this.isSavingKeyContacts.set(true);
