@@ -77,6 +77,8 @@
       "editName": "Name bearbeiten",
       "editPhone": "Telefon bearbeiten",
       "editScore": "Score bearbeiten",
+      "extraPhonesAdded": "Weitere Nummern ({count}) als separate Kontakte hinzugefügt",
+      "keyContactPhone": "Telefon (eine Nummer)",
       "keyContactsSaveFailed": "Die Kontakte konnten nicht gespeichert werden",
       "keyContactsSaved": "Kontakte gespeichert",
       "maxContacts": "Höchstens {max} Kontakte",

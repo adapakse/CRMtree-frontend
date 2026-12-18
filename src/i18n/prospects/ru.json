@@ -77,6 +77,8 @@
       "editName": "Изменить имя",
       "editPhone": "Изменить телефон",
       "editScore": "Изменить оценку",
+      "extraPhonesAdded": "Дополнительные номера ({count}) добавлены как отдельные контакты",
+      "keyContactPhone": "Телефон (один номер)",
       "keyContactsSaveFailed": "Не удалось сохранить контакты",
       "keyContactsSaved": "Контакты сохранены",
       "maxContacts": "Не более {max} контактов",
