@@ -932,41 +932,7 @@ interface DiscoveredCompany {
                           </div>
                         }
                       </div>
-                      @if (editingKeyContactsId() === p.id) {
-                        <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px" (click)="$event.stopPropagation()">
-                          @for (c of keyContactsDraft(); track $index) {
-                            <div style="border:1px solid var(--gray-300);border-radius:6px;padding:8px 10px;background:var(--gray-50);font-size:12px;display:flex;flex-direction:column;gap:5px">
-                              <div style="display:flex;gap:6px">
-                                <input class="inp inp-sm" style="flex:1" [maxlength]="contactTextMaxLength"
-                                  [attr.data-key-contact-name]="$index"
-                                  [placeholder]="t('admin.edit.contactName')" [(ngModel)]="c.name" (ngModelChange)="markKeyContactManual(c)">
-                                <button class="icon-btn icon-btn-danger" [title]="t('admin.edit.removeContact')" (click)="removeKeyContactDraft($index, $event)" [attr.aria-label]="t('admin.edit.removeContact')"><i class="ei ei-trash"></i></button>
-                              </div>
-                              <input class="inp inp-sm" [maxlength]="contactTextMaxLength"
-                                [placeholder]="t('admin.edit.contactTitle')" [(ngModel)]="c.title" (ngModelChange)="markKeyContactManual(c)">
-                              <div style="display:flex;gap:6px">
-                                <input class="inp inp-sm" type="email" style="flex:1" [maxlength]="contactTextMaxLength"
-                                  [placeholder]="t('admin.edit.contactEmail')" [(ngModel)]="c.email" (ngModelChange)="markKeyContactManual(c)">
-                                <input class="inp inp-sm" type="tel" style="flex:1" [maxlength]="contactPhoneMaxLength"
-                                  [placeholder]="t('admin.edit.keyContactPhone')" [(ngModel)]="c.phone" (ngModelChange)="markKeyContactManual(c)">
-                              </div>
-                              <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--gray-700);cursor:pointer">
-                                <input type="checkbox" [checked]="c.role === 'decision_maker'" (change)="setKeyContactDecisionMaker($index, $event)">
-                                {{ t('admin.edit.decisionMaker') }}
-                              </label>
-                            </div>
-                          }
-                          @if (keyContactsDraft().length < maxKeyContacts) {
-                            <button class="btn btn-g btn-sm" style="align-self:flex-start" (click)="addKeyContactDraft($event)">{{ t('admin.edit.addContact') }}</button>
-                          } @else {
-                            <div style="font-size:11px;color:var(--gray-500)">{{ t('admin.edit.maxContacts', { max: maxKeyContacts }) }}</div>
-                          }
-                          <div style="display:flex;gap:6px;margin-top:2px">
-                            <button class="btn btn-p btn-sm" [disabled]="isSavingKeyContacts()" (click)="saveKeyContacts(p, $event)">{{ t('admin.edit.save') }}</button>
-                            <button class="btn btn-g btn-sm" (click)="cancelEditKeyContacts($event)">{{ t('admin.edit.cancel') }}</button>
-                          </div>
-                        </div>
-                      } @else if (p.key_contacts?.length) {
+                      @if (p.key_contacts?.length && (editingKeyContactsId() !== p.id || keyContactsAddOnly())) {
                         <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
                           @for (c of p.key_contacts!; track $index) {
                             <div style="border:1px solid color-mix(in srgb, #e5e7eb var(--tint-mix), var(--surface));border-radius:6px;
@@ -1003,9 +969,47 @@ interface DiscoveredCompany {
                             </div>
                           }
                         </div>
-                      } @else if (p.enrichment_status === 'done') {
+                      } @else if (p.enrichment_status === 'done' && editingKeyContactsId() !== p.id) {
                         <div style="font-size:12px;color:var(--gray-400);padding-top:4px">
                           {{ t('admin.detail.noKeyContacts') }}
+                        </div>
+                      }
+                      @if (editingKeyContactsId() === p.id) {
+                        <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px" (click)="$event.stopPropagation()">
+                          @for (c of keyContactsDraft(); track $index) {
+                            @if (!keyContactsAddOnly() || $index === keyContactsDraft().length - 1) {
+                            <div style="border:1px solid var(--gray-300);border-radius:6px;padding:8px 10px;background:var(--gray-50);font-size:12px;display:flex;flex-direction:column;gap:5px">
+                              <div style="display:flex;gap:6px">
+                                <input class="inp inp-sm" style="flex:1" [maxlength]="contactTextMaxLength"
+                                  [attr.data-key-contact-name]="$index"
+                                  [placeholder]="t('admin.edit.contactName')" [(ngModel)]="c.name" (ngModelChange)="markKeyContactManual(c)">
+                                <button class="icon-btn icon-btn-danger" [title]="t('admin.edit.removeContact')" (click)="removeKeyContactDraft($index, $event)" [attr.aria-label]="t('admin.edit.removeContact')"><i class="ei ei-trash"></i></button>
+                              </div>
+                              <input class="inp inp-sm" [maxlength]="contactTextMaxLength"
+                                [placeholder]="t('admin.edit.contactTitle')" [(ngModel)]="c.title" (ngModelChange)="markKeyContactManual(c)">
+                              <div style="display:flex;gap:6px">
+                                <input class="inp inp-sm" type="email" style="flex:1" [maxlength]="contactTextMaxLength"
+                                  [placeholder]="t('admin.edit.contactEmail')" [(ngModel)]="c.email" (ngModelChange)="markKeyContactManual(c)">
+                                <input class="inp inp-sm" type="tel" style="flex:1" [maxlength]="contactPhoneMaxLength"
+                                  [placeholder]="t('admin.edit.keyContactPhone')" [(ngModel)]="c.phone" (ngModelChange)="markKeyContactManual(c)">
+                              </div>
+                              <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--gray-700);cursor:pointer">
+                                <input type="checkbox" [checked]="c.role === 'decision_maker'" (change)="setKeyContactDecisionMaker($index, $event)">
+                                {{ t('admin.edit.decisionMaker') }}
+                              </label>
+                            </div>
+                            }
+                          }
+                          @if (keyContactsAddOnly()) {
+                          } @else if (keyContactsDraft().length < maxKeyContacts) {
+                            <button class="btn btn-g btn-sm" style="align-self:flex-start" (click)="addKeyContactDraft($event)">{{ t('admin.edit.addContact') }}</button>
+                          } @else {
+                            <div style="font-size:11px;color:var(--gray-500)">{{ t('admin.edit.maxContacts', { max: maxKeyContacts }) }}</div>
+                          }
+                          <div style="display:flex;gap:6px;margin-top:2px">
+                            <button class="btn btn-p btn-sm" [disabled]="isSavingKeyContacts()" (click)="saveKeyContacts(p, $event)">{{ t('admin.edit.save') }}</button>
+                            <button class="btn btn-g btn-sm" (click)="cancelEditKeyContacts($event)">{{ t('admin.edit.cancel') }}</button>
+                          </div>
                         </div>
                       }
                     </div>
@@ -3184,6 +3188,8 @@ export class AdminProspectsComponent implements OnInit, AfterViewInit, OnDestroy
   // decyzyjnej i przepisuje ją do decision_maker_*.
 
   editingKeyContactsId = signal<number | null>(null);
+  /** Header "+ Add contact": a single new-contact form, existing contacts stay read-only. */
+  keyContactsAddOnly = signal(false);
   keyContactsDraft     = signal<KeyContact[]>([]);
   isSavingKeyContacts  = signal(false);
 
@@ -3221,12 +3227,14 @@ export class AdminProspectsComponent implements OnInit, AfterViewInit, OnDestroy
     }
     this.keyContactsDraft.set(draft);
     this.editingKeyContactsId.set(p.id);
+    this.keyContactsAddOnly.set(false);
   }
 
   cancelEditKeyContacts(event?: MouseEvent) {
     event?.stopPropagation();
     this.editingKeyContactsId.set(null);
     this.keyContactsDraft.set([]);
+    this.keyContactsAddOnly.set(false);
   }
 
   addKeyContactDraft(event?: MouseEvent) {
@@ -3241,7 +3249,10 @@ export class AdminProspectsComponent implements OnInit, AfterViewInit, OnDestroy
   // pustym kontaktem — bez szukania ołówka (prośba Adama z 17.12).
   addKeyContact(p: Prospect, event: MouseEvent) {
     event.stopPropagation();
-    if (this.editingKeyContactsId() !== p.id) this.startEditKeyContacts(p, event);
+    if (this.editingKeyContactsId() !== p.id) {
+      this.startEditKeyContacts(p, event);
+      this.keyContactsAddOnly.set(true);
+    }
     this.addKeyContactDraft();
   }
 
@@ -3261,6 +3272,8 @@ export class AdminProspectsComponent implements OnInit, AfterViewInit, OnDestroy
 
   removeKeyContactDraft(index: number, event?: MouseEvent) {
     event?.stopPropagation();
+    // In single-add mode the trash on the new contact means "don't add it".
+    if (this.keyContactsAddOnly()) { this.cancelEditKeyContacts(); return; }
     this.keyContactsDraft.update(contacts => contacts.filter((_, i) => i !== index));
   }
 
@@ -3301,6 +3314,7 @@ export class AdminProspectsComponent implements OnInit, AfterViewInit, OnDestroy
         });
         this.editingKeyContactsId.set(null);
         this.keyContactsDraft.set([]);
+        this.keyContactsAddOnly.set(false);
         this.toast.success(this.savedContactsMessage('edit.keyContactsSaved', r.key_contacts?.length ?? 0, contacts.length));
       },
       error: () => {
