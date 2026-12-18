@@ -77,6 +77,8 @@
       "editName": "Uredi ime",
       "editPhone": "Uredi telefon",
       "editScore": "Uredi ocjenu",
+      "extraPhonesAdded": "Dodatni brojevi ({count}) dodani kao zasebni kontakti",
+      "keyContactPhone": "Telefon (jedan broj)",
       "keyContactsSaveFailed": "Kontakte nije bilo moguće spremiti",
       "keyContactsSaved": "Kontakti spremljeni",
       "maxContacts": "Najviše {max} kontakata",

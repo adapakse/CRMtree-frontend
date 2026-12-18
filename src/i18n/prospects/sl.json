@@ -77,6 +77,8 @@
       "editName": "Uredi ime",
       "editPhone": "Uredi telefon",
       "editScore": "Uredi oceno",
+      "extraPhonesAdded": "Dodatne številke ({count}) dodane kot ločeni stiki",
+      "keyContactPhone": "Telefon (ena številka)",
       "keyContactsSaveFailed": "Kontaktov ni bilo mogoče shraniti",
       "keyContactsSaved": "Kontakti shranjeni",
       "maxContacts": "Največ {max} kontaktov",

@@ -77,6 +77,8 @@
       "editName": "Editează numele",
       "editPhone": "Editează telefonul",
       "editScore": "Editează scorul",
+      "extraPhonesAdded": "Numere suplimentare ({count}) adăugate ca contacte separate",
+      "keyContactPhone": "Telefon (un singur număr)",
       "keyContactsSaveFailed": "Contactele nu au putut fi salvate",
       "keyContactsSaved": "Contacte salvate",
       "maxContacts": "Cel mult {max} contacte",

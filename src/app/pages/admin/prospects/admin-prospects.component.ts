@@ -948,7 +948,7 @@ interface DiscoveredCompany {
                                 <input class="inp inp-sm" type="email" style="flex:1" [maxlength]="contactTextMaxLength"
                                   [placeholder]="t('admin.edit.contactEmail')" [(ngModel)]="c.email" (ngModelChange)="markKeyContactManual(c)">
                                 <input class="inp inp-sm" type="tel" style="flex:1" [maxlength]="contactPhoneMaxLength"
-                                  [placeholder]="t('admin.edit.contactPhone')" [(ngModel)]="c.phone" (ngModelChange)="markKeyContactManual(c)">
+                                  [placeholder]="t('admin.edit.keyContactPhone')" [(ngModel)]="c.phone" (ngModelChange)="markKeyContactManual(c)">
                               </div>
                               <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--gray-700);cursor:pointer">
                                 <input type="checkbox" [checked]="c.role === 'decision_maker'" (change)="setKeyContactDecisionMaker($index, $event)">
@@ -3173,7 +3173,7 @@ export class AdminProspectsComponent implements OnInit, AfterViewInit, OnDestroy
           decision_maker_email: r.decision_maker_email,
           key_contacts: r.key_contacts,
         });
-        this.toast.success(this.tr('edit.contactSaved'));
+        this.toast.success(this.savedContactsMessage('edit.contactSaved', r.key_contacts?.length ?? 0, p.key_contacts?.length ?? 0));
       },
       error: () => this.toast.error(this.tr('edit.contactSaveFailed')),
     });
@@ -3200,12 +3200,19 @@ export class AdminProspectsComponent implements OnInit, AfterViewInit, OnDestroy
         (!!p.decision_maker_name  && c.name  === p.decision_maker_name)
       );
       if (match) {
-        // The AI copy often lacks the phone/e-mail from the import file; saving the list
-        // copies this contact into decision_maker_*, so empty fields would wipe them.
+        // Saving the list copies this contact into decision_maker_*, so the decision maker's
+        // own data (import file or a manual fix) wins over the AI copy.
+        const aiPhone = match.phone;
         match.role  = 'decision_maker';
-        match.phone = match.phone || p.decision_maker_phone;
-        match.email = match.email || p.decision_maker_email;
-        match.title = match.title || p.decision_maker_title;
+        match.name  = p.decision_maker_name  || match.name;
+        match.phone = p.decision_maker_phone || match.phone;
+        match.email = p.decision_maker_email || match.email;
+        match.title = p.decision_maker_title || match.title;
+        // A different number from the AI copy (e.g. the switchboard) stays as a separate contact.
+        const digits = (v: string | null | undefined) => (v || '').replace(/\D/g, '');
+        if (digits(aiPhone) && digits(p.decision_maker_phone) && digits(aiPhone) !== digits(p.decision_maker_phone)) {
+          draft.push({ name: null, title: null, email: null, phone: aiPhone, role: null });
+        }
       } else draft.unshift({
         name: p.decision_maker_name, title: p.decision_maker_title,
         email: p.decision_maker_email, phone: p.decision_maker_phone,
@@ -3294,7 +3301,7 @@ export class AdminProspectsComponent implements OnInit, AfterViewInit, OnDestroy
         });
         this.editingKeyContactsId.set(null);
         this.keyContactsDraft.set([]);
-        this.toast.success(this.tr('edit.keyContactsSaved'));
+        this.toast.success(this.savedContactsMessage('edit.keyContactsSaved', r.key_contacts?.length ?? 0, contacts.length));
       },
       error: () => {
         this.isSavingKeyContacts.set(false);
@@ -3526,6 +3533,12 @@ export class AdminProspectsComponent implements OnInit, AfterViewInit, OnDestroy
   }
 
   /** Skrót na tłumaczenia tego ekranu — zakres jest zawsze ten sam. */
+  /** The backend splits "no1, no2" into separate contacts — say so instead of doing it silently. */
+  private savedContactsMessage(key: string, savedCount: number, sentCount: number): string {
+    const added = savedCount - sentCount;
+    return added > 0 ? `${this.tr(key)}. ${this.tr('edit.extraPhonesAdded', { count: added })}` : this.tr(key);
+  }
+
   private tr(key: string, params?: Record<string, unknown>): string {
     return this.transloco.translate(`prospects.admin.${key}`, params);
   }
