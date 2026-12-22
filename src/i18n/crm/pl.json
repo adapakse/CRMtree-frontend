@@ -290,6 +290,33 @@
     "noteSaved": "Notatka zapisana",
     "savingNote": "Zapisuję notatkę..."
   },
+  "callTranscripts": {
+    "direction": {
+      "inbound": "Przychodzące",
+      "outbound": "Wychodzące"
+    },
+    "empty": "Brak rozmów telefonicznych",
+    "emptyHint": "Transkrypcja każdej rozmowy z telefonu w CRM zapisze się tutaj automatycznie.",
+    "explanation": {
+      "notRecorded": "Centrala nie nagrała tej rozmowy, więc nie ma z czego zrobić transkrypcji.",
+      "pending": "Centrala jeszcze przetwarza nagranie. Treść pojawi się tutaj sama.",
+      "too_short": "Rozmowa była za krótka, centrala nie robi dla niej transkrypcji.",
+      "unavailable": "Centrala nie udostępniła transkrypcji tej rozmowy."
+    },
+    "hide": "Zwiń",
+    "loadFailed": "Nie udało się wczytać rozmów.",
+    "loading": "Wczytuję rozmowy…",
+    "note": "Notatka handlowca",
+    "retry": "Spróbuj ponownie",
+    "show": "Pokaż",
+    "status": {
+      "pending": "W przygotowaniu",
+      "ready": "Transkrypcja gotowa",
+      "too_short": "Rozmowa za krótka",
+      "unavailable": "Brak transkrypcji"
+    },
+    "title": "Transkrypcje rozmów"
+  },
   "calls": {
     "call": "Zadzwoń",
     "callNumber": "Zadzwoń: {phone}",
@@ -961,11 +988,16 @@
       "website": "Strona WWW"
     },
     "filters": {
+      "activity": "Aktywność",
+      "activityAny": "Dowolna",
+      "activityNone": "Brak aktywności",
+      "activityTitle": "Filtruj po dacie ostatniej aktywności",
       "addedRangeTitle": "Filtruj po dacie dodania leada",
       "all": "Wszystkie",
       "allReps": "Wszyscy handlowcy",
       "allSources": "Wszystkie źródła",
       "allStages": "Wszystkie etapy",
+      "clearActivity": "Wyczyść filtr aktywności",
       "clearDates": "Wyczyść zakres dat",
       "groupChip": "Grupa: {name}",
       "groupsGroup": "Grupy",
@@ -1745,7 +1777,8 @@
       "velocity": {
         "scale": "Skala: maks. {count, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}",
         "title": "Czas w etapie (avg dni)"
-      }
+      },
+      "weeklyNew": "Nowe leady wg tygodnia"
     },
     "overview": {
       "banner": {
@@ -2568,10 +2601,6 @@
     }
   },
   "softphone": {
-    "activity": {
-      "incomingTitle": "Połączenie przychodzące od {number}",
-      "outgoingTitle": "Połączenie wychodzące do {number}"
-    },
     "confirm": {
       "title": "Zadzwonić?"
     },
@@ -2592,17 +2621,17 @@
       "ringing": "Dzwoni…"
     },
     "postCall": {
+      "addNote": "Dodaj notatkę",
+      "notInCrm": "Tego numeru nie ma w CRM",
       "notePlaceholder": "Notatka z rozmowy (opcjonalnie)…",
+      "openTranscripts": "Otwórz transkrypcje",
       "saveFailed": "Błąd zapisu — spróbuj ponownie",
-      "saveWithNote": "Zapisz z notatką",
-      "savedOnLead": "Aktywność zostanie zapisana na poziomie Leada",
-      "savedOnPartner": "Aktywność zostanie zapisana na poziomie Partnera",
+      "savedOnLead": "Rozmowa zapisana na karcie leada",
+      "savedOnPartner": "Rozmowa zapisana na karcie partnera",
       "saving": "Zapisuję…",
       "title": "Rozmowa zakończona",
-      "transcriptLoaded": "Transkrypcja załadowana — możesz edytować",
-      "transcriptLoading": "Pobieranie transkrypcji…",
-      "transcriptUnavailable": "Transkrypcja niedostępna — wpisz notatkę ręcznie",
-      "withoutNote": "Bez notatki"
+      "transcriptPending": "Transkrypcja zapisze się sama w zakładce „Transkrypcje rozmów”",
+      "transcriptTooShort": "Rozmowa za krótka na transkrypcję"
     },
     "transcript": {
       "agent": "Handlowiec",

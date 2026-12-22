@@ -30,6 +30,7 @@ import { isWhatsappWindowOpen } from '../../../shared/utils/whatsapp-window.util
 import { WhatsappTemplatePickerComponent } from '../../../shared/components/whatsapp-template-picker/whatsapp-template-picker.component';
 import { EMAIL_PROVIDERS, EmailProviderKey } from '../../../core/config/email-providers.config';
 import { EmailOauthListenerService } from '../../../core/services/email-oauth-listener.service';
+import { CallTranscriptsComponent } from '../../../shared/components/call-transcripts/call-transcripts.component';
 import { PbxService } from '../../../core/services/pbx.service';
 import { QuillModule } from 'ngx-quill';
 import { PersonConsentsComponent } from '../../../shared/components/person-consents/person-consents.component';
@@ -74,7 +75,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
 @Component({
   selector: 'wt-crm-partner-detail',
   standalone: true,
-  imports: [ActivateDirective, PhonePipe, CommonModule, RouterModule, FormsModule, PhoneInputComponent, ActivityCountBadgeComponent, ActTypeIconComponent, ContactBlockComponent, QuillModule,
+  imports: [ActivateDirective, PhonePipe, CommonModule, RouterModule, FormsModule, PhoneInputComponent, ActivityCountBadgeComponent, CallTranscriptsComponent, ActTypeIconComponent, ContactBlockComponent, QuillModule,
             AddToCalendarComponent, LinkedProjectTasksComponent, EntityAttachmentsComponent, PendingAttachmentsComponent, CustomFieldsComponent, WhatsappTemplatePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent, PersonConsentsComponent, TenantDefaultLabelPipe],
   providers: [EmailOauthListenerService, provideTranslocoScope('crm')],
   template: `
@@ -479,6 +480,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
         <button class="tab-btn" [class.active]="midTab==='whatsapp'" (click)="openWhatsappTab()">WhatsApp</button>
         <button class="tab-btn" *ngIf="hasPbxFeature" [class.active]="midTab==='sms'" (click)="openSmsTab()" style="justify-content:center">SMS</button>
         <button class="tab-btn" [class.active]="midTab==='calls'" (click)="midTab='calls'">{{ t('activity.tabs.calls') }}</button>
+        <button class="tab-btn" *ngIf="hasPbxFeature" [class.active]="midTab==='transcripts'" (click)="midTab='transcripts'">{{ t('callTranscripts.title') }}</button>
         <button class="tab-btn" [class.active]="midTab==='meetings'" (click)="midTab='meetings'">{{ t('activity.tabs.meetings') }}</button>
       </div>
 
@@ -486,7 +488,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
       <div *ngIf="midTab==='attachments'" style="flex:1;overflow-y:auto;min-height:0">
         <wt-entity-attachments sourceType="partner" [sourceId]="pid" [aggregate]="true" (sourceOpened)="openAttachmentSource($event)"></wt-entity-attachments>
       </div>
-      <div *ngIf="midTab!=='attachments' && midTab!=='emails' && midTab!=='whatsapp' && midTab!=='sms'" style="overflow-y:auto;flex:1;padding:12px;display:flex;flex-direction:column;gap:8px">
+      <div *ngIf="midTab!=='attachments' && midTab!=='emails' && midTab!=='whatsapp' && midTab!=='sms' && midTab!=='transcripts'" style="overflow-y:auto;flex:1;padding:12px;display:flex;flex-direction:column;gap:8px">
         <div style="display:flex;justify-content:flex-end">
           <button class="btn btn-p btn-sm" *ngIf="canEdit" (click)="openNewActivityForm()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> {{ t('activity.add') }}</button>
         </div>
@@ -1014,6 +1016,9 @@ function getMonthRange(preset: string): { from: string; to: string } {
       </div>
 
       <!-- SMS tab -->
+      <div *ngIf="midTab==='transcripts'" style="flex:1;overflow-y:auto;min-height:0;padding:12px">
+        <wt-call-transcripts entityType="partner" [entityId]="pid"></wt-call-transcripts>
+      </div>
       <div *ngIf="midTab==='sms'" style="overflow-y:auto;flex:1;padding:12px;display:flex;flex-direction:column;gap:12px">
 
         <div *ngIf="smsThreadError" style="font-size:14px;color:oklch(from #854d0e max(l, var(--text-min-l)) c h);background:color-mix(in srgb, #fefce8 var(--tint-mix), var(--surface));border:1px solid #fde68a;border-radius:8px;padding:10px 12px">
@@ -2382,7 +2387,13 @@ export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
     setTimeout(() => document.getElementById('crm-activity-' + file.source_id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
   }
 
-  midTab: 'attachments' | 'all' | 'tasks' | 'notes' | 'calls' | 'meetings' | 'emails' | 'whatsapp' | 'sms' = this.route.snapshot.queryParamMap.keys.some(key => key.startsWith('attachments_')) ? 'attachments' : 'all';
+  midTab: 'attachments' | 'all' | 'tasks' | 'notes' | 'calls' | 'meetings' | 'emails' | 'whatsapp' | 'sms' | 'transcripts' = this.initialTab();
+
+  private initialTab(): 'attachments' | 'transcripts' | 'all' {
+    const query = this.route.snapshot.queryParamMap;
+    if (query.keys.some(key => key.startsWith('attachments_'))) return 'attachments';
+    return query.get('tab') === 'transcripts' && this.auth.hasFeature('pbx') ? 'transcripts' : 'all';
+  }
 
   // ── SMS — same PBX account/PAT as telephony. Local log, synced on demand
   // (no webhook from ip-pbx.eu for incoming SMS) — grouped into one
@@ -2994,7 +3005,8 @@ export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
   }
 
   get filteredActivities(): any[] {
-    const all = this.sortedActivities;
+    // Softphone calls are in the transcripts tab.
+    const all = this.sortedActivities.filter(a => !(this.hasPbxFeature && a.is_softphone_call));
     switch (this.midTab) {
       case 'tasks':    return all.filter(a => a.type === 'task');
       case 'notes':    return all.filter(a => a.type === 'note' || a.type === 'training' || a.type === 'qbr' || a.type === 'opportunity');

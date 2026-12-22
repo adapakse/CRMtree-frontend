@@ -440,6 +440,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <li>Pole <b>„Szukaj firm, kontaktów…”</b> przeszukuje nazwę firmy, osobę kontaktową, e-mail, NIP, telefon, notatki i tagi.</li>
 <li>Szybkie filtry: <b>„Wszystkie”</b>, <b>„Moje”</b>, <b>„Gorące”</b>, <b>„Tylko Hold”</b>.</li>
 <li>Listy <b>„Wszystkie etapy”</b> (tu też <b>„Archiwum”</b>) i <b>„Wszystkie źródła”</b>, zakres dat <b>„Dodano”</b>.</li>
+<li>Lista <b>„Aktywność”</b> pokazuje leady z ostatnią aktywnością w wybranym okresie (np. „Bieżący tydzień”, „Poprzedni miesiąc” albo własny zakres dat) lub leady, które mają „Brak aktywności”. Liczą się maile, notatki, rozmowy, spotkania i zadania. Nie liczą się mailingi z kampanii ani zadania, które system dodał sam.</li>
 <li>Kierownik ma dodatkowo listę <b>„Wszyscy handlowcy”</b>: może wybrać jednego handlowca albo całą grupę.</li>
 </ul>
 <p>Gdy przejdziesz na listę z kafla dashboardu albo z raportu, nad filtrami pojawi się chip <b>„Filtr z raportu”</b>. Krzyżyk na chipie usuwa filtr.</p>
@@ -464,7 +465,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <ul>
 <li><b>Nagłówek</b>: <b>„← Leady”</b>, nazwa firmy, etap, <b>„Gorący”</b>, a po prawej przyciski <b>„Hold”</b>, <b>„Archiwizuj”</b>, telefon, <b>„Email”</b>, <b>„Edytuj”</b> i <b>„Rozpocznij onboarding”</b>.</li>
 <li><b>Lewy panel „Informacje”</b>: <b>„Firma”</b> (nazwa, NIP, branża), <b>„Kontakt”</b>, <b>„Dodatkowe kontakty”</b>, <b>„Sprzedaż”</b> (etap, szansa, obrót roczny, źródło, daty, handlowiec), <b>„Notatki”</b> z tagami, <b>„Pola dodatkowe”</b> i <b>„Zgody marketingowe”</b>. Panel zwiniesz strzałką „‹”.</li>
-<li><b>Środek</b>: pasek etapów, a pod nim zakładki <b>„Wszystkie”</b>, <b>„Załączniki”</b>, <b>„Zadania”</b>, <b>„Notatki”</b>, <b>„Emaile”</b>, „WhatsApp”, „SMS”, <b>„Połączenia”</b> i <b>„Spotkania”</b>.</li>
+<li><b>Środek</b>: pasek etapów, a pod nim zakładki <b>„Wszystkie”</b>, <b>„Załączniki”</b>, <b>„Zadania”</b>, <b>„Notatki”</b>, <b>„Emaile”</b>, „WhatsApp”, „SMS”, <b>„Połączenia”</b>, <b>„Transkrypcje rozmów”</b> i <b>„Spotkania”</b>.</li>
 <li><b>Prawa kolumna</b>: <b>„Komunikacja”</b> (<b>„Zadzwoń”</b>, <b>„Wyślij email”</b>), <b>„Dokumenty”</b> (powiązane dokumenty z modułu Dokumenty) i <b>„Historia zmian”</b> z przyciskiem <b>„Pokaż wszystko”</b>.</li>
 </ul>
 <p>Jeśli lead ma powiązany projekt, na zakładkach „Wszystkie” i „Zadania” widać blok <b>„Zadania projektowe”</b>: zadania projektu z terminami, statusami i osobami, a także przychód, koszt i marżę projektu. Uczestnik projektu otworzy zadanie jednym kliknięciem.</p>
@@ -679,7 +680,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>Kliknij partnera na liście. Na górze są nazwa firmy, data <b>„Aktywny od”</b>, status, grupa, przycisk połączenia i <b>„Edytuj”</b>. Niżej są trzy kolumny.</p>
 <ul>
 <li><b>„Informacje”</b> (po lewej, można zwinąć): CRMtree ID, NIP, branża, strona WWW, opiekun, daty umowy, obrót roczny, „Partner Admin”, „Kontakt do spraw umowy”, „Dodatkowe kontakty”, adres rozliczeniowy, „Kontakt do spraw rozliczeń”, „Warunki finansowe”, notatki, dokumenty i szanse sprzedaży. Pola ze znaczkiem <b>DWH</b> pochodzą z hurtowni danych.</li>
-<li><b>Aktywności</b> (środek): zakładki „Wszystkie”, „Załączniki”, „Zadania”, „Notatki”, „Emaile”, „WhatsApp”, „SMS”, „Połączenia”, „Spotkania”. Na górze jest blok <b>„Zadania projektowe”</b> z projektami powiązanymi z partnerem.</li>
+<li><b>Aktywności</b> (środek): zakładki „Wszystkie”, „Załączniki”, „Zadania”, „Notatki”, „Emaile”, „WhatsApp”, „SMS”, „Połączenia”, „Transkrypcje rozmów”, „Spotkania”. Na górze jest blok <b>„Zadania projektowe”</b> z projektami powiązanymi z partnerem.</li>
 <li><b>Widżety</b> (po prawej): „Dane sprzedażowe DWH”, „Ryzyko Churn”, „Podział produktowy”, „Historia zmian”, dokumenty i zgody marketingowe.</li>
 </ul>
 <figure class="webfig"><img loading="lazy" src="img/pl_w09_partner_card.jpg?v=20261113" width="1440" height="900" alt="Karta partnera Orion Systemy Demo"><figcaption>Karta Orion Systemy Demo: informacje, aktywności z zadaniami projektu „Kampania Q4 Orion” i dane sprzedażowe YTD 2026.</figcaption></figure>
@@ -945,6 +946,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td><b>„Wyniki handlowców”</b> (kierownik)</td><td>Ranking według wartości wygranych: <b>„Leady”</b>, <b>„Pipeline”</b>, <b>„Won”</b>, <b>„Skut. %”</b>, <b>„Postęp”</b> (pasek skuteczności: zielony od 50%, pomarańczowy od 30%).</td><td>leady handlowca</td></tr>
 <tr><td><b>„Aktywność handlowców”</b> (kierownik)</td><td>Liczba działań każdej osoby w okresie, w podziale na <b>Połączenia, Spotkania, Maile, Zadania, Notatki</b>. Przełącznik <b>„Wszystkie / Leady / Partnerzy”</b>.</td><td>–</td></tr>
 <tr><td><b>„Źródła leadów”</b></td><td>Wykres kołowy 5 głównych źródeł oraz <b>„Jakość po źródle (win rate)”</b>.</td><td>leady ze źródła</td></tr>
+<tr><td><b>„Nowe leady wg tygodnia”</b></td><td>Liczba nowych leadów w każdym tygodniu wybranego okresu, według daty dodania.</td><td>–</td></tr>
 <tr><td><b>„Czas w etapie (avg dni)”</b></td><td>Średni wiek leadów na każdym etapie, liczony od pierwszego kontaktu. Czerwony pasek oznacza etap, na którym leady „starzeją się” najbardziej.</td><td>leady na etapie</td></tr>
 <tr><td><b>„Powody przegranej”</b></td><td>5 najczęstszych powodów i podpowiedź „Top powód”.</td><td>przegrane z tym powodem</td></tr>
 </table></div>
@@ -1576,7 +1578,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 
 <h4 id="p1-calls-sources">Skąd biorą się notatki</h4>
 <ul>
-<li><b>Softphone w CRMtree.</b> Po zakończonej rozmowie z karty leada lub partnera otwiera się okno <b>„Rozmowa zakończona”</b>. Dla odebranej rozmowy CRMtree pobiera transkrypcję od operatora telefonii i wpisuje ją w notatkę, którą możesz poprawić. Kliknij <b>„Zapisz z notatką”</b>. Notatka trafia do aktywności leada lub partnera, a jeśli firma ma 10-cyfrowy NIP, także do analizatora, który od razu ją ocenia. „Bez notatki” zamyka okno bez zapisu.</li>
+<li><b>Softphone w CRMtree.</b> Po zakończonej rozmowie otwiera się okno <b>„Rozmowa zakończona”</b>. Odebrana rozmowa z numerem, który jest w CRM, zapisuje się sama na karcie leada lub partnera, a CRMtree pobiera w tle transkrypcję od operatora telefonii. Znajdziesz ją na karcie w zakładce <b>„Transkrypcje rozmów”</b>. Okno możesz od razu zamknąć albo dopisać własną notatkę i kliknąć <b>„Dodaj notatkę”</b>. Jeśli firma ma 10-cyfrowy NIP, transkrypcja razem z notatką trafia też do analizatora, który od razu ją ocenia.</li>
 <li><b>Import CSV</b> notatek z innego systemu: przycisk <b>„Import CSV”</b>. Wymagana jest kolumna z NIP-em. Opcjonalne są m.in. nazwa firmy, miasto, data rozpoczęcia i zakończenia rozmowy, handlowiec i dwie kolumny notatek. Wiersze tej samej firmy są łączone. Po imporcie kliknij <b>„Analizuj (N)”</b>, żeby ocenić oczekujące firmy.</li>
 </ul>
 <p>Analiza zawsze obejmuje wszystkie dotychczasowe rozmowy z firmą, więc kolejna rozmowa aktualizuje ocenę.</p>
@@ -1645,8 +1647,8 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <section class="ch" id="p1-calls-faq">
 <h3>Pytania i odpowiedzi: Analizator rozmów</h3>
 <p><b>Nie widzę menu „Analiza rozmów”.</b> Administrator musi zaznaczyć Ci dostęp „Analizator rozmów” w panelu użytkownika.</p>
-<p><b>Czy CRMtree nagrywa rozmowy?</b> Nie. Analizator pracuje na tekście: transkrypcji od operatora telefonii, którą możesz poprawić przed zapisem, albo na notatkach z importu.</p>
-<p><b>Po rozmowie transkrypcja się nie pojawiła.</b> Bardzo krótkie rozmowy (poniżej 5 s) nie mają transkrypcji. Zobaczysz komunikat „Transkrypcja niedostępna — wpisz notatkę ręcznie”. Wpisz notatkę i kliknij „Zapisz z notatką”.</p>
+<p><b>Czy CRMtree nagrywa rozmowy?</b> Nie. Analizator pracuje na tekście: transkrypcji od operatora telefonii albo na notatkach z importu.</p>
+<p><b>Po rozmowie transkrypcja się nie pojawiła.</b> Sprawdź status w zakładce <b>„Transkrypcje rozmów”</b>. „W przygotowaniu” oznacza, że operator jeszcze przetwarza nagranie: przy długich rozmowach może to potrwać, a treść pojawi się sama. Bardzo krótkie rozmowy (poniżej 5 s) nie mają transkrypcji. „Brak transkrypcji” oznacza, że operator jej nie udostępnił albo nie nagrał rozmowy.</p>
 <p><b>Zaimportowałem notatki, ale nic się nie dzieje.</b> Po imporcie kliknij „Analizuj (N)”. Import sam nie uruchamia analizy.</p>
 <p><b>Wiersz ma status „Błąd”.</b> Rozwiń go, żeby zobaczyć przyczynę. Jeśli dotyczy konfiguracji AI, zgłoś to administratorowi. Potem użyj „Re-analizuj”.</p>
 <p><b>Czy analizator jest w aplikacji mobilnej?</b> Nie. Zadania „Follow-up telefoniczny” zobaczysz jednak w telefonie razem z innymi zadaniami.</p>

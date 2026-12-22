@@ -2,15 +2,10 @@ import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy, ChangeDe
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import {
-  Subscription, timer, interval, of,
-  switchMap, filter, take, map, catchError, retry, startWith, timeout, tap,
-  firstValueFrom,
-} from 'rxjs';
+import { Subscription } from 'rxjs';
 import { PbxService, ActiveCall } from '../../../core/services/pbx.service';
 import { CrmApiService } from '../../../core/services/crm-api.service';
-import { AuthService } from '../../../core/auth/auth.service';
-import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
+import { TranslocoDirective, TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
 import { PhonePipe } from '../../utils/phone-format.util';
 
 function fmtDuration(sec: number): string {
@@ -136,44 +131,33 @@ function fmtDuration(sec: number): string {
     </div>
   </ng-container>
 
-  <!-- Formularz notatki po zakończeniu -->
+  <!-- Call finished: saved on its own, a note is optional -->
   <ng-container *ngIf="call.phase === 'post-call'">
     <div class="sp-phase-label"><i class="ei ei-phone"></i> {{ t('softphone.postCall.title') }}</div>
     <div class="sp-caller" style="font-size:14px">
       {{ call.displayName | phone }}
       <span *ngIf="call.durationSec > 0" style="color:var(--gray-400);font-weight:400"> · {{ fmtDuration(call.durationSec) }}</span>
     </div>
-    <div *ngIf="call.context.entityType" style="font-size:12px;color:var(--gray-500);margin-top:2px">
-      {{ t(call.context.entityType === 'lead' ? 'softphone.postCall.savedOnLead' : 'softphone.postCall.savedOnPartner') }}
-    </div>
-
-    <!-- Status transkrypcji -->
-    <div *ngIf="transcriptionState === 'loading'"
-         style="font-size:12px;color:var(--gray-400);margin-top:6px;display:flex;align-items:center;gap:4px">
-      <span class="sp-spinner"></span> {{ t('softphone.postCall.transcriptLoading') }}
-    </div>
-    <div *ngIf="transcriptionState === 'loaded'"
-         style="font-size:12px;color:oklch(from #4ade80 max(l, var(--text-min-l)) c h);margin-top:6px">
-      ✓ {{ t('softphone.postCall.transcriptLoaded') }}
-    </div>
-    <div *ngIf="transcriptionState === 'unavailable'"
-         style="font-size:12px;color:var(--gray-400);margin-top:6px">
-      {{ t('softphone.postCall.transcriptUnavailable') }}
-    </div>
-
-    <textarea class="sp-note" [(ngModel)]="noteText"
-      [placeholder]="t('softphone.postCall.notePlaceholder')"
-      rows="6"></textarea>
-    <div *ngIf="saveError" class="sp-error">{{ t('softphone.postCall.saveFailed') }}</div>
+    <div *ngIf="call.saveFailed" class="sp-error">{{ t('softphone.postCall.saveFailed') }}</div>
+    <div *ngIf="!call.savedCall && !call.saveFailed" class="sp-status"><span class="sp-spinner"></span> {{ t('softphone.postCall.saving') }}</div>
+    <ng-container *ngIf="call.savedCall as saved">
+      <ng-container *ngIf="saved.lead_id || saved.partner_id; else notInCrm">
+        <div class="sp-status sp-status-ok">✓ {{ t(saved.lead_id ? 'softphone.postCall.savedOnLead' : 'softphone.postCall.savedOnPartner') }}</div>
+        <div class="sp-status">{{ t(saved.transcript_status === 'too_short' ? 'softphone.postCall.transcriptTooShort' : 'softphone.postCall.transcriptPending') }}</div>
+        <button *ngIf="saved.transcript_status !== 'too_short'" type="button" class="sp-link" (click)="goToTranscripts()">{{ t('softphone.postCall.openTranscripts') }}</button>
+        <textarea class="sp-note" [(ngModel)]="noteText" rows="3"
+          [placeholder]="t('softphone.postCall.notePlaceholder')"
+          [attr.aria-label]="t('softphone.postCall.notePlaceholder')"></textarea>
+        <div *ngIf="noteSaveFailed" class="sp-error">{{ t('softphone.postCall.saveFailed') }}</div>
+      </ng-container>
+      <ng-template #notInCrm><div class="sp-status">{{ t('softphone.postCall.notInCrm') }}</div></ng-template>
+    </ng-container>
     <div class="sp-row" style="gap:8px;margin-top:8px">
-      <button class="sp-btn sp-btn-cancel"
-              [disabled]="saving"
-              (click)="saveActivity(false)"
-              style="flex:0 0 auto;padding:8px 10px;font-size:12px">
-        {{ t('softphone.postCall.withoutNote') }}
-      </button>
-      <button class="sp-btn sp-btn-save" [disabled]="saving" (click)="saveActivity(true)">
-        {{ saving ? t('softphone.postCall.saving') : t('softphone.postCall.saveWithNote') }}
+      <button class="sp-btn sp-btn-cancel" [disabled]="saving" (click)="closePostCall()">{{ 'actions.close' | transloco }}</button>
+      <button *ngIf="call.saveFailed" class="sp-btn sp-btn-save" (click)="retrySave()">{{ t('callTranscripts.retry') }}</button>
+      <button *ngIf="call.savedCall?.lead_id || call.savedCall?.partner_id" class="sp-btn sp-btn-save"
+              [disabled]="saving || !noteText.trim()" (click)="saveNote()">
+        {{ t(saving ? 'softphone.postCall.saving' : 'softphone.postCall.addNote') }}
       </button>
     </div>
   </ng-container>
@@ -249,6 +233,12 @@ function fmtDuration(sec: number): string {
 .sp-error {
   font-size: 12px; color: #f87171; margin-top: 6px;
 }
+.sp-status { font-size: 12px; color: var(--gray-400); margin-top: 6px; display: flex; align-items: center; gap: 4px; }
+.sp-status-ok { color: oklch(from #4ade80 max(l, var(--text-min-l)) c h); }
+.sp-link {
+  background: none; border: none; padding: 4px 0; cursor: pointer; font: inherit;
+  font-size: 12px; font-weight: 600; color: #60a5fa; text-decoration: underline;
+}
 .sp-spinner {
   display: inline-block; width: 10px; height: 10px;
   border: 2px solid #4b5563; border-top-color: #9ca3af;
@@ -280,44 +270,34 @@ function fmtDuration(sec: number): string {
 export class SoftphoneOverlayComponent implements OnInit, OnDestroy {
   private pbx    = inject(PbxService);
   private crmApi = inject(CrmApiService);
-  private auth   = inject(AuthService);
   private cdr    = inject(ChangeDetectorRef);
   private router = inject(Router);
-  private transloco = inject(TranslocoService);
 
   call:      ActiveCall | null = null;
   pending:   { number: string; context: any; availableNumbers?: { label: string; number: string }[] } | null = null;
   editNumber = '';
   noteText   = '';
   saving     = false;
-  saveError  = false;
+  noteSaveFailed = false;
   micErrorMsg = '';
 
-  transcriptionState: 'idle' | 'loading' | 'loaded' | 'unavailable' = 'idle';
   answering = false; // true między kliknięciem "Odbierz" a fazą active
 
   fmtDuration = fmtDuration;
 
-  private subs              = new Subscription();
-  private transcriptionSub: Subscription | null = null;
+  private subs = new Subscription();
 
   ngOnInit(): void {
     this.subs.add(this.pbx.activeCall$.subscribe(c => {
-      const prevPhase = this.call?.phase;
       this.call = c;
 
       if (!c) {
-        this.cancelTranscriptionFetch();
-        this.noteText           = '';
-        this.saving             = false;
-        this.saveError          = false;
-        this.answering          = false;
-        this.transcriptionState = 'idle';
-      } else {
-        if (c.phase === 'active') this.answering = false;
-        if (prevPhase !== 'post-call' && c.phase === 'post-call') {
-          this.startTranscriptionFetch(c);
-        }
+        this.noteText       = '';
+        this.saving         = false;
+        this.noteSaveFailed = false;
+        this.answering      = false;
+      } else if (c.phase === 'active') {
+        this.answering = false;
       }
 
       this.cdr.markForCheck();
@@ -339,7 +319,6 @@ export class SoftphoneOverlayComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.subs.unsubscribe();
-    this.transcriptionSub?.unsubscribe();
   }
 
   confirm(): void {
@@ -361,18 +340,25 @@ export class SoftphoneOverlayComponent implements OnInit, OnDestroy {
 
   goToEntity(): void {
     const { entityType, entityId } = this.call?.context ?? {};
-    if (!entityType || !entityId) return;
-    const detailPath = entityType === 'lead' ? `/crm/leads/${entityId}` : `/crm/partners/${entityId}`;
-    const listPath   = entityType === 'lead' ? '/crm/leads' : '/crm/partners';
+    if ((entityType === 'lead' || entityType === 'partner') && entityId) this.openCard(entityType, entityId);
+  }
 
-    // lead-detail i partner-detail używają snapshot.paramMap (nie reaktywnie).
-    // Angular reużywa komponent przy nawigacji leads/100 → leads/200 bez restartu ngOnInit.
-    // Obejście: przejdź przez list (inny komponent) → detail — tworzy świeży egzemplarz.
+  goToTranscripts(): void {
+    const { lead_id, partner_id } = this.call?.savedCall ?? {};
+    if (lead_id)         this.openCard('lead', lead_id, 'transcripts');
+    else if (partner_id) this.openCard('partner', partner_id, 'transcripts');
+  }
+
+  private openCard(entityType: 'lead' | 'partner', entityId: number | string, tab?: string): void {
+    const listPath = entityType === 'lead' ? '/crm/leads' : '/crm/partners';
+    const openDetail = () => this.router.navigate([listPath, entityId], { queryParams: { tab } });
+
+    // Both cards read the route only once, so going from one card straight to
+    // another would keep the old one — pass through the list to get a fresh card.
     if (this.router.url.startsWith(listPath + '/')) {
-      void this.router.navigateByUrl(listPath, { skipLocationChange: true })
-        .then(() => this.router.navigate([detailPath]));
+      void this.router.navigateByUrl(listPath, { skipLocationChange: true }).then(openDetail);
     } else {
-      void this.router.navigate([detailPath]);
+      void openDetail();
     }
   }
 
@@ -386,208 +372,27 @@ export class SoftphoneOverlayComponent implements OnInit, OnDestroy {
     this.pbx.sendDtmf(tone);
   }
 
-  /** withNote=true → zapisuje aktywność z notatką; withNote=false → zamknij bez zapisu */
-  async saveActivity(withNote: boolean): Promise<void> {
-    if (!this.call || this.saving) return;
+  closePostCall(): void { this.pbx.clearCall(); }
 
-    if (!withNote) {
-      this.pbx.clearCall();
-      return;
-    }
+  retrySave(): void { this.pbx.retrySaveCallLog(); }
 
-    const { context, durationSec, startedAt, direction, number } = this.call;
+  saveNote(): void {
+    const savedCall = this.call?.savedCall;
+    const note = this.noteText.trim();
+    if (!savedCall || !note || this.saving) return;
 
-    if (!context.entityType || !context.entityId) {
-      this.pbx.clearCall();
-      return;
-    }
-
-    this.saving    = true;
-    this.saveError = false;
-    this.cdr.markForCheck();
-
-    const durationMin = durationSec > 0 ? Math.max(1, Math.round(durationSec / 60)) : null;
-    const title = this.transloco.translate(
-      direction === 'inbound' ? 'crm.softphone.activity.incomingTitle' : 'crm.softphone.activity.outgoingTitle',
-      { number },
-    );
-    const note  = withNote ? this.noteText.trim() : '';
-
-    const data = {
-      type:         'note' as const,
-      title,
-      body:         note || null,
-      duration_min: durationMin,
-      activity_at:  null,
-      assigned_to:  this.auth.currentUser?.id ?? null,
-      direction,
-    };
-
-    try {
-      if (context.entityType === 'lead') {
-        await firstValueFrom(this.crmApi.createLeadActivity(context.entityId as number, data));
-      } else if (context.entityType === 'partner') {
-        await firstValueFrom(this.crmApi.createPartnerActivity(context.entityId, data));
-      }
-
-      // Auto-upsert do Analizatora Rozmów — tylko gdy notatka niepusta i NIP znany
-      if (note && context.nip) {
-        const nip = context.nip.replace(/\D/g, '');
-        if (nip.length === 10) {
-          this.crmApi.upsertCallNote({
-            nip,
-            company_name:     context.companyName ?? null,
-            city:             context.city ?? null,
-            salesperson:      this.auth.currentUser?.display_name ?? null,
-            salesperson_id:   this.auth.currentUser?.id ?? null,
-            salesperson_name: this.auth.currentUser?.display_name ?? null,
-            note,
-            call_date:        (startedAt ?? new Date()).toISOString().slice(0, 16).replace('T', ' '),
-          }).subscribe({
-            error: e => console.warn('[PBX] Call-analysis upsert failed:', e.status, e.error?.error),
-          });
-        }
-      }
-
-      this.pbx.notifyActivitySaved(context);
-      this.pbx.clearCall();
-    } catch (e) {
-      console.error('[PBX] Activity save failed', e);
-      this.saving    = false;
-      this.saveError = true;
-      this.cdr.markForCheck();
-    }
-  }
-
-  // ─── Transcription ────────────────────────────────────────────────────────
-
-  private startTranscriptionFetch(call: ActiveCall): void {
-    if ((call.durationSec ?? 0) < 5) {
-      this.transcriptionState = 'unavailable';
-      this.cdr.markForCheck();
-      return;
-    }
-
-    this.transcriptionState = 'loading';
-    this.cdr.markForCheck();
-
-    const number    = call.number;
-    const startedAt = (call.startedAt ?? new Date()).toISOString();
-    const direction = call.direction;
-
-    console.log('[PBX transcript] starting — direction:', direction, 'callId:', call.callId, 'number:', number, 'duration:', call.durationSec);
-
-    const POLL_INTERVAL = 5_000;
-    const INITIAL_DELAY = 5_000;
-
-    const MAX_404      = 6;      // po 6 kolejnych 404 (~30s) rezygnujemy
-    const POLL_TIMEOUT = 45_000; // timeout całej sesji pollingu
-
-    const pollTranscription = (callId: string, pollDir: 'inbound' | 'outbound' = direction) => {
-      let notFoundCount = 0;
-      return interval(POLL_INTERVAL).pipe(
-        startWith(0),
-        switchMap(() => this.crmApi.getPbxTranscription(callId, pollDir).pipe(
-          tap(() => { notFoundCount = 0; }),
-          tap(d => console.log('[PBX transcript] poll:', d.agent_status, d.client_status)),
-          catchError(e => {
-            if (e.status === 404) {
-              notFoundCount++;
-              console.log('[PBX transcript] 404 —', notFoundCount, '/', MAX_404);
-              if (notFoundCount >= MAX_404) {
-                console.warn('[PBX transcript] transcription unavailable after', MAX_404, 'consecutive 404 responses');
-                throw e; // propaguj → catchError wyżej → 'unavailable'
-              }
-              return of(null);
-            }
-            throw e;
-          }),
-        )),
-        filter((data): data is NonNullable<typeof data> => {
-          if (!data) return false;
-          const done = (s: string) => s === 'finished' || s === 'failed';
-          return done(data.agent_status) && done(data.client_status);
-        }),
-        take(1),
-        timeout(POLL_TIMEOUT),
-      );
-    };
-
-    const findAndPoll = (initialDelay = INITIAL_DELAY, dir: 'inbound' | 'outbound' = direction) =>
-      timer(initialDelay).pipe(
-        switchMap(() => {
-          console.log('[PBX transcript] findPbxCall:', number, 'dir:', dir);
-          return this.crmApi.findPbxCall(number, startedAt, dir).pipe(
-            tap(r  => console.log('[PBX transcript] findPbxCall OK:', r)),
-            tap({ error: e => console.warn('[PBX transcript] findPbxCall error:', e.status, e.error) }),
-            retry({ count: 5, delay: 3_000 }),
-          );
-        }),
-        switchMap(({ call_id }) => {
-          console.log('[PBX transcript] polling call_id:', call_id, 'dir:', dir);
-          return pollTranscription(call_id, dir);
-        }),
-      );
-
-    // Outbound: X-CoreTel-Call-ID (5s) → fallback findPbxCall
-    // Inbound z callId: X-CoreTel-Call-ID z INVITE → fallback findPbxCall
-    // Inbound bez callId: bezpośrednio findPbxCall
-    let source$;
-    if (call.callId) {
-      const callId = call.callId;
-      source$ = timer(INITIAL_DELAY).pipe(
-        tap(() => console.log('[PBX transcript]', direction, '— X-CoreTel-Call-ID:', callId)),
-        switchMap(() => pollTranscription(callId, direction).pipe(
-          catchError(e => {
-            console.warn('[PBX transcript] X-CoreTel-Call-ID failed (', e.status, ') — fallback findPbxCall');
-            return findAndPoll(2_000, direction);
-          }),
-        )),
-      );
-    } else {
-      source$ = findAndPoll();
-    }
-
-    this.transcriptionSub = source$.pipe(
-      take(1),
-      map(data => this.assembleTranscription(data)),
-      catchError(e => { console.error('[PBX transcript] chain error:', e); return of(null); }),
-    ).subscribe(text => {
-      if (text) {
-        // Nie nadpisuj notatki jeśli user już coś wpisał
-        if (!this.noteText.trim()) this.noteText = text;
-        this.transcriptionState = 'loaded';
-      } else {
-        this.transcriptionState = 'unavailable';
-      }
-      this.cdr.markForCheck();
+    this.saving = true;
+    this.noteSaveFailed = false;
+    this.crmApi.saveCallNote(savedCall.id, note).subscribe({
+      next: () => {
+        this.pbx.callLogged$.next();
+        if (this.call?.savedCall?.id === savedCall.id) this.pbx.clearCall();
+      },
+      error: () => {
+        this.saving = false;
+        this.noteSaveFailed = true;
+        this.cdr.markForCheck();
+      },
     });
-  }
-
-  private cancelTranscriptionFetch(): void {
-    this.transcriptionSub?.unsubscribe();
-    this.transcriptionSub = null;
-  }
-
-  private assembleTranscription(data: {
-    agent_segments:  { start: number; end: number; text: string }[];
-    client_segments: { start: number; end: number; text: string }[];
-  }): string {
-    type Seg = { start: number; end: number; text: string; speaker: 'agent' | 'client' };
-    // Sort by `end`, not `start`: when a leg was silent before an utterance, the
-    // PBX ASR pads that segment's `start` backwards into the silence (seen: a
-    // 2-word reply tagged start=0 end=12), which sorts it far too early. `end`
-    // marks when the phrase actually finished and stays reliable across both legs.
-    const segs: Seg[] = [
-      ...(data.agent_segments  ?? []).map(s => ({ ...s, speaker: 'agent'  as const })),
-      ...(data.client_segments ?? []).map(s => ({ ...s, speaker: 'client' as const })),
-    ].sort((a, b) => (a.end - b.end) || (a.start - b.start));
-
-    if (!segs.length) return '';
-    const agentLabel = this.auth.currentUser?.display_name ?? this.transloco.translate('crm.softphone.transcript.agent');
-    const clientLabel = this.transloco.translate('crm.softphone.transcript.client');
-    return segs.map(s =>
-      `[${s.speaker === 'agent' ? agentLabel : clientLabel}] ${s.text}`
-    ).join('\n');
   }
 }

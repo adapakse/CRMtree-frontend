@@ -290,6 +290,33 @@
     "noteSaved": "Zapisek shranjen",
     "savingNote": "Shranjevanje zapiska..."
   },
+  "callTranscripts": {
+    "direction": {
+      "inbound": "Dohodni",
+      "outbound": "Odhodni"
+    },
+    "empty": "Ni telefonskih klicev",
+    "emptyHint": "Prepis vsakega klica s telefonom v CRM se bo samodejno shranil tukaj.",
+    "explanation": {
+      "notRecorded": "Centrala tega pogovora ni posnela, zato ni česa prepisati.",
+      "pending": "Centrala še obdeluje posnetek. Besedilo se bo tukaj prikazalo samodejno.",
+      "too_short": "Pogovor je bil prekratek, centrala zanj ne naredi prepisa.",
+      "unavailable": "Centrala ni posredovala prepisa tega pogovora."
+    },
+    "hide": "Skrči",
+    "loadFailed": "Klicev ni bilo mogoče naložiti.",
+    "loading": "Nalaganje klicev…",
+    "note": "Opomba prodajalca",
+    "retry": "Poskusite znova",
+    "show": "Pokaži",
+    "status": {
+      "pending": "V pripravi",
+      "ready": "Prepis pripravljen",
+      "too_short": "Pogovor prekratek",
+      "unavailable": "Ni prepisa"
+    },
+    "title": "Prepisi klicev"
+  },
   "calls": {
     "call": "Pokliči",
     "callNumber": "Pokliči: {phone}",
@@ -961,11 +988,16 @@
       "website": "Spletna stran"
     },
     "filters": {
+      "activity": "Aktivnost",
+      "activityAny": "Katera koli",
+      "activityNone": "Brez aktivnosti",
+      "activityTitle": "Filtriraj po datumu zadnje aktivnosti",
       "addedRangeTitle": "Filtriraj po datumu dodajanja leada",
       "all": "Vsi",
       "allReps": "Vsi prodajalci",
       "allSources": "Vsi viri",
       "allStages": "Vse faze",
+      "clearActivity": "Počisti filter aktivnosti",
       "clearDates": "Počisti datumski obseg",
       "groupChip": "Skupina: {name}",
       "groupsGroup": "Skupine",
@@ -1745,7 +1777,8 @@
       "velocity": {
         "scale": "Lestvica: najv. {count, plural, one {# dan} two {# dneva} few {# dni} other {# dni}}",
         "title": "Čas v fazi (povp. dni)"
-      }
+      },
+      "weeklyNew": "Novi leadi po tednih"
     },
     "overview": {
       "banner": {
@@ -2568,10 +2601,6 @@
     }
   },
   "softphone": {
-    "activity": {
-      "incomingTitle": "Dohodni klic od {number}",
-      "outgoingTitle": "Odhodni klic na {number}"
-    },
     "confirm": {
       "title": "Želite poklicati?"
     },
@@ -2592,17 +2621,17 @@
       "ringing": "Zvoni…"
     },
     "postCall": {
+      "addNote": "Dodaj opombo",
+      "notInCrm": "Te številke ni v CRM",
       "notePlaceholder": "Zapisek o pogovoru (neobvezno)…",
+      "openTranscripts": "Odpri prepise",
       "saveFailed": "Napaka pri shranjevanju — poskusite znova",
-      "saveWithNote": "Shrani z zapiskom",
-      "savedOnLead": "Aktivnost bo shranjena na ravni leada",
-      "savedOnPartner": "Aktivnost bo shranjena na ravni partnerja",
+      "savedOnLead": "Pogovor je shranjen na kartici leada",
+      "savedOnPartner": "Pogovor je shranjen na kartici partnerja",
       "saving": "Shranjevanje…",
       "title": "Pogovor končan",
-      "transcriptLoaded": "Prepis naložen — lahko ga uredite",
-      "transcriptLoading": "Pridobivanje prepisa…",
-      "transcriptUnavailable": "Prepis ni na voljo — zapisek vnesite ročno",
-      "withoutNote": "Brez zapiska"
+      "transcriptPending": "Prepis se bo samodejno shranil v zavihku »Prepisi klicev«",
+      "transcriptTooShort": "Pogovor je prekratek za prepis"
     },
     "transcript": {
       "agent": "Prodajalec",

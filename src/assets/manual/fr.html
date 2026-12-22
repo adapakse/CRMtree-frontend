@@ -439,6 +439,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <li><b>« Rechercher des sociétés, des contacts… »</b> recherche dans le nom de la société, la personne de contact, l’e-mail, le numéro fiscal, le téléphone, les notes et les tags.</li>
 <li>Filtres rapides : <b>« Tous »</b>, <b>« Les miens »</b>, <b>« Chauds »</b>, <b>« En attente uniquement »</b>.</li>
 <li><b>« Toutes les étapes »</b> (c’est aussi là que vous trouvez <b>« Archive »</b>), <b>« Toutes les sources »</b> et la période <b>« Ajouté »</b>.</li>
+<li>La liste <b>« Activité »</b> affiche les leads dont la dernière activité tombe dans la période choisie (période en cours, précédente ou plage de dates personnalisée), ou les leads avec « Aucune activité ». Les e-mails, notes, appels, réunions et tâches comptent. Les e-mails de campagne et les tâches ajoutées par le système ne comptent pas.</li>
 <li>Les responsables disposent aussi de <b>« Tous les commerciaux »</b>, où ils peuvent choisir un commercial ou un groupe entier.</li>
 </ul>
 <p>Si vous arrivez depuis une tuile de tableau de bord ou un rapport, une puce <b>« Filtre du rapport »</b> apparaît au-dessus des filtres. Cliquez sur sa croix pour l’effacer.</p>
@@ -463,7 +464,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <ul>
 <li><b>En-tête</b> : <b>« ← Leads »</b>, le nom de la société, l’étape, <b>« Chaud »</b> et, à droite, <b>« En attente »</b>, <b>« Archiver »</b>, le bouton téléphone, <b>« E-mail »</b>, <b>« Modifier »</b> et <b>« Démarrer l’onboarding »</b>.</li>
 <li><b>Panneau « Informations »</b> à gauche : <b>« Société »</b> (nom, numéro fiscal, secteur), <b>« Contact »</b>, <b>« Contacts supplémentaires »</b>, <b>« Commercial »</b> (étape, probabilité, chiffre d’affaires annuel, source, dates, commercial), <b>« Notes »</b> avec tags, <b>« Champs supplémentaires »</b> et <b>« Consentements marketing »</b>. La flèche « ‹ » réduit le panneau.</li>
-<li><b>Centre</b> : la barre d’étapes, puis les onglets <b>« Toutes »</b>, <b>« Pièces jointes »</b>, <b>« Tâches »</b>, <b>« Notes »</b>, <b>« E-mails »</b>, « WhatsApp », « SMS », <b>« Appels »</b> et <b>« Réunions »</b>.</li>
+<li><b>Centre</b> : la barre d’étapes, puis les onglets <b>« Toutes »</b>, <b>« Pièces jointes »</b>, <b>« Tâches »</b>, <b>« Notes »</b>, <b>« E-mails »</b>, « WhatsApp », « SMS », <b>« Appels »</b>, <b>« Transcriptions d’appels »</b> et <b>« Réunions »</b>.</li>
 <li><b>Colonne de droite</b> : <b>« Communication »</b> (<b>« Appeler »</b>, <b>« Envoyer l’e-mail »</b>), <b>« Documents »</b> (documents liés du module Documents) et <b>« Historique des modifications »</b> avec <b>« Tout afficher »</b>.</li>
 </ul>
 <p>Si le lead est lié à un projet, les onglets « Toutes » et « Tâches » affichent un bloc <b>« Tâches de projet »</b> : les tâches du projet avec leurs échéances, statuts et responsables, ainsi que le revenu, le coût et la marge du projet. Les membres du projet peuvent ouvrir une tâche en un clic.</p>
@@ -677,7 +678,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>Cliquez sur un partenaire dans la liste. L’en-tête contient le nom de la société, la date <b>« Actif depuis »</b>, le statut, le groupe, un bouton d’appel et <b>« Modifier »</b>. En dessous, la fiche comporte trois colonnes.</p>
 <ul>
 <li><b>« Informations »</b> (à gauche, repliable) : ID CRMtree, numéro fiscal, secteur, site web, responsable de compte, dates du contrat, chiffre d’affaires annuel, « Administrateur du partenaire », « Contact pour le contrat », « Contacts supplémentaires », adresse de facturation, « Contact de facturation », « Conditions financières », notes, documents et opportunités commerciales. Les champs marqués <b>DWH</b> proviennent de l’entrepôt de données.</li>
-<li><b>Activités</b> (au milieu) : onglets « Toutes », « Pièces jointes », « Tâches », « Notes », « E-mails », « WhatsApp », « SMS », « Appels » et « Réunions ». En haut, un bloc <b>« Tâches de projet »</b> liste les projets liés à ce partenaire.</li>
+<li><b>Activités</b> (au milieu) : onglets « Toutes », « Pièces jointes », « Tâches », « Notes », « E-mails », « WhatsApp », « SMS », « Appels », « Transcriptions d’appels » et « Réunions ». En haut, un bloc <b>« Tâches de projet »</b> liste les projets liés à ce partenaire.</li>
 <li><b>Widgets</b> (à droite) : « Données de vente DWH », « Risque d’attrition », « Répartition par produit », « Historique des modifications », documents et consentements marketing.</li>
 </ul>
 <figure class="webfig"><img loading="lazy" src="img/en_w09_partner_card.jpg?v=20261113" width="1440" height="900" alt="Fiche du partenaire Orion Systemy Demo"><figcaption>Orion Systemy Demo : informations, activités dont les tâches du projet « Kampania Q4 Orion », et ventes YTD 2026.</figcaption></figure>
@@ -943,6 +944,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td><b>« Résultats des commerciaux »</b> (responsable)</td><td>Classement par valeur gagnée : <b>« Leads »</b>, <b>« Pipeline »</b>, <b>« Gagnés »</b>, <b>« Réussite % »</b>, <b>« Avancement »</b> (barre du taux de réussite : verte à partir de 50 %, orange à partir de 30 %).</td><td>leads de cette personne</td></tr>
 <tr><td><b>« Activité des commerciaux »</b> (responsable)</td><td>Activités par personne sur la période, réparties en <b>Appels, Réunions, E-mails, Tâches, Notes</b>, avec un interrupteur <b>« Toutes / Leads / Partenaires »</b>.</td><td>–</td></tr>
 <tr><td><b>« Sources de leads »</b></td><td>Graphique en anneau des cinq principales sources, plus <b>« Qualité par source (win rate) »</b>.</td><td>leads de la source</td></tr>
+<tr><td><b>« Nouveaux leads par semaine »</b></td><td>Nombre de nouveaux leads pour chaque semaine de la période choisie, selon la date d’ajout.</td><td>–</td></tr>
 <tr><td><b>« Temps dans l’étape (jours moy.) »</b></td><td>Ancienneté moyenne des leads dans chaque étape, comptée depuis le premier contact. Une barre rouge repère l’étape où les leads vieillissent le plus.</td><td>leads de l’étape</td></tr>
 <tr><td><b>« Motifs de perte »</b></td><td>Les cinq principaux motifs, avec une indication « Motif principal ».</td><td>leads perdus pour ce motif</td></tr>
 </table></div>
@@ -1574,7 +1576,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 
 <h4 id="p1-calls-sources">D’où viennent les notes</h4>
 <ul>
-<li><b>Le softphone CRMtree.</b> Lorsque vous terminez un appel lancé depuis la fiche d’un lead ou d’un partenaire, le panneau <b>« Appel terminé »</b> s’ouvre. Pour un appel décroché, CRMtree récupère la transcription auprès de l’opérateur téléphonique et la place dans la note, que vous pouvez modifier. Cliquez sur <b>« Enregistrer avec la note »</b>. La note est ajoutée aux activités du lead ou du partenaire et, si l’entreprise a un numéro fiscal à 10 chiffres, envoyée à l’analyseur, qui l’évalue aussitôt. « Sans note » ferme le panneau sans rien enregistrer.</li>
+<li><b>Le softphone CRMtree.</b> À la fin d’un appel, le panneau <b>« Appel terminé »</b> s’ouvre. Un appel décroché avec un numéro présent dans le CRM est enregistré tout seul sur la fiche du lead ou du partenaire, et CRMtree récupère en arrière-plan la transcription auprès de l’opérateur téléphonique. Vous la trouverez sur la fiche, dans l’onglet <b>« Transcriptions d’appels »</b>. Vous pouvez fermer le panneau tout de suite, ou saisir votre propre note et cliquer sur <b>« Ajouter une note »</b>. Si l’entreprise a un numéro fiscal à 10 chiffres, la transcription et la note sont aussi envoyées à l’analyseur, qui les évalue aussitôt.</li>
 <li><b>Import CSV</b> de notes depuis un autre système : le bouton <b>« Import CSV »</b>. Une colonne de numéro fiscal est obligatoire. Les colonnes facultatives comprennent le nom de l’entreprise, la ville, le début et la fin de l’appel, le commercial et deux colonnes de notes. Les lignes d’une même entreprise sont fusionnées. Après l’import, cliquez sur <b>« Analyser (N) »</b> pour évaluer les entreprises en attente.</li>
 </ul>
 <p>Chaque analyse prend en compte tous les appels avec l’entreprise jusqu’ici, de sorte qu’un nouvel appel met à jour l’évaluation.</p>
@@ -1643,8 +1645,8 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <section class="ch" id="p1-calls-faq">
 <h3>Questions et réponses : Analyseur d’appels</h3>
 <p><b>Je ne vois pas « Analyse des appels » dans le menu.</b> Demandez à l’administrateur de cocher « Analyseur d’appels » sous « Accès aux fonctionnalités » dans votre profil d’utilisateur.</p>
-<p><b>CRMtree enregistre-t-il les appels ?</b> Non. L’analyseur travaille sur du texte : la transcription de l’opérateur téléphonique, que vous pouvez modifier avant d’enregistrer, ou les notes que vous importez.</p>
-<p><b>Aucune transcription n’est apparue après mon appel.</b> Les appels très courts (moins de 5 secondes) n’ont pas de transcription, et vous verrez « Transcription indisponible — saisissez la note manuellement ». Saisissez votre note et cliquez sur « Enregistrer avec la note ».</p>
+<p><b>CRMtree enregistre-t-il les appels ?</b> Non. L’analyseur travaille sur du texte : la transcription de l’opérateur téléphonique ou les notes que vous importez.</p>
+<p><b>Aucune transcription n’est apparue après mon appel.</b> Vérifiez le statut dans l’onglet <b>« Transcriptions d’appels »</b>. « En préparation » signifie que l’opérateur traite encore l’enregistrement : pour un long appel, cela peut prendre du temps, et le texte apparaît tout seul. Les appels très courts (moins de 5 secondes) n’ont pas de transcription. « Pas de transcription » signifie que l’opérateur ne l’a pas fournie ou n’a pas enregistré l’appel.</p>
 <p><b>J’ai importé des notes mais rien ne s’est passé.</b> Cliquez sur « Analyser (N) » après l’import. L’import seul ne lance pas l’analyse.</p>
 <p><b>Une ligne affiche « Erreur ».</b> Dépliez-la pour en voir la cause. Si c’est la configuration de l’IA, prévenez l’administrateur, puis utilisez « Réanalyser ».</p>
 <p><b>L’analyseur est-il dans l’application mobile ?</b> Non. Les tâches « Follow-up telefoniczny » s’affichent en revanche sur votre téléphone avec vos autres tâches.</p>

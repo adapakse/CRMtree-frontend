@@ -6,7 +6,7 @@ import {
 } from 'sip.js';
 import { Web } from 'sip.js';
 import { TranslocoService } from '@jsverse/transloco';
-import { CrmApiService } from './crm-api.service';
+import { CrmApiService, SavedPbxCall } from './crm-api.service';
 import { formatPhoneDisplay } from '../../shared/utils/phone-format.util';
 
 // Sent to the API as the caller's number (call log, phone lookup) when the SIP
@@ -43,6 +43,8 @@ export interface ActiveCall {
   durationSec:    number;
   context:        CallContext;
   callId?:        string;
+  savedCall?:     SavedPbxCall; // set once the backend has saved the finished call
+  saveFailed?:    boolean;
   contextLoading?: boolean;
   dtmfBuffer?:    string; // klawiatura DTMF: cyfry wciśnięte podczas aktywnej rozmowy
 }
@@ -55,7 +57,7 @@ export class PbxService {
 
   readonly regState$    = new BehaviorSubject<RegState>('idle');
   readonly activeCall$  = new BehaviorSubject<ActiveCall | null>(null);
-  readonly activitySaved$ = new Subject<CallContext>();
+  readonly callLogged$ = new Subject<void>(); // an answered call has been saved
   readonly micError$    = new Subject<string>(); // emituje gdy mikrofon niedostępny
 
   // Czeka na potwierdzenie przez użytkownika przed wybieraniem
@@ -210,13 +212,6 @@ export class PbxService {
 
   cancelPending(): void {
     this.pendingCall$.next(null);
-  }
-
-  /** Wywoływane przez overlay po pomyślnym zapisie aktywności — powiadamia detail-komponenty o odświeżeniu */
-  notifyActivitySaved(context: CallContext): void {
-    if (context.entityType && context.entityId) {
-      this.activitySaved$.next(context);
-    }
   }
 
   /** Wywoływane przez overlay po zapisaniu/pominięciu notatki */
@@ -667,15 +662,39 @@ export class PbxService {
       nip,
       duration_sec:  call.durationSec ?? 0,
       started_at:    call.startedAt?.toISOString() ?? new Date().toISOString(),
-      ended_at:      new Date().toISOString(),
+      ended_at:      call.startedAt
+        ? new Date(call.startedAt.getTime() + (call.durationSec ?? 0) * 1000).toISOString()
+        : new Date().toISOString(),
       lead_id:    call.context?.entityType === 'lead'    ? Number(call.context.entityId) : undefined,
       // crm_partners.id is a UUID (unlike crm_leads.id) — must NOT go through
       // Number(), which would silently produce NaN → serialized as null.
       partner_id: call.context?.entityType === 'partner' ? String(call.context.entityId) : undefined,
+      pbx_call_id: call.callId,
     };
     this.crmApi.postCallLog(payload).subscribe({
-      error: err => console.warn('[PBX call-log] save failed:', err.message),
+      next: savedCall => {
+        this.updateFinishedCall(call, { savedCall, saveFailed: false });
+        if (status === 'answered') this.callLogged$.next();
+      },
+      error: err => {
+        console.warn('[PBX call-log] save failed:', err.message);
+        this.updateFinishedCall(call, { saveFailed: true });
+      },
     });
+  }
+
+  /** Repeats a failed save of the call shown in the post-call window. */
+  retrySaveCallLog(): void {
+    const call = this.activeCall$.value;
+    if (call?.phase !== 'post-call' || !call.saveFailed) return;
+    this.activeCall$.next({ ...call, saveFailed: false });
+    this.saveCallLog(call, 'answered');
+  }
+
+  /** The save may finish after the window was closed or a new call started — then there is nothing to update. */
+  private updateFinishedCall(call: ActiveCall, changes: Partial<ActiveCall>): void {
+    const current = this.activeCall$.value;
+    if (current?.session === call.session) this.activeCall$.next({ ...current, ...changes });
   }
 
   private updatePhase(phase: CallUiPhase): void {

@@ -290,6 +290,33 @@
     "noteSaved": "Note saved",
     "savingNote": "Saving note..."
   },
+  "callTranscripts": {
+    "direction": {
+      "inbound": "Incoming",
+      "outbound": "Outgoing"
+    },
+    "empty": "No phone calls",
+    "emptyHint": "The transcript of every call made with the CRM phone will be saved here automatically.",
+    "explanation": {
+      "notRecorded": "The phone exchange did not record this call, so there is nothing to transcribe.",
+      "pending": "The phone exchange is still processing the recording. The text will appear here automatically.",
+      "too_short": "The call was too short, the phone exchange does not transcribe it.",
+      "unavailable": "The phone exchange did not provide a transcript of this call."
+    },
+    "hide": "Hide",
+    "loadFailed": "Could not load the calls.",
+    "loading": "Loading calls…",
+    "note": "Salesperson’s note",
+    "retry": "Try again",
+    "show": "Show",
+    "status": {
+      "pending": "In progress",
+      "ready": "Transcript ready",
+      "too_short": "Call too short",
+      "unavailable": "No transcript"
+    },
+    "title": "Call transcripts"
+  },
   "calls": {
     "call": "Call",
     "callNumber": "Call: {phone}",
@@ -961,11 +988,16 @@
       "website": "Website"
     },
     "filters": {
+      "activity": "Activity",
+      "activityAny": "Any",
+      "activityNone": "No activity",
+      "activityTitle": "Filter by the date of the last activity",
       "addedRangeTitle": "Filter by lead creation date",
       "all": "All",
       "allReps": "All salespeople",
       "allSources": "All sources",
       "allStages": "All stages",
+      "clearActivity": "Clear the activity filter",
       "clearDates": "Clear date range",
       "groupChip": "Group: {name}",
       "groupsGroup": "Groups",
@@ -1745,7 +1777,8 @@
       "velocity": {
         "scale": "Scale: max. {count, plural, one {# day} other {# days}}",
         "title": "Time in stage (avg days)"
-      }
+      },
+      "weeklyNew": "New leads by week"
     },
     "overview": {
       "banner": {
@@ -2568,10 +2601,6 @@
     }
   },
   "softphone": {
-    "activity": {
-      "incomingTitle": "Incoming call from {number}",
-      "outgoingTitle": "Outgoing call to {number}"
-    },
     "confirm": {
       "title": "Call?"
     },
@@ -2592,17 +2621,17 @@
       "ringing": "Ringing…"
     },
     "postCall": {
+      "addNote": "Add note",
+      "notInCrm": "This number is not in the CRM",
       "notePlaceholder": "Call note (optional)…",
+      "openTranscripts": "Open transcripts",
       "saveFailed": "Save error — try again",
-      "saveWithNote": "Save with note",
-      "savedOnLead": "The activity will be saved on the Lead",
-      "savedOnPartner": "The activity will be saved on the Partner",
+      "savedOnLead": "Call saved on the lead card",
+      "savedOnPartner": "Call saved on the partner card",
       "saving": "Saving…",
       "title": "Call ended",
-      "transcriptLoaded": "Transcript loaded — you can edit it",
-      "transcriptLoading": "Fetching transcript…",
-      "transcriptUnavailable": "Transcript unavailable — enter a note manually",
-      "withoutNote": "Without note"
+      "transcriptPending": "The transcript will be saved automatically in the “Call transcripts” tab",
+      "transcriptTooShort": "Call too short for a transcript"
     },
     "transcript": {
       "agent": "Salesperson",

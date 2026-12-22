@@ -290,6 +290,33 @@
     "noteSaved": "Notiz gespeichert",
     "savingNote": "Notiz wird gespeichert..."
   },
+  "callTranscripts": {
+    "direction": {
+      "inbound": "Eingehend",
+      "outbound": "Ausgehend"
+    },
+    "empty": "Keine Telefongespräche",
+    "emptyHint": "Das Transkript jedes Gesprächs über das CRM-Telefon wird hier automatisch gespeichert.",
+    "explanation": {
+      "notRecorded": "Die Telefonanlage hat dieses Gespräch nicht aufgezeichnet, daher gibt es kein Transkript.",
+      "pending": "Die Telefonanlage verarbeitet die Aufnahme noch. Der Text erscheint hier automatisch.",
+      "too_short": "Das Gespräch war zu kurz, die Telefonanlage erstellt dafür kein Transkript.",
+      "unavailable": "Die Telefonanlage hat kein Transkript dieses Gesprächs bereitgestellt."
+    },
+    "hide": "Einklappen",
+    "loadFailed": "Die Gespräche konnten nicht geladen werden.",
+    "loading": "Gespräche werden geladen…",
+    "note": "Notiz des Vertriebsmitarbeiters",
+    "retry": "Erneut versuchen",
+    "show": "Anzeigen",
+    "status": {
+      "pending": "In Bearbeitung",
+      "ready": "Transkript fertig",
+      "too_short": "Gespräch zu kurz",
+      "unavailable": "Kein Transkript"
+    },
+    "title": "Gesprächstranskripte"
+  },
   "calls": {
     "call": "Anrufen",
     "callNumber": "Anrufen: {phone}",
@@ -961,11 +988,16 @@
       "website": "Website"
     },
     "filters": {
+      "activity": "Aktivität",
+      "activityAny": "Beliebig",
+      "activityNone": "Keine Aktivität",
+      "activityTitle": "Nach Datum der letzten Aktivität filtern",
       "addedRangeTitle": "Nach Erstellungsdatum des Leads filtern",
       "all": "Alle",
       "allReps": "Alle Vertriebsmitarbeiter",
       "allSources": "Alle Quellen",
       "allStages": "Alle Phasen",
+      "clearActivity": "Aktivitätsfilter löschen",
       "clearDates": "Datumsbereich löschen",
       "groupChip": "Gruppe: {name}",
       "groupsGroup": "Gruppen",
@@ -1745,7 +1777,8 @@
       "velocity": {
         "scale": "Skala: max. {count, plural, one {# Tag} other {# Tage}}",
         "title": "Zeit in Phase (Ø Tage)"
-      }
+      },
+      "weeklyNew": "Neue Leads pro Woche"
     },
     "overview": {
       "banner": {
@@ -2568,10 +2601,6 @@
     }
   },
   "softphone": {
-    "activity": {
-      "incomingTitle": "Eingehender Anruf von {number}",
-      "outgoingTitle": "Ausgehender Anruf an {number}"
-    },
     "confirm": {
       "title": "Anrufen?"
     },
@@ -2592,17 +2621,17 @@
       "ringing": "Klingelt…"
     },
     "postCall": {
+      "addNote": "Notiz hinzufügen",
+      "notInCrm": "Diese Nummer ist nicht im CRM",
       "notePlaceholder": "Gesprächsnotiz (optional)…",
+      "openTranscripts": "Transkripte öffnen",
       "saveFailed": "Fehler beim Speichern — versuchen Sie es erneut",
-      "saveWithNote": "Mit Notiz speichern",
-      "savedOnLead": "Die Aktivität wird beim Lead gespeichert",
-      "savedOnPartner": "Die Aktivität wird beim Partner gespeichert",
+      "savedOnLead": "Gespräch auf der Lead-Karte gespeichert",
+      "savedOnPartner": "Gespräch auf der Partnerkarte gespeichert",
       "saving": "Wird gespeichert…",
       "title": "Gespräch beendet",
-      "transcriptLoaded": "Transkript geladen — Sie können es bearbeiten",
-      "transcriptLoading": "Transkript wird abgerufen…",
-      "transcriptUnavailable": "Transkript nicht verfügbar — geben Sie die Notiz manuell ein",
-      "withoutNote": "Ohne Notiz"
+      "transcriptPending": "Das Transkript wird automatisch im Tab „Gesprächstranskripte“ gespeichert",
+      "transcriptTooShort": "Gespräch zu kurz für ein Transkript"
     },
     "transcript": {
       "agent": "Vertriebsmitarbeiter",

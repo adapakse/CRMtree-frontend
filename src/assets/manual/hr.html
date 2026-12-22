@@ -439,6 +439,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <li><b>„Traži tvrtke, kontakte…”</b> pretražuje naziv tvrtke, kontakt osobu, e-poštu, porezni broj, telefon, bilješke i oznake.</li>
 <li>Brzi filtri: <b>„Sve”</b>, <b>„Moji”</b>, <b>„Vrući”</b>, <b>„Samo na čekanju”</b>.</li>
 <li><b>„Sve faze”</b> (ovdje se nalazi i <b>„Arhiva”</b>), <b>„Svi izvori”</b> i raspon datuma <b>„Dodano”</b>.</li>
+<li>Popis <b>„Aktivnost”</b> prikazuje leadove čija je zadnja aktivnost u odabranom razdoblju (tekućem, prethodnom ili vlastitom rasponu datuma) ili leadove s oznakom „Bez aktivnosti”. Računaju se e-poruke, bilješke, pozivi, sastanci i zadaci. Ne računaju se e-poruke iz kampanja ni zadaci koje je dodao sustav.</li>
 <li>Menadžeri dobivaju i <b>„Svi prodavači”</b>, gdje mogu odabrati jednog prodavača ili cijelu grupu.</li>
 </ul>
 <p>Ako dolazite s pločice nadzorne ploče ili iz izvješća, iznad filtara pojavljuje se oznaka <b>„Filtar iz izvješća”</b>. Kliknite njezin križić da je uklonite.</p>
@@ -463,7 +464,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <ul>
 <li><b>Zaglavlje</b>: <b>„← Leadovi”</b>, naziv tvrtke, faza, <b>„Vrući”</b>, a s desne strane <b>„Na čekanju”</b>, <b>„Arhiva”</b>, gumb za telefon, <b>„E-pošta”</b>, <b>„Uredi”</b> i <b>„Pokreni onboarding”</b>.</li>
 <li><b>Ploča „Informacije”</b> s lijeve strane: <b>„Tvrtka”</b> (naziv, porezni broj, djelatnost), <b>„Kontakt”</b>, <b>„Dodatni kontakti”</b>, <b>„Prodaja”</b> (faza, vjerojatnost, godišnji promet, izvor, datumi, prodavač), <b>„Bilješke”</b> s oznakama, <b>„Dodatna polja”</b> i <b>„Marketinške privole”</b>. Strelica „‹” sažima ploču.</li>
-<li><b>Sredina</b>: traka faza, zatim kartice <b>„Sve”</b>, <b>„Privici”</b>, <b>„Zadaci”</b>, <b>„Bilješke”</b>, <b>„E-poruke”</b>, „WhatsApp”, „SMS”, <b>„Pozivi”</b> i <b>„Sastanci”</b>.</li>
+<li><b>Sredina</b>: traka faza, zatim kartice <b>„Sve”</b>, <b>„Privici”</b>, <b>„Zadaci”</b>, <b>„Bilješke”</b>, <b>„E-poruke”</b>, „WhatsApp”, „SMS”, <b>„Pozivi”</b>, <b>„Transkripti poziva”</b> i <b>„Sastanci”</b>.</li>
 <li><b>Desni stupac</b>: <b>„Komunikacija”</b> (<b>„Poziv”</b>, <b>„Pošalji e-poruku”</b>), <b>„Dokumenti”</b> (povezani dokumenti iz modula Dokumenti) i <b>„Povijest promjena”</b> s <b>„Prikaži sve”</b>.</li>
 </ul>
 <p>Ako lead ima povezan projekt, kartice „Sve” i „Zadaci” prikazuju blok <b>„Projektni zadaci”</b>: zadatke projekta s rokovima, statusima i izvršiteljima, uz prihod, trošak i maržu projekta. Članovi projekta mogu otvoriti zadatak jednim klikom.</p>
@@ -677,7 +678,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>Kliknite partnera na popisu. Zaglavlje sadrži naziv tvrtke, datum <b>„Aktivan od”</b>, status, grupu, gumb za poziv i <b>„Uredi”</b>. Ispod njega kartica ima tri stupca.</p>
 <ul>
 <li><b>„Informacije”</b> (lijevo, sklopivo): CRMtree ID, porezni broj, djelatnost, web-stranica, voditelj klijenta, datumi ugovora, godišnji promet, „Partner Admin”, „Kontakt za ugovor”, „Dodatni kontakti”, adresa za obračun, „Kontakt za obračun”, „Financijski uvjeti”, bilješke, dokumenti i prodajne prilike. Polja označena s <b>DWH</b> dolaze iz skladišta podataka.</li>
-<li><b>Aktivnosti</b> (sredina): kartice „Sve”, „Privici”, „Zadaci”, „Bilješke”, „E-poruke”, „WhatsApp”, „SMS”, „Pozivi” i „Sastanci”. Pri vrhu blok <b>„Projektni zadaci”</b> navodi projekte povezane s ovim partnerom.</li>
+<li><b>Aktivnosti</b> (sredina): kartice „Sve”, „Privici”, „Zadaci”, „Bilješke”, „E-poruke”, „WhatsApp”, „SMS”, „Pozivi”, „Transkripti poziva” i „Sastanci”. Pri vrhu blok <b>„Projektni zadaci”</b> navodi projekte povezane s ovim partnerom.</li>
 <li><b>Widgeti</b> (desno): „Podaci o prodaji iz DWH-a”, „Rizik churna”, „Raspodjela po proizvodima”, „Povijest promjena”, dokumenti i marketinške privole.</li>
 </ul>
 <figure class="webfig"><img loading="lazy" src="img/en_w09_partner_card.jpg?v=20261113" width="1440" height="900" alt="Kartica partnera Orion Systemy Demo"><figcaption>Orion Systemy Demo: podaci, aktivnosti uključujući zadatke projekta „Kampania Q4 Orion” i prodaja YTD 2026.</figcaption></figure>
@@ -943,6 +944,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td><b>„Rezultati prodavača”</b> (menadžer)</td><td>Rang-lista prema dobivenoj vrijednosti: <b>„Leadovi”</b>, <b>„Pipeline”</b>, <b>„Dobiveni”</b>, <b>„Uspjeh %”</b>, <b>„Napredak”</b> (traka stope uspjeha: zelena od 50%, narančasta od 30%).</td><td>leadovi te osobe</td></tr>
 <tr><td><b>„Aktivnost prodavača”</b> (menadžer)</td><td>Aktivnosti po osobi u razdoblju, podijeljene na <b>pozive, sastanke, e-poruke, zadatke, bilješke</b>, s prekidačem <b>„Sve / Leadovi / Partneri”</b>.</td><td>–</td></tr>
 <tr><td><b>„Izvori leadova”</b></td><td>Kružni grafikon pet glavnih izvora, uz <b>„Kvaliteta po izvoru (win rate)”</b>.</td><td>leadovi iz izvora</td></tr>
+<tr><td><b>„Novi leadovi po tjednima”</b></td><td>Broj novih leadova u svakom tjednu odabranog razdoblja, prema datumu dodavanja.</td><td>–</td></tr>
 <tr><td><b>„Vrijeme u fazi (prosj. dana)”</b></td><td>Prosječna starost leadova u svakoj fazi, računata od prvog kontakta. Crveni stupac označava fazu u kojoj su leadovi u prosjeku najstariji.</td><td>leadovi u fazi</td></tr>
 <tr><td><b>„Razlozi gubitka”</b></td><td>Pet glavnih razloga, uz napomenu „Glavni razlog”.</td><td>izgubljeni leadovi s tim razlogom</td></tr>
 </table></div>
@@ -1574,7 +1576,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 
 <h4 id="p1-calls-sources">Odakle dolaze bilješke</h4>
 <ul>
-<li><b>CRMtree softphone.</b> Kad završite poziv započet s kartice leada ili partnera, otvara se ploča <b>„Razgovor završen”</b>. Za odgovoren poziv CRMtree dohvaća transkript od telefonskog pružatelja i stavlja ga u bilješku, koju možete urediti. Kliknite <b>„Spremi s bilješkom”</b>. Bilješka se dodaje aktivnostima leada ili partnera i, ako tvrtka ima 10-znamenkasti porezni broj, šalje analizatoru, koji je odmah ocjenjuje. „Bez bilješke” zatvara ploču bez spremanja.</li>
+<li><b>CRMtree softphone.</b> Po završetku poziva otvara se ploča <b>„Razgovor završen”</b>. Odgovoren poziv s brojem koji je u CRM-u sam se sprema na karticu leada ili partnera, a CRMtree u pozadini dohvaća transkript od telefonskog pružatelja. Naći ćete ga na kartici, pod <b>„Transkripti poziva”</b>. Ploču možete odmah zatvoriti ili upisati vlastitu bilješku i kliknuti <b>„Dodaj bilješku”</b>. Ako tvrtka ima 10-znamenkasti porezni broj, transkript i bilješka šalju se i analizatoru, koji ih odmah ocjenjuje.</li>
 <li><b>Uvoz CSV-a</b> bilješki iz drugog sustava: gumb <b>„Uvoz CSV-a”</b>. Stupac s poreznim brojem je obavezan. Neobavezni stupci uključuju naziv tvrtke, grad, početak i kraj poziva, prodavača i dva stupca bilješki. Retci za istu tvrtku spajaju se. Nakon uvoza kliknite <b>„Analiziraj (N)”</b> da ocijenite tvrtke na čekanju.</li>
 </ul>
 <p>Svaka analiza uzima u obzir sve dosadašnje pozive s tvrtkom, pa novi poziv ažurira ocjenu.</p>
@@ -1643,8 +1645,8 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <section class="ch" id="p1-calls-faq">
 <h3>Pitanja i odgovori: Analizator poziva</h3>
 <p><b>Ne vidim „Analiza poziva” u izborniku.</b> Zamolite administratora da označi „Analizator poziva” pod „Pristup funkcijama” na vašem korisničkom profilu.</p>
-<p><b>Snima li CRMtree pozive?</b> Ne. Analizator radi na tekstu: transkriptu od telefonskog pružatelja, koji možete urediti prije spremanja, ili bilješkama koje uvezete.</p>
-<p><b>Nakon mog poziva nije se pojavio transkript.</b> Vrlo kratki pozivi (ispod 5 sekundi) nemaju transkript, a vidjet ćete „Transkript nije dostupan — unesite bilješku ručno”. Upišite bilješku i kliknite „Spremi s bilješkom”.</p>
+<p><b>Snima li CRMtree pozive?</b> Ne. Analizator radi na tekstu: transkriptu od telefonskog pružatelja ili bilješkama koje uvezete.</p>
+<p><b>Nakon mog poziva nije se pojavio transkript.</b> Provjerite status pod <b>„Transkripti poziva”</b>. „U pripremi” znači da pružatelj još obrađuje snimku: kod dugih razgovora to može potrajati, a tekst se pojavljuje sam. Vrlo kratki pozivi (ispod 5 sekundi) nemaju transkript. „Nema transkripta” znači da ga pružatelj nije dostavio ili nije snimio poziv.</p>
 <p><b>Uvezao/uvezla sam bilješke, ali se ništa nije dogodilo.</b> Nakon uvoza kliknite „Analiziraj (N)”. Sam uvoz ne pokreće analizu.</p>
 <p><b>Redak prikazuje „Pogreška”.</b> Proširite ga da vidite zašto. Ako je razlog u postavkama AI-ja, javite administratoru, a zatim upotrijebite „Ponovno analiziraj”.</p>
 <p><b>Je li analizator u mobilnoj aplikaciji?</b> Ne. Zadaci „Follow-up telefoniczny” prikazuju se na vašem telefonu zajedno s drugim zadacima.</p>

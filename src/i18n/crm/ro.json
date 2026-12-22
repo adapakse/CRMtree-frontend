@@ -290,6 +290,33 @@
     "noteSaved": "Notiță salvată",
     "savingNote": "Se salvează notița..."
   },
+  "callTranscripts": {
+    "direction": {
+      "inbound": "Primit",
+      "outbound": "Efectuat"
+    },
+    "empty": "Niciun apel telefonic",
+    "emptyHint": "Transcrierea fiecărui apel făcut cu telefonul din CRM se va salva aici automat.",
+    "explanation": {
+      "notRecorded": "Centrala nu a înregistrat acest apel, deci nu există ce transcrie.",
+      "pending": "Centrala încă procesează înregistrarea. Textul va apărea aici automat.",
+      "too_short": "Apelul a fost prea scurt, centrala nu îl transcrie.",
+      "unavailable": "Centrala nu a furnizat transcrierea acestui apel."
+    },
+    "hide": "Restrânge",
+    "loadFailed": "Apelurile nu au putut fi încărcate.",
+    "loading": "Se încarcă apelurile…",
+    "note": "Nota agentului de vânzări",
+    "retry": "Încearcă din nou",
+    "show": "Arată",
+    "status": {
+      "pending": "În pregătire",
+      "ready": "Transcriere gata",
+      "too_short": "Apel prea scurt",
+      "unavailable": "Fără transcriere"
+    },
+    "title": "Transcrieri apeluri"
+  },
   "calls": {
     "call": "Apelare",
     "callNumber": "Apelare: {phone}",
@@ -961,11 +988,16 @@
       "website": "Site web"
     },
     "filters": {
+      "activity": "Activitate",
+      "activityAny": "Oricare",
+      "activityNone": "Fără activitate",
+      "activityTitle": "Filtrează după data ultimei activități",
       "addedRangeTitle": "Filtrează după data adăugării lead-ului",
       "all": "Toate",
       "allReps": "Toți agenții de vânzări",
       "allSources": "Toate sursele",
       "allStages": "Toate etapele",
+      "clearActivity": "Șterge filtrul de activitate",
       "clearDates": "Șterge intervalul de date",
       "groupChip": "Grup: {name}",
       "groupsGroup": "Grupuri",
@@ -1745,7 +1777,8 @@
       "velocity": {
         "scale": "Scală: max. {count, plural, one {# zi} few {# zile} other {# de zile}}",
         "title": "Timp în etapă (medie zile)"
-      }
+      },
+      "weeklyNew": "Lead-uri noi pe săptămână"
     },
     "overview": {
       "banner": {
@@ -2568,10 +2601,6 @@
     }
   },
   "softphone": {
-    "activity": {
-      "incomingTitle": "Apel primit de la {number}",
-      "outgoingTitle": "Apel efectuat către {number}"
-    },
     "confirm": {
       "title": "Apelați?"
     },
@@ -2592,17 +2621,17 @@
       "ringing": "Sună…"
     },
     "postCall": {
+      "addNote": "Adaugă notă",
+      "notInCrm": "Acest număr nu este în CRM",
       "notePlaceholder": "Notiță despre convorbire (opțional)…",
+      "openTranscripts": "Deschide transcrierile",
       "saveFailed": "Eroare la salvare — încercați din nou",
-      "saveWithNote": "Salvare cu notiță",
-      "savedOnLead": "Activitatea va fi salvată la nivelul Leadului",
-      "savedOnPartner": "Activitatea va fi salvată la nivelul Partenerului",
+      "savedOnLead": "Convorbirea a fost salvată pe fișa leadului",
+      "savedOnPartner": "Convorbirea a fost salvată pe fișa partenerului",
       "saving": "Se salvează…",
       "title": "Convorbire încheiată",
-      "transcriptLoaded": "Transcriere încărcată — o puteți edita",
-      "transcriptLoading": "Se preia transcrierea…",
-      "transcriptUnavailable": "Transcriere indisponibilă — introduceți notița manual",
-      "withoutNote": "Fără notiță"
+      "transcriptPending": "Transcrierea se va salva automat în fila „Transcrieri apeluri”",
+      "transcriptTooShort": "Convorbire prea scurtă pentru transcriere"
     },
     "transcript": {
       "agent": "Agent de vânzări",

@@ -439,6 +439,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <li><b>«Cerca aziende, contatti…»</b> cerca nel nome dell'azienda, nella persona di contatto, nell'e-mail, nella partita IVA, nel telefono, nelle note e nei tag.</li>
 <li>Filtri rapidi: <b>«Tutti»</b>, <b>«I miei»</b>, <b>«Caldi»</b>, <b>«Solo in sospeso»</b>.</li>
 <li><b>«Tutte le fasi»</b> (qui si trova anche <b>«Archivio»</b>), <b>«Tutte le fonti»</b> e l'intervallo di date <b>«Aggiunto»</b>.</li>
+<li>L'elenco <b>«Attività»</b> mostra i lead la cui ultima attività rientra nel periodo scelto (periodo corrente o precedente, oppure un intervallo di date personalizzato) o i lead con «Nessuna attività». Contano e-mail, note, chiamate, riunioni e attività da svolgere. Non contano le e-mail delle campagne e le attività aggiunte dal sistema.</li>
 <li>I responsabili hanno anche <b>«Tutti i commerciali»</b>, dove possono scegliere un commerciale o un intero gruppo.</li>
 </ul>
 <p>Se arrivi da un riquadro della dashboard o da un report, sopra i filtri compare un chip <b>«Filtro dal report»</b>. Fai clic sulla sua croce per rimuoverlo.</p>
@@ -463,7 +464,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <ul>
 <li><b>Intestazione</b>: <b>«← Lead»</b>, il nome dell'azienda, la fase, <b>«Caldo»</b> e, a destra, <b>«In sospeso»</b>, <b>«Archivia»</b>, il pulsante del telefono, <b>«E-mail»</b>, <b>«Modifica»</b> e <b>«Avvia onboarding»</b>.</li>
 <li><b>Pannello «Informazioni»</b> a sinistra: <b>«Azienda»</b> (nome, partita IVA, settore), <b>«Contatto»</b>, <b>«Contatti aggiuntivi»</b>, <b>«Vendite»</b> (fase, probabilità, fatturato annuo, origine, date, commerciale), <b>«Note»</b> con i tag, <b>«Campi aggiuntivi»</b> e <b>«Consensi marketing»</b>. La freccia «‹» comprime il pannello.</li>
-<li><b>Centro</b>: la barra delle fasi, poi le schede <b>«Tutte»</b>, <b>«Allegati»</b>, <b>«Attività»</b>, <b>«Note»</b>, <b>«E-mail»</b>, «WhatsApp», «SMS», <b>«Chiamate»</b> e <b>«Riunioni»</b>.</li>
+<li><b>Centro</b>: la barra delle fasi, poi le schede <b>«Tutte»</b>, <b>«Allegati»</b>, <b>«Attività»</b>, <b>«Note»</b>, <b>«E-mail»</b>, «WhatsApp», «SMS», <b>«Chiamate»</b>, <b>«Trascrizioni chiamate»</b> e <b>«Riunioni»</b>.</li>
 <li><b>Colonna destra</b>: <b>«Comunicazione»</b> (<b>«Chiama»</b>, <b>«Invia e-mail»</b>), <b>«Documenti»</b> (documenti collegati del modulo Documenti) e <b>«Cronologia delle modifiche»</b> con <b>«Mostra tutto»</b>.</li>
 </ul>
 <p>Se il lead ha un progetto collegato, le schede «Tutte» e «Attività» mostrano un blocco <b>«Attività di progetto»</b>: le attività del progetto con scadenze, stati e assegnatari, oltre a ricavi, costi e margine del progetto. I membri del progetto possono aprire un'attività con un clic.</p>
@@ -677,7 +678,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>Fai clic su un partner nell'elenco. L'intestazione contiene il nome dell'azienda, la data <b>«Attivo dal»</b>, lo stato, il gruppo, un pulsante di chiamata e <b>«Modifica»</b>. Sotto, la scheda ha tre colonne.</p>
 <ul>
 <li><b>«Informazioni»</b> (a sinistra, comprimibile): ID CRMtree, partita IVA, settore, sito web, responsabile, date del contratto, fatturato annuo, «Partner Admin», «Contatto per il contratto», «Contatti aggiuntivi», indirizzo di fatturazione, «Contatto per la fatturazione», «Condizioni finanziarie», note, documenti e opportunità di vendita. I campi contrassegnati con <b>DWH</b> provengono dal data warehouse.</li>
-<li><b>Azioni</b> (al centro): schede «Tutte», «Allegati», «Attività», «Note», «E-mail», «WhatsApp», «SMS», «Chiamate» e «Riunioni». In alto, un blocco <b>«Attività di progetto»</b> elenca i progetti collegati a questo partner.</li>
+<li><b>Azioni</b> (al centro): schede «Tutte», «Allegati», «Attività», «Note», «E-mail», «WhatsApp», «SMS», «Chiamate», «Trascrizioni chiamate» e «Riunioni». In alto, un blocco <b>«Attività di progetto»</b> elenca i progetti collegati a questo partner.</li>
 <li><b>Widget</b> (a destra): «Dati di vendita DWH», «Rischio di abbandono», «Ripartizione per prodotto», «Cronologia delle modifiche», documenti e consensi marketing.</li>
 </ul>
 <figure class="webfig"><img loading="lazy" src="img/en_w09_partner_card.jpg?v=20261113" width="1440" height="900" alt="Scheda del partner Orion Systemy Demo"><figcaption>Orion Systemy Demo: dati, azioni comprese le attività del progetto «Kampania Q4 Orion» e vendite YTD 2026.</figcaption></figure>
@@ -943,6 +944,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td><b>«Risultati dei commerciali»</b> (responsabile)</td><td>Classifica per valore vinto: <b>«Lead»</b>, <b>«Pipeline»</b>, <b>«Vinto»</b>, <b>«Successo %»</b>, <b>«Avanzamento»</b> (barra del tasso di successo: verde dal 50%, arancione dal 30%).</td><td>i lead di quella persona</td></tr>
 <tr><td><b>«Attività dei commerciali»</b> (responsabile)</td><td>Azioni per persona nel periodo, suddivise in <b>Chiamate, Riunioni, E-mail, Attività, Note</b>, con un interruttore <b>«Tutte / Lead / Partner»</b>.</td><td>–</td></tr>
 <tr><td><b>«Fonti dei lead»</b></td><td>Grafico ad anello delle cinque fonti principali, più <b>«Qualità per fonte (win rate)»</b>.</td><td>i lead di quella fonte</td></tr>
+<tr><td><b>«Nuovi lead per settimana»</b></td><td>Numero di nuovi lead in ogni settimana del periodo scelto, per data di aggiunta.</td><td>–</td></tr>
 <tr><td><b>«Tempo nella fase (media giorni)»</b></td><td>Età media dei lead in ciascuna fase, calcolata dal primo contatto. Una barra rossa segna la fase in cui i lead invecchiano di più.</td><td>i lead della fase</td></tr>
 <tr><td><b>«Motivi della perdita»</b></td><td>I cinque motivi principali, con un suggerimento «Motivo principale».</td><td>i lead persi per quel motivo</td></tr>
 </table></div>
@@ -1574,7 +1576,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 
 <h4 id="p1-calls-sources">Da dove arrivano le note</h4>
 <ul>
-<li><b>Il softphone di CRMtree.</b> Quando termini una chiamata avviata dalla scheda di un lead o di un partner, si apre il pannello <b>«Chiamata terminata»</b>. Per una chiamata risposta, CRMtree recupera la trascrizione dal fornitore di telefonia e la inserisce nella nota, che puoi modificare. Fai clic su <b>«Salva con nota»</b>. La nota viene aggiunta alle azioni del lead o del partner e, se l'azienda ha una partita IVA di 10 cifre, inviata all'analizzatore, che la valuta subito. «Senza nota» chiude il pannello senza salvare nulla.</li>
+<li><b>Il softphone di CRMtree.</b> Al termine di una chiamata si apre il pannello <b>«Chiamata terminata»</b>. Una chiamata risposta con un numero presente nel CRM viene salvata da sola nella scheda del lead o del partner, e CRMtree recupera in background la trascrizione dal fornitore di telefonia. La trovi nella scheda <b>«Trascrizioni chiamate»</b>. Puoi chiudere subito il pannello oppure scrivere una tua nota e fare clic su <b>«Aggiungi nota»</b>. Se l'azienda ha una partita IVA di 10 cifre, trascrizione e nota vengono inviate anche all'analizzatore, che le valuta subito.</li>
 <li><b>Importazione CSV</b> di note da un altro sistema: il pulsante <b>«Importa CSV»</b>. È richiesta una colonna con la partita IVA. Le colonne facoltative comprendono nome dell'azienda, città, inizio e fine della chiamata, commerciale e due colonne di note. Le righe della stessa azienda vengono unite. Dopo l'importazione fai clic su <b>«Analizza (N)»</b> per valutare le aziende in attesa.</li>
 </ul>
 <p>Ogni analisi tiene conto di tutte le chiamate fatte finora con l'azienda, quindi una nuova chiamata aggiorna la valutazione.</p>
@@ -1643,8 +1645,8 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <section class="ch" id="p1-calls-faq">
 <h3>Domande e risposte: Analizzatore chiamate</h3>
 <p><b>Non vedo «Analisi delle chiamate» nel menu.</b> Chiedi all'amministratore di spuntare «Analizzatore chiamate» in «Accesso alle funzioni» nel tuo profilo utente.</p>
-<p><b>CRMtree registra le chiamate?</b> No. L'analizzatore lavora sul testo: la trascrizione del fornitore di telefonia, che puoi modificare prima di salvare, oppure le note che importi.</p>
-<p><b>Dopo la mia chiamata non è comparsa alcuna trascrizione.</b> Le chiamate molto brevi (sotto i 5 secondi) non hanno trascrizione e vedrai «Trascrizione non disponibile — inserisci la nota manualmente». Scrivi la tua nota e fai clic su «Salva con nota».</p>
+<p><b>CRMtree registra le chiamate?</b> No. L'analizzatore lavora sul testo: la trascrizione del fornitore di telefonia oppure le note che importi.</p>
+<p><b>Dopo la mia chiamata non è comparsa alcuna trascrizione.</b> Controlla lo stato nella scheda <b>«Trascrizioni chiamate»</b>. «In elaborazione» significa che il fornitore sta ancora elaborando la registrazione: per le chiamate lunghe può volerci un po', e il testo appare da solo. Le chiamate molto brevi (sotto i 5 secondi) non hanno trascrizione. «Nessuna trascrizione» significa che il fornitore non l'ha resa disponibile o non ha registrato la chiamata.</p>
 <p><b>Ho importato delle note ma non è successo nulla.</b> Dopo l'importazione fai clic su «Analizza (N)». La sola importazione non avvia l'analisi.</p>
 <p><b>Una riga mostra «Errore».</b> Espandila per vedere il motivo. Se la causa è la configurazione dell'AI, avvisa l'amministratore, poi usa «Rianalizza».</p>
 <p><b>L'analizzatore è nell'app mobile?</b> No. Le attività «Follow-up telefoniczny» compaiono invece sul telefono insieme alle altre tue attività.</p>

@@ -439,6 +439,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <li><b>“Search companies, contacts…”</b> searches the company name, contact person, email, tax ID, phone, notes and tags.</li>
 <li>Quick filters: <b>“All”</b>, <b>“Mine”</b>, <b>“Hot”</b>, <b>“On hold only”</b>.</li>
 <li><b>“All stages”</b> (this is also where you find <b>“Archive”</b>), <b>“All sources”</b> and the <b>“Added”</b> date range.</li>
+<li>The <b>“Activity”</b> list shows leads whose last activity falls in the chosen period (a current or previous period, or your own date range), or leads with “No activity”. Emails, notes, calls, meetings and tasks count. Campaign emails and tasks added by the system do not.</li>
 <li>Managers also get <b>“All salespeople”</b>, where they can pick one salesperson or a whole group.</li>
 </ul>
 <p>If you arrive from a dashboard tile or a report, a <b>“Report filter”</b> chip appears above the filters. Click its cross to clear it.</p>
@@ -463,7 +464,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <ul>
 <li><b>Header</b>: <b>“← Leads”</b>, the company name, stage, <b>“Hot”</b>, and on the right <b>“On hold”</b>, <b>“Archive”</b>, the phone button, <b>“Email”</b>, <b>“Edit”</b> and <b>“Start onboarding”</b>.</li>
 <li><b>“Information” panel</b> on the left: <b>“Company”</b> (name, tax ID, industry), <b>“Contact”</b>, <b>“Additional contacts”</b>, <b>“Sales”</b> (stage, probability, annual turnover, source, dates, salesperson), <b>“Notes”</b> with tags, <b>“Custom fields”</b> and <b>“Marketing consents”</b>. The “‹” arrow collapses the panel.</li>
-<li><b>Centre</b>: the stage bar, then the tabs <b>“All”</b>, <b>“Attachments”</b>, <b>“Tasks”</b>, <b>“Notes”</b>, <b>“Emails”</b>, “WhatsApp”, “SMS”, <b>“Calls”</b> and <b>“Meetings”</b>.</li>
+<li><b>Centre</b>: the stage bar, then the tabs <b>“All”</b>, <b>“Attachments”</b>, <b>“Tasks”</b>, <b>“Notes”</b>, <b>“Emails”</b>, “WhatsApp”, “SMS”, <b>“Calls”</b>, <b>“Call transcripts”</b> and <b>“Meetings”</b>.</li>
 <li><b>Right column</b>: <b>“Communication”</b> (<b>“Call”</b>, <b>“Send email”</b>), <b>“Documents”</b> (linked documents from the Documents module) and <b>“Change history”</b> with <b>“Show all”</b>.</li>
 </ul>
 <p>If the lead has a linked project, the “All” and “Tasks” tabs show a <b>“Project tasks”</b> block: the project's tasks with due dates, statuses and assignees, plus the project's revenue, cost and margin. Project members can open a task with one click.</p>
@@ -677,7 +678,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>Click a partner in the list. The header holds the company name, the <b>“Active since”</b> date, status, group, a call button and <b>“Edit”</b>. Below it the card has three columns.</p>
 <ul>
 <li><b>“Information”</b> (left, collapsible): CRMtree ID, tax ID, industry, website, account owner, contract dates, annual turnover, “Partner Admin”, “Contract contact”, “Additional contacts”, billing address, “Billing contact”, “Financial terms”, notes, documents and sales opportunities. Fields tagged <b>DWH</b> come from the data warehouse.</li>
-<li><b>Activities</b> (middle): tabs “All”, “Attachments”, “Tasks”, “Notes”, “Emails”, “WhatsApp”, “SMS”, “Calls” and “Meetings”. At the top, a <b>“Project tasks”</b> block lists the projects linked to this partner.</li>
+<li><b>Activities</b> (middle): tabs “All”, “Attachments”, “Tasks”, “Notes”, “Emails”, “WhatsApp”, “SMS”, “Calls”, “Call transcripts” and “Meetings”. At the top, a <b>“Project tasks”</b> block lists the projects linked to this partner.</li>
 <li><b>Widgets</b> (right): “DWH sales data”, “Churn risk”, “Product breakdown”, “Change history”, documents and marketing consents.</li>
 </ul>
 <figure class="webfig"><img loading="lazy" src="img/en_w09_partner_card.jpg?v=20261113" width="1440" height="900" alt="Partner card for Orion Systemy Demo"><figcaption>Orion Systemy Demo: details, activities including the tasks of the “Kampania Q4 Orion” project, and YTD 2026 sales.</figcaption></figure>
@@ -943,6 +944,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td><b>“Salespeople results”</b> (manager)</td><td>Ranking by won value: <b>“Leads”</b>, <b>“Pipeline”</b>, <b>“Won”</b>, <b>“Win %”</b>, <b>“Progress”</b> (win-rate bar: green from 50%, orange from 30%).</td><td>that person’s leads</td></tr>
 <tr><td><b>“Salespeople activity”</b> (manager)</td><td>Activities per person in the period, split into <b>Calls, Meetings, Emails, Tasks, Notes</b>, with an <b>“All / Leads / Partners”</b> switch.</td><td>–</td></tr>
 <tr><td><b>“Lead sources”</b></td><td>Donut chart of the top five sources, plus <b>“Quality by source (win rate)”</b>.</td><td>leads from the source</td></tr>
+<tr><td><b>“New leads by week”</b></td><td>The number of new leads in each week of the chosen period, by the date they were added.</td><td>–</td></tr>
 <tr><td><b>“Time in stage (avg days)”</b></td><td>Average age of the leads in each stage, counted from first contact. A red bar marks the stage where leads age the most.</td><td>leads in the stage</td></tr>
 <tr><td><b>“Lost reasons”</b></td><td>Top five reasons, with a “Top reason” hint.</td><td>lost leads with that reason</td></tr>
 </table></div>
@@ -1574,7 +1576,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 
 <h4 id="p1-calls-sources">Where the notes come from</h4>
 <ul>
-<li><b>The CRMtree softphone.</b> When you finish a call started from a lead or partner card, the <b>“Call ended”</b> panel opens. For an answered call, CRMtree fetches the transcript from the telephony provider and puts it into the note, which you can edit. Click <b>“Save with note”</b>. The note is added to the lead’s or partner’s activities and, if the company has a 10-digit tax ID, sent to the analyser, which rates it straight away. “Without note” closes the panel without saving anything.</li>
+<li><b>The CRMtree softphone.</b> When a call ends, the <b>“Call ended”</b> panel opens. An answered call with a number that is in the CRM is saved on the lead or partner card on its own, and CRMtree fetches the transcript from the telephony provider in the background. You will find it on the card, in the <b>“Call transcripts”</b> tab. You can close the panel straight away, or type your own note and click <b>“Add note”</b>. If the company has a 10-digit tax ID, the transcript and the note are also sent to the analyser, which rates them straight away.</li>
 <li><b>CSV import</b> of notes from another system: the <b>“Import CSV”</b> button. A tax ID column is required. Optional columns include company name, city, call start and end, salesperson and two note columns. Rows for the same company are merged. After the import, click <b>“Analyze (N)”</b> to rate the pending companies.</li>
 </ul>
 <p>Each analysis takes into account every call with the company so far, so a new call updates the rating.</p>
@@ -1643,8 +1645,8 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <section class="ch" id="p1-calls-faq">
 <h3>Questions and answers: Call analyser</h3>
 <p><b>I can’t see “Call analysis” in the menu.</b> Ask the administrator to tick “Call analyser” under “Feature access” on your user profile.</p>
-<p><b>Does CRMtree record calls?</b> No. The analyser works on text: the transcript from the telephony provider, which you can edit before saving, or notes you import.</p>
-<p><b>No transcript appeared after my call.</b> Very short calls (under 5 seconds) have no transcript, and you’ll see “Transcript unavailable — enter a note manually”. Type your note and click “Save with note”.</p>
+<p><b>Does CRMtree record calls?</b> No. The analyser works on text: the transcript from the telephony provider, or notes you import.</p>
+<p><b>No transcript appeared after my call.</b> Check the status in the <b>“Call transcripts”</b> tab. “In progress” means the provider is still processing the recording: long calls can take a while, and the text appears on its own. Very short calls (under 5 seconds) have no transcript. “No transcript” means the provider did not supply one or did not record the call.</p>
 <p><b>I imported notes but nothing happened.</b> Click “Analyze (N)” after the import. Importing alone does not start the analysis.</p>
 <p><b>A row shows “Error”.</b> Expand it to see why. If the reason is the AI setup, tell the administrator, then use “Re-analyze”.</p>
 <p><b>Is the analyser in the mobile app?</b> No. The “Follow-up telefoniczny” tasks do show on your phone together with your other tasks.</p>

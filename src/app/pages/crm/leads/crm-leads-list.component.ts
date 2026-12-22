@@ -23,6 +23,7 @@ import { formatCompactAmount } from '../../../shared/utils/amount-format.util';
 import { TenantDefaultLabelPipe } from '../../../core/i18n/tenant-default-label.pipe';
 import { PhonePipe } from '../../../shared/utils/phone-format.util';
 import { ActivateDirective } from '../../../shared/utils/activate.directive';
+import { getPresetDates } from '../../../shared/utils/period-dates';
 
 const ACTIVITY_TYPES_WITH_LABEL = ['task', 'call', 'email', 'meeting', 'note', 'training', 'qbr', 'doc_sent', 'opportunity'];
 const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketing' };
@@ -138,12 +139,42 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
     </select>
     <!-- Views sit on their own row, bottom-right of the filter card (same on every list). -->
     <div class="view-row">
-      <div class="date-range view-row-start" [class.on]="filterCreatedFrom || filterCreatedTo" [title]="t('leadsList.filters.addedRangeTitle')">
-        <span class="date-range-lbl">{{ t('leadsList.fields.addedOn') }}</span>
-        <input type="date" class="sel" [(ngModel)]="filterCreatedFrom" (ngModelChange)="load()" [max]="filterCreatedTo || null">
-        <span class="date-range-sep">–</span>
-        <input type="date" class="sel" [(ngModel)]="filterCreatedTo" (ngModelChange)="load()" [min]="filterCreatedFrom || null">
-        <span *ngIf="filterCreatedFrom || filterCreatedTo" class="date-range-x" (click)="filterCreatedFrom=''; filterCreatedTo=''; load()" [title]="t('leadsList.filters.clearDates')">×</span>
+      <div class="view-row-start date-filters">
+        <div class="date-range" [class.on]="filterCreatedFrom || filterCreatedTo" [title]="t('leadsList.filters.addedRangeTitle')">
+          <span class="date-range-lbl">{{ t('leadsList.fields.addedOn') }}</span>
+          <input type="date" class="sel" [(ngModel)]="filterCreatedFrom" (ngModelChange)="load()" [max]="filterCreatedTo || null">
+          <span class="date-range-sep">–</span>
+          <input type="date" class="sel" [(ngModel)]="filterCreatedTo" (ngModelChange)="load()" [min]="filterCreatedFrom || null">
+          <span *ngIf="filterCreatedFrom || filterCreatedTo" class="date-range-x" (click)="filterCreatedFrom=''; filterCreatedTo=''; load()" [title]="t('leadsList.filters.clearDates')">×</span>
+        </div>
+        <div class="date-range" [class.on]="filterActivity" [title]="t('leadsList.filters.activityTitle')">
+          <label class="date-range-lbl" for="leads-activity-filter">{{ t('leadsList.filters.activity') }}</label>
+          <select id="leads-activity-filter" class="sel" [(ngModel)]="filterActivity" (ngModelChange)="load()">
+            <option value="">{{ t('leadsList.filters.activityAny') }}</option>
+            <option value="none">{{ t('leadsList.filters.activityNone') }}</option>
+            <optgroup [label]="t('periodFilter.groups.current')">
+              <option value="cw">{{ t('periodFilter.presets.currentWeek') }}</option>
+              <option value="cm">{{ t('periodFilter.presets.currentMonth') }}</option>
+              <option value="cq">{{ t('periodFilter.presets.currentQuarter') }}</option>
+              <option value="ytd">{{ t('periodFilter.presets.currentYear', { year: currentYear }) }}</option>
+            </optgroup>
+            <optgroup [label]="t('periodFilter.groups.previous')">
+              <option value="prev_w">{{ t('periodFilter.presets.previousWeek') }}</option>
+              <option value="prev_1m">{{ t('periodFilter.presets.previousMonth') }}</option>
+              <option value="prev_q">{{ t('periodFilter.presets.previousQuarter') }}</option>
+              <option value="prev_year">{{ t('periodFilter.presets.previousYear', { year: currentYear - 1 }) }}</option>
+            </optgroup>
+            <optgroup [label]="t('periodFilter.groups.custom')">
+              <option value="custom">{{ t('periodFilter.presets.customRange') }}</option>
+            </optgroup>
+          </select>
+          <ng-container *ngIf="filterActivity === 'custom'">
+            <input type="date" class="sel" [(ngModel)]="filterActivityFrom" (ngModelChange)="load()" [max]="filterActivityTo || null">
+            <span class="date-range-sep">–</span>
+            <input type="date" class="sel" [(ngModel)]="filterActivityTo" (ngModelChange)="load()" [min]="filterActivityFrom || null">
+          </ng-container>
+          <span *ngIf="filterActivity" class="date-range-x" (click)="filterActivity=''; filterActivityFrom=''; filterActivityTo=''; load()" [title]="t('leadsList.filters.clearActivity')">×</span>
+        </div>
       </div>
       <div class="seg" role="group" [attr.aria-label]="t('leadsList.view.label')">
         <button type="button" class="seg-opt" (click)="openTimeline()">
@@ -926,6 +957,7 @@ const DEFAULT_SOURCE_GROUP_KEYS: Record<string, string> = { Marketing: 'marketin
     .lead-chips { font-size:12px; color:var(--gray-600); margin-bottom:4px; }
     .lead-meta { display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
     .lead-added { margin-left:auto; font-size:10px; color:var(--gray-400); white-space:nowrap; }
+    .date-filters { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; }
     .date-range { display:inline-flex; align-items:center; gap:4px; }
     .date-range input.sel[type=date] { height:30px; min-width:0; width:128px; padding:0 10px; font-size:12px; font-weight:500; }
     .date-range.on .sel { border-color:var(--orange); }
@@ -1290,6 +1322,11 @@ export class CrmLeadsListComponent implements OnInit, OnDestroy {
   filterCreatedFrom   = '';
   filterCreatedTo     = '';
   filterLostReason    = '';
+  /** '' = any, 'none' = no activity yet, 'custom' = own range, otherwise a period-dates preset. */
+  filterActivity      = '';
+  filterActivityFrom  = '';
+  filterActivityTo    = '';
+  readonly currentYear = new Date().getFullYear();
   reportFilterLabel   = '';   // np. "Stage: Nowy" — widoczne jako chip nad listą
 
   page            = 1;
@@ -1614,6 +1651,7 @@ export class CrmLeadsListComponent implements OnInit, OnDestroy {
     if (this.filterCreatedFrom)      params['created_from']    = this.filterCreatedFrom;
     if (this.filterCreatedTo)        params['created_to']      = this.filterCreatedTo;
     if (this.filterLostReason)       params['lost_reason']     = this.filterLostReason;
+    Object.assign(params, this.activityParams());
 
     this.api.getLeads(params).subscribe({
       next: res => this.zone.run(() => {
@@ -1632,6 +1670,15 @@ export class CrmLeadsListComponent implements OnInit, OnDestroy {
       }),
       error: () => this.zone.run(() => { this.loading = false; this.cdr.markForCheck(); }),
     });
+  }
+
+  private activityParams(): Record<string, string | boolean> {
+    if (!this.filterActivity) return {};
+    if (this.filterActivity === 'none') return { no_activity: true };
+    const { from, to } = this.filterActivity === 'custom'
+      ? { from: this.filterActivityFrom, to: this.filterActivityTo }
+      : getPresetDates(this.filterActivity);
+    return { ...(from && { last_activity_from: from }), ...(to && { last_activity_to: to }) };
   }
 
   calcStats() {

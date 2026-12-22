@@ -290,6 +290,33 @@
     "noteSaved": "Bilješka spremljena",
     "savingNote": "Spremanje bilješke..."
   },
+  "callTranscripts": {
+    "direction": {
+      "inbound": "Dolazni",
+      "outbound": "Odlazni"
+    },
+    "empty": "Nema telefonskih poziva",
+    "emptyHint": "Transkript svakog poziva telefonom u CRM-u automatski će se spremiti ovdje.",
+    "explanation": {
+      "notRecorded": "Centrala nije snimila ovaj razgovor pa nema što transkribirati.",
+      "pending": "Centrala još obrađuje snimku. Tekst će se ovdje pojaviti automatski.",
+      "too_short": "Razgovor je bio prekratak, centrala za njega ne radi transkript.",
+      "unavailable": "Centrala nije dostavila transkript ovog razgovora."
+    },
+    "hide": "Sažmi",
+    "loadFailed": "Pozive nije moguće učitati.",
+    "loading": "Učitavanje poziva…",
+    "note": "Bilješka prodavača",
+    "retry": "Pokušajte ponovno",
+    "show": "Prikaži",
+    "status": {
+      "pending": "U pripremi",
+      "ready": "Transkript spreman",
+      "too_short": "Razgovor prekratak",
+      "unavailable": "Nema transkripta"
+    },
+    "title": "Transkripti poziva"
+  },
   "calls": {
     "call": "Nazovi",
     "callNumber": "Nazovi: {phone}",
@@ -961,11 +988,16 @@
       "website": "Web-stranica"
     },
     "filters": {
+      "activity": "Aktivnost",
+      "activityAny": "Bilo koja",
+      "activityNone": "Bez aktivnosti",
+      "activityTitle": "Filtriraj po datumu zadnje aktivnosti",
       "addedRangeTitle": "Filtriraj po datumu dodavanja leada",
       "all": "Svi",
       "allReps": "Svi prodavači",
       "allSources": "Svi izvori",
       "allStages": "Sve faze",
+      "clearActivity": "Očisti filtar aktivnosti",
       "clearDates": "Očisti raspon datuma",
       "groupChip": "Grupa: {name}",
       "groupsGroup": "Grupe",
@@ -1745,7 +1777,8 @@
       "velocity": {
         "scale": "Skala: maks. {count, plural, one {# dan} few {# dana} other {# dana}}",
         "title": "Vrijeme u fazi (prosj. dana)"
-      }
+      },
+      "weeklyNew": "Novi leadovi po tjednima"
     },
     "overview": {
       "banner": {
@@ -2568,10 +2601,6 @@
     }
   },
   "softphone": {
-    "activity": {
-      "incomingTitle": "Dolazni poziv s broja {number}",
-      "outgoingTitle": "Odlazni poziv na broj {number}"
-    },
     "confirm": {
       "title": "Nazvati?"
     },
@@ -2592,17 +2621,17 @@
       "ringing": "Zvoni…"
     },
     "postCall": {
+      "addNote": "Dodaj bilješku",
+      "notInCrm": "Ovaj broj nije u CRM-u",
       "notePlaceholder": "Bilješka o razgovoru (neobavezno)…",
+      "openTranscripts": "Otvori transkripte",
       "saveFailed": "Pogreška pri spremanju — pokušajte ponovno",
-      "saveWithNote": "Spremi s bilješkom",
-      "savedOnLead": "Aktivnost će biti spremljena na razini leada",
-      "savedOnPartner": "Aktivnost će biti spremljena na razini partnera",
+      "savedOnLead": "Razgovor je spremljen na kartici leada",
+      "savedOnPartner": "Razgovor je spremljen na kartici partnera",
       "saving": "Spremanje…",
       "title": "Razgovor završen",
-      "transcriptLoaded": "Transkript je učitan — možete ga uređivati",
-      "transcriptLoading": "Dohvaćanje transkripta…",
-      "transcriptUnavailable": "Transkript nije dostupan — unesite bilješku ručno",
-      "withoutNote": "Bez bilješke"
+      "transcriptPending": "Transkript će se automatski spremiti u kartici „Transkripti poziva”",
+      "transcriptTooShort": "Razgovor je prekratak za transkript"
     },
     "transcript": {
       "agent": "Prodavač",

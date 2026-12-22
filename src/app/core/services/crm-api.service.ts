@@ -539,6 +539,11 @@ export interface LeadsReportActivityByRep {
   count:    number;
 }
 
+export interface LeadsReportWeekly {
+  week_start: string;
+  count:      number;
+}
+
 export interface LeadsReport {
   kpi:              LeadsReportKpi;
   funnel:           LeadsReportFunnel[];
@@ -548,6 +553,7 @@ export interface LeadsReport {
   lost_reasons:     LeadsReportLostReason[];
   stage_velocity:   LeadsReportStageVelocity[];
   activity_by_rep?: LeadsReportActivityByRep[];
+  new_leads_weekly: LeadsReportWeekly[];
 }
 
 // ── Raporty Partnerzy ────────────────────────────────────────────────────────
@@ -885,6 +891,32 @@ export interface PbxCallLogPayload {
   ended_at?:      string;
   lead_id?:       number | null;
   partner_id?:    string | null;
+  pbx_call_id?:   string;
+}
+
+export type CallTranscriptStatus = 'none' | 'pending' | 'ready' | 'too_short' | 'unavailable';
+
+/** What the backend saved for a finished call; lead_id / partner_id are null when the number is not in the CRM. */
+export interface SavedPbxCall {
+  id:                number;
+  lead_id:           number | null;
+  partner_id:        string | null;
+  activity_id:       number | null;
+  transcript_status: CallTranscriptStatus;
+}
+
+export interface PbxCallTranscript {
+  id:                number;
+  direction:         'inbound' | 'outbound';
+  caller_number:     string | null;
+  callee_number:     string | null;
+  duration_sec:      number;
+  started_at:        string;
+  transcript_status: Exclude<CallTranscriptStatus, 'none'>;
+  transcript_text:   string | null;
+  transcript_error:  string | null;
+  note:              string | null;
+  user_name:         string | null;
 }
 
 // ─────────────────────────────────────────────────────────────────
@@ -1656,23 +1688,14 @@ export class CrmApiService {
       params: { phone },
     });
   }
-  postCallLog(payload: PbxCallLogPayload): Observable<{ ok: boolean }> {
-    return this.http.post<{ ok: boolean }>(`${environment.apiUrl}/pbx/call-log`, payload);
+  postCallLog(payload: PbxCallLogPayload): Observable<SavedPbxCall> {
+    return this.http.post<SavedPbxCall>(`${environment.apiUrl}/pbx/call-log`, payload);
   }
-  findPbxCall(number: string, startedAt: string, direction: 'inbound' | 'outbound'): Observable<{ call_id: string; direction: string }> {
-    return this.http.get<{ call_id: string; direction: string }>(`${environment.apiUrl}/pbx/find-call`, {
-      params: { number, started_at: startedAt, direction },
-    });
+  saveCallNote(callLogId: number, note: string): Observable<{ ok: boolean }> {
+    return this.http.patch<{ ok: boolean }>(`${environment.apiUrl}/pbx/call-log/${callLogId}/note`, { note });
   }
-  getPbxTranscription(callId: string, direction: 'inbound' | 'outbound'): Observable<{
-    agent_status:    string;
-    client_status:   string;
-    agent_segments:  { start: number; end: number; text: string }[];
-    client_segments: { start: number; end: number; text: string }[];
-  }> {
-    return this.http.get<any>(`${environment.apiUrl}/pbx/transcription/${callId}`, {
-      params: { direction },
-    });
+  getCallTranscripts(entityType: 'lead' | 'partner', entityId: number | string): Observable<PbxCallTranscript[]> {
+    return this.http.get<PbxCallTranscript[]>(`${environment.apiUrl}/crm/${entityType}s/${entityId}/call-transcripts`);
   }
 
   // ── SMS ──────────────────────────────────────────────────────────────────
@@ -1695,21 +1718,6 @@ export class CrmApiService {
   // ── Analizator Rozmów ───────────────────────────────────────────────────
   // Wywoływane z softphone-overlay po zapisaniu notatki z rozmowy — fire & forget,
   // auto-analiza DeepSeek w tle po stronie backendu.
-  upsertCallNote(data: {
-    nip:              string;
-    company_name:     string | null;
-    city:             string | null;
-    salesperson:      string | null;
-    salesperson_id:   string | null;
-    salesperson_name: string | null;
-    note:             string;
-    call_date:        string | null;
-  }): Observable<{ nip: string; was_existing: boolean }> {
-    return this.http.post<{ nip: string; was_existing: boolean }>(
-      `${environment.apiUrl}/admin/call-analysis/upsert-from-call`,
-      data
-    );
-  }
 
   // ── Partners Analytics (DWH) ─────────────────────────────────────────────
   getPartnersAnalytics(p: {

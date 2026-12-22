@@ -37,6 +37,7 @@
   "src/app/shared/components/language-picker/language-picker.component.ts",
   "src/app/shared/components/linked-project-tasks/linked-project-tasks.component.ts",
   "src/app/shared/components/period-filter/period-filter.component.ts",
+  "src/app/shared/components/call-transcripts/call-transcripts.component.ts",
   "src/app/shared/components/phone-call-simulator/phone-call-simulator.component.ts",
   "src/app/shared/components/softphone/softphone-overlay.component.ts",
   "src/app/shared/components/typeahead/typeahead.component.ts",

@@ -299,6 +299,19 @@ function getPeriodDates(preset: string): { from: string; to: string; periodEnd: 
     </div>
   </div>
 
+  <!-- ROW 2c: new leads by week -->
+  <div class="card" style="padding:20px;margin-bottom:20px">
+    <div style="font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:var(--gray-800);margin-bottom:16px">{{ t('reports.leads.weeklyNew') }}</div>
+    <div class="weekly">
+      <ng-container *ngFor="let week of newLeadsWeekly">
+        <span class="weekly-lbl">{{ week.week_start | date:'d MMM' }} – {{ week.week_end | date:'d MMM y' }}</span>
+        <div class="weekly-track"><div class="weekly-bar" [style.width.%]="week.count / weeklyMax * 100"></div></div>
+        <span class="weekly-cnt">{{ week.count }}</span>
+      </ng-container>
+    </div>
+    <div *ngIf="!newLeadsWeekly.length" style="color:var(--gray-400);font-size:12px;text-align:center;padding:12px">{{ t('reports.common.noData') }}</div>
+  </div>
+
   <!-- ROW 3: Velocity + Lost reasons -->
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
 
@@ -326,6 +339,11 @@ function getPeriodDates(preset: string): { from: string; to: string; periodEnd: 
 </ng-container>
   `,
   styles: [`
+    .weekly { display:grid; grid-template-columns:max-content minmax(0, 1fr) max-content; align-items:center; gap:8px 12px; font-size:12px; }
+    .weekly-lbl { color:var(--gray-600); font-variant-numeric:tabular-nums; }
+    .weekly-track { height:8px; background:var(--gray-100); border-radius:4px; overflow:hidden; }
+    .weekly-bar { height:100%; background:var(--orange); border-radius:4px; }
+    .weekly-cnt { font-weight:700; color:var(--gray-800); text-align:right; }
     /* Filter card under the title bar — same as the leads list (shadow/radius/padding from global .toolbar). */
     .toolbar { background:var(--surface); display:flex; align-items:center; gap:8px 12px; flex-wrap:wrap; margin-bottom:16px; }
     .toolbar .btn-sm { height:36px; box-sizing:border-box; }
@@ -371,6 +389,8 @@ export class CrmReportsLeadsComponent implements OnInit, AfterViewInit {
   funnel:      any[] = [];
   monthly:     any[] = [];
   velocityData:any[] = [];
+  newLeadsWeekly: { week_start: string; week_end: Date; count: number }[] = [];
+  weeklyMax = 1;
   stageVelocity: LeadsReportStageVelocity[] = [];
   crmUsers:    CrmUser[] = [];
 
@@ -489,6 +509,12 @@ export class CrmReportsLeadsComponent implements OnInit, AfterViewInit {
           this.stageVelocity = report.stage_velocity || [];
           this.activityByRep = report.activity_by_rep || [];
           this.velocityData = this.buildVelocityData();
+          this.newLeadsWeekly = (report.new_leads_weekly ?? []).map(week => {
+            const weekEnd = new Date(`${week.week_start}T00:00:00`);
+            weekEnd.setDate(weekEnd.getDate() + 6);
+            return { ...week, week_end: weekEnd };
+          });
+          this.weeklyMax = Math.max(1, ...this.newLeadsWeekly.map(week => week.count));
           this.loading     = false;
           this.cdr.markForCheck();
           setTimeout(() => this.buildCharts(), 80);

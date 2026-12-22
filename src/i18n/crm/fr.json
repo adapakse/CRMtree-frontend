@@ -290,6 +290,33 @@
     "noteSaved": "Note enregistrée",
     "savingNote": "Enregistrement de la note..."
   },
+  "callTranscripts": {
+    "direction": {
+      "inbound": "Entrant",
+      "outbound": "Sortant"
+    },
+    "empty": "Aucun appel téléphonique",
+    "emptyHint": "La transcription de chaque appel passé avec le téléphone du CRM sera enregistrée ici automatiquement.",
+    "explanation": {
+      "notRecorded": "Le standard n’a pas enregistré cet appel, il n’y a donc rien à transcrire.",
+      "pending": "Le standard traite encore l’enregistrement. Le texte apparaîtra ici automatiquement.",
+      "too_short": "L’appel était trop court, le standard ne le transcrit pas.",
+      "unavailable": "Le standard n’a pas fourni la transcription de cet appel."
+    },
+    "hide": "Réduire",
+    "loadFailed": "Impossible de charger les appels.",
+    "loading": "Chargement des appels…",
+    "note": "Note du commercial",
+    "retry": "Réessayer",
+    "show": "Afficher",
+    "status": {
+      "pending": "En préparation",
+      "ready": "Transcription prête",
+      "too_short": "Appel trop court",
+      "unavailable": "Pas de transcription"
+    },
+    "title": "Transcriptions d’appels"
+  },
   "calls": {
     "call": "Appeler",
     "callNumber": "Appeler : {phone}",
@@ -961,11 +988,16 @@
       "website": "Site web"
     },
     "filters": {
+      "activity": "Activité",
+      "activityAny": "Toutes",
+      "activityNone": "Aucune activité",
+      "activityTitle": "Filtrer par date de la dernière activité",
       "addedRangeTitle": "Filtrer par date de création du lead",
       "all": "Tous",
       "allReps": "Tous les commerciaux",
       "allSources": "Toutes les sources",
       "allStages": "Toutes les étapes",
+      "clearActivity": "Effacer le filtre d’activité",
       "clearDates": "Effacer la plage de dates",
       "groupChip": "Groupe : {name}",
       "groupsGroup": "Groupes",
@@ -1745,7 +1777,8 @@
       "velocity": {
         "scale": "Échelle : max. {count, plural, one {# jour} other {# jours}}",
         "title": "Temps dans l’étape (jours moy.)"
-      }
+      },
+      "weeklyNew": "Nouveaux leads par semaine"
     },
     "overview": {
       "banner": {
@@ -2568,10 +2601,6 @@
     }
   },
   "softphone": {
-    "activity": {
-      "incomingTitle": "Appel entrant de {number}",
-      "outgoingTitle": "Appel sortant vers {number}"
-    },
     "confirm": {
       "title": "Appeler ?"
     },
@@ -2592,17 +2621,17 @@
       "ringing": "Sonnerie…"
     },
     "postCall": {
+      "addNote": "Ajouter une note",
+      "notInCrm": "Ce numéro n’est pas dans le CRM",
       "notePlaceholder": "Note d’appel (facultatif)…",
+      "openTranscripts": "Ouvrir les transcriptions",
       "saveFailed": "Erreur d’enregistrement — réessayez",
-      "saveWithNote": "Enregistrer avec la note",
-      "savedOnLead": "L’activité sera enregistrée au niveau du lead",
-      "savedOnPartner": "L’activité sera enregistrée au niveau du partenaire",
+      "savedOnLead": "Appel enregistré sur la fiche du lead",
+      "savedOnPartner": "Appel enregistré sur la fiche du partenaire",
       "saving": "Enregistrement…",
       "title": "Appel terminé",
-      "transcriptLoaded": "Transcription chargée — vous pouvez la modifier",
-      "transcriptLoading": "Récupération de la transcription…",
-      "transcriptUnavailable": "Transcription indisponible — saisissez la note manuellement",
-      "withoutNote": "Sans note"
+      "transcriptPending": "La transcription sera enregistrée automatiquement dans l’onglet « Transcriptions d’appels »",
+      "transcriptTooShort": "Appel trop court pour une transcription"
     },
     "transcript": {
       "agent": "Commercial",

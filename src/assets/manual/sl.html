@@ -439,6 +439,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <li><b>»Išči podjetja, kontakte…«</b> išče po nazivu podjetja, kontaktni osebi, e-pošti, davčni številki, telefonu, opombah in oznakah.</li>
 <li>Hitri filtri: <b>»Vsi«</b>, <b>»Moji«</b>, <b>»Vroči«</b>, <b>»Samo zadržani«</b>.</li>
 <li><b>»Vse faze«</b> (tu najdete tudi <b>»Arhiv«</b>), <b>»Vsi viri«</b> in časovno obdobje <b>»Dodano«</b>.</li>
+<li>Seznam <b>»Aktivnost«</b> pokaže leade, katerih zadnja aktivnost je v izbranem obdobju (trenutnem, prejšnjem ali lastnem časovnem obdobju), ali leade z možnostjo »Brez aktivnosti«. Štejejo e-pošta, zapiski, klici, sestanki in naloge. E-pošta iz kampanj in naloge, ki jih doda sistem, ne štejejo.</li>
 <li>Vodje dobijo tudi <b>»Vsi prodajalci«</b>, kjer lahko izberejo enega prodajalca ali celotno skupino.</li>
 </ul>
 <p>Če pridete s ploščice nadzorne plošče ali iz poročila, se nad filtri prikaže čip <b>»Filter poročila«</b>. Klik na njegov križec ga počisti.</p>
@@ -463,7 +464,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <ul>
 <li><b>Glava</b>: <b>»← Leadi«</b>, naziv podjetja, faza, <b>»Vroč«</b>, na desni pa <b>»Zadržano«</b>, <b>»Arhiv«</b>, gumb za telefon, <b>»E-pošta«</b>, <b>»Uredi«</b> in <b>»Začni uvajanje«</b>.</li>
 <li><b>Plošča »Informacije«</b> na levi: <b>»Podjetje«</b> (naziv, davčna številka, panoga), <b>»Kontakt«</b>, <b>»Dodatni kontakti«</b>, <b>»Prodaja«</b> (faza, verjetnost, letni promet, vir, datumi, prodajalec), <b>»Zapiski«</b> z oznakami, <b>»Dodatna polja«</b> in <b>»Trženjska soglasja«</b>. Puščica »‹« ploščo strne.</li>
-<li><b>Sredina</b>: vrstica faz, nato zavihki <b>»Vse«</b>, <b>»Priloge«</b>, <b>»Naloge«</b>, <b>»Zapiski«</b>, <b>»E-pošta«</b>, »WhatsApp«, »SMS«, <b>»Klici«</b> in <b>»Sestanki«</b>.</li>
+<li><b>Sredina</b>: vrstica faz, nato zavihki <b>»Vse«</b>, <b>»Priloge«</b>, <b>»Naloge«</b>, <b>»Zapiski«</b>, <b>»E-pošta«</b>, »WhatsApp«, »SMS«, <b>»Klici«</b>, <b>»Prepisi klicev«</b> in <b>»Sestanki«</b>.</li>
 <li><b>Desni stolpec</b>: <b>»Komunikacija«</b> (<b>»Pokliči«</b>, <b>»Pošlji e-sporočilo«</b>), <b>»Dokumenti«</b> (povezani dokumenti iz modula Dokumenti) in <b>»Zgodovina sprememb«</b> s povezavo <b>»Pokaži vse«</b>.</li>
 </ul>
 <p>Če ima lead povezan projekt, zavihka »Vse« in »Naloge« prikažeta blok <b>»Projektne naloge«</b>: naloge projekta z roki, statusi in izvajalci ter prihodki, stroški in marža projekta. Člani projekta lahko nalogo odprejo z enim klikom.</p>
@@ -677,7 +678,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <p>Kliknite partnerja na seznamu. Glava vsebuje naziv podjetja, datum <b>»Aktiven od«</b>, status, skupino, gumb za klic in <b>»Uredi«</b>. Pod njo ima kartica tri stolpce.</p>
 <ul>
 <li><b>»Informacije«</b> (levo, zložljivo): ID CRMtree, davčna številka, panoga, spletna stran, skrbnik stranke, datumi pogodbe, letni promet, »Partner Admin«, »Kontakt za pogodbo«, »Dodatni kontakti«, naslov za obračun, »Kontakt za obračun«, »Finančni pogoji«, zapiski, dokumenti in prodajne priložnosti. Polja z oznako <b>DWH</b> prihajajo iz podatkovnega skladišča.</li>
-<li><b>Aktivnosti</b> (sredina): zavihki »Vse«, »Priloge«, »Naloge«, »Zapiski«, »E-pošta«, »WhatsApp«, »SMS«, »Klici« in »Sestanki«. Na vrhu blok <b>»Projektne naloge«</b> navaja projekte, povezane s tem partnerjem.</li>
+<li><b>Aktivnosti</b> (sredina): zavihki »Vse«, »Priloge«, »Naloge«, »Zapiski«, »E-pošta«, »WhatsApp«, »SMS«, »Klici«, »Prepisi klicev« in »Sestanki«. Na vrhu blok <b>»Projektne naloge«</b> navaja projekte, povezane s tem partnerjem.</li>
 <li><b>Gradniki</b> (desno): »Prodajni podatki DWH«, »Tveganje odhoda«, »Razčlenitev po produktih«, »Zgodovina sprememb«, dokumenti in trženjska soglasja.</li>
 </ul>
 <figure class="webfig"><img loading="lazy" src="img/en_w09_partner_card.jpg?v=20261113" width="1440" height="900" alt="Kartica partnerja Orion Systemy Demo"><figcaption>Orion Systemy Demo: podatki, aktivnosti, vključno z nalogami projekta »Kampania Q4 Orion«, in prodaja YTD 2026.</figcaption></figure>
@@ -943,6 +944,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <tr><td><b>»Rezultati prodajalcev«</b> (vodja)</td><td>Lestvica po dobljeni vrednosti: <b>»Leadi«</b>, <b>»Lijak«</b>, <b>»Dobljeni«</b>, <b>»Uspeh %«</b>, <b>»Napredek«</b> (stolpec deleža uspeha: zelen od 50 %, oranžen od 30 %).</td><td>leadi te osebe</td></tr>
 <tr><td><b>»Aktivnost prodajalcev«</b> (vodja)</td><td>Aktivnosti po osebah v obdobju, razdeljene na <b>klice, sestanke, e-pošto, naloge, zapiske</b>, s stikalom <b>»Vse / Leadi / Partnerji«</b>.</td><td>–</td></tr>
 <tr><td><b>»Viri leadov«</b></td><td>Krožni grafikon petih najpomembnejših virov ter <b>»Kakovost po viru (win rate)«</b>.</td><td>leadi iz vira</td></tr>
+<tr><td><b>»Novi leadi po tednih«</b></td><td>Število novih leadov v vsakem tednu izbranega obdobja, po datumu dodajanja.</td><td>–</td></tr>
 <tr><td><b>»Čas v fazi (povp. dni)«</b></td><td>Povprečna starost leadov v vsaki fazi, šteta od prvega stika. Rdeč stolpec označuje fazo, v kateri leadi najbolj zastarajo.</td><td>leadi v fazi</td></tr>
 <tr><td><b>»Razlogi za izgubo«</b></td><td>Pet najpogostejših razlogov z namigom »Glavni razlog«.</td><td>izgubljeni leadi s tem razlogom</td></tr>
 </table></div>
@@ -1574,7 +1576,7 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 
 <h4 id="p1-calls-sources">Od kod prihajajo zapiski</h4>
 <ul>
-<li><b>Softphone CRMtree.</b> Ko končate klic, začet s kartice leada ali partnerja, se odpre plošča <b>»Pogovor končan«</b>. Pri sprejetem klicu CRMtree od telefonskega ponudnika pridobi prepis in ga vstavi v zapisek, ki ga lahko urejate. Kliknite <b>»Shrani z zapiskom«</b>. Zapisek se doda aktivnostim leada ali partnerja in, če ima podjetje 10-mestno davčno številko, pošlje analizatorju, ki ga takoj oceni. »Brez zapiska« zapre ploščo, ne da bi karkoli shranil.</li>
+<li><b>Softphone CRMtree.</b> Po koncu klica se odpre plošča <b>»Pogovor končan«</b>. Sprejet klic s številko, ki je v CRM, se sam shrani na kartico leada ali partnerja, CRMtree pa v ozadju od telefonskega ponudnika pridobi prepis. Najdete ga na kartici v zavihku <b>»Prepisi klicev«</b>. Ploščo lahko takoj zaprete ali vpišete svojo opombo in kliknete <b>»Dodaj opombo«</b>. Če ima podjetje 10-mestno davčno številko, se prepis in opomba pošljeta tudi analizatorju, ki ju takoj oceni.</li>
 <li><b>Uvoz CSV</b> zapiskov iz drugega sistema: gumb <b>»Uvoz CSV«</b>. Stolpec z davčno številko je obvezen. Neobvezni stolpci vključujejo naziv podjetja, mesto, začetek in konec klica, prodajalca in dva stolpca z zapiski. Vrstice za isto podjetje se združijo. Po uvozu kliknite <b>»Analiziraj (N)«</b>, da ocenite podjetja v čakanju.</li>
 </ul>
 <p>Vsaka analiza upošteva vse dosedanje klice s podjetjem, zato nov klic ocenitev posodobi.</p>
@@ -1643,8 +1645,8 @@ nav.toc .grp{margin:12px 0 2px;padding:0 10px;font-size:12.5px;font-weight:700;c
 <section class="ch" id="p1-calls-faq">
 <h3>Vprašanja in odgovori: Analizator klicev</h3>
 <p><b>V meniju ne vidim »Analize klicev«.</b> Prosite administratorja, naj v vašem uporabniškem profilu pod »Dostop do funkcij« označi »Analizator klicev«.</p>
-<p><b>Ali CRMtree posname klice?</b> Ne. Analizator dela z besedilom: prepisom od telefonskega ponudnika, ki ga lahko pred shranjevanjem urejate, ali zapiski, ki jih uvozite.</p>
-<p><b>Po klicu se ni pojavil noben prepis.</b> Zelo kratki klici (pod 5 sekund) nimajo prepisa in videli boste »Prepis ni na voljo — zapisek vnesite ročno«. Vnesite zapisek in kliknite »Shrani z zapiskom«.</p>
+<p><b>Ali CRMtree posname klice?</b> Ne. Analizator dela z besedilom: prepisom od telefonskega ponudnika ali zapiski, ki jih uvozite.</p>
+<p><b>Po klicu se ni pojavil noben prepis.</b> Preverite stanje v zavihku <b>»Prepisi klicev«</b>. »V pripravi« pomeni, da ponudnik posnetek še obdeluje: pri dolgih pogovorih lahko traja, besedilo pa se prikaže samo. Zelo kratki klici (pod 5 sekund) nimajo prepisa. »Ni prepisa« pomeni, da ga ponudnik ni posredoval ali klica ni posnel.</p>
 <p><b>Uvozil sem zapiske, vendar se ni zgodilo nič.</b> Po uvozu kliknite »Analiziraj (N)«. Sam uvoz analize ne zažene.</p>
 <p><b>Vrstica kaže »Napaka«.</b> Razširite jo, da vidite razlog. Če je razlog nastavitev umetne inteligence, obvestite administratorja, nato uporabite »Znova analiziraj«.</p>
 <p><b>Ali je analizator v mobilni aplikaciji?</b> Ne. Naloge »Follow-up telefoniczny« se skupaj z drugimi nalogami prikažejo na vašem telefonu.</p>
