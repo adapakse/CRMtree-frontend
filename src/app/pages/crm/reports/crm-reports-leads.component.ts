@@ -17,41 +17,9 @@ import { AuthService } from '../../../core/auth/auth.service';
 import { TranslocoDirective, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { leadSourceLabelKey } from '../../../core/i18n/crm-label-keys';
 import { LeadStagesService } from '../../../core/services/lead-stages.service';
+import { getPresetDates } from '../../../shared/utils/period-dates';
 import { ReportWeek, fillWeeks } from './report-weeks.util';
 import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../../core/i18n/tenant-default-label.pipe';
-
-function getPeriodDates(preset: string): { from: string; to: string; periodEnd: string } {
-  const now = new Date();
-  const today = now.toISOString().substring(0, 10);
-  const fmt = (d: Date) => d.toISOString().substring(0, 10);
-  const shift = (n: number) => { const d = new Date(now); d.setMonth(d.getMonth() + n); return fmt(d); };
-  switch (preset) {
-    case '1m': {
-      const end = new Date(now.getFullYear(), now.getMonth() + 1, 0);
-      return { from: fmt(new Date(now.getFullYear(), now.getMonth(), 1)), to: today, periodEnd: fmt(end) };
-    }
-    case '3m':  return { from: shift(-3), to: today, periodEnd: today };
-    case '6m':  return { from: shift(-6), to: today, periodEnd: today };
-    case 'ytd': {
-      const end = fmt(new Date(now.getFullYear(), 11, 31));
-      return { from: `${now.getFullYear()}-01-01`, to: today, periodEnd: end };
-    }
-    case 'cq': {
-      const q     = Math.floor(now.getMonth() / 3);
-      const qFrom = new Date(now.getFullYear(), q * 3, 1);
-      const qTo   = new Date(now.getFullYear(), q * 3 + 3, 0);  // ostatni dzień kwartału
-      return {
-        from:      fmt(qFrom),
-        to:        today,          // filtr created_at do dziś
-        periodEnd: fmt(qTo),       // koniec kwartału — dla close_date i budżetu
-      };
-    }
-    default: {
-      const end = fmt(new Date(now.getFullYear(), 11, 31));
-      return { from: `${now.getFullYear()}-01-01`, to: today, periodEnd: end };
-    }
-  }
-}
 
 @Component({
   selector: 'wt-crm-reports-leads',
@@ -78,7 +46,7 @@ function getPeriodDates(preset: string): { from: string; to: string; periodEnd: 
   <!-- Filtry -->
   <div class="toolbar">
     <select class="sel" [(ngModel)]="periodPreset" (ngModelChange)="onPresetChange()">
-      <option value="1m">{{ t('reports.common.periods.currentMonth') }}</option>
+      <option value="cm">{{ t('reports.common.periods.currentMonth') }}</option>
       <option value="cq">{{ t('reports.common.periods.currentQuarter') }}</option>
       <option value="3m">{{ t('reports.common.periods.last3Months') }}</option>
       <option value="6m">{{ t('reports.common.periods.last6Months') }}</option>
@@ -476,7 +444,7 @@ export class CrmReportsLeadsComponent implements OnInit, AfterViewInit {
   ngAfterViewInit(): void {}
 
   onPresetChange(): void {
-    const { from, to, periodEnd } = getPeriodDates(this.periodPreset);
+    const { from, to, periodEnd } = getPresetDates(this.periodPreset);
     this.dateFrom   = from;
     this.dateTo     = to;
     this.periodEnd  = periodEnd;

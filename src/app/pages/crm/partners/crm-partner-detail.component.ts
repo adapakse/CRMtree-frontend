@@ -8,6 +8,7 @@ import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { finalize, catchError, switchMap } from 'rxjs/operators';
 import { forkJoin, of, Subscription } from 'rxjs';
+import { toLocalMonth } from '../../../shared/utils/period-dates';
 import { CrmApiService, Partner, PartnerActivity, OnboardingTask, PARTNER_STATUS_LABELS, PartnerStatus, CrmUser, PartnerGroup, LeadContact, LinkedDocument, GmailSendResult, EmailStatus, ChurnPartner, ConsentValue, ConsentType, GmailThreadResponse, WhatsappHistoryEntry, WhatsappTemplateSelection, SmsConversation } from '../../../core/services/crm-api.service';
 import { AuthService } from '../../../core/auth/auth.service';
 import { AppSettingsService } from '../../../core/services/app-settings.service';
@@ -61,8 +62,8 @@ interface WhatsappConvUiState {
 
 function getMonthRange(preset: string): { from: string; to: string } {
   const now = new Date();
-  const cur = now.toISOString().substring(0, 7);
-  const shift = (n: number) => { const d = new Date(now.getFullYear(), now.getMonth() + n, 1); return d.toISOString().substring(0, 7); };
+  const cur = toLocalMonth(now);
+  const shift = (n: number) => toLocalMonth(new Date(now.getFullYear(), now.getMonth() + n, 1));
   switch (preset) {
     case '1m':  return { from: cur, to: cur };
     case '3m':  return { from: shift(-3), to: cur };

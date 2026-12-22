@@ -6,6 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { FormErrorSummaryComponent } from '../../../shared/forms/form-error-summary.component';
 import { scrollToFirstError } from '../../../shared/forms/form-errors';
+import { toLocalMonth } from '../../../shared/utils/period-dates';
 import { CrmApiService, Partner, PartnerStatus, PARTNER_STATUS_LABELS, CrmUser, PartnersReportPartner } from '../../../core/services/crm-api.service';
 import { AuthService } from '../../../core/auth/auth.service';
 import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
@@ -492,8 +493,7 @@ export class CrmPartnersListComponent implements OnInit, OnDestroy {
 
   private loadSalesData(): void {
     const now = new Date();
-    const cur = now.toISOString().substring(0, 7);
-    const shift = (n: number) => { const d = new Date(now.getFullYear(), now.getMonth() + n, 1); return d.toISOString().substring(0, 7); };
+    const cur = toLocalMonth(now);
     this.api.getPartnersReport({ period_from: `${now.getFullYear()}-01`, period_to: cur }).subscribe({
       next: r => this.zone.run(() => {
         const byId   = new Map<number, PartnersReportPartner>();
