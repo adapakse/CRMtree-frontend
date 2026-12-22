@@ -5,7 +5,8 @@ import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { PbxService, ActiveCall } from '../../../core/services/pbx.service';
 import { CrmApiService } from '../../../core/services/crm-api.service';
-import { TranslocoDirective, TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
+import { ToastService } from '../../../core/services/toast.service';
+import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { PhonePipe } from '../../utils/phone-format.util';
 
 function fmtDuration(sec: number): string {
@@ -272,6 +273,8 @@ export class SoftphoneOverlayComponent implements OnInit, OnDestroy {
   private crmApi = inject(CrmApiService);
   private cdr    = inject(ChangeDetectorRef);
   private router = inject(Router);
+  private toast  = inject(ToastService);
+  private transloco = inject(TranslocoService);
 
   call:      ActiveCall | null = null;
   pending:   { number: string; context: any; availableNumbers?: { label: string; number: string }[] } | null = null;
@@ -389,6 +392,11 @@ export class SoftphoneOverlayComponent implements OnInit, OnDestroy {
         if (this.call?.savedCall?.id === savedCall.id) this.pbx.clearCall();
       },
       error: () => {
+        // The window may already show another call.
+        if (this.call?.savedCall?.id !== savedCall.id) {
+          this.toast.error(this.transloco.translate('crm.softphone.postCall.saveFailed'));
+          return;
+        }
         this.saving = false;
         this.noteSaveFailed = true;
         this.cdr.markForCheck();

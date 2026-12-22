@@ -1715,10 +1715,6 @@ export class CrmApiService {
     return this.http.post<SmsMessage>(`${environment.apiUrl}/sms/send/partner/${partnerId}`, { message, to_phone: toPhone || undefined });
   }
 
-  // ── Analizator Rozmów ───────────────────────────────────────────────────
-  // Wywoływane z softphone-overlay po zapisaniu notatki z rozmowy — fire & forget,
-  // auto-analiza DeepSeek w tle po stronie backendu.
-
   // ── Partners Analytics (DWH) ─────────────────────────────────────────────
   getPartnersAnalytics(p: {
     period_from?: string; period_to?: string;

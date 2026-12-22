@@ -99,6 +99,7 @@ export class CallTranscriptsComponent implements OnInit, OnChanges, OnDestroy {
   failed  = false;
   openCallId: number | null = null;
 
+  private hasLoaded = false;
   private request: Subscription | null = null;
   private callLogged: Subscription | null = null;
   private refreshTimer: ReturnType<typeof setTimeout> | null = null;
@@ -119,18 +120,19 @@ export class CallTranscriptsComponent implements OnInit, OnChanges, OnDestroy {
   load(inBackground = false): void {
     this.cancelRefresh();
     this.request?.unsubscribe();
-    if (!inBackground) { this.calls = []; this.loading = true; this.failed = false; }
+    if (!inBackground) { this.calls = []; this.loading = true; this.failed = this.hasLoaded = false; }
 
     this.request = this.api.getCallTranscripts(this.entityType, this.entityId).subscribe({
       next: calls => {
         this.calls = calls.map(call => ({ ...call, lines: parseTranscript(call.transcript_text) }));
         this.loading = this.failed = false;
+        this.hasLoaded = true;
         this.scheduleRefresh();
         this.cdr.markForCheck();
       },
       error: () => {
         this.loading = false;
-        this.failed = !inBackground;
+        this.failed = !this.hasLoaded;
         this.scheduleRefresh();
         this.cdr.markForCheck();
       },

@@ -17,6 +17,7 @@ import { AuthService } from '../../../core/auth/auth.service';
 import { TranslocoDirective, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { leadSourceLabelKey } from '../../../core/i18n/crm-label-keys';
 import { LeadStagesService } from '../../../core/services/lead-stages.service';
+import { ReportWeek, fillWeeks } from './report-weeks.util';
 import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../../core/i18n/tenant-default-label.pipe';
 
 function getPeriodDates(preset: string): { from: string; to: string; periodEnd: string } {
@@ -304,7 +305,7 @@ function getPeriodDates(preset: string): { from: string; to: string; periodEnd: 
     <div style="font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:var(--gray-800);margin-bottom:16px">{{ t('reports.leads.weeklyNew') }}</div>
     <div class="weekly">
       <ng-container *ngFor="let week of newLeadsWeekly">
-        <span class="weekly-lbl">{{ week.week_start | date:'d MMM' }} – {{ week.week_end | date:'d MMM y' }}</span>
+        <span class="weekly-lbl">{{ week.from | date:'d MMM' }} – {{ week.to | date:'d MMM y' }}</span>
         <div class="weekly-track"><div class="weekly-bar" [style.width.%]="week.count / weeklyMax * 100"></div></div>
         <span class="weekly-cnt">{{ week.count }}</span>
       </ng-container>
@@ -389,7 +390,7 @@ export class CrmReportsLeadsComponent implements OnInit, AfterViewInit {
   funnel:      any[] = [];
   monthly:     any[] = [];
   velocityData:any[] = [];
-  newLeadsWeekly: { week_start: string; week_end: Date; count: number }[] = [];
+  newLeadsWeekly: ReportWeek[] = [];
   weeklyMax = 1;
   stageVelocity: LeadsReportStageVelocity[] = [];
   crmUsers:    CrmUser[] = [];
@@ -509,11 +510,7 @@ export class CrmReportsLeadsComponent implements OnInit, AfterViewInit {
           this.stageVelocity = report.stage_velocity || [];
           this.activityByRep = report.activity_by_rep || [];
           this.velocityData = this.buildVelocityData();
-          this.newLeadsWeekly = (report.new_leads_weekly ?? []).map(week => {
-            const weekEnd = new Date(`${week.week_start}T00:00:00`);
-            weekEnd.setDate(weekEnd.getDate() + 6);
-            return { ...week, week_end: weekEnd };
-          });
+          this.newLeadsWeekly = fillWeeks(report.new_leads_weekly ?? [], this.dateFrom, this.dateTo);
           this.weeklyMax = Math.max(1, ...this.newLeadsWeekly.map(week => week.count));
           this.loading     = false;
           this.cdr.markForCheck();
