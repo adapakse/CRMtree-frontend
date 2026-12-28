@@ -395,6 +395,10 @@
       "partners": {
         "title": "Partneri"
       },
+      "projects": {
+        "description": "Jedan redak je jedan zadatak. Naziv projekta navedite u svakom retku, a ostali podaci projekta dovoljni su u prvom. Projekt s pogreškom uopće se ne uvozi.",
+        "title": "Projekti sa zadacima"
+      },
       "sales": {
         "description": "Podaci na razini retka iz vanjskog prodajnog sustava, na razini Partner × Proizvod × Mjesec. Povezivanje s prodavačem CRM obavlja automatski (voditelj klijenta partnera).",
         "title": "Prodajni podaci"
@@ -412,6 +416,7 @@
       "error": "Pogreška",
       "field": "Polje",
       "name": "Naziv",
+      "project": "Projekt",
       "row": "Redak"
     },
     "files": {
@@ -429,6 +434,7 @@
       "example": "npr.",
       "otherProducts": "ostalo…",
       "partnerNumber": "ključ koji povezuje s prodajnim podacima",
+      "peopleSeparator": "e-mailovi odvojeni s",
       "salesPartnerNumber": "ključ koji povezuje s karticom partnera u CRM-u",
       "tagsSeparator": "odvojene znakom"
     },
@@ -449,13 +455,39 @@
       "serverError": "Pogreška poslužitelja",
       "templateDownloadFailed": "Preuzimanje predloška nije uspjelo."
     },
+    "projectErrors": {
+      "ACCESS_LEVEL_INVALID": "Neispravna razina pristupa „{value}”. Navedite samo e-mail ili email:read.",
+      "ASSIGNEE_NOT_MEMBER": "„{value}” nije u projektnom timu. Dodajte osobu u stupac uloge, npr. project_internal_participants.",
+      "COMPANY_NOT_FOUND": "Nema leada ni partnera s poreznim brojem „{value}” ili nemate pristup.",
+      "COMPLETED_NOT_DONE": "Datum dovršetka može imati samo dovršen zadatak.",
+      "DATE_INVALID": "Neispravan datum „{value}”. Koristite GGGG-MM-DD.",
+      "END_DATE_BEFORE_START": "Datum završetka je prije datuma početka.",
+      "FIELD_VALUE_INVALID": "„{value}” ne odgovara ovom polju.",
+      "MEMBER_TWO_ROLES": "„{value}” ima više od jedne uloge u ovom projektu. Osoba koja uvozi uvijek je PM.",
+      "NOT_IN_DICTIONARY": "Vrijednosti „{value}” nema u šifrarniku. Dostupno: {allowed}.",
+      "PARENT_LOOP": "Zadatak je nadređen sam sebi.",
+      "PARENT_NOT_FOUND": "U ovom projektu nema zadatka s task_id „{value}”.",
+      "PROJECT_EXISTS": "Projekt s tim nazivom već postoji.",
+      "PROJECT_NAME_MISSING": "Nedostaje naziv projekta, pa nije jasno kojem projektu pripada redak. Iz datoteke ništa nije uvezeno.",
+      "PROJECT_VALUE_CONFLICT": "Razlikuje se od retka {firstRow}. Podaci projekta moraju biti isti u svakom retku ili navedeni samo jednom.",
+      "REQUIRED": "Vrijednost je obavezna.",
+      "SAVE_FAILED": "Projekt nije moguće spremiti. Pokušajte ponovno.",
+      "TASK_ID_REPEATED": "Ovaj task_id već je u retku {firstRow}.",
+      "TIME_INVALID": "Neispravno vrijeme „{value}”. Koristite HH:MM.",
+      "TIME_NEEDS_DATE": "Vrijeme zahtijeva rok zadatka.",
+      "TOO_LONG": "Tekst je predug. Ograničenje znakova: {max}.",
+      "USER_NOT_FOUND": "Nema aktivnog korisnika „{value}”."
+    },
     "result": {
       "errors": "{count, plural, one {# pogreška} few {# pogreške} other {# pogrešaka}}",
+      "errorsLimited": "Prikazane su prve pogreške: {shown} od {count}. Ispravite ih i ponovno uvezite datoteku.",
       "imported": "{count, plural, one {# uvezen} few {# uvezena} other {# uvezenih}}",
+      "projects": "{count, plural, one {# projekt} few {# projekta} other {# projekata}}",
       "skipped": "{count, plural, one {# preskočen} few {# preskočena} other {# preskočenih}}",
+      "tasks": "{count, plural, one {# zadatak} few {# zadatka} other {# zadataka}}",
       "total": "Ukupno: {count}"
     },
-    "subtitle": "Skupno uvezite leadove, partnere i prodajne podatke iz CSV datoteke. Preuzmite predložak, ispunite ga i prenesite.",
+    "subtitle": "Skupno uvezite leadove, partnere, dokumente, projekte i prodajne podatke iz CSV datoteke. Preuzmite predložak, ispunite ga i prenesite.",
     "title": "Uvoz CSV-a"
   },
   "customFields": {

@@ -395,6 +395,10 @@
       "partners": {
         "title": "Partner"
       },
+      "projects": {
+        "description": "Eine Zeile ist eine Aufgabe. Geben Sie den Projektnamen in jeder Zeile an; die übrigen Projektdaten genügen in der ersten. Ein Projekt mit Fehler wird gar nicht importiert.",
+        "title": "Projekte mit Aufgaben"
+      },
       "sales": {
         "description": "Zeilenbasierte Daten aus dem externen Vertriebssystem auf der Ebene Partner × Produkt × Monat. Die Zuordnung zum Vertriebsmitarbeiter erfolgt automatisch durch das CRM (Betreuer des Partners).",
         "title": "Vertriebsdaten"
@@ -412,6 +416,7 @@
       "error": "Fehler",
       "field": "Feld",
       "name": "Name",
+      "project": "Projekt",
       "row": "Zeile"
     },
     "files": {
@@ -429,6 +434,7 @@
       "example": "z. B.",
       "otherProducts": "andere…",
       "partnerNumber": "Schlüssel zur Verknüpfung mit den Vertriebsdaten",
+      "peopleSeparator": "E-Mails getrennt mit",
       "salesPartnerNumber": "Schlüssel zur Verknüpfung mit der Partnerkarte im CRM",
       "tagsSeparator": "getrennt durch"
     },
@@ -449,13 +455,39 @@
       "serverError": "Serverfehler",
       "templateDownloadFailed": "Die Vorlage konnte nicht heruntergeladen werden."
     },
+    "projectErrors": {
+      "ACCESS_LEVEL_INVALID": "Ungültige Zugriffsebene „{value}“. Nur E-Mail oder email:read angeben.",
+      "ASSIGNEE_NOT_MEMBER": "„{value}“ gehört nicht zum Projektteam. Tragen Sie die Person in eine Rollenspalte ein, z. B. project_internal_participants.",
+      "COMPANY_NOT_FOUND": "Kein Lead oder Partner mit der Steuernummer „{value}“ vorhanden, oder Sie haben keinen Zugriff.",
+      "COMPLETED_NOT_DONE": "Nur eine abgeschlossene Aufgabe kann ein Abschlussdatum haben.",
+      "DATE_INVALID": "Ungültiges Datum „{value}“. Format: JJJJ-MM-TT.",
+      "END_DATE_BEFORE_START": "Das Enddatum liegt vor dem Startdatum.",
+      "FIELD_VALUE_INVALID": "„{value}“ passt nicht zu diesem Feld.",
+      "MEMBER_TWO_ROLES": "„{value}“ hat in diesem Projekt mehr als eine Rolle. Die importierende Person ist immer PM.",
+      "NOT_IN_DICTIONARY": "„{value}“ ist kein zulässiger Listenwert. Verfügbar: {allowed}.",
+      "PARENT_LOOP": "Die Aufgabe ist sich selbst übergeordnet.",
+      "PARENT_NOT_FOUND": "Dieses Projekt hat keine Aufgabe mit der task_id „{value}“.",
+      "PROJECT_EXISTS": "Ein Projekt mit diesem Namen existiert bereits.",
+      "PROJECT_NAME_MISSING": "Der Projektname fehlt, daher ist unklar, zu welchem Projekt die Zeile gehört. Aus der Datei wurde nichts importiert.",
+      "PROJECT_VALUE_CONFLICT": "Weicht von Zeile {firstRow} ab. Projektdaten müssen in jeder Zeile gleich sein oder nur einmal angegeben werden.",
+      "REQUIRED": "Ein Wert ist erforderlich.",
+      "SAVE_FAILED": "Das Projekt konnte nicht gespeichert werden. Versuchen Sie es erneut.",
+      "TASK_ID_REPEATED": "Diese task_id wird bereits in Zeile {firstRow} verwendet.",
+      "TIME_INVALID": "Ungültige Uhrzeit „{value}“. Format: HH:MM.",
+      "TIME_NEEDS_DATE": "Die Uhrzeit erfordert ein Fälligkeitsdatum.",
+      "TOO_LONG": "Der Text ist zu lang. Zeichenlimit: {max}.",
+      "USER_NOT_FOUND": "Es gibt keinen aktiven Benutzer „{value}“."
+    },
     "result": {
       "errors": "{count, plural, one {# Fehler} other {# Fehler}}",
+      "errorsLimited": "Es werden die ersten {shown} von {count} Fehlern angezeigt. Beheben Sie sie und importieren Sie die Datei erneut.",
       "imported": "{count, plural, one {# importiert} other {# importiert}}",
+      "projects": "{count, plural, one {# Projekt} other {# Projekte}}",
       "skipped": "{count, plural, one {# übersprungen} other {# übersprungen}}",
+      "tasks": "{count, plural, one {# Aufgabe} other {# Aufgaben}}",
       "total": "Gesamt: {count}"
     },
-    "subtitle": "Importieren Sie Leads, Partner und Vertriebsdaten gesammelt aus einer CSV-Datei. Laden Sie die Vorlage herunter, füllen Sie sie aus und laden Sie sie hoch.",
+    "subtitle": "Importieren Sie Leads, Partner, Dokumente, Projekte und Vertriebsdaten gesammelt aus einer CSV-Datei. Laden Sie die Vorlage herunter, füllen Sie sie aus und laden Sie sie hoch.",
     "title": "CSV-Import"
   },
   "customFields": {

@@ -395,6 +395,10 @@
       "partners": {
         "title": "Parteneri"
       },
+      "projects": {
+        "description": "Un rând este o sarcină. Indicați numele proiectului în fiecare rând; celelalte date ale proiectului sunt suficiente în primul. Un proiect cu o eroare nu este importat deloc.",
+        "title": "Proiecte cu sarcini"
+      },
       "sales": {
         "description": "Date la nivel de rând din sistemul extern de vânzări, la nivelul Partener × Produs × Lună. Asocierea cu agentul de vânzări este realizată automat de CRM (responsabilul de cont al partenerului).",
         "title": "Date de vânzări"
@@ -412,6 +416,7 @@
       "error": "Eroare",
       "field": "Câmp",
       "name": "Denumire",
+      "project": "Proiect",
       "row": "Rând"
     },
     "files": {
@@ -429,6 +434,7 @@
       "example": "de ex.",
       "otherProducts": "altele…",
       "partnerNumber": "cheia de legătură cu datele de vânzări",
+      "peopleSeparator": "e-mailuri separate prin",
       "salesPartnerNumber": "cheia de legătură cu fișa Partenerului din CRM",
       "tagsSeparator": "separate prin"
     },
@@ -449,13 +455,39 @@
       "serverError": "Eroare de server",
       "templateDownloadFailed": "Șablonul nu a putut fi descărcat."
     },
+    "projectErrors": {
+      "ACCESS_LEVEL_INVALID": "Nivel de acces nevalid „{value}”. Indicați doar e-mailul sau email:read.",
+      "ASSIGNEE_NOT_MEMBER": "„{value}” nu face parte din echipă. Adăugați persoana într-o coloană de rol, de ex. project_internal_participants.",
+      "COMPANY_NOT_FOUND": "Nu există un lead sau partener cu codul fiscal „{value}” sau nu aveți acces.",
+      "COMPLETED_NOT_DONE": "Doar o sarcină finalizată poate avea dată de finalizare.",
+      "DATE_INVALID": "Dată nevalidă „{value}”. Folosiți AAAA-LL-ZZ.",
+      "END_DATE_BEFORE_START": "Data de sfârșit este anterioară datei de început.",
+      "FIELD_VALUE_INVALID": "„{value}” nu se potrivește acestui câmp.",
+      "MEMBER_TWO_ROLES": "„{value}” are mai multe roluri în acest proiect. Persoana care importă este întotdeauna PM.",
+      "NOT_IN_DICTIONARY": "„{value}” nu este în dicționar. Disponibile: {allowed}.",
+      "PARENT_LOOP": "Sarcina este propria sarcină părinte.",
+      "PARENT_NOT_FOUND": "Acest proiect nu are o sarcină cu task_id „{value}”.",
+      "PROJECT_EXISTS": "Există deja un proiect cu acest nume.",
+      "PROJECT_NAME_MISSING": "Lipsește numele proiectului, deci nu se știe cărui proiect îi aparține rândul. Nu s-a importat nimic din fișier.",
+      "PROJECT_VALUE_CONFLICT": "Diferă de rândul {firstRow}. Datele proiectului trebuie să fie aceleași în fiecare rând sau indicate o singură dată.",
+      "REQUIRED": "Valoarea este obligatorie.",
+      "SAVE_FAILED": "Proiectul nu a putut fi salvat. Încercați din nou.",
+      "TASK_ID_REPEATED": "Acest task_id este deja folosit în rândul {firstRow}.",
+      "TIME_INVALID": "Oră nevalidă „{value}”. Folosiți HH:MM.",
+      "TIME_NEEDS_DATE": "Ora necesită termenul sarcinii.",
+      "TOO_LONG": "Textul este prea lung. Limita de caractere: {max}.",
+      "USER_NOT_FOUND": "Nu există un utilizator activ „{value}”."
+    },
     "result": {
       "errors": "{count, plural, one {# eroare} few {# erori} other {# de erori}}",
+      "errorsLimited": "Sunt afișate primele {shown} erori din {count}. Corectați-le și importați din nou fișierul.",
       "imported": "{count, plural, one {# importat} few {# importate} other {# de importate}}",
+      "projects": "{count, plural, one {# proiect} few {# proiecte} other {# de proiecte}}",
       "skipped": "{count, plural, one {# omis} few {# omise} other {# de omise}}",
+      "tasks": "{count, plural, one {# sarcină} few {# sarcini} other {# de sarcini}}",
       "total": "Total: {count}"
     },
-    "subtitle": "Importați în bloc leaduri, parteneri și date de vânzări dintr-un fișier CSV. Descărcați șablonul, completați-l și încărcați-l.",
+    "subtitle": "Importați în bloc leaduri, parteneri, documente, proiecte și date de vânzări dintr-un fișier CSV. Descărcați șablonul, completați-l și încărcați-l.",
     "title": "Import CSV"
   },
   "customFields": {

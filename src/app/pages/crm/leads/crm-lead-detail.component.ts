@@ -116,7 +116,7 @@ interface WhatsappConvUiState {
   </div>
 
   <!-- BODY: 3 kolumny -->
-  <div class="card-body" [class.left-collapsed]="leftCollapsed" [style.grid-template-columns]="leftCollapsed ? '32px 1fr 260px' : '260px 1fr 260px'" style="flex:1;display:grid;gap:16px;overflow:hidden;min-height:0">
+  <div class="card-body" [class.left-collapsed]="leftCollapsed" [style.grid-template-columns]="leftCollapsed ? '32px 1fr 260px' : '260px 1fr 260px'" style="flex:1;display:grid;gap:16px;overflow:clip;min-height:0">
 
     <!-- LEWA: Informacje -->
     <div class="lead-card card-col-left" style="display:flex;flex-direction:column;min-height:0" [class.left-panel-collapsed]="leftCollapsed">

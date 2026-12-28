@@ -395,6 +395,10 @@
       "partners": {
         "title": "Partners"
       },
+      "projects": {
+        "description": "Una fila es una tarea. Indica el nombre del proyecto en cada fila; los demás datos del proyecto bastan en la primera. Un proyecto con un error no se importa en absoluto.",
+        "title": "Proyectos con tareas"
+      },
       "sales": {
         "description": "Datos a nivel de fila del sistema de ventas externo, al nivel Partner × Producto × Mes. La vinculación con el comercial la hace automáticamente el CRM (responsable del partner).",
         "title": "Datos de ventas"
@@ -412,6 +416,7 @@
       "error": "Error",
       "field": "Campo",
       "name": "Nombre",
+      "project": "Proyecto",
       "row": "Fila"
     },
     "files": {
@@ -429,6 +434,7 @@
       "example": "p. ej.,",
       "otherProducts": "otros…",
       "partnerNumber": "clave que enlaza con los datos de ventas",
+      "peopleSeparator": "emails separados con",
       "salesPartnerNumber": "clave que enlaza con la ficha del Partner en el CRM",
       "tagsSeparator": "separadas por"
     },
@@ -449,13 +455,39 @@
       "serverError": "Error del servidor",
       "templateDownloadFailed": "No se pudo descargar la plantilla."
     },
+    "projectErrors": {
+      "ACCESS_LEVEL_INVALID": "Nivel de acceso no válido “{value}”. Indica solo el email o email:read.",
+      "ASSIGNEE_NOT_MEMBER": "“{value}” no está en el equipo del proyecto. Añade a la persona a una columna de rol, p. ej. project_internal_participants.",
+      "COMPANY_NOT_FOUND": "No hay ningún lead ni partner con el NIF “{value}” o no tienes acceso.",
+      "COMPLETED_NOT_DONE": "Solo una tarea finalizada puede tener fecha de finalización.",
+      "DATE_INVALID": "Fecha no válida “{value}”. Usa AAAA-MM-DD.",
+      "END_DATE_BEFORE_START": "La fecha de fin es anterior a la de inicio.",
+      "FIELD_VALUE_INVALID": "“{value}” no es válido para este campo.",
+      "MEMBER_TWO_ROLES": "“{value}” tiene más de un rol en este proyecto. Quien importa siempre es PM.",
+      "NOT_IN_DICTIONARY": "“{value}” no está en el diccionario. Disponibles: {allowed}.",
+      "PARENT_LOOP": "La tarea es superior de sí misma.",
+      "PARENT_NOT_FOUND": "Este proyecto no tiene ninguna tarea con task_id “{value}”.",
+      "PROJECT_EXISTS": "Ya existe un proyecto con este nombre.",
+      "PROJECT_NAME_MISSING": "Falta el nombre del proyecto, así que no se sabe a qué proyecto pertenece la fila. No se importó nada del archivo.",
+      "PROJECT_VALUE_CONFLICT": "Distinto de la fila {firstRow}. Los datos del proyecto deben ser iguales en todas las filas o indicarse una sola vez.",
+      "REQUIRED": "El valor es obligatorio.",
+      "SAVE_FAILED": "No se pudo guardar el proyecto. Inténtalo de nuevo.",
+      "TASK_ID_REPEATED": "Este task_id ya se usa en la fila {firstRow}.",
+      "TIME_INVALID": "Hora no válida “{value}”. Usa HH:MM.",
+      "TIME_NEEDS_DATE": "La hora requiere la fecha límite de la tarea.",
+      "TOO_LONG": "El texto es demasiado largo. Límite de caracteres: {max}.",
+      "USER_NOT_FOUND": "No hay ningún usuario activo “{value}”."
+    },
     "result": {
       "errors": "{count, plural, one {# error} other {# errores}}",
+      "errorsLimited": "Se muestran los primeros {shown} errores de {count}. Corrígelos y vuelve a importar el archivo.",
       "imported": "{count, plural, one {# importado} other {# importados}}",
+      "projects": "{count, plural, one {# proyecto} other {# proyectos}}",
       "skipped": "{count, plural, one {# omitido} other {# omitidos}}",
+      "tasks": "{count, plural, one {# tarea} other {# tareas}}",
       "total": "Total: {count}"
     },
-    "subtitle": "Importa leads, partners y datos de ventas de forma masiva desde un archivo CSV. Descarga la plantilla, rellénala y súbela.",
+    "subtitle": "Importa leads, partners, documentos, proyectos y datos de ventas de forma masiva desde un archivo CSV. Descarga la plantilla, rellénala y súbela.",
     "title": "Importar CSV"
   },
   "customFields": {

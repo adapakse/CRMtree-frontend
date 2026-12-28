@@ -395,6 +395,10 @@
       "partners": {
         "title": "Partner"
       },
+      "projects": {
+        "description": "Una riga è un’attività. Indica il nome del progetto in ogni riga; gli altri dati del progetto bastano nella prima. Un progetto con un errore non viene importato affatto.",
+        "title": "Progetti con attività"
+      },
       "sales": {
         "description": "Dati a livello di riga dal sistema di vendita esterno, per Partner × Prodotto × Mese. Il collegamento con il commerciale viene effettuato automaticamente dal CRM (responsabile del partner).",
         "title": "Dati di vendita"
@@ -412,6 +416,7 @@
       "error": "Errore",
       "field": "Campo",
       "name": "Nome",
+      "project": "Progetto",
       "row": "Riga"
     },
     "files": {
@@ -429,6 +434,7 @@
       "example": "es.",
       "otherProducts": "altri…",
       "partnerNumber": "chiave di collegamento con i dati di vendita",
+      "peopleSeparator": "email separate da",
       "salesPartnerNumber": "chiave di collegamento con la scheda del Partner nel CRM",
       "tagsSeparator": "separati da"
     },
@@ -449,13 +455,39 @@
       "serverError": "Errore del server",
       "templateDownloadFailed": "Impossibile scaricare il modello."
     },
+    "projectErrors": {
+      "ACCESS_LEVEL_INVALID": "Livello di accesso non valido «{value}». Indica solo l’email oppure email:read.",
+      "ASSIGNEE_NOT_MEMBER": "«{value}» non fa parte del team. Aggiungi la persona a una colonna di ruolo, ad es. project_internal_participants.",
+      "COMPANY_NOT_FOUND": "Nessun lead o partner con partita IVA «{value}», oppure non hai accesso.",
+      "COMPLETED_NOT_DONE": "Solo un’attività completata può avere una data di completamento.",
+      "DATE_INVALID": "Data non valida «{value}». Usa AAAA-MM-GG.",
+      "END_DATE_BEFORE_START": "La data di fine è precedente alla data di inizio.",
+      "FIELD_VALUE_INVALID": "«{value}» non è valido per questo campo.",
+      "MEMBER_TWO_ROLES": "«{value}» ha più di un ruolo in questo progetto. Chi importa è sempre PM.",
+      "NOT_IN_DICTIONARY": "«{value}» non è nel dizionario. Disponibili: {allowed}.",
+      "PARENT_LOOP": "L’attività è superiore a sé stessa.",
+      "PARENT_NOT_FOUND": "Questo progetto non ha un’attività con task_id «{value}».",
+      "PROJECT_EXISTS": "Esiste già un progetto con questo nome.",
+      "PROJECT_NAME_MISSING": "Manca il nome del progetto, quindi non è chiaro a quale progetto appartenga la riga. Dal file non è stato importato nulla.",
+      "PROJECT_VALUE_CONFLICT": "Diverso dalla riga {firstRow}. I dati del progetto devono essere uguali in ogni riga o indicati una sola volta.",
+      "REQUIRED": "Il valore è obbligatorio.",
+      "SAVE_FAILED": "Impossibile salvare il progetto. Riprova.",
+      "TASK_ID_REPEATED": "Questo task_id è già usato nella riga {firstRow}.",
+      "TIME_INVALID": "Ora non valida «{value}». Usa HH:MM.",
+      "TIME_NEEDS_DATE": "L’ora richiede la scadenza dell’attività.",
+      "TOO_LONG": "Il testo è troppo lungo. Limite di caratteri: {max}.",
+      "USER_NOT_FOUND": "Nessun utente attivo «{value}»."
+    },
     "result": {
       "errors": "{count, plural, one {# errore} other {# errori}}",
+      "errorsLimited": "Sono mostrati i primi {shown} errori su {count}. Correggili e importa di nuovo il file.",
       "imported": "{count, plural, one {# importato} other {# importati}}",
+      "projects": "{count, plural, one {# progetto} other {# progetti}}",
       "skipped": "{count, plural, one {# ignorato} other {# ignorati}}",
+      "tasks": "{count, plural, one {# attività} other {# attività}}",
       "total": "Totale: {count}"
     },
-    "subtitle": "Importa lead, partner e dati di vendita in blocco da un file CSV. Scarica il modello, compilalo e caricalo.",
+    "subtitle": "Importa lead, partner, documenti, progetti e dati di vendita in blocco da un file CSV. Scarica il modello, compilalo e caricalo.",
     "title": "Importazione CSV"
   },
   "customFields": {
