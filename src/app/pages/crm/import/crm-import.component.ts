@@ -73,7 +73,7 @@ import { ProjectConfig, ProjectsApiService } from '../../../core/services/projec
           <tbody>
             <tr *ngFor="let e of leadsResult.errors">
               <td>{{e.row}}</td><td>{{e.company || '—'}}</td>
-              <td>{{e.field || '—'}}</td><td class="err-msg">{{e.error}}</td>
+              <td>@for (part of columnNameParts(e.field); track $index) {<wbr>{{ part }}<wbr>}</td><td class="err-msg">{{e.error}}</td>
             </tr>
           </tbody>
         </table>
@@ -133,7 +133,7 @@ import { ProjectConfig, ProjectsApiService } from '../../../core/services/projec
           <tbody>
             <tr *ngFor="let e of partnersResult.errors">
               <td>{{e.row}}</td><td>{{e.company || '—'}}</td>
-              <td>{{e.field || '—'}}</td><td class="err-msg">{{e.error}}</td>
+              <td>@for (part of columnNameParts(e.field); track $index) {<wbr>{{ part }}<wbr>}</td><td class="err-msg">{{e.error}}</td>
             </tr>
           </tbody>
         </table>
@@ -184,7 +184,7 @@ import { ProjectConfig, ProjectsApiService } from '../../../core/services/projec
           <tbody>
             <tr *ngFor="let e of docsResult.errors">
               <td>{{e.row}}</td><td>{{e.company || '—'}}</td>
-              <td>{{e.field || '—'}}</td><td class="err-msg">{{e.error}}</td>
+              <td>@for (part of columnNameParts(e.field); track $index) {<wbr>{{ part }}<wbr>}</td><td class="err-msg">{{e.error}}</td>
             </tr>
           </tbody>
         </table>
@@ -251,7 +251,7 @@ import { ProjectConfig, ProjectsApiService } from '../../../core/services/projec
             @for (e of result.errors; track $index) {
             <tr>
               <td>{{ e.row }}</td><td>{{ e.company || '—' }}</td>
-              <td>{{ e.field || '—' }}</td><td class="err-msg">{{ projectErrorText(e) }}</td>
+              <td>@for (part of columnNameParts(e.field); track $index) {<wbr>{{ part }}<wbr>}</td><td class="err-msg">{{ projectErrorText(e) }}</td>
             </tr>
             }
           </tbody>
@@ -378,6 +378,14 @@ import { ProjectConfig, ProjectsApiService } from '../../../core/services/projec
     .errors-table { width:100%; border-collapse:collapse; font-size:12px; }
     .errors-table th { text-align:left; padding:4px 8px; color:var(--gray-400); font-weight:600; border-bottom:1px solid var(--gray-100); }
     .errors-table td { overflow-wrap:anywhere; padding:4px 8px; border-bottom:1px solid var(--gray-50); vertical-align:top; }
+    /* In a narrow panel the message needs the room more than whole column names do. */
+    .result-panel { container-type:inline-size; }
+    @container (min-width: 425px) {
+      .errors-table td:not(.err-msg) { overflow-wrap:break-word; max-width:190px; }
+      .errors-table td:nth-child(2):not(.err-msg) { min-width:100px; }
+      .errors-table td:nth-child(3) { min-width:105px; }
+      .errors-table .err-msg { min-width:160px; }
+    }
     .err-msg { color:oklch(from #dc2626 max(l, var(--text-min-l)) c h); }
     .history-section { margin-top:8px; }
     .history-section h3 { font-size:16px; font-weight:700; margin:0 0 12px; }
@@ -436,6 +444,11 @@ export class CrmImportComponent implements OnInit {
   projectsFileError = '';
   isDraggingProjects = false;
   uploadingProjects  = false;
+
+  /** A long column name may break only after an underscore. */
+  columnNameParts(name?: string | null): string[] {
+    return (name || '—').split(/(?<=_)/);
+  }
 
   activeNames(items: { name: string; is_active: boolean }[] | undefined): string {
     return (items ?? []).filter(item => item.is_active).map(item => item.name).join('|');
