@@ -485,9 +485,25 @@ export interface ImportResult {
   errors: { row: number; field?: string; company?: string; error: string }[];
 }
 
+/** A row of a projects file: `company` is the project name, the text comes from `code`. */
+export interface ProjectImportError {
+  row: number;
+  field: string | null;
+  company?: string;
+  code: string;
+  error: string;
+  params?: Record<string, string | number>;
+}
+
+export interface ProjectImportResult extends Omit<ImportResult, 'errors'> {
+  projects_imported: number;
+  tasks_imported: number;
+  errors: ProjectImportError[];
+}
+
 export interface ImportLog {
   id: number;
-  import_type: 'leads' | 'partners' | 'sales';
+  import_type: 'leads' | 'partners' | 'sales' | 'documents' | 'projects';
   filename: string;
   rows_total: number;
   rows_imported: number;
@@ -1285,6 +1301,11 @@ export class CrmApiService {
     const fd = new FormData();
     fd.append('file', file);
     return this.http.post<ImportResult>(`${BASE}/import/documents`, fd);
+  }
+  importProjectsCsv(file: File): Observable<ProjectImportResult> {
+    const fd = new FormData();
+    fd.append('file', file);
+    return this.http.post<ProjectImportResult>(`${BASE}/import/projects`, fd);
   }
   getImportLogs(): Observable<ImportLog[]> {
     return this.http.get<ImportLog[]>(`${BASE}/import/logs`);

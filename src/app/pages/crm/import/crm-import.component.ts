@@ -2,13 +2,14 @@
 import { Component, OnInit, inject, NgZone, ChangeDetectorRef} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { CrmApiService, ImportResult, ImportLog, SalesImportResult, SalesImportLog } from '../../../core/services/crm-api.service';
+import { CrmApiService, ImportResult, ImportLog, ProjectImportError, ProjectImportResult, SalesImportResult, SalesImportLog } from '../../../core/services/crm-api.service';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../../core/auth/auth.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { TranslocoDirective, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { LeadStagesService } from '../../../core/services/lead-stages.service';
 import { localizedApiErrorMessage } from '../../../core/services/api-error.util';
+import { ProjectConfig, ProjectsApiService } from '../../../core/services/projects-api.service';
 
 @Component({
   selector: 'wt-crm-import',
@@ -190,6 +191,81 @@ import { localizedApiErrorMessage } from '../../../core/services/api-error.util'
       </div>
     </div>
 
+    <!-- Projects with tasks -->
+    @if (canImportProjects) {
+    <div class="import-card">
+      <div class="ico-tile"><i class="ei ei-clipboard"></i></div>
+      <h2>{{ t('csvImport.cards.projects.title') }}</h2>
+      <p class="card-desc">{{ t('csvImport.cards.projects.description') }}</p>
+      <div class="field-list">
+        <span class="required">project_name*</span>
+        <span>project_description</span>
+        <span title="open|closed" class="hint" tabindex="0">project_status <i class="ei ei-type"></i></span>
+        <span>project_start_date</span><span>project_end_date</span>
+        <span>project_company_nip</span>
+        <span>project_managers</span><span>project_internal_participants</span>
+        <span>project_external_participants</span><span>project_controllers</span>
+        <span>task_id</span><span>parent_task_id</span>
+        <span class="required">task_name*</span>
+        <span>task_description</span>
+        <span [title]="activeNames(projectConfig?.types)" class="hint" tabindex="0">task_type <i class="ei ei-type"></i></span>
+        <span [title]="activeNames(projectConfig?.statuses)" class="hint" tabindex="0">task_status <i class="ei ei-type"></i></span>
+        <span [title]="activeNames(projectConfig?.priorities)" class="hint" tabindex="0">task_priority <i class="ei ei-type"></i></span>
+        <span>task_start_date</span><span>task_end_date</span><span>task_end_time</span>
+        <span>task_completed_date</span><span>task_assignees</span>
+        @for (field of projectConfig?.field_definitions; track field.id) {
+          @if (field.is_active) { <span>field:{{ field.name }}</span> }
+        }
+      </div>
+      <div class="field-hint"><i class="ei ei-type"></i> = {{ t('csvImport.hints.dictionaryValuesHover') }} · <strong>task_assignees</strong>: {{ t('csvImport.hints.peopleSeparator') }} <code>|</code></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-g btn-sm" (click)="downloadTemplate('projects')"><i class="ei ei-download"></i> {{ t('csvImport.actions.downloadTemplate') }}</button>
+      </div>
+      <div class="drop-zone"
+           [class.drag-over]="isDraggingProjects"
+           [class.uploading]="uploadingProjects"
+           (dragover)="$event.preventDefault(); isDraggingProjects = true"
+           (dragleave)="isDraggingProjects = false"
+           (drop)="onDropProjects($event)"
+           (click)="projectsInput.click()">
+        <input #projectsInput type="file" accept=".csv,.txt" hidden (change)="uploadProjectsFile(projectsInput.files?.[0]); projectsInput.value = ''">
+        @if (uploadingProjects) {
+          <span><i class="ei ei-hourglass"></i> {{ t('csvImport.dropZone.importing') }}</span>
+        } @else {
+          <span><span aria-hidden="true">📄</span> {{ t('csvImport.dropZone.prompt') }}</span>
+        }
+      </div>
+      @if (projectsResult; as result) {
+      <div class="result-panel">
+        <div class="result-stats">
+          <span class="stat green">✓ {{ t('csvImport.result.projects', { count: result.projects_imported }) }}</span>
+          <span class="stat green">✓ {{ t('csvImport.result.tasks', { count: result.tasks_imported }) }}</span>
+          @if (result.skipped) { <span class="stat gray">⤳ {{ t('csvImport.result.skipped', { count: result.skipped }) }}</span> }
+          @if (result.errors_count) { <span class="stat red">✗ {{ t('csvImport.result.errors', { count: result.errors_count }) }}</span> }
+          <span class="stat muted">{{ t('csvImport.result.total', { count: result.rows_total }) }}</span>
+        </div>
+        @if (result.errors.length) {
+        <table class="errors-table">
+          <thead><tr><th>{{ t('csvImport.errorsTable.row') }}</th><th>{{ t('csvImport.errorsTable.project') }}</th><th>{{ t('csvImport.errorsTable.field') }}</th><th>{{ t('csvImport.errorsTable.error') }}</th></tr></thead>
+          <tbody>
+            @for (e of result.errors; track $index) {
+            <tr>
+              <td>{{ e.row }}</td><td>{{ e.company || '—' }}</td>
+              <td>{{ e.field || '—' }}</td><td class="err-msg">{{ projectErrorText(e) }}</td>
+            </tr>
+            }
+          </tbody>
+        </table>
+        @if (result.errors_count > result.errors.length) {
+          <p class="card-desc">{{ t('csvImport.result.errorsLimited', { shown: result.errors.length, count: result.errors_count }) }}</p>
+        }
+        }
+      </div>
+      }
+      @if (projectsFileError) { <div class="result-panel err-msg" role="alert">{{ projectsFileError }}</div> }
+    </div>
+    }
+
     <!-- Dane sprzedażowe -->
     <div class="import-card">
       <div class="ico-tile"><i class="ei ei-chart"></i></div>
@@ -254,7 +330,8 @@ import { localizedApiErrorMessage } from '../../../core/services/api-error.util'
         <tr *ngFor="let log of logs">
           <td><span class="type-badge" [class.type-leads]="log.import_type==='leads'"
                    [class.type-partners]="log.import_type==='partners'"
-                   [class.type-sales]="log.import_type==='sales'" [class.type-docs]="isDocImport(log.import_type)">{{log.import_type}}</span></td>
+                   [class.type-sales]="log.import_type==='sales'" [class.type-docs]="isDocImport(log.import_type)"
+                   [class.type-projects]="log.import_type==='projects'">{{log.import_type}}</span></td>
           <td class="filename">{{log.filename}}</td>
           <td class="num">{{log.rows_imported}} / {{log.rows_total}}</td>
           <td class="num" [class.has-errors]="log.rows_error > 0">{{log.rows_error}}</td>
@@ -278,7 +355,7 @@ import { localizedApiErrorMessage } from '../../../core/services/api-error.util'
     .import-cards { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:32px; }
     .field-list span.hint { background:color-mix(in srgb, #fef9c3 var(--tint-mix), var(--surface)); color:oklch(from #713f12 max(l, var(--text-min-l)) c h); cursor:help; border:1px dashed #fcd34d; }
     @media(max-width:720px) { .import-cards { grid-template-columns:1fr; } }
-    .import-card { background:var(--surface); border:none; border-radius:12px; box-shadow:var(--shadow-sm); padding:24px; display:flex; flex-direction:column; gap:12px; }
+    .import-card { min-width:0; background:var(--surface); border:none; border-radius:12px; box-shadow:var(--shadow-sm); padding:24px; display:flex; flex-direction:column; gap:12px; }
     .card-icon { font-size:28px; }
     .import-card h2 { font-size:16px; font-weight:700; margin:0; }
     .card-desc { font-size:12px; color:var(--gray-500); margin:0; line-height:1.5; }
@@ -300,7 +377,7 @@ import { localizedApiErrorMessage } from '../../../core/services/api-error.util'
     .stat.muted { background:var(--gray-50); color:var(--gray-500); }
     .errors-table { width:100%; border-collapse:collapse; font-size:12px; }
     .errors-table th { text-align:left; padding:4px 8px; color:var(--gray-400); font-weight:600; border-bottom:1px solid var(--gray-100); }
-    .errors-table td { padding:4px 8px; border-bottom:1px solid var(--gray-50); vertical-align:top; }
+    .errors-table td { overflow-wrap:anywhere; padding:4px 8px; border-bottom:1px solid var(--gray-50); vertical-align:top; }
     .err-msg { color:oklch(from #dc2626 max(l, var(--text-min-l)) c h); }
     .history-section { margin-top:8px; }
     .history-section h3 { font-size:16px; font-weight:700; margin:0 0 12px; }
@@ -312,6 +389,7 @@ import { localizedApiErrorMessage } from '../../../core/services/api-error.util'
     .type-partners { background:color-mix(in srgb, #dcfce7 var(--tint-mix), var(--surface)); color:oklch(from #166534 max(l, var(--text-min-l)) c h); }
     .type-sales { background:color-mix(in srgb, #fef3c7 var(--tint-mix), var(--surface)); color:oklch(from #92400e max(l, var(--text-min-l)) c h); }
     .type-docs { background:color-mix(in srgb, #f3e8ff var(--tint-mix), var(--surface)); color:oklch(from #6b21a8 max(l, var(--text-min-l)) c h); }
+    .type-projects { background:var(--gray-100); color:var(--gray-700); }
     .filename { font-size:12px; color:var(--gray-700); max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
     .num { text-align:right; }
     .has-errors { color:oklch(from #dc2626 max(l, var(--text-min-l)) c h); font-weight:700; }
@@ -351,7 +429,50 @@ export class CrmImportComponent implements OnInit {
   uploadingDocs     = false;
   docsResult: ImportResult | null = null;
 
-  downloadTemplate(type: 'leads' | 'partners' | 'documents') {
+  private projectsApi = inject(ProjectsApiService);
+  readonly canImportProjects = this.auth.hasFeature('projects');
+  projectConfig: ProjectConfig | null = null;
+  projectsResult: ProjectImportResult | null = null;
+  projectsFileError = '';
+  isDraggingProjects = false;
+  uploadingProjects  = false;
+
+  activeNames(items: { name: string; is_active: boolean }[] | undefined): string {
+    return (items ?? []).filter(item => item.is_active).map(item => item.name).join('|');
+  }
+
+  projectErrorText(e: ProjectImportError): string {
+    // Errors shared with the project card have their text next to other API errors.
+    for (const key of [`crm.csvImport.projectErrors.${e.code}`, `apiErrors.${e.code}`]) {
+      const text = this.transloco.translate(key, e.params ?? {});
+      if (text && text !== key) return text;
+    }
+    return e.error;
+  }
+
+  onDropProjects(event: DragEvent) {
+    event.preventDefault();
+    this.isDraggingProjects = false;
+    this.uploadProjectsFile(event.dataTransfer?.files?.[0]);
+  }
+
+  uploadProjectsFile(file: File | undefined) {
+    if (!file || this.uploadingProjects) return;
+    this.uploadingProjects = true;
+    this.projectsResult = null;
+    this.projectsFileError = '';
+    this.api.importProjectsCsv(file).subscribe({
+      next: r => { this.uploadingProjects = false; this.projectsResult = r; this.loadLogs(); this.cdr.markForCheck(); },
+      error: err => {
+        this.uploadingProjects = false;
+        this.projectsFileError = localizedApiErrorMessage(err?.error?.error, this.transloco)
+          || this.transloco.translate('crm.csvImport.messages.serverError');
+        this.cdr.markForCheck();
+      },
+    });
+  }
+
+  downloadTemplate(type: 'leads' | 'partners' | 'documents' | 'projects') {
     const token = this.auth.getAccessToken();
     const headers = token ? new HttpHeaders({ Authorization: 'Bearer ' + token }) : new HttpHeaders();
     this.http.get(`/api/crm/import/template/${type}`, { headers, responseType: 'blob' }).subscribe({
@@ -407,7 +528,15 @@ export class CrmImportComponent implements OnInit {
   }
 
   isDocImport(t: string): boolean { return t === 'documents'; }
-  ngOnInit() { this.loadLogs(); }
+  ngOnInit() {
+    this.loadLogs();
+    if (this.canImportProjects) {
+      this.projectsApi.getConfig().subscribe({
+        next: config => { this.projectConfig = config; this.cdr.markForCheck(); },
+        error: () => {}, // only the hints are missing then
+      });
+    }
+  }
 
   loadLogs() {
     this.api.getImportLogs().subscribe({

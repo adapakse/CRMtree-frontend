@@ -395,6 +395,10 @@
       "partners": {
         "title": "Partnerji"
       },
+      "projects": {
+        "description": "Ena vrstica je ena naloga. Ime projekta navedite v vsaki vrstici, preostali podatki projekta zadoščajo v prvi. Projekt z napako se sploh ne uvozi.",
+        "title": "Projekti z nalogami"
+      },
       "sales": {
         "description": "Podatki na ravni vrstic iz zunanjega prodajnega sistema na ravni Partner × Produkt × Mesec. Povezavo s prodajalcem samodejno vzpostavi CRM (skrbnik stranke pri partnerju).",
         "title": "Prodajni podatki"
@@ -412,6 +416,7 @@
       "error": "Napaka",
       "field": "Polje",
       "name": "Naziv",
+      "project": "Projekt",
       "row": "Vrstica"
     },
     "files": {
@@ -429,6 +434,7 @@
       "example": "npr.",
       "otherProducts": "drugo…",
       "partnerNumber": "ključ za povezavo s prodajnimi podatki",
+      "peopleSeparator": "e-poštni naslovi, ločeni z",
       "salesPartnerNumber": "ključ za povezavo s kartico partnerja v CRM",
       "tagsSeparator": "ločene z znakom"
     },
@@ -449,13 +455,39 @@
       "serverError": "Napaka strežnika",
       "templateDownloadFailed": "Predloge ni bilo mogoče prenesti."
     },
+    "projectErrors": {
+      "ACCESS_LEVEL_INVALID": "Neveljavna raven dostopa »{value}«. Navedite samo e-pošto ali email:read.",
+      "ASSIGNEE_NOT_MEMBER": "»{value}« ni v projektni ekipi. Osebo dodajte v stolpec z vlogo, npr. project_internal_participants.",
+      "COMPANY_NOT_FOUND": "Leada ali partnerja z davčno številko »{value}« ni ali pa nimate dostopa.",
+      "COMPLETED_NOT_DONE": "Datum dokončanja ima lahko samo dokončana naloga.",
+      "DATE_INVALID": "Neveljaven datum »{value}«. Uporabite LLLL-MM-DD.",
+      "END_DATE_BEFORE_START": "Končni datum je pred začetnim.",
+      "FIELD_VALUE_INVALID": "»{value}« ne ustreza temu polju.",
+      "MEMBER_TWO_ROLES": "»{value}« ima v tem projektu več kot eno vlogo. Oseba, ki uvaža, je vedno PM.",
+      "NOT_IN_DICTIONARY": "Vrednosti »{value}« ni v šifrantu. Na voljo: {allowed}.",
+      "PARENT_LOOP": "Naloga je nadrejena sama sebi.",
+      "PARENT_NOT_FOUND": "V tem projektu ni naloge s task_id »{value}«.",
+      "PROJECT_EXISTS": "Projekt s tem imenom že obstaja.",
+      "PROJECT_NAME_MISSING": "Manjka ime projekta, zato ni jasno, kateremu projektu pripada vrstica. Iz datoteke ni bilo nič uvoženo.",
+      "PROJECT_VALUE_CONFLICT": "Razlikuje se od vrstice {firstRow}. Podatki projekta morajo biti enaki v vseh vrsticah ali navedeni samo enkrat.",
+      "REQUIRED": "Vrednost je obvezna.",
+      "SAVE_FAILED": "Projekta ni bilo mogoče shraniti. Poskusite znova.",
+      "TASK_ID_REPEATED": "Ta task_id je že uporabljen v vrstici {firstRow}.",
+      "TIME_INVALID": "Neveljavna ura »{value}«. Uporabite HH:MM.",
+      "TIME_NEEDS_DATE": "Ura zahteva rok naloge.",
+      "TOO_LONG": "Besedilo je predolgo. Omejitev znakov: {max}.",
+      "USER_NOT_FOUND": "Aktivnega uporabnika »{value}« ni."
+    },
     "result": {
       "errors": "{count, plural, one {# napaka} two {# napaki} few {# napake} other {# napak}}",
+      "errorsLimited": "Prikazane so prve napake: {shown} od {count}. Popravite jih in znova uvozite datoteko.",
       "imported": "{count, plural, one {# uvožen} two {# uvožena} few {# uvoženi} other {# uvoženih}}",
+      "projects": "{count, plural, one {# projekt} two {# projekta} few {# projekti} other {# projektov}}",
       "skipped": "{count, plural, one {# preskočen} two {# preskočena} few {# preskočeni} other {# preskočenih}}",
+      "tasks": "{count, plural, one {# naloga} two {# nalogi} few {# naloge} other {# nalog}}",
       "total": "Skupaj: {count}"
     },
-    "subtitle": "Množično uvozite leade, partnerje in prodajne podatke iz datoteke CSV. Prenesite predlogo, jo izpolnite in naložite.",
+    "subtitle": "Množično uvozite leade, partnerje, dokumente, projekte in prodajne podatke iz datoteke CSV. Prenesite predlogo, jo izpolnite in naložite.",
     "title": "Uvoz CSV"
   },
   "customFields": {

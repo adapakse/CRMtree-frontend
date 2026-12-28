@@ -395,6 +395,10 @@
       "partners": {
         "title": "Partners"
       },
+      "projects": {
+        "description": "One row is one task. Give the project name in every row; the other project data is enough in the first one. A project with an error is not imported at all.",
+        "title": "Projects with tasks"
+      },
       "sales": {
         "description": "Row-level data from an external sales system at the Partner × Product × Month level. The link to the salesperson is made automatically by the CRM (the account owner of the partner).",
         "title": "Sales data"
@@ -412,6 +416,7 @@
       "error": "Error",
       "field": "Field",
       "name": "Name",
+      "project": "Project",
       "row": "Row"
     },
     "files": {
@@ -429,6 +434,7 @@
       "example": "e.g.",
       "otherProducts": "other…",
       "partnerNumber": "key linking to the sales data",
+      "peopleSeparator": "emails separated with",
       "salesPartnerNumber": "key linking to the Partner card in the CRM",
       "tagsSeparator": "separated by"
     },
@@ -449,13 +455,39 @@
       "serverError": "Server error",
       "templateDownloadFailed": "Couldn't download the template."
     },
+    "projectErrors": {
+      "ACCESS_LEVEL_INVALID": "Invalid access level “{value}”. Give just the email, or email:read.",
+      "ASSIGNEE_NOT_MEMBER": "“{value}” is not in the project team. Add them to a role column, e.g. project_internal_participants.",
+      "COMPANY_NOT_FOUND": "There is no lead or partner with tax ID “{value}”, or you have no access to it.",
+      "COMPLETED_NOT_DONE": "Only a task with a finished status can have a completion date.",
+      "DATE_INVALID": "Invalid date “{value}”. Use YYYY-MM-DD.",
+      "END_DATE_BEFORE_START": "The end date is earlier than the start date.",
+      "FIELD_VALUE_INVALID": "“{value}” does not fit this field.",
+      "MEMBER_TWO_ROLES": "“{value}” has more than one role in this project. The importing person is always a PM.",
+      "NOT_IN_DICTIONARY": "“{value}” is not in the dictionary. Available: {allowed}.",
+      "PARENT_LOOP": "The task is its own parent.",
+      "PARENT_NOT_FOUND": "This project has no task with task_id “{value}”.",
+      "PROJECT_EXISTS": "A project with this name already exists.",
+      "PROJECT_NAME_MISSING": "The project name is missing, so it is unclear which project the row belongs to. Nothing from the file was imported.",
+      "PROJECT_VALUE_CONFLICT": "Differs from row {firstRow}. Project data must be the same in every row or given only once.",
+      "REQUIRED": "A value is required.",
+      "SAVE_FAILED": "The project could not be saved. Try again.",
+      "TASK_ID_REPEATED": "This task_id is already used in row {firstRow}.",
+      "TIME_INVALID": "Invalid time “{value}”. Use HH:MM.",
+      "TIME_NEEDS_DATE": "The time needs the task’s due date.",
+      "TOO_LONG": "The text is too long. Character limit: {max}.",
+      "USER_NOT_FOUND": "There is no active user “{value}”."
+    },
     "result": {
       "errors": "{count, plural, one {# error} other {# errors}}",
+      "errorsLimited": "Showing the first {shown} of {count} errors. Fix them and import the file again.",
       "imported": "{count, plural, one {# imported} other {# imported}}",
+      "projects": "{count, plural, one {# project} other {# projects}}",
       "skipped": "{count, plural, one {# skipped} other {# skipped}}",
+      "tasks": "{count, plural, one {# task} other {# tasks}}",
       "total": "Total: {count}"
     },
-    "subtitle": "Import leads, partners and sales data in bulk from a CSV file. Download the template, fill it in and upload it.",
+    "subtitle": "Import leads, partners, documents, projects and sales data in bulk from a CSV file. Download the template, fill it in and upload it.",
     "title": "CSV import"
   },
   "customFields": {

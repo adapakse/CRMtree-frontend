@@ -97,6 +97,7 @@
       "crm_import_documents": "Dokumente aus CSV importiert",
       "crm_import_leads": "Leads aus CSV importiert",
       "crm_import_partners": "Partner aus CSV importiert",
+      "crm_import_projects": "Projekte aus CSV importiert",
       "crm_lead_archived": "Lead archiviert",
       "crm_lead_consent_update": "Einwilligung des Leads geändert",
       "crm_lead_converted": "Lead in Partner umgewandelt",

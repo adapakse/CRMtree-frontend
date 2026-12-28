@@ -395,6 +395,10 @@
       "partners": {
         "title": "Partnerzy"
       },
+      "projects": {
+        "description": "Jeden wiersz to jedno zadanie. Nazwę projektu podaj w każdym wierszu, a pozostałe dane projektu wystarczy w pierwszym. Projekt z błędem w ogóle nie jest importowany.",
+        "title": "Projekty z zadaniami"
+      },
       "sales": {
         "description": "Dane row-level z zewnętrznego systemu sprzedaży na poziomie Partner × Produkt × Miesiąc. Powiązanie z handlowcem realizowane automatycznie przez CRM (opiekun partnera).",
         "title": "Dane sprzedażowe"
@@ -412,6 +416,7 @@
       "error": "Błąd",
       "field": "Pole",
       "name": "Nazwa",
+      "project": "Projekt",
       "row": "Wiersz"
     },
     "files": {
@@ -429,6 +434,7 @@
       "example": "np.",
       "otherProducts": "inne…",
       "partnerNumber": "klucz łączący z danymi sprzedażowymi",
+      "peopleSeparator": "e-maile oddzielone",
       "salesPartnerNumber": "klucz łączący z kartą Partnera w CRM",
       "tagsSeparator": "oddzielone"
     },
@@ -449,13 +455,39 @@
       "serverError": "Błąd serwera",
       "templateDownloadFailed": "Nie udało się pobrać szablonu."
     },
+    "projectErrors": {
+      "ACCESS_LEVEL_INVALID": "Nieprawidłowy poziom dostępu „{value}”. Podaj sam e-mail albo e-mail:read.",
+      "ASSIGNEE_NOT_MEMBER": "„{value}” nie należy do zespołu projektu. Dopisz tę osobę do kolumny z rolą, np. project_internal_participants.",
+      "COMPANY_NOT_FOUND": "Nie ma leada ani partnera z NIP-em „{value}” albo nie masz do niego dostępu.",
+      "COMPLETED_NOT_DONE": "Datę ukończenia można podać tylko dla zadania w statusie zakończonym.",
+      "DATE_INVALID": "Nieprawidłowa data „{value}”. Podaj ją jako RRRR-MM-DD.",
+      "END_DATE_BEFORE_START": "Data zakończenia jest wcześniejsza niż data początku.",
+      "FIELD_VALUE_INVALID": "Wartość „{value}” nie pasuje do tego pola.",
+      "MEMBER_TWO_ROLES": "„{value}” ma w tym projekcie więcej niż jedną rolę. Osoba importująca zawsze jest PM-em.",
+      "NOT_IN_DICTIONARY": "Wartości „{value}” nie ma w słowniku. Dostępne: {allowed}.",
+      "PARENT_LOOP": "Zadanie jest nadrzędne samo dla siebie.",
+      "PARENT_NOT_FOUND": "W tym projekcie nie ma zadania o task_id „{value}”.",
+      "PROJECT_EXISTS": "Projekt o tej nazwie już istnieje.",
+      "PROJECT_NAME_MISSING": "Brak nazwy projektu, więc nie wiadomo, do którego projektu należy wiersz. Nic z pliku nie zostało zaimportowane.",
+      "PROJECT_VALUE_CONFLICT": "Inna wartość niż w wierszu {firstRow}. Dane projektu muszą być takie same w każdym wierszu albo podane tylko raz.",
+      "REQUIRED": "Wartość jest wymagana.",
+      "SAVE_FAILED": "Nie udało się zapisać projektu. Spróbuj ponownie.",
+      "TASK_ID_REPEATED": "Ten task_id jest już w wierszu {firstRow}.",
+      "TIME_INVALID": "Nieprawidłowa godzina „{value}”. Podaj ją jako GG:MM.",
+      "TIME_NEEDS_DATE": "Godzina wymaga podania terminu zadania.",
+      "TOO_LONG": "Tekst jest za długi. Limit znaków: {max}.",
+      "USER_NOT_FOUND": "Nie ma aktywnego użytkownika „{value}”."
+    },
     "result": {
       "errors": "{count, plural, one {# błąd} few {# błędy} many {# błędów} other {# błędu}}",
+      "errorsLimited": "Pokazano pierwsze błędy: {shown} z {count}. Popraw je i zaimportuj plik ponownie.",
       "imported": "{count, plural, one {# zaimportowany} few {# zaimportowane} many {# zaimportowanych} other {# zaimportowanego}}",
+      "projects": "{count, plural, one {# projekt} few {# projekty} many {# projektów} other {# projektu}}",
       "skipped": "{count, plural, one {# pominięty} few {# pominięte} many {# pominiętych} other {# pominiętego}}",
+      "tasks": "{count, plural, one {# zadanie} few {# zadania} many {# zadań} other {# zadania}}",
       "total": "Razem: {count}"
     },
-    "subtitle": "Importuj leady, partnerów i dane sprzedażowe zbiorczo z pliku CSV. Pobierz szablon, wypełnij i prześlij.",
+    "subtitle": "Importuj leady, partnerów, dokumenty, projekty i dane sprzedażowe zbiorczo z pliku CSV. Pobierz szablon, wypełnij i prześlij.",
     "title": "Import CSV"
   },
   "customFields": {

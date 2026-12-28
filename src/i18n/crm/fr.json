@@ -395,6 +395,10 @@
       "partners": {
         "title": "Partenaires"
       },
+      "projects": {
+        "description": "Une ligne correspond à une tâche. Indiquez le nom du projet sur chaque ligne ; les autres données du projet suffisent sur la première. Un projet avec une erreur n’est pas importé du tout.",
+        "title": "Projets avec tâches"
+      },
       "sales": {
         "description": "Données détaillées (row-level) issues du système de vente externe, au niveau Partenaire × Produit × Mois. Le rattachement au commercial est effectué automatiquement par le CRM (responsable de compte du partenaire).",
         "title": "Données de vente"
@@ -412,6 +416,7 @@
       "error": "Erreur",
       "field": "Champ",
       "name": "Nom",
+      "project": "Projet",
       "row": "Ligne"
     },
     "files": {
@@ -429,6 +434,7 @@
       "example": "p. ex.",
       "otherProducts": "autres…",
       "partnerNumber": "clé de liaison avec les données de vente",
+      "peopleSeparator": "e-mails séparés par",
       "salesPartnerNumber": "clé de liaison avec la fiche Partenaire dans le CRM",
       "tagsSeparator": "séparés par"
     },
@@ -449,13 +455,39 @@
       "serverError": "Erreur du serveur",
       "templateDownloadFailed": "Impossible de télécharger le modèle."
     },
+    "projectErrors": {
+      "ACCESS_LEVEL_INVALID": "Niveau d’accès non valide « {value} ». Indiquez seulement l’e-mail ou email:read.",
+      "ASSIGNEE_NOT_MEMBER": "« {value} » ne fait pas partie de l’équipe. Ajoutez la personne à une colonne de rôle, p. ex. project_internal_participants.",
+      "COMPANY_NOT_FOUND": "Aucun lead ni partenaire avec le numéro fiscal « {value} », ou vous n’y avez pas accès.",
+      "COMPLETED_NOT_DONE": "Seule une tâche terminée peut avoir une date d’achèvement.",
+      "DATE_INVALID": "Date non valide « {value} ». Utilisez AAAA-MM-JJ.",
+      "END_DATE_BEFORE_START": "La date de fin est antérieure à la date de début.",
+      "FIELD_VALUE_INVALID": "« {value} » ne convient pas à ce champ.",
+      "MEMBER_TWO_ROLES": "« {value} » a plusieurs rôles dans ce projet. La personne qui importe est toujours PM.",
+      "NOT_IN_DICTIONARY": "« {value} » ne figure pas dans le dictionnaire. Disponibles : {allowed}.",
+      "PARENT_LOOP": "La tâche est sa propre tâche parente.",
+      "PARENT_NOT_FOUND": "Ce projet n’a aucune tâche avec le task_id « {value} ».",
+      "PROJECT_EXISTS": "Un projet portant ce nom existe déjà.",
+      "PROJECT_NAME_MISSING": "Le nom du projet manque, on ne sait donc pas à quel projet appartient la ligne. Rien n’a été importé du fichier.",
+      "PROJECT_VALUE_CONFLICT": "Différent de la ligne {firstRow}. Les données du projet doivent être identiques sur chaque ligne ou indiquées une seule fois.",
+      "REQUIRED": "Une valeur est obligatoire.",
+      "SAVE_FAILED": "Impossible d’enregistrer le projet. Réessayez.",
+      "TASK_ID_REPEATED": "Ce task_id est déjà utilisé à la ligne {firstRow}.",
+      "TIME_INVALID": "Heure non valide « {value} ». Utilisez HH:MM.",
+      "TIME_NEEDS_DATE": "L’heure nécessite l’échéance de la tâche.",
+      "TOO_LONG": "Le texte est trop long. Limite de caractères : {max}.",
+      "USER_NOT_FOUND": "Aucun utilisateur actif « {value} »."
+    },
     "result": {
       "errors": "{count, plural, one {# erreur} other {# erreurs}}",
+      "errorsLimited": "Affichage des {shown} premières erreurs sur {count}. Corrigez-les et importez de nouveau le fichier.",
       "imported": "{count, plural, one {# importé} other {# importés}}",
+      "projects": "{count, plural, one {# projet} other {# projets}}",
       "skipped": "{count, plural, one {# ignoré} other {# ignorés}}",
+      "tasks": "{count, plural, one {# tâche} other {# tâches}}",
       "total": "Total : {count}"
     },
-    "subtitle": "Importez en masse des leads, des partenaires et des données de vente depuis un fichier CSV. Téléchargez le modèle, remplissez-le et envoyez-le.",
+    "subtitle": "Importez en masse des leads, des partenaires, des documents, des projets et des données de vente depuis un fichier CSV. Téléchargez le modèle, remplissez-le et envoyez-le.",
     "title": "Import CSV"
   },
   "customFields": {
