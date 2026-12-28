@@ -28,6 +28,7 @@ import { LinkedProjectTasksComponent } from '../../../shared/components/linked-p
 import { CustomFieldsComponent } from '../../../shared/components/custom-fields/custom-fields.component';
 import { CalendarEntry, activityCalendarEntry } from '../../../shared/utils/calendar-export.util';
 import { PhoneCallSimulatorComponent } from '../../../shared/components/phone-call-simulator/phone-call-simulator.component';
+import { CallTranscriptsComponent } from '../../../shared/components/call-transcripts/call-transcripts.component';
 import { PbxService } from '../../../core/services/pbx.service';
 import { formatAddressDisplay, formatAddressListDisplay, countExtraAddresses, isSameMailboxAddress, decodeAddressEntities, takeTypedAddresses } from '../../../shared/utils/email-address.util';
 import { trimEdgeEmptyHtml, softenNonBreakingSpaces } from '../../../shared/utils/email-body.util';
@@ -68,7 +69,7 @@ interface WhatsappConvUiState {
 @Component({
   selector: 'wt-crm-lead-detail',
   standalone: true,
-  imports: [ActivateDirective, PhonePipe, CommonModule, RouterModule, FormsModule, PhoneInputComponent, ActTypeIconComponent, ContactBlockComponent, ActivityCountBadgeComponent, PhoneCallSimulatorComponent, QuillModule,
+  imports: [ActivateDirective, PhonePipe, CommonModule, RouterModule, FormsModule, PhoneInputComponent, ActTypeIconComponent, ContactBlockComponent, ActivityCountBadgeComponent, CallTranscriptsComponent, PhoneCallSimulatorComponent, QuillModule,
             AddToCalendarComponent, LinkedProjectTasksComponent, EntityAttachmentsComponent, PendingAttachmentsComponent, CustomFieldsComponent, WhatsappTemplatePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent, PersonConsentsComponent, TenantDefaultLabelPipe],
   providers: [EmailOauthListenerService, provideTranslocoScope('crm')],
   template: `
@@ -281,6 +282,7 @@ interface WhatsappConvUiState {
         <button class="tab-btn" [class.active]="midTab==='whatsapp'" (click)="openWhatsappTab()">WhatsApp</button>
         <button class="tab-btn" *ngIf="hasPbxFeature" [class.active]="midTab==='sms'" (click)="openSmsTab()">SMS</button>
         <button class="tab-btn" [class.active]="midTab==='calls'" (click)="midTab='calls'">{{ t('activity.tabs.calls') }}</button>
+        <button class="tab-btn" *ngIf="hasPbxFeature" [class.active]="midTab==='transcripts'" (click)="midTab='transcripts'">{{ t('callTranscripts.title') }}</button>
         <button class="tab-btn" [class.active]="midTab==='meetings'" (click)="midTab='meetings'">{{ t('activity.tabs.meetings') }}</button>
       </div>
 
@@ -288,7 +290,7 @@ interface WhatsappConvUiState {
       <div *ngIf="midTab==='attachments'" style="flex:1;overflow-y:auto;min-height:0">
         <wt-entity-attachments sourceType="lead" [sourceId]="lead.id" [aggregate]="true" (sourceOpened)="openAttachmentSource($event)"></wt-entity-attachments>
       </div>
-      <div *ngIf="midTab!=='attachments' && midTab!=='emails' && midTab!=='whatsapp' && midTab!=='sms'" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:0">
+      <div *ngIf="midTab!=='attachments' && midTab!=='emails' && midTab!=='whatsapp' && midTab!=='sms' && midTab!=='transcripts'" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:0">
         <div style="display:flex;justify-content:flex-end;margin-bottom:12px">
           <button class="btn btn-p btn-sm" *ngIf="canEdit" (click)="openNewActivityForm()">+ {{ t('activity.add') }}</button>
         </div>
@@ -308,29 +310,11 @@ interface WhatsappConvUiState {
           <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));gap:8px;align-items:start">
             <label style="font-size:12px;color:var(--gray-500);font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('activity.form.dueDate') }}
               <div style="position:relative">
-                <div *ngIf="actDueDateOpen" style="position:fixed;inset:0;z-index:99" (click)="actDueDateOpen=false"></div>
-                <button type="button" class="act-input"
-                        style="display:flex;align-items:center;gap:4px;width:100%;text-align:left;cursor:pointer;background:var(--surface)"
-                        (click)="actDueDateOpen=!actDueDateOpen">
-                  <span style="flex:1;font-size:12px" [style.color]="actDueDatePreset ? 'var(--ink-strong)' : 'var(--gray-400)'">
-                    {{actDueDateSelectedLabel || t('activity.dueDate.none')}}
-                  </span>
-                  <span style="font-size:10px;color:var(--gray-400)">{{actDueDateOpen ? '▲' : '▾'}}</span>
-                </button>
-                <div *ngIf="actDueDateOpen"
-                     style="position:absolute;top:calc(100% + 4px);left:0;min-width:200px;background:var(--surface);border:1px solid var(--gray-200);border-radius:12px;box-shadow:var(--shadow);z-index:100;overflow:hidden">
-                  <div *ngFor="let p of computedDueDatePresets"
-                       style="padding:8px 12px;font-size:12px;cursor:pointer;border-bottom:1px solid var(--gray-100);white-space:nowrap"
-                       [style.background]="actDueDatePreset===p.value ? 'color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface))' : 'var(--surface)'"
-                       [style.color]="actDueDatePreset===p.value ? 'var(--orange-text)' : 'var(--gray-700)'"
-                       [style.fontWeight]="actDueDatePreset===p.value ? '600' : '400'"
-                       (mousedown)="selectDueDatePreset(p.value)">{{p.label}}</div>
-                  <div style="padding:8px 12px;font-size:12px;cursor:pointer;white-space:nowrap"
-                       [style.background]="actDueDatePreset==='custom' ? 'color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface))' : 'var(--surface)'"
-                       [style.color]="actDueDatePreset==='custom' ? 'var(--orange-text)' : 'var(--gray-700)'"
-                       [style.fontWeight]="actDueDatePreset==='custom' ? '600' : '400'"
-                       (mousedown)="selectDueDatePreset('custom')"><i class="ei ei-calendar"></i> {{ t('activity.customDate') }}</div>
-                </div>
+                <select class="act-input" style="font-size:12px;width:100%" [ngModel]="actDueDatePreset" (ngModelChange)="$event ? selectDueDatePreset($event) : clearDueDate()">
+                  <option value="">{{ t('activity.dueDate.none') }}</option>
+                  <option *ngFor="let p of computedDueDatePresets" [value]="p.value">{{p.label}}</option>
+                  <option value="custom">{{ t('activity.customDate') }}</option>
+                </select>
               </div>
               <div *ngIf="actDueDatePreset && actDueDatePreset!=='custom' && actForm.type!=='task'" style="display:flex;align-items:center;gap:4px;margin-top:2px">
                 <input type="time" [(ngModel)]="actDueDateHour" (change)="setActDueDateHour(actDueDateHour)" class="act-input" style="width:96px;font-size:12px">
@@ -509,9 +493,9 @@ interface WhatsappConvUiState {
             <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.to') }}
               <div class="participant-chips" [class.fi-err]="emailSubmitted && !emailForm.recipientList?.length">
                 <span *ngFor="let r of emailForm.recipientList; let i=index" class="participant-chip">{{r}}<button (click)="emailForm.recipientList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
-                <input class="participant-input" [(ngModel)]="recipientQuery" (input)="onRecipientInput()" (keydown.enter)="addRecipient()" (keydown.Tab)="addRecipient()" (blur)="addRecipient(); showRecipientSug=false" [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
+                <input #recipientQueryEl class="participant-input" [(ngModel)]="recipientQuery" (input)="onRecipientInput()" (focus)="onRecipientInput()" (keydown.enter)="recipientQuery = recipientQueryEl.value; addRecipient(); recipientQueryEl.value = recipientQuery" (keydown.Tab)="recipientQuery = recipientQueryEl.value; addRecipient(); recipientQueryEl.value = recipientQuery" (blur)="recipientQuery = recipientQueryEl.value; addRecipient(); recipientQueryEl.value = recipientQuery; showRecipientSug=false" [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
                 <div *ngIf="showRecipientSug" class="suggest-dropdown">
-                  <div *ngFor="let s of recipientSuggestions" class="suggest-item" (mousedown)="pickRecipientSug(s)"><span style="font-weight:600">{{s.name||s.email}}</span><span style="color:var(--gray-400);font-size:10px;margin-left:4px">{{s.name ? s.email : ''}}</span></div>
+                  <div *ngFor="let s of recipientSuggestions" class="suggest-item" (mousedown)="pickRecipientSug(s)"><span style="font-weight:600">{{s.name||s.email}}</span><span style="color:var(--gray-400);font-size:10px;margin-left:4px">{{s.name && s.name!==s.email ? s.email : ''}}</span></div>
                 </div>
               </div>
               @if (emailSubmitted && !emailForm.recipientList?.length) { <span class="ferr">{{ t('fieldErrors.recipients') }}</span> }
@@ -519,9 +503,9 @@ interface WhatsappConvUiState {
             <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.cc') }}
               <div class="participant-chips">
                 <span *ngFor="let r of emailForm.ccList; let i=index" class="participant-chip">{{r}}<button (click)="emailForm.ccList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
-                <input class="participant-input" [(ngModel)]="ccQuery" (input)="onCcInput()" (keydown.enter)="addCc()" (keydown.Tab)="addCc()" (blur)="addCc(); showCcSug=false" [placeholder]="t('email.placeholders.cc')" autocomplete="off">
+                <input #ccQueryEl class="participant-input" [(ngModel)]="ccQuery" (input)="onCcInput()" (focus)="onCcInput()" (keydown.enter)="ccQuery = ccQueryEl.value; addCc(); ccQueryEl.value = ccQuery" (keydown.Tab)="ccQuery = ccQueryEl.value; addCc(); ccQueryEl.value = ccQuery" (blur)="ccQuery = ccQueryEl.value; addCc(); ccQueryEl.value = ccQuery; showCcSug=false" [placeholder]="t('email.placeholders.cc')" autocomplete="crm-cc">
                 <div *ngIf="showCcSug" class="suggest-dropdown">
-                  <div *ngFor="let s of ccSuggestions" class="suggest-item" (mousedown)="pickCcSug(s)"><span style="font-weight:600">{{s.name||s.email}}</span><span style="color:var(--gray-400);font-size:10px;margin-left:4px">{{s.name ? s.email : ''}}</span></div>
+                  <div *ngFor="let s of ccSuggestions" class="suggest-item" (mousedown)="pickCcSug(s)"><span style="font-weight:600">{{s.name||s.email}}</span><span style="color:var(--gray-400);font-size:10px;margin-left:4px">{{s.name && s.name!==s.email ? s.email : ''}}</span></div>
                 </div>
               </div>
             </label>
@@ -616,14 +600,14 @@ interface WhatsappConvUiState {
                 <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.to') }}
                   <div class="participant-chips" [class.fi-err]="inlineReplySubmitted && !inlineReplyForm.recipientList?.length">
                     <span *ngFor="let r of inlineReplyForm.recipientList; let i=index" class="participant-chip">{{r}}<button (click)="inlineReplyForm.recipientList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
-                    <input class="participant-input" [(ngModel)]="inlineReplyRecipientQuery" (keydown.enter)="addInlineReplyRecipient()" (keydown.Tab)="addInlineReplyRecipient()" (blur)="addInlineReplyRecipient()" [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
+                    <input #inlineReplyRecipientQueryEl class="participant-input" [(ngModel)]="inlineReplyRecipientQuery" (keydown.enter)="inlineReplyRecipientQuery = inlineReplyRecipientQueryEl.value; addInlineReplyRecipient(); inlineReplyRecipientQueryEl.value = inlineReplyRecipientQuery" (keydown.Tab)="inlineReplyRecipientQuery = inlineReplyRecipientQueryEl.value; addInlineReplyRecipient(); inlineReplyRecipientQueryEl.value = inlineReplyRecipientQuery" (blur)="inlineReplyRecipientQuery = inlineReplyRecipientQueryEl.value; addInlineReplyRecipient(); inlineReplyRecipientQueryEl.value = inlineReplyRecipientQuery" [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
                   </div>
                   @if (inlineReplySubmitted && !inlineReplyForm.recipientList?.length) { <span class="ferr">{{ t('fieldErrors.recipients') }}</span> }
                 </label>
                 <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.cc') }}
                   <div class="participant-chips">
                     <span *ngFor="let r of inlineReplyForm.ccList; let i=index" class="participant-chip">{{r}}<button (click)="inlineReplyForm.ccList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
-                    <input class="participant-input" [(ngModel)]="inlineReplyCcQuery" (keydown.enter)="addInlineReplyCc()" (keydown.Tab)="addInlineReplyCc()" (blur)="addInlineReplyCc()" [placeholder]="t('email.placeholders.cc')" autocomplete="off">
+                    <input #inlineReplyCcQueryEl class="participant-input" [(ngModel)]="inlineReplyCcQuery" (keydown.enter)="inlineReplyCcQuery = inlineReplyCcQueryEl.value; addInlineReplyCc(); inlineReplyCcQueryEl.value = inlineReplyCcQuery" (keydown.Tab)="inlineReplyCcQuery = inlineReplyCcQueryEl.value; addInlineReplyCc(); inlineReplyCcQueryEl.value = inlineReplyCcQuery" (blur)="inlineReplyCcQuery = inlineReplyCcQueryEl.value; addInlineReplyCc(); inlineReplyCcQueryEl.value = inlineReplyCcQuery" [placeholder]="t('email.placeholders.cc')" autocomplete="crm-cc">
                   </div>
                 </label>
                 <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.subject') }}
@@ -789,6 +773,9 @@ interface WhatsappConvUiState {
       </div>
 
       <!-- SMS tab -->
+      <div *ngIf="midTab==='transcripts'" style="flex:1;overflow-y:auto;min-height:0;padding:16px">
+        <wt-call-transcripts entityType="lead" [entityId]="lead.id"></wt-call-transcripts>
+      </div>
       <div *ngIf="midTab==='sms'" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px">
 
         <div *ngIf="smsThreadError" class="lead-note lead-note-warn" style="font-size:14px;padding:12px 16px">
@@ -1097,7 +1084,7 @@ interface WhatsappConvUiState {
             <span *ngFor="let r of msgModalForm.recipientList; let i=index" class="participant-chip">
               {{r}}<button (click)="msgModalForm.recipientList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button>
             </span>
-            <input class="participant-input" [(ngModel)]="msgModalRecipientQuery"
+            <input #msgModalRecipientQueryEl class="participant-input" [(ngModel)]="msgModalRecipientQuery"
                    (keydown.enter)="pushMsgRecipient()" (keydown.Tab)="pushMsgRecipient()" (blur)="pushMsgRecipient()"
                    [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
           </div>
@@ -1110,9 +1097,9 @@ interface WhatsappConvUiState {
             <span *ngFor="let r of msgModalForm.ccList; let i=index" class="participant-chip">
               {{r}}<button (click)="msgModalForm.ccList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button>
             </span>
-            <input class="participant-input" [(ngModel)]="msgModalCcQuery"
+            <input #msgModalCcQueryEl class="participant-input" [(ngModel)]="msgModalCcQuery"
                    (keydown.enter)="pushMsgCc()" (keydown.Tab)="pushMsgCc()" (blur)="pushMsgCc()"
-                   [placeholder]="t('email.placeholders.cc')" autocomplete="off">
+                   [placeholder]="t('email.placeholders.cc')" autocomplete="crm-cc">
           </div>
         </label>
         <!-- Temat -->
@@ -2346,6 +2333,7 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
   get filteredActivities(): any[] {
     const all = (this.lead?.activities || [])
       .filter((a: any) => a.type !== 'email')
+      .filter((a: any) => !(this.hasPbxFeature && a.is_softphone_call)) // these are in the transcripts tab
       .sort((a: any, b: any) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime());
     switch (this.midTab) {
       case 'notes':    return all.filter((a: any) => a.type === 'note');
@@ -2574,7 +2562,13 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
     setTimeout(() => document.getElementById('crm-activity-' + file.source_id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
   }
 
-  midTab: 'attachments' | 'all' | 'tasks' | 'notes' | 'emails' | 'whatsapp' | 'sms' | 'calls' | 'meetings' = this.route.snapshot.queryParamMap.keys.some(key => key.startsWith('attachments_')) ? 'attachments' : 'all';
+  midTab: 'attachments' | 'all' | 'tasks' | 'notes' | 'emails' | 'whatsapp' | 'sms' | 'calls' | 'meetings' | 'transcripts' = this.initialTab();
+
+  private initialTab(): 'attachments' | 'transcripts' | 'all' {
+    const query = this.route.snapshot.queryParamMap;
+    if (query.keys.some(key => key.startsWith('attachments_'))) return 'attachments';
+    return query.get('tab') === 'transcripts' && this.auth.hasFeature('pbx') ? 'transcripts' : 'all';
+  }
 
   // ── SMS — same PBX account/PAT as telephony. Local log, synced on demand
   // (no webhook from ip-pbx.eu for incoming SMS) — grouped into one
@@ -3295,11 +3289,10 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
 
   onRecipientInput(): void {
     const q = this.recipientQuery.toLowerCase();
-    if (q.length < 2) { this.showRecipientSug = false; return; }
     this.recipientSuggestions = this.allSuggestions.filter(
       s => (s.email.toLowerCase().includes(q) || (s.name||'').toLowerCase().includes(q))
         && !this.emailForm.recipientList.includes(s.email)
-    ).slice(0, 6);
+    ).slice(0, 50);
     this.showRecipientSug = this.recipientSuggestions.length > 0;
     this.cdr.markForCheck();
   }
@@ -3324,11 +3317,10 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
 
   onCcInput(): void {
     const q = this.ccQuery.toLowerCase();
-    if (q.length < 2) { this.showCcSug = false; return; }
     this.ccSuggestions = this.allSuggestions.filter(
       s => (s.email.toLowerCase().includes(q) || (s.name||'').toLowerCase().includes(q))
         && !this.emailForm.ccList.includes(s.email)
-    ).slice(0, 6);
+    ).slice(0, 50);
     this.showCcSug = this.ccSuggestions.length > 0;
     this.cdr.markForCheck();
   }
@@ -4722,6 +4714,10 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
         label: lbl, from: before.label || before.value || '—', to: after.label || after.value || '—',
       });
     }
+    if (a === 'crm_lead_owner_changed') {
+      const none = this.transloco.translate('crm.history.emptyValue');
+      return this.transloco.translate('crm.history.ownerChanged', { from: before.assigned_to_name || none, to: after.assigned_to_name || none });
+    }
     if (a === 'crm_activity_create') return this.transloco.translate('crm.history.activityAdded', { title: after.title || '' });
     if (a === 'crm_activity_close')  return this.transloco.translate('crm.history.activityClosed', { title: after.title || '' });
     if (a === 'crm_activity_update') return this.transloco.translate('crm.history.activityUpdated', { title: after.title || '' });
@@ -4770,6 +4766,8 @@ export class CrmLeadDetailComponent implements OnInit, OnDestroy {
     if (val === null || val === undefined || val === '') return emptyValue;
     if (typeof val === 'boolean') return this.transloco.translate(val ? 'crm.history.yes' : 'crm.history.no');
     if (Array.isArray(val)) return val.length ? val.join(', ') : emptyValue;
+    // Older entries stored the salesperson as an id: show the name when we know the user.
+    if (key === 'assigned_to') return this.crmUsers.find((u: any) => u.id === val)?.display_name || String(val);
     if (key === 'stage') return this.stageLabel(val);
     if (typeof val === 'string' && val.length > 60) return val.substring(0, 57) + '…';
     return String(val);

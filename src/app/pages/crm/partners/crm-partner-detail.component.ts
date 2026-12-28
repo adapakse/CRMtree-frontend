@@ -8,6 +8,7 @@ import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { finalize, catchError, switchMap } from 'rxjs/operators';
 import { forkJoin, of, Subscription } from 'rxjs';
+import { toLocalMonth } from '../../../shared/utils/period-dates';
 import { CrmApiService, Partner, PartnerActivity, OnboardingTask, PARTNER_STATUS_LABELS, PartnerStatus, CrmUser, PartnerGroup, LeadContact, LinkedDocument, GmailSendResult, EmailStatus, ChurnPartner, ConsentValue, ConsentType, GmailThreadResponse, WhatsappHistoryEntry, WhatsappTemplateSelection, SmsConversation } from '../../../core/services/crm-api.service';
 import { AuthService } from '../../../core/auth/auth.service';
 import { AppSettingsService } from '../../../core/services/app-settings.service';
@@ -30,6 +31,7 @@ import { isWhatsappWindowOpen } from '../../../shared/utils/whatsapp-window.util
 import { WhatsappTemplatePickerComponent } from '../../../shared/components/whatsapp-template-picker/whatsapp-template-picker.component';
 import { EMAIL_PROVIDERS, EmailProviderKey } from '../../../core/config/email-providers.config';
 import { EmailOauthListenerService } from '../../../core/services/email-oauth-listener.service';
+import { CallTranscriptsComponent } from '../../../shared/components/call-transcripts/call-transcripts.component';
 import { PbxService } from '../../../core/services/pbx.service';
 import { QuillModule } from 'ngx-quill';
 import { PersonConsentsComponent } from '../../../shared/components/person-consents/person-consents.component';
@@ -60,8 +62,8 @@ interface WhatsappConvUiState {
 
 function getMonthRange(preset: string): { from: string; to: string } {
   const now = new Date();
-  const cur = now.toISOString().substring(0, 7);
-  const shift = (n: number) => { const d = new Date(now.getFullYear(), now.getMonth() + n, 1); return d.toISOString().substring(0, 7); };
+  const cur = toLocalMonth(now);
+  const shift = (n: number) => toLocalMonth(new Date(now.getFullYear(), now.getMonth() + n, 1));
   switch (preset) {
     case '1m':  return { from: cur, to: cur };
     case '3m':  return { from: shift(-3), to: cur };
@@ -74,7 +76,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
 @Component({
   selector: 'wt-crm-partner-detail',
   standalone: true,
-  imports: [ActivateDirective, PhonePipe, CommonModule, RouterModule, FormsModule, PhoneInputComponent, ActivityCountBadgeComponent, ActTypeIconComponent, ContactBlockComponent, QuillModule,
+  imports: [ActivateDirective, PhonePipe, CommonModule, RouterModule, FormsModule, PhoneInputComponent, ActivityCountBadgeComponent, CallTranscriptsComponent, ActTypeIconComponent, ContactBlockComponent, QuillModule,
             AddToCalendarComponent, LinkedProjectTasksComponent, EntityAttachmentsComponent, PendingAttachmentsComponent, CustomFieldsComponent, WhatsappTemplatePickerComponent, TranslocoDirective, TranslocoPipe, FormErrorSummaryComponent, PersonConsentsComponent, TenantDefaultLabelPipe],
   providers: [EmailOauthListenerService, provideTranslocoScope('crm')],
   template: `
@@ -479,6 +481,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
         <button class="tab-btn" [class.active]="midTab==='whatsapp'" (click)="openWhatsappTab()">WhatsApp</button>
         <button class="tab-btn" *ngIf="hasPbxFeature" [class.active]="midTab==='sms'" (click)="openSmsTab()" style="justify-content:center">SMS</button>
         <button class="tab-btn" [class.active]="midTab==='calls'" (click)="midTab='calls'">{{ t('activity.tabs.calls') }}</button>
+        <button class="tab-btn" *ngIf="hasPbxFeature" [class.active]="midTab==='transcripts'" (click)="midTab='transcripts'">{{ t('callTranscripts.title') }}</button>
         <button class="tab-btn" [class.active]="midTab==='meetings'" (click)="midTab='meetings'">{{ t('activity.tabs.meetings') }}</button>
       </div>
 
@@ -486,7 +489,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
       <div *ngIf="midTab==='attachments'" style="flex:1;overflow-y:auto;min-height:0">
         <wt-entity-attachments sourceType="partner" [sourceId]="pid" [aggregate]="true" (sourceOpened)="openAttachmentSource($event)"></wt-entity-attachments>
       </div>
-      <div *ngIf="midTab!=='attachments' && midTab!=='emails' && midTab!=='whatsapp' && midTab!=='sms'" style="overflow-y:auto;flex:1;padding:12px;display:flex;flex-direction:column;gap:8px">
+      <div *ngIf="midTab!=='attachments' && midTab!=='emails' && midTab!=='whatsapp' && midTab!=='sms' && midTab!=='transcripts'" style="overflow-y:auto;flex:1;padding:12px;display:flex;flex-direction:column;gap:8px">
         <div style="display:flex;justify-content:flex-end">
           <button class="btn btn-p btn-sm" *ngIf="canEdit" (click)="openNewActivityForm()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> {{ t('activity.add') }}</button>
         </div>
@@ -506,29 +509,11 @@ function getMonthRange(preset: string): { from: string; to: string } {
           <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));gap:6px;align-items:start">
             <label style="font-size:12px;color:var(--gray-400);font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('activity.form.dueDate') }}
               <div style="position:relative">
-                <div *ngIf="actDueDateOpen" style="position:fixed;inset:0;z-index:99" (click)="actDueDateOpen=false"></div>
-                <button type="button" class="act-input"
-                        style="display:flex;align-items:center;gap:4px;width:100%;text-align:left;cursor:pointer;background:var(--surface);padding:4px 8px"
-                        (click)="actDueDateOpen=!actDueDateOpen">
-                  <span style="flex:1;font-size:12px" [style.color]="actDueDatePreset ? 'var(--ink-strong)' : 'var(--gray-400)'">
-                    {{actDueDateSelectedLabel || t('activity.dueDate.none')}}
-                  </span>
-                  <span style="font-size:10px;color:var(--gray-400)">{{actDueDateOpen ? '▲' : '▾'}}</span>
-                </button>
-                <div *ngIf="actDueDateOpen"
-                     style="position:absolute;top:calc(100% + 2px);left:0;min-width:200px;background:var(--surface);border:1px solid var(--gray-300);border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.14);z-index:100;overflow:hidden">
-                  <div *ngFor="let p of computedDueDatePresets"
-                       style="padding:8px 12px;font-size:12px;cursor:pointer;border-bottom:1px solid var(--gray-100);white-space:nowrap"
-                       [style.background]="actDueDatePreset===p.value ? 'color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface))' : 'var(--surface)'"
-                       [style.color]="actDueDatePreset===p.value ? 'var(--orange-text)' : 'var(--gray-700)'"
-                       [style.fontWeight]="actDueDatePreset===p.value ? '600' : '400'"
-                       (mousedown)="selectDueDatePreset(p.value)">{{p.label}}</div>
-                  <div style="padding:8px 12px;font-size:12px;cursor:pointer;white-space:nowrap"
-                       [style.background]="actDueDatePreset==='custom' ? 'color-mix(in srgb, #E6F4EA var(--tint-mix), var(--surface))' : 'var(--surface)'"
-                       [style.color]="actDueDatePreset==='custom' ? 'var(--orange-text)' : 'var(--gray-700)'"
-                       [style.fontWeight]="actDueDatePreset==='custom' ? '600' : '400'"
-                       (mousedown)="selectDueDatePreset('custom')"><i class="ei ei-calendar"></i> {{ t('activity.customDate') }}</div>
-                </div>
+                <select class="act-input" style="font-size:12px;width:100%" [ngModel]="actDueDatePreset" (ngModelChange)="$event ? selectDueDatePreset($event) : clearDueDate()">
+                  <option value="">{{ t('activity.dueDate.none') }}</option>
+                  <option *ngFor="let p of computedDueDatePresets" [value]="p.value">{{p.label}}</option>
+                  <option value="custom">{{ t('activity.customDate') }}</option>
+                </select>
               </div>
               <div *ngIf="actDueDatePreset && actDueDatePreset!=='custom' && actForm.type!=='task'" style="display:flex;align-items:center;gap:4px;margin-top:2px">
                 <input type="time" [(ngModel)]="actDueDateHour" (change)="setActDueDateHour(actDueDateHour)" class="act-input" style="width:90px;font-size:12px;padding:4px 6px">
@@ -753,9 +738,9 @@ function getMonthRange(preset: string): { from: string; to: string } {
             <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.to') }}
               <div class="participant-chips" [class.fi-err]="emailSubmitted && !emailForm.recipientList?.length">
                 <span *ngFor="let r of emailForm.recipientList; let i=index" class="participant-chip">{{r}}<button (click)="emailForm.recipientList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
-                <input class="participant-input" [(ngModel)]="recipientQuery" (input)="onRecipientInput()" (keydown.enter)="addRecipient()" (keydown.Tab)="addRecipient()" (blur)="addRecipient(); showRecipientSug=false" [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
+                <input #recipientQueryEl class="participant-input" [(ngModel)]="recipientQuery" (input)="onRecipientInput()" (focus)="onRecipientInput()" (keydown.enter)="recipientQuery = recipientQueryEl.value; addRecipient(); recipientQueryEl.value = recipientQuery" (keydown.Tab)="recipientQuery = recipientQueryEl.value; addRecipient(); recipientQueryEl.value = recipientQuery" (blur)="recipientQuery = recipientQueryEl.value; addRecipient(); recipientQueryEl.value = recipientQuery; showRecipientSug=false" [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
                 <div *ngIf="showRecipientSug" class="suggest-dropdown">
-                  <div *ngFor="let s of recipientSuggestions" class="suggest-item" (mousedown)="pickRecipientSug(s)"><span style="font-weight:600">{{s.name||s.email}}</span><span style="color:var(--gray-400);font-size:10px;margin-left:4px">{{s.name ? s.email : ''}}</span></div>
+                  <div *ngFor="let s of recipientSuggestions" class="suggest-item" (mousedown)="pickRecipientSug(s)"><span style="font-weight:600">{{s.name||s.email}}</span><span style="color:var(--gray-400);font-size:10px;margin-left:4px">{{s.name && s.name!==s.email ? s.email : ''}}</span></div>
                 </div>
               </div>
               @if (emailSubmitted && !emailForm.recipientList?.length) { <span class="ferr">{{ t('fieldErrors.recipients') }}</span> }
@@ -763,9 +748,9 @@ function getMonthRange(preset: string): { from: string; to: string } {
             <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.cc') }}
               <div class="participant-chips">
                 <span *ngFor="let r of emailForm.ccList; let i=index" class="participant-chip">{{r}}<button (click)="emailForm.ccList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
-                <input class="participant-input" [(ngModel)]="ccQuery" (input)="onCcInput()" (keydown.enter)="addCc()" (keydown.Tab)="addCc()" (blur)="addCc(); showCcSug=false" [placeholder]="t('email.placeholders.cc')" autocomplete="off">
+                <input #ccQueryEl class="participant-input" [(ngModel)]="ccQuery" (input)="onCcInput()" (focus)="onCcInput()" (keydown.enter)="ccQuery = ccQueryEl.value; addCc(); ccQueryEl.value = ccQuery" (keydown.Tab)="ccQuery = ccQueryEl.value; addCc(); ccQueryEl.value = ccQuery" (blur)="ccQuery = ccQueryEl.value; addCc(); ccQueryEl.value = ccQuery; showCcSug=false" [placeholder]="t('email.placeholders.cc')" autocomplete="crm-cc">
                 <div *ngIf="showCcSug" class="suggest-dropdown">
-                  <div *ngFor="let s of ccSuggestions" class="suggest-item" (mousedown)="pickCcSug(s)"><span style="font-weight:600">{{s.name||s.email}}</span><span style="color:var(--gray-400);font-size:10px;margin-left:4px">{{s.name ? s.email : ''}}</span></div>
+                  <div *ngFor="let s of ccSuggestions" class="suggest-item" (mousedown)="pickCcSug(s)"><span style="font-weight:600">{{s.name||s.email}}</span><span style="color:var(--gray-400);font-size:10px;margin-left:4px">{{s.name && s.name!==s.email ? s.email : ''}}</span></div>
                 </div>
               </div>
             </label>
@@ -860,14 +845,14 @@ function getMonthRange(preset: string): { from: string; to: string } {
                 <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.to') }}
                   <div class="participant-chips" [class.fi-err]="inlineReplySubmitted && !inlineReplyForm.recipientList?.length">
                     <span *ngFor="let r of inlineReplyForm.recipientList; let i=index" class="participant-chip">{{r}}<button (click)="inlineReplyForm.recipientList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
-                    <input class="participant-input" [(ngModel)]="inlineReplyRecipientQuery" (keydown.enter)="addInlineReplyRecipient()" (keydown.Tab)="addInlineReplyRecipient()" (blur)="addInlineReplyRecipient()" [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
+                    <input #inlineReplyRecipientQueryEl class="participant-input" [(ngModel)]="inlineReplyRecipientQuery" (keydown.enter)="inlineReplyRecipientQuery = inlineReplyRecipientQueryEl.value; addInlineReplyRecipient(); inlineReplyRecipientQueryEl.value = inlineReplyRecipientQuery" (keydown.Tab)="inlineReplyRecipientQuery = inlineReplyRecipientQueryEl.value; addInlineReplyRecipient(); inlineReplyRecipientQueryEl.value = inlineReplyRecipientQuery" (blur)="inlineReplyRecipientQuery = inlineReplyRecipientQueryEl.value; addInlineReplyRecipient(); inlineReplyRecipientQueryEl.value = inlineReplyRecipientQuery" [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
                   </div>
                   @if (inlineReplySubmitted && !inlineReplyForm.recipientList?.length) { <span class="ferr">{{ t('fieldErrors.recipients') }}</span> }
                 </label>
                 <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.cc') }}
                   <div class="participant-chips">
                     <span *ngFor="let r of inlineReplyForm.ccList; let i=index" class="participant-chip">{{r}}<button (click)="inlineReplyForm.ccList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button></span>
-                    <input class="participant-input" [(ngModel)]="inlineReplyCcQuery" (keydown.enter)="addInlineReplyCc()" (keydown.Tab)="addInlineReplyCc()" (blur)="addInlineReplyCc()" [placeholder]="t('email.placeholders.cc')" autocomplete="off">
+                    <input #inlineReplyCcQueryEl class="participant-input" [(ngModel)]="inlineReplyCcQuery" (keydown.enter)="inlineReplyCcQuery = inlineReplyCcQueryEl.value; addInlineReplyCc(); inlineReplyCcQueryEl.value = inlineReplyCcQuery" (keydown.Tab)="inlineReplyCcQuery = inlineReplyCcQueryEl.value; addInlineReplyCc(); inlineReplyCcQueryEl.value = inlineReplyCcQuery" (blur)="inlineReplyCcQuery = inlineReplyCcQueryEl.value; addInlineReplyCc(); inlineReplyCcQueryEl.value = inlineReplyCcQuery" [placeholder]="t('email.placeholders.cc')" autocomplete="crm-cc">
                   </div>
                 </label>
                 <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">{{ t('email.fields.subject') }}
@@ -1032,6 +1017,9 @@ function getMonthRange(preset: string): { from: string; to: string } {
       </div>
 
       <!-- SMS tab -->
+      <div *ngIf="midTab==='transcripts'" style="flex:1;overflow-y:auto;min-height:0;padding:12px">
+        <wt-call-transcripts entityType="partner" [entityId]="pid"></wt-call-transcripts>
+      </div>
       <div *ngIf="midTab==='sms'" style="overflow-y:auto;flex:1;padding:12px;display:flex;flex-direction:column;gap:12px">
 
         <div *ngIf="smsThreadError" style="font-size:14px;color:oklch(from #854d0e max(l, var(--text-min-l)) c h);background:color-mix(in srgb, #fefce8 var(--tint-mix), var(--surface));border:1px solid #fde68a;border-radius:8px;padding:10px 12px">
@@ -1806,7 +1794,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
           <span *ngFor="let r of msgModalForm.recipientList; let i=index" class="participant-chip">
             {{r}}<button (click)="msgModalForm.recipientList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button>
           </span>
-          <input class="participant-input" [(ngModel)]="msgModalRecipientQuery"
+          <input #msgModalRecipientQueryEl class="participant-input" [(ngModel)]="msgModalRecipientQuery"
                  (keydown.enter)="pushMsgRecipient()" (keydown.Tab)="pushMsgRecipient()" (blur)="pushMsgRecipient()"
                  [placeholder]="t('email.placeholders.recipient')" autocomplete="off">
         </div>
@@ -1818,9 +1806,9 @@ function getMonthRange(preset: string): { from: string; to: string } {
           <span *ngFor="let r of msgModalForm.ccList; let i=index" class="participant-chip">
             {{r}}<button (click)="msgModalForm.ccList.splice(i,1)" type="button" [attr.aria-label]="'actions.remove' | transloco">✕</button>
           </span>
-          <input class="participant-input" [(ngModel)]="msgModalCcQuery"
+          <input #msgModalCcQueryEl class="participant-input" [(ngModel)]="msgModalCcQuery"
                  (keydown.enter)="pushMsgCc()" (keydown.Tab)="pushMsgCc()" (blur)="pushMsgCc()"
-                 [placeholder]="t('email.placeholders.cc')" autocomplete="off">
+                 [placeholder]="t('email.placeholders.cc')" autocomplete="crm-cc">
         </div>
       </label>
       <label style="font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px">
@@ -2400,7 +2388,13 @@ export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
     setTimeout(() => document.getElementById('crm-activity-' + file.source_id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
   }
 
-  midTab: 'attachments' | 'all' | 'tasks' | 'notes' | 'calls' | 'meetings' | 'emails' | 'whatsapp' | 'sms' = this.route.snapshot.queryParamMap.keys.some(key => key.startsWith('attachments_')) ? 'attachments' : 'all';
+  midTab: 'attachments' | 'all' | 'tasks' | 'notes' | 'calls' | 'meetings' | 'emails' | 'whatsapp' | 'sms' | 'transcripts' = this.initialTab();
+
+  private initialTab(): 'attachments' | 'transcripts' | 'all' {
+    const query = this.route.snapshot.queryParamMap;
+    if (query.keys.some(key => key.startsWith('attachments_'))) return 'attachments';
+    return query.get('tab') === 'transcripts' && this.auth.hasFeature('pbx') ? 'transcripts' : 'all';
+  }
 
   // ── SMS — same PBX account/PAT as telephony. Local log, synced on demand
   // (no webhook from ip-pbx.eu for incoming SMS) — grouped into one
@@ -3012,7 +3006,8 @@ export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
   }
 
   get filteredActivities(): any[] {
-    const all = this.sortedActivities;
+    // Softphone calls are in the transcripts tab.
+    const all = this.sortedActivities.filter(a => !(this.hasPbxFeature && a.is_softphone_call));
     switch (this.midTab) {
       case 'tasks':    return all.filter(a => a.type === 'task');
       case 'notes':    return all.filter(a => a.type === 'note' || a.type === 'training' || a.type === 'qbr' || a.type === 'opportunity');
@@ -4088,11 +4083,10 @@ export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
 
   onRecipientInput(): void {
     const q = this.recipientQuery.toLowerCase();
-    if (!q) { this.showRecipientSug = false; return; }
     this.recipientSuggestions = this.allSuggestions.filter(
       s => !this.emailForm.recipientList.includes(s.email) &&
            (s.email.toLowerCase().includes(q) || s.name.toLowerCase().includes(q))
-    ).slice(0, 8);
+    ).slice(0, 50);
     this.showRecipientSug = this.recipientSuggestions.length > 0;
     this.cdr.markForCheck();
   }
@@ -4117,11 +4111,10 @@ export class CrmPartnerDetailComponent implements OnInit, OnDestroy {
 
   onCcInput(): void {
     const q = this.ccQuery.toLowerCase();
-    if (!q) { this.showCcSug = false; return; }
     this.ccSuggestions = this.allSuggestions.filter(
       s => !this.emailForm.ccList.includes(s.email) &&
            (s.email.toLowerCase().includes(q) || s.name.toLowerCase().includes(q))
-    ).slice(0, 8);
+    ).slice(0, 50);
     this.showCcSug = this.ccSuggestions.length > 0;
     this.cdr.markForCheck();
   }

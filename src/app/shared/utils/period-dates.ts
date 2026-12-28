@@ -4,6 +4,11 @@ export interface PeriodDates {
   periodEnd: string;  // YYYY-MM-DD
 }
 
+/** "YYYY-MM" of the local calendar; toISOString() would give the previous month for local midnight on the 1st. */
+export function toLocalMonth(date: Date): string {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+}
+
 export function getPresetDates(preset: string, customFrom = '', customTo = ''): PeriodDates {
   const now   = new Date();
   const fmt   = (d: Date) => {
@@ -40,6 +45,10 @@ export function getPresetDates(preset: string, customFrom = '', customTo = ''): 
       const end   = fmt(new Date(y, q * 3 + 3, 0));
       return { from: start, to: today, periodEnd: end };
     }
+    case '3m':
+      return { from: fmt(new Date(y, m - 3, now.getDate())), to: today, periodEnd: today };
+    case '6m':
+      return { from: fmt(new Date(y, m - 6, now.getDate())), to: today, periodEnd: today };
     case 'ytd':
       return { from: `${y}-01-01`, to: today, periodEnd: `${y}-12-31` };
 

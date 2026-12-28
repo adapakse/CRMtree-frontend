@@ -14,15 +14,14 @@ import { AuthService } from '../../../core/auth/auth.service';
 import { TooltipComponent } from '../../../shared/components/tooltip/tooltip.component';
 import { TranslocoDirective, TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { ActivateDirective } from '../../../shared/utils/activate.directive';
+import { toLocalMonth } from '../../../shared/utils/period-dates';
 
 const CHURN_RISK_LEVELS = ['critical', 'high', 'medium', 'low'];
 
-function ym(d: Date): string { return d.toISOString().substring(0, 7); }
-
 function getMonthRange(preset: string): { from: string; to: string } {
   const now = new Date();
-  const cur = ym(now);
-  const shift = (n: number) => ym(new Date(now.getFullYear(), now.getMonth() + n, 1));
+  const cur = toLocalMonth(now);
+  const shift = (n: number) => toLocalMonth(new Date(now.getFullYear(), now.getMonth() + n, 1));
   switch (preset) {
     case '1m':       return { from: cur, to: cur };
     case '3m':       return { from: shift(-3), to: cur };
@@ -30,7 +29,7 @@ function getMonthRange(preset: string): { from: string; to: string } {
     case 'ytd':      return { from: `${now.getFullYear()}-01`, to: cur };
     case 'prev_1m': {
       const d = new Date(now.getFullYear(), now.getMonth() - 1, 1);
-      const m = ym(d); return { from: m, to: m };
+      const m = toLocalMonth(d); return { from: m, to: m };
     }
     case 'prev_q': {
       const q = Math.ceil((now.getMonth() + 1) / 3);

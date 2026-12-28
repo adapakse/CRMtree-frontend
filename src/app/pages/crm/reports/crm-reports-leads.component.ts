@@ -17,40 +17,9 @@ import { AuthService } from '../../../core/auth/auth.service';
 import { TranslocoDirective, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { leadSourceLabelKey } from '../../../core/i18n/crm-label-keys';
 import { LeadStagesService } from '../../../core/services/lead-stages.service';
+import { getPresetDates } from '../../../shared/utils/period-dates';
+import { ReportWeek, fillWeeks } from './report-weeks.util';
 import { TenantDefaultLabelPipe, TenantDefaultLabels } from '../../../core/i18n/tenant-default-label.pipe';
-
-function getPeriodDates(preset: string): { from: string; to: string; periodEnd: string } {
-  const now = new Date();
-  const today = now.toISOString().substring(0, 10);
-  const fmt = (d: Date) => d.toISOString().substring(0, 10);
-  const shift = (n: number) => { const d = new Date(now); d.setMonth(d.getMonth() + n); return fmt(d); };
-  switch (preset) {
-    case '1m': {
-      const end = new Date(now.getFullYear(), now.getMonth() + 1, 0);
-      return { from: fmt(new Date(now.getFullYear(), now.getMonth(), 1)), to: today, periodEnd: fmt(end) };
-    }
-    case '3m':  return { from: shift(-3), to: today, periodEnd: today };
-    case '6m':  return { from: shift(-6), to: today, periodEnd: today };
-    case 'ytd': {
-      const end = fmt(new Date(now.getFullYear(), 11, 31));
-      return { from: `${now.getFullYear()}-01-01`, to: today, periodEnd: end };
-    }
-    case 'cq': {
-      const q     = Math.floor(now.getMonth() / 3);
-      const qFrom = new Date(now.getFullYear(), q * 3, 1);
-      const qTo   = new Date(now.getFullYear(), q * 3 + 3, 0);  // ostatni dzień kwartału
-      return {
-        from:      fmt(qFrom),
-        to:        today,          // filtr created_at do dziś
-        periodEnd: fmt(qTo),       // koniec kwartału — dla close_date i budżetu
-      };
-    }
-    default: {
-      const end = fmt(new Date(now.getFullYear(), 11, 31));
-      return { from: `${now.getFullYear()}-01-01`, to: today, periodEnd: end };
-    }
-  }
-}
 
 @Component({
   selector: 'wt-crm-reports-leads',
@@ -77,7 +46,7 @@ function getPeriodDates(preset: string): { from: string; to: string; periodEnd: 
   <!-- Filtry -->
   <div class="toolbar">
     <select class="sel" [(ngModel)]="periodPreset" (ngModelChange)="onPresetChange()">
-      <option value="1m">{{ t('reports.common.periods.currentMonth') }}</option>
+      <option value="cm">{{ t('reports.common.periods.currentMonth') }}</option>
       <option value="cq">{{ t('reports.common.periods.currentQuarter') }}</option>
       <option value="3m">{{ t('reports.common.periods.last3Months') }}</option>
       <option value="6m">{{ t('reports.common.periods.last6Months') }}</option>
@@ -299,6 +268,19 @@ function getPeriodDates(preset: string): { from: string; to: string; periodEnd: 
     </div>
   </div>
 
+  <!-- ROW 2c: new leads by week -->
+  <div class="card" style="padding:20px;margin-bottom:20px">
+    <div style="font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:var(--gray-800);margin-bottom:16px">{{ t('reports.leads.weeklyNew') }}</div>
+    <div class="weekly">
+      <ng-container *ngFor="let week of newLeadsWeekly">
+        <span class="weekly-lbl">{{ week.from | date:'d MMM' }} – {{ week.to | date:'d MMM y' }}</span>
+        <div class="weekly-track"><div class="weekly-bar" [style.width.%]="week.count / weeklyMax * 100"></div></div>
+        <span class="weekly-cnt">{{ week.count }}</span>
+      </ng-container>
+    </div>
+    <div *ngIf="!newLeadsWeekly.length" style="color:var(--gray-400);font-size:12px;text-align:center;padding:12px">{{ t('reports.common.noData') }}</div>
+  </div>
+
   <!-- ROW 3: Velocity + Lost reasons -->
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
 
@@ -326,6 +308,11 @@ function getPeriodDates(preset: string): { from: string; to: string; periodEnd: 
 </ng-container>
   `,
   styles: [`
+    .weekly { display:grid; grid-template-columns:max-content minmax(0, 1fr) max-content; align-items:center; gap:8px 12px; font-size:12px; }
+    .weekly-lbl { color:var(--gray-600); font-variant-numeric:tabular-nums; }
+    .weekly-track { height:8px; background:var(--gray-100); border-radius:4px; overflow:hidden; }
+    .weekly-bar { height:100%; background:var(--orange); border-radius:4px; }
+    .weekly-cnt { font-weight:700; color:var(--gray-800); text-align:right; }
     /* Filter card under the title bar — same as the leads list (shadow/radius/padding from global .toolbar). */
     .toolbar { background:var(--surface); display:flex; align-items:center; gap:8px 12px; flex-wrap:wrap; margin-bottom:16px; }
     .toolbar .btn-sm { height:36px; box-sizing:border-box; }
@@ -371,6 +358,8 @@ export class CrmReportsLeadsComponent implements OnInit, AfterViewInit {
   funnel:      any[] = [];
   monthly:     any[] = [];
   velocityData:any[] = [];
+  newLeadsWeekly: ReportWeek[] = [];
+  weeklyMax = 1;
   stageVelocity: LeadsReportStageVelocity[] = [];
   crmUsers:    CrmUser[] = [];
 
@@ -455,7 +444,7 @@ export class CrmReportsLeadsComponent implements OnInit, AfterViewInit {
   ngAfterViewInit(): void {}
 
   onPresetChange(): void {
-    const { from, to, periodEnd } = getPeriodDates(this.periodPreset);
+    const { from, to, periodEnd } = getPresetDates(this.periodPreset);
     this.dateFrom   = from;
     this.dateTo     = to;
     this.periodEnd  = periodEnd;
@@ -489,6 +478,8 @@ export class CrmReportsLeadsComponent implements OnInit, AfterViewInit {
           this.stageVelocity = report.stage_velocity || [];
           this.activityByRep = report.activity_by_rep || [];
           this.velocityData = this.buildVelocityData();
+          this.newLeadsWeekly = fillWeeks(report.new_leads_weekly ?? [], this.dateFrom, this.dateTo);
+          this.weeklyMax = Math.max(1, ...this.newLeadsWeekly.map(week => week.count));
           this.loading     = false;
           this.cdr.markForCheck();
           setTimeout(() => this.buildCharts(), 80);
