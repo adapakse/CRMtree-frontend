@@ -1919,7 +1919,8 @@ function getMonthRange(preset: string): { from: string; to: string } {
     .task-act-btn.del:hover { color:oklch(from #ef4444 max(l, var(--text-min-l)) c h); }
     .task-empty { font-size:12px; color:var(--gray-400); text-align:center; padding:16px; }
     /* Body */
-    .detail-body { display:grid; grid-template-columns:260px 1fr 260px; gap:16px; flex:1; overflow:hidden; min-height:0; }
+    /* clip, not hidden: .shadow-room sticks out 16px and hidden could be scrolled sideways by focus. */
+    .detail-body { display:grid; grid-template-columns:260px 1fr 260px; gap:16px; flex:1; overflow:clip; min-height:0; }
     .detail-body.left-collapsed { grid-template-columns:32px 1fr 260px; }
     @media (max-width:1279px) { :host { overflow-y:auto; overflow-x:hidden; } }
     /* Left panel collapse */
